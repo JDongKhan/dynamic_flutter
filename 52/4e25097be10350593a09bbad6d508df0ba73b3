@@ -1,0 +1,48 @@
+.gitignore
+  h_7886559d21515a 2
+README.md
+  h_7886559d21515a 5,63-64
+README_ZH.md
+  h_7886559d21515a 5,60-61
+docs/blog/custom-components.html
+  h_7886559d21515a 245
+docs/blog/getting-started.html
+  h_7886559d21515a 279
+docs/blog/index.html
+  h_7886559d21515a 139
+docs/blog/tech-blog.html
+  h_7886559d21515a 2899
+docs/blog/third-party.html
+  h_7886559d21515a 289,294,299,304,320
+example/patch/manifest.json
+  h_7886559d21515a 4
+packages/dynamic_flutter/README.md
+  h_7886559d21515a 3,36,54,99,168
+packages/dynamic_flutter/README_ZH.md
+  h_7886559d21515a 3,34,49,88,152
+packages/dynamic_flutter/pubspec.yaml
+  h_7886559d21515a 7
+packages/dynamic_flutter_annotations/README.md
+  h_7886559d21515a 3,172
+packages/dynamic_flutter_annotations/README_ZH.md
+  h_7886559d21515a 3,157
+packages/dynamic_flutter_annotations/pubspec.yaml
+  h_7886559d21515a 7
+packages/dynamic_flutter_generator/README.md
+  h_7886559d21515a 3,55
+packages/dynamic_flutter_generator/README_ZH.md
+  h_7886559d21515a 3,52
+packages/dynamic_flutter_generator/pubspec.yaml
+  h_7886559d21515a 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "524e25097be10350593a09bbad6d508df0ba73b3",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
