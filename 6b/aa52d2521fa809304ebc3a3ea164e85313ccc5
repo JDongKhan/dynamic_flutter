@@ -1,0 +1,36 @@
+docs/blog/blog.css
+  h_7886559d21515a 2
+docs/blog/custom-components.html
+  h_7886559d21515a 6-7,17
+docs/blog/dart2js-compare.html
+  h_7886559d21515a 6,1769
+docs/blog/getting-started.html
+  h_7886559d21515a 6-7,17
+docs/blog/index.html
+  h_7886559d21515a 6-7,71,81,84,87
+docs/blog/tech-blog.html
+  h_7886559d21515a 6-8,12,782,787,902,986,2895
+docs/blog/third-party.html
+  h_7886559d21515a 6-7,17
+docs/index.html
+  h_7886559d21515a 6,20
+example/lib/base/patch_config.dart
+  h_7886559d21515a 18,27
+start_patch_server.sh
+  h_7886559d21515a 57
+tool/package_apps.sh
+  h_7886559d21515a 3-4,31,34
+tool/package_source.sh
+  h_7886559d21515a 7,11-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "6baa52d2521fa809304ebc3a3ea164e85313ccc5",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
