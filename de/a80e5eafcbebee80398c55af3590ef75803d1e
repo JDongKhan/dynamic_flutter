@@ -1,0 +1,1382 @@
+.gitignore
+  h_7886559d21515a 1
+README.md
+  h_7886559d21515a 2-67
+README_ZH.md
+  h_7886559d21515a 1-64
+TODO.md
+  h_7886559d21515a 1-149
+analysis_options.yaml
+  h_7886559d21515a 1-28
+dart2js-syntax-reference/Dart转JS语法翻译手册.html
+  h_7886559d21515a 1-898
+docs/blog/app-prototype.html
+  h_7886559d21515a 1-774
+docs/blog/blog.css
+  h_7886559d21515a 1-243
+docs/blog/custom-components.html
+  h_7886559d21515a 1-249
+docs/blog/dart2js-compare.html
+  h_7886559d21515a 1-1827
+docs/blog/getting-started.html
+  h_7886559d21515a 1-283
+docs/blog/index.html
+  h_7886559d21515a 1-148
+docs/blog/tech-blog.html
+  h_7886559d21515a 1-3143
+docs/blog/third-party.html
+  h_7886559d21515a 1-324
+docs/index.html
+  h_7886559d21515a 1-22
+docs/使用手册.md
+  h_7886559d21515a 1-431
+docs/架构设想-生命周期驱动渲染.md
+  h_7886559d21515a 1-140
+docs/组件支持文档.md
+  h_7886559d21515a 1-524
+docs/项目架构文档.md
+  h_7886559d21515a 1-321
+example/android/.gitignore
+  h_7886559d21515a 1-14
+example/android/app/build.gradle.kts
+  h_7886559d21515a 1-70
+example/android/app/src/debug/AndroidManifest.xml
+  h_7886559d21515a 1-7
+example/android/app/src/main/AndroidManifest.xml
+  h_7886559d21515a 1-47
+example/android/app/src/main/kotlin/com/example/flutter_hot/MainActivity.kt
+  h_7886559d21515a 1-5
+example/android/app/src/main/res/drawable-v21/launch_background.xml
+  h_7886559d21515a 1-12
+example/android/app/src/main/res/drawable/launch_background.xml
+  h_7886559d21515a 1-12
+example/android/app/src/main/res/values-night/styles.xml
+  h_7886559d21515a 1-18
+example/android/app/src/main/res/values/styles.xml
+  h_7886559d21515a 1-18
+example/android/app/src/profile/AndroidManifest.xml
+  h_7886559d21515a 1-7
+example/android/build.gradle.kts
+  h_7886559d21515a 1-24
+example/android/gradle.properties
+  h_7886559d21515a 1-2
+example/android/gradle/wrapper/gradle-wrapper.properties
+  h_7886559d21515a 1-5
+example/android/settings.gradle.kts
+  h_7886559d21515a 1-26
+example/assets/data/asset_override_demo.json
+  h_7886559d21515a 1-4
+example/assets/mock/app/community.json
+  h_7886559d21515a 1-51
+example/assets/mock/app/home.json
+  h_7886559d21515a 1-361
+example/assets/mock/app/home/banner.json
+  h_7886559d21515a 1-124
+example/assets/mock/app/home/floors.json
+  h_7886559d21515a 1-8
+example/assets/mock/app/home/grid.json
+  h_7886559d21515a 1-36
+example/assets/mock/app/home/promo.json
+  h_7886559d21515a 1-28
+example/assets/mock/app/home/spots.json
+  h_7886559d21515a 1-4834
+example/assets/mock/app/mine.json
+  h_7886559d21515a 1-15
+example/assets/mock/app/notifications.json
+  h_7886559d21515a 1-44
+example/assets/mock/app/orders.json
+  h_7886559d21515a 1-3
+example/assets/mock/app/orders/list.json
+  h_7886559d21515a 1-2003
+example/assets/mock/app/posts.json
+  h_7886559d21515a 1-554
+example/assets/mock/app/search.json
+  h_7886559d21515a 1-3
+example/assets/mock/app/tabs.json
+  h_7886559d21515a 1-8
+example/assets/mock/app/user.json
+  h_7886559d21515a 1-27
+example/assets/mock/hello.json
+  h_7886559d21515a 1-8
+example/assets/mock/loadUserInfo.json
+  h_7886559d21515a 1-9
+example/ios/.gitignore
+  h_7886559d21515a 1-34
+example/ios/Flutter/AppFrameworkInfo.plist
+  h_7886559d21515a 1-24
+example/ios/Flutter/Debug.xcconfig
+  h_7886559d21515a 1-2
+example/ios/Flutter/Release.xcconfig
+  h_7886559d21515a 1-2
+example/ios/Podfile
+  h_7886559d21515a 1-43
+example/ios/Runner.xcodeproj/project.pbxproj
+  h_7886559d21515a 1-753
+example/ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+  h_7886559d21515a 1-7
+example/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme
+  h_7886559d21515a 1-101
+example/ios/Runner.xcworkspace/contents.xcworkspacedata
+  h_7886559d21515a 1-10
+example/ios/Runner/AppDelegate.swift
+  h_7886559d21515a 1-16
+example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json
+  h_7886559d21515a 1-122
+example/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json
+  h_7886559d21515a 1-23
+example/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md
+  h_7886559d21515a 1-5
+example/ios/Runner/Base.lproj/LaunchScreen.storyboard
+  h_7886559d21515a 1-37
+example/ios/Runner/Base.lproj/Main.storyboard
+  h_7886559d21515a 1-26
+example/ios/Runner/Info.plist
+  h_7886559d21515a 1-70
+example/ios/Runner/Runner-Bridging-Header.h
+  h_7886559d21515a 1
+example/ios/Runner/SceneDelegate.swift
+  h_7886559d21515a 1-6
+example/ios/RunnerTests/RunnerTests.swift
+  h_7886559d21515a 1-12
+example/js/NoteObject.js
+  h_7886559d21515a 1-48
+example/js/dio.js
+  h_7886559d21515a 1-264
+example/js/easy_refresh.js
+  h_7886559d21515a 1-146
+example/js/get.js
+  h_7886559d21515a 1-259
+example/js/provider.js
+  h_7886559d21515a 1-301
+example/js/uuid.js
+  h_7886559d21515a 1-36
+example/js/visibility_detector.js
+  h_7886559d21515a 1-17
+example/js/waterfall_flow.js
+  h_7886559d21515a 1-53
+example/lib/app/app.dart
+  h_7886559d21515a 1-201
+example/lib/app/floors/banner_floor.dart
+  h_7886559d21515a 1-83
+example/lib/app/floors/floor_base.dart
+  h_7886559d21515a 1-13
+example/lib/app/floors/floor_status.dart
+  h_7886559d21515a 1-59
+example/lib/app/floors/grid_floor.dart
+  h_7886559d21515a 1-134
+example/lib/app/floors/promo_floor.dart
+  h_7886559d21515a 1-149
+example/lib/app/floors/spot_floor.dart
+  h_7886559d21515a 1-269
+example/lib/app/model/app_models.dart
+  h_7886559d21515a 1-552
+example/lib/app/pages/city_picker_sheet.dart
+  h_7886559d21515a 1-132
+example/lib/app/pages/community_page.dart
+  h_7886559d21515a 1-724
+example/lib/app/pages/detail_pages.dart
+  h_7886559d21515a 1-1895
+example/lib/app/pages/home_page.dart
+  h_7886559d21515a 1-353
+example/lib/app/pages/mine_page.dart
+  h_7886559d21515a 1-360
+example/lib/app/pages/orders_page.dart
+  h_7886559d21515a 1-566
+example/lib/app/pages/user_center_page.dart
+  h_7886559d21515a 1-472
+example/lib/app/service/app_service.dart
+  h_7886559d21515a 1-297
+example/lib/app/vm/app_shell_vm.dart
+  h_7886559d21515a 1-31
+example/lib/app/vm/community_vm.dart
+  h_7886559d21515a 1-139
+example/lib/app/vm/home_vm.dart
+  h_7886559d21515a 1-103
+example/lib/app/vm/mine_vm.dart
+  h_7886559d21515a 1-28
+example/lib/app/vm/orders_vm.dart
+  h_7886559d21515a 1-81
+example/lib/app/vm/user_center_vm.dart
+  h_7886559d21515a 1-28
+example/lib/app/widgets/banner_carousel.dart
+  h_7886559d21515a 1-208
+example/lib/app/widgets/countdown_text.dart
+  h_7886559d21515a 1-132
+example/lib/app/widgets/load_error_view.dart
+  h_7886559d21515a 1-62
+example/lib/base/app_log_console.dart
+  h_7886559d21515a 1-259
+example/lib/base/app_router.dart
+  h_7886559d21515a 1-224
+example/lib/base/app_routes.dart
+  h_7886559d21515a 1-180
+example/lib/base/canvas_image.dart
+  h_7886559d21515a 1-48
+example/lib/base/dev_server.dart
+  h_7886559d21515a 1-7
+example/lib/base/dio_bridge.dart
+  h_7886559d21515a 1-41
+example/lib/base/host_http.dart
+  h_7886559d21515a 1-19
+example/lib/base/note_object.dart
+  h_7886559d21515a 1-60
+example/lib/base/patch_config.dart
+  h_7886559d21515a 1-41
+example/lib/base/platform_tools.dart
+  h_7886559d21515a 1-56
+example/lib/base/tracker.dart
+  h_7886559d21515a 1-28
+example/lib/base/web_view.dart
+  h_7886559d21515a 1-24
+example/lib/components/animated_list_detail.dart
+  h_7886559d21515a 1-142
+example/lib/components/asset_override_detail.dart
+  h_7886559d21515a 1-88
+example/lib/components/automatic_keep_alive_detail.dart
+  h_7886559d21515a 1-145
+example/lib/components/banner_component.dart
+  h_7886559d21515a 1-53
+example/lib/components/button_detail.dart
+  h_7886559d21515a 1-77
+example/lib/components/color_filtered_detail.dart
+  h_7886559d21515a 1-86
+example/lib/components/compare_pane.dart
+  h_7886559d21515a 1-204
+example/lib/components/composite_component.dart
+  h_7886559d21515a 1-116
+example/lib/components/construct_only_card.dart
+  h_7886559d21515a 1-67
+example/lib/components/container_detail.dart
+  h_7886559d21515a 1-113
+example/lib/components/custom_paint_detail.dart
+  h_7886559d21515a 1-321
+example/lib/components/dialog_detail.dart
+  h_7886559d21515a 1-383
+example/lib/components/dio_card.dart
+  h_7886559d21515a 1-148
+example/lib/components/dismissible_detail.dart
+  h_7886559d21515a 1-104
+example/lib/components/drag_detail.dart
+  h_7886559d21515a 1-237
+example/lib/components/drawer_detail.dart
+  h_7886559d21515a 1-109
+example/lib/components/explicit_animation_detail.dart
+  h_7886559d21515a 1-173
+example/lib/components/fade_in_image_detail.dart
+  h_7886559d21515a 1-77
+example/lib/components/focus_detail.dart
+  h_7886559d21515a 1-161
+example/lib/components/getx_component.dart
+  h_7886559d21515a 1-124
+example/lib/components/grid_detail.dart
+  h_7886559d21515a 1-126
+example/lib/components/hello_component.dart
+  h_7886559d21515a 1-226
+example/lib/components/hero_detail.dart
+  h_7886559d21515a 1-71
+example/lib/components/hero_target_page.dart
+  h_7886559d21515a 1-43
+example/lib/components/image_detail.dart
+  h_7886559d21515a 1-67
+example/lib/components/image_filtered_detail.dart
+  h_7886559d21515a 1-101
+example/lib/components/image_icon_detail.dart
+  h_7886559d21515a 1-156
+example/lib/components/implicit_animation_detail.dart
+  h_7886559d21515a 1-305
+example/lib/components/inherited_widget_demo.dart
+  h_7886559d21515a 1-118
+example/lib/components/input_detail.dart
+  h_7886559d21515a 1-257
+example/lib/components/key_detail.dart
+  h_7886559d21515a 1-493
+example/lib/components/key_tile.dart
+  h_7886559d21515a 1-50
+example/lib/components/keyboard_listener_detail.dart
+  h_7886559d21515a 1-181
+example/lib/components/layout_detail.dart
+  h_7886559d21515a 1-161
+example/lib/components/layout_more_detail.dart
+  h_7886559d21515a 1-167
+example/lib/components/leak_demo_card.dart
+  h_7886559d21515a 1-94
+example/lib/components/list_view_detail.dart
+  h_7886559d21515a 1-275
+example/lib/components/media_query_detail.dart
+  h_7886559d21515a 1-253
+example/lib/components/method_channel_detail.dart
+  h_7886559d21515a 1-340
+example/lib/components/mount_fail_card.dart
+  h_7886559d21515a 1-28
+example/lib/components/nested_scroll_view_detail.dart
+  h_7886559d21515a 1-111
+example/lib/components/note_object_card.dart
+  h_7886559d21515a 1-99
+example/lib/components/notifier_card.dart
+  h_7886559d21515a 1-67
+example/lib/components/orientation_builder_detail.dart
+  h_7886559d21515a 1-138
+example/lib/components/overlay_detail.dart
+  h_7886559d21515a 1-141
+example/lib/components/overlay_portal_detail.dart
+  h_7886559d21515a 1-125
+example/lib/components/page_view_detail.dart
+  h_7886559d21515a 1-108
+example/lib/components/perf_list_page.dart
+  h_7886559d21515a 1-551
+example/lib/components/phone_label.dart
+  h_7886559d21515a 1-35
+example/lib/components/phone_text.dart
+  h_7886559d21515a 1-23
+example/lib/components/pop_scope_detail.dart
+  h_7886559d21515a 1-96
+example/lib/components/preferred_size_detail.dart
+  h_7886559d21515a 1-77
+example/lib/components/progress_detail.dart
+  h_7886559d21515a 1-59
+example/lib/components/provider_component.dart
+  h_7886559d21515a 1-170
+example/lib/components/radio_group_detail.dart
+  h_7886559d21515a 1-81
+example/lib/components/reorder_list_detail.dart
+  h_7886559d21515a 1-96
+example/lib/components/rich_text_detail.dart
+  h_7886559d21515a 1-105
+example/lib/components/safe_area_detail.dart
+  h_7886559d21515a 1-103
+example/lib/components/scaffold_detail.dart
+  h_7886559d21515a 1-71
+example/lib/components/scroll_detail.dart
+  h_7886559d21515a 1-86
+example/lib/components/sliver_detail.dart
+  h_7886559d21515a 1-349
+example/lib/components/sliver_fill_remaining_detail.dart
+  h_7886559d21515a 1-158
+example/lib/components/sliver_fill_viewport_detail.dart
+  h_7886559d21515a 1-169
+example/lib/components/sliver_persistent_header_detail.dart
+  h_7886559d21515a 1-137
+example/lib/components/spacer_detail.dart
+  h_7886559d21515a 1-129
+example/lib/components/stateless_card.dart
+  h_7886559d21515a 1-56
+example/lib/components/tab_detail.dart
+  h_7886559d21515a 1-126
+example/lib/components/test_widget.dart
+  h_7886559d21515a 1-36
+example/lib/components/text_detail.dart
+  h_7886559d21515a 1-67
+example/lib/components/third_party_tools_card.dart
+  h_7886559d21515a 1-133
+example/lib/components/timetable_picker_detail.dart
+  h_7886559d21515a 1-90
+example/lib/components/tween_animation_builder_detail.dart
+  h_7886559d21515a 1-136
+example/lib/components/value_listenable_builder_detail.dart
+  h_7886559d21515a 1-143
+example/lib/components/visibility_detail.dart
+  h_7886559d21515a 1-203
+example/lib/components/widget_showcase.dart
+  h_7886559d21515a 1-689
+example/lib/custom/custom_capabilities.dart
+  h_7886559d21515a 1-25
+example/lib/custom/easy_refresh/easy_refresh_bridge.dart
+  h_7886559d21515a 1-360
+example/lib/custom/easy_refresh/easy_refresh_library.dart
+  h_7886559d21515a 1-23
+example/lib/custom/note_object/note_object_library.dart
+  h_7886559d21515a 1-40
+example/lib/custom/visibility_detector/custom_visibility_detector_bridge.dart
+  h_7886559d21515a 1-47
+example/lib/custom/visibility_detector/custom_visibility_detector_library.dart
+  h_7886559d21515a 1-23
+example/lib/custom/waterfall_flow/waterfall_flow_bridge.dart
+  h_7886559d21515a 1-78
+example/lib/custom/waterfall_flow/waterfall_flow_library.dart
+  h_7886559d21515a 1-18
+example/lib/custom_component.dart
+  h_7886559d21515a 1-13
+example/lib/driver_main.dart
+  h_7886559d21515a 1-7
+example/lib/generated/host_methods.dart
+  h_7886559d21515a 1-49
+example/lib/grammar/alias_detail.dart
+  h_7886559d21515a 1-81
+example/lib/grammar/array_detail.dart
+  h_7886559d21515a 1-151
+example/lib/grammar/async_detail.dart
+  h_7886559d21515a 1-84
+example/lib/grammar/basic_api_detail.dart
+  h_7886559d21515a 1-101
+example/lib/grammar/callable_detail.dart
+  h_7886559d21515a 1-61
+example/lib/grammar/collection_detail.dart
+  h_7886559d21515a 1-45
+example/lib/grammar/constructor_detail.dart
+  h_7886559d21515a 1-82
+example/lib/grammar/cycle_import_a.dart
+  h_7886559d21515a 1-39
+example/lib/grammar/cycle_import_b.dart
+  h_7886559d21515a 1-36
+example/lib/grammar/cycle_import_detail.dart
+  h_7886559d21515a 1-52
+example/lib/grammar/enum_detail.dart
+  h_7886559d21515a 1-60
+example/lib/grammar/expression_detail.dart
+  h_7886559d21515a 1-127
+example/lib/grammar/extension/e_string.dart
+  h_7886559d21515a 1-13
+example/lib/grammar/extension/e_string2.dart
+  h_7886559d21515a 1-8
+example/lib/grammar/extension/e_string3.dart
+  h_7886559d21515a 1-8
+example/lib/grammar/extension/e_tag.dart
+  h_7886559d21515a 1-7
+example/lib/grammar/extension/estrange.dart
+  h_7886559d21515a 1-8
+example/lib/grammar/extension_detail.dart
+  h_7886559d21515a 1-174
+example/lib/grammar/function_detail.dart
+  h_7886559d21515a 1-116
+example/lib/grammar/generator_detail.dart
+  h_7886559d21515a 1-65
+example/lib/grammar/generic_detail.dart
+  h_7886559d21515a 1-231
+example/lib/grammar/grammar_showcase.dart
+  h_7886559d21515a 1-63
+example/lib/grammar/import_show_helper.dart
+  h_7886559d21515a 1-23
+example/lib/grammar/inheritance_detail.dart
+  h_7886559d21515a 1-91
+example/lib/grammar/map_detail.dart
+  h_7886559d21515a 1-109
+example/lib/grammar/mixin_detail.dart
+  h_7886559d21515a 1-104
+example/lib/grammar/null_safety_detail.dart
+  h_7886559d21515a 1-91
+example/lib/grammar/operator_detail.dart
+  h_7886559d21515a 1-60
+example/lib/grammar/part_library.dart
+  h_7886559d21515a 1-30
+example/lib/grammar/part_library_part.dart
+  h_7886559d21515a 1-19
+example/lib/grammar/pattern_detail.dart
+  h_7886559d21515a 1-140
+example/lib/grammar/record_detail.dart
+  h_7886559d21515a 1-62
+example/lib/grammar/statement_detail.dart
+  h_7886559d21515a 1-72
+example/lib/grammar/stream_detail.dart
+  h_7886559d21515a 1-159
+example/lib/grammar/top_level_helper.dart
+  h_7886559d21515a 1-20
+example/lib/main.dart
+  h_7886559d21515a 1-403
+example/lib/model/counter_vm.dart
+  h_7886559d21515a 1-40
+example/lib/model/getx_counter_vm.dart
+  h_7886559d21515a 1-34
+example/lib/model/network_vm.dart
+  h_7886559d21515a 1-12
+example/lib/third_party/third_party_showcase.dart
+  h_7886559d21515a 1-152
+example/macos/.gitignore
+  h_7886559d21515a 1-7
+example/macos/Flutter/Flutter-Debug.xcconfig
+  h_7886559d21515a 1-2
+example/macos/Flutter/Flutter-Release.xcconfig
+  h_7886559d21515a 1-2
+example/macos/Flutter/GeneratedPluginRegistrant.swift
+  h_7886559d21515a 1-20
+example/macos/Podfile
+  h_7886559d21515a 1-42
+example/macos/Runner.xcodeproj/project.pbxproj
+  h_7886559d21515a 1-823
+example/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme
+  h_7886559d21515a 1-117
+example/macos/Runner.xcworkspace/contents.xcworkspacedata
+  h_7886559d21515a 1-10
+example/macos/Runner/AppDelegate.swift
+  h_7886559d21515a 1-13
+example/macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json
+  h_7886559d21515a 1-68
+example/macos/Runner/Base.lproj/MainMenu.xib
+  h_7886559d21515a 1-343
+example/macos/Runner/Configs/AppInfo.xcconfig
+  h_7886559d21515a 1-14
+example/macos/Runner/Configs/Debug.xcconfig
+  h_7886559d21515a 1-2
+example/macos/Runner/Configs/Release.xcconfig
+  h_7886559d21515a 1-2
+example/macos/Runner/Configs/Warnings.xcconfig
+  h_7886559d21515a 1-13
+example/macos/Runner/DebugProfile.entitlements
+  h_7886559d21515a 1-14
+example/macos/Runner/Info.plist
+  h_7886559d21515a 1-32
+example/macos/Runner/MainFlutterWindow.swift
+  h_7886559d21515a 1-15
+example/macos/Runner/Release.entitlements
+  h_7886559d21515a 1-8
+example/macos/RunnerTests/RunnerTests.swift
+  h_7886559d21515a 1-12
+example/patch/app/app.js
+  h_7886559d21515a 1-168
+example/patch/app/floors/banner_floor.js
+  h_7886559d21515a 1-107
+example/patch/app/floors/floor_base.js
+  h_7886559d21515a 1-16
+example/patch/app/floors/floor_status.js
+  h_7886559d21515a 1-74
+example/patch/app/floors/grid_floor.js
+  h_7886559d21515a 1-174
+example/patch/app/floors/promo_floor.js
+  h_7886559d21515a 1-197
+example/patch/app/floors/spot_floor.js
+  h_7886559d21515a 1-339
+example/patch/app/model/app_models.js
+  h_7886559d21515a 1-452
+example/patch/app/pages/community_page.js
+  h_7886559d21515a 1-792
+example/patch/app/pages/detail_pages.js
+  h_7886559d21515a 1-532
+example/patch/app/pages/home_page.js
+  h_7886559d21515a 1-403
+example/patch/app/pages/mine_page.js
+  h_7886559d21515a 1-464
+example/patch/app/pages/orders_page.js
+  h_7886559d21515a 1-683
+example/patch/app/pages/user_center_page.js
+  h_7886559d21515a 1-599
+example/patch/app/service/app_service.js
+  h_7886559d21515a 1-231
+example/patch/app/vm/app_shell_vm.js
+  h_7886559d21515a 1-34
+example/patch/app/vm/community_vm.js
+  h_7886559d21515a 1-131
+example/patch/app/vm/home_vm.js
+  h_7886559d21515a 1-88
+example/patch/app/vm/mine_vm.js
+  h_7886559d21515a 1-34
+example/patch/app/vm/orders_vm.js
+  h_7886559d21515a 1-76
+example/patch/app/vm/user_center_vm.js
+  h_7886559d21515a 1-34
+example/patch/app/widgets/banner_carousel.js
+  h_7886559d21515a 1-228
+example/patch/app/widgets/countdown_text.js
+  h_7886559d21515a 1-94
+example/patch/app/widgets/load_error_view.js
+  h_7886559d21515a 1-77
+example/patch/assets/data/asset_override_demo.json
+  h_7886559d21515a 1-4
+example/patch/base/app_router.js
+  h_7886559d21515a 1-84
+example/patch/base/canvas_image.js
+  h_7886559d21515a 1-15
+example/patch/base/dev_server.js
+  h_7886559d21515a 1-6
+example/patch/base/host_http.js
+  h_7886559d21515a 1-15
+example/patch/base/platform_tools.js
+  h_7886559d21515a 1-26
+example/patch/base/tracker.js
+  h_7886559d21515a 1-28
+example/patch/base/web_view.js
+  h_7886559d21515a 1-15
+example/patch/components/animated_list_detail.js
+  h_7886559d21515a 1-133
+example/patch/components/asset_override_detail.js
+  h_7886559d21515a 1-123
+example/patch/components/automatic_keep_alive_detail.js
+  h_7886559d21515a 1-170
+example/patch/components/banner_component.js
+  h_7886559d21515a 1-46
+example/patch/components/button_detail.js
+  h_7886559d21515a 1-71
+example/patch/components/color_filtered_detail.js
+  h_7886559d21515a 1-132
+example/patch/components/composite_component.js
+  h_7886559d21515a 1-94
+example/patch/components/construct_only_card.js
+  h_7886559d21515a 1-78
+example/patch/components/container_detail.js
+  h_7886559d21515a 1-182
+example/patch/components/custom_paint_detail.js
+  h_7886559d21515a 1-238
+example/patch/components/dialog_detail.js
+  h_7886559d21515a 1-489
+example/patch/components/dio_card.js
+  h_7886559d21515a 1-180
+example/patch/components/dismissible_detail.js
+  h_7886559d21515a 1-111
+example/patch/components/drag_detail.js
+  h_7886559d21515a 1-313
+example/patch/components/drawer_detail.js
+  h_7886559d21515a 1-148
+example/patch/components/explicit_animation_detail.js
+  h_7886559d21515a 1-188
+example/patch/components/fade_in_image_detail.js
+  h_7886559d21515a 1-116
+example/patch/components/focus_detail.js
+  h_7886559d21515a 1-184
+example/patch/components/getx_component.js
+  h_7886559d21515a 1-114
+example/patch/components/grid_detail.js
+  h_7886559d21515a 1-146
+example/patch/components/hello_component.js
+  h_7886559d21515a 1-221
+example/patch/components/hero_detail.js
+  h_7886559d21515a 1-73
+example/patch/components/image_detail.js
+  h_7886559d21515a 1-105
+example/patch/components/image_filtered_detail.js
+  h_7886559d21515a 1-127
+example/patch/components/image_icon_detail.js
+  h_7886559d21515a 1-170
+example/patch/components/implicit_animation_detail.js
+  h_7886559d21515a 1-405
+example/patch/components/inherited_widget_demo.js
+  h_7886559d21515a 1-126
+example/patch/components/input_detail.js
+  h_7886559d21515a 1-329
+example/patch/components/key_detail.js
+  h_7886559d21515a 1-586
+example/patch/components/key_tile.js
+  h_7886559d21515a 1-64
+example/patch/components/keyboard_listener_detail.js
+  h_7886559d21515a 1-217
+example/patch/components/layout_detail.js
+  h_7886559d21515a 1-251
+example/patch/components/layout_more_detail.js
+  h_7886559d21515a 1-250
+example/patch/components/leak_demo_card.js
+  h_7886559d21515a 1-85
+example/patch/components/list_view_detail.js
+  h_7886559d21515a 1-268
+example/patch/components/media_query_detail.js
+  h_7886559d21515a 1-322
+example/patch/components/method_channel_detail.js
+  h_7886559d21515a 1-341
+example/patch/components/mount_fail_card.js
+  h_7886559d21515a 1-23
+example/patch/components/nested_scroll_view_detail.js
+  h_7886559d21515a 1-132
+example/patch/components/note_object_card.js
+  h_7886559d21515a 1-109
+example/patch/components/notifier_card.js
+  h_7886559d21515a 1-71
+example/patch/components/orientation_builder_detail.js
+  h_7886559d21515a 1-176
+example/patch/components/overlay_detail.js
+  h_7886559d21515a 1-140
+example/patch/components/overlay_portal_detail.js
+  h_7886559d21515a 1-157
+example/patch/components/page_view_detail.js
+  h_7886559d21515a 1-133
+example/patch/components/perf_list_page.js
+  h_7886559d21515a 1-532
+example/patch/components/phone_label.js
+  h_7886559d21515a 1-37
+example/patch/components/phone_text.js
+  h_7886559d21515a 1-27
+example/patch/components/pop_scope_detail.js
+  h_7886559d21515a 1-117
+example/patch/components/preferred_size_detail.js
+  h_7886559d21515a 1-93
+example/patch/components/progress_detail.js
+  h_7886559d21515a 1-78
+example/patch/components/provider_component.js
+  h_7886559d21515a 1-161
+example/patch/components/radio_group_detail.js
+  h_7886559d21515a 1-108
+example/patch/components/reorder_list_detail.js
+  h_7886559d21515a 1-88
+example/patch/components/rich_text_detail.js
+  h_7886559d21515a 1-130
+example/patch/components/safe_area_detail.js
+  h_7886559d21515a 1-126
+example/patch/components/scaffold_detail.js
+  h_7886559d21515a 1-107
+example/patch/components/scroll_detail.js
+  h_7886559d21515a 1-85
+example/patch/components/sliver_detail.js
+  h_7886559d21515a 1-379
+example/patch/components/sliver_fill_remaining_detail.js
+  h_7886559d21515a 1-179
+example/patch/components/sliver_fill_viewport_detail.js
+  h_7886559d21515a 1-194
+example/patch/components/sliver_persistent_header_detail.js
+  h_7886559d21515a 1-152
+example/patch/components/spacer_detail.js
+  h_7886559d21515a 1-158
+example/patch/components/stateless_card.js
+  h_7886559d21515a 1-67
+example/patch/components/tab_detail.js
+  h_7886559d21515a 1-158
+example/patch/components/test_widget.js
+  h_7886559d21515a 1-45
+example/patch/components/text_detail.js
+  h_7886559d21515a 1-94
+example/patch/components/third_party_tools_card.js
+  h_7886559d21515a 1-170
+example/patch/components/timetable_picker_detail.js
+  h_7886559d21515a 1-114
+example/patch/components/tween_animation_builder_detail.js
+  h_7886559d21515a 1-163
+example/patch/components/value_listenable_builder_detail.js
+  h_7886559d21515a 1-162
+example/patch/components/visibility_detail.js
+  h_7886559d21515a 1-220
+example/patch/flutter.js
+  h_7886559d21515a 1-9916
+example/patch/grammar/alias_detail.js
+  h_7886559d21515a 1-104
+example/patch/grammar/array_detail.js
+  h_7886559d21515a 1-212
+example/patch/grammar/async_detail.js
+  h_7886559d21515a 1-93
+example/patch/grammar/basic_api_detail.js
+  h_7886559d21515a 1-149
+example/patch/grammar/callable_detail.js
+  h_7886559d21515a 1-70
+example/patch/grammar/collection_detail.js
+  h_7886559d21515a 1-52
+example/patch/grammar/constructor_detail.js
+  h_7886559d21515a 1-122
+example/patch/grammar/cycle_import_a.js
+  h_7886559d21515a 1-57
+example/patch/grammar/cycle_import_b.js
+  h_7886559d21515a 1-57
+example/patch/grammar/cycle_import_detail.js
+  h_7886559d21515a 1-67
+example/patch/grammar/enum_detail.js
+  h_7886559d21515a 1-93
+example/patch/grammar/expression_detail.js
+  h_7886559d21515a 1-121
+example/patch/grammar/extension/e_string.js
+  h_7886559d21515a 1-19
+example/patch/grammar/extension/e_string3.js
+  h_7886559d21515a 1-15
+example/patch/grammar/extension/e_tag.js
+  h_7886559d21515a 1-15
+example/patch/grammar/extension/estrange.js
+  h_7886559d21515a 1-14
+example/patch/grammar/extension_detail.js
+  h_7886559d21515a 1-212
+example/patch/grammar/function_detail.js
+  h_7886559d21515a 1-141
+example/patch/grammar/generator_detail.js
+  h_7886559d21515a 1-57
+example/patch/grammar/generic_detail.js
+  h_7886559d21515a 1-282
+example/patch/grammar/import_show_helper.js
+  h_7886559d21515a 1-18
+example/patch/grammar/inheritance_detail.js
+  h_7886559d21515a 1-139
+example/patch/grammar/map_detail.js
+  h_7886559d21515a 1-116
+example/patch/grammar/mixin_detail.js
+  h_7886559d21515a 1-190
+example/patch/grammar/null_safety_detail.js
+  h_7886559d21515a 1-111
+example/patch/grammar/operator_detail.js
+  h_7886559d21515a 1-82
+example/patch/grammar/part_library.js
+  h_7886559d21515a 1-54
+example/patch/grammar/pattern_detail.js
+  h_7886559d21515a 1-229
+example/patch/grammar/record_detail.js
+  h_7886559d21515a 1-75
+example/patch/grammar/statement_detail.js
+  h_7886559d21515a 1-93
+example/patch/grammar/stream_detail.js
+  h_7886559d21515a 1-175
+example/patch/grammar/top_level_helper.js
+  h_7886559d21515a 1-11
+example/patch/manifest.json
+  h_7886559d21515a 1-168
+example/patch/model/counter_vm.js
+  h_7886559d21515a 1-37
+example/patch/model/getx_counter_vm.js
+  h_7886559d21515a 1-34
+example/patch/model/network_vm.js
+  h_7886559d21515a 1-20
+example/patch/packages/NoteObject.js
+  h_7886559d21515a 1-48
+example/patch/packages/dio.js
+  h_7886559d21515a 1-264
+example/patch/packages/easy_refresh.js
+  h_7886559d21515a 1-146
+example/patch/packages/get.js
+  h_7886559d21515a 1-259
+example/patch/packages/hot_module_base/hot_module_base.js
+  h_7886559d21515a 1-14
+example/patch/packages/hot_module_base/src/account_center.js
+  h_7886559d21515a 1-13
+example/patch/packages/hot_module_base/src/guide_bubble_widget.js
+  h_7886559d21515a 1-176
+example/patch/packages/hot_module_base/src/int_extension.js
+  h_7886559d21515a 1-14
+example/patch/packages/hot_module_base/src/model/user.js
+  h_7886559d21515a 1-15
+example/patch/packages/hot_module_base/src/module_internal.js
+  h_7886559d21515a 1-7
+example/patch/packages/hot_module_base/src/module_symbols.js
+  h_7886559d21515a 1-46
+example/patch/packages/hot_module_base/src/network.js
+  h_7886559d21515a 1-13
+example/patch/packages/hot_module_base/src/state_log_mixin.js
+  h_7886559d21515a 1-14
+example/patch/packages/hot_module_base/src/widgets/timetable_date_picker.js
+  h_7886559d21515a 1-301
+example/patch/packages/hot_module_base/src/widgets/tracker_visibility_widget.js
+  h_7886559d21515a 1-39
+example/patch/packages/hot_plugin_counter/hot_plugin_counter.js
+  h_7886559d21515a 1-37
+example/patch/packages/hot_plugin_device_info/hot_plugin_device_info.js
+  h_7886559d21515a 1-44
+example/patch/packages/provider.js
+  h_7886559d21515a 1-301
+example/patch/packages/uuid.js
+  h_7886559d21515a 1-36
+example/patch/packages/visibility_detector.js
+  h_7886559d21515a 1-17
+example/patch/packages/waterfall_flow.js
+  h_7886559d21515a 1-53
+example/patch/runtime.js
+  h_7886559d21515a 1-3690
+example/pubspec.yaml
+  h_7886559d21515a 1-68
+example/test/widget_test.dart
+  h_7886559d21515a 1-11
+example/tool/behavior_probe/stream_probe.dart
+  h_7886559d21515a 1-282
+example/tool/behavior_probe/stream_probe.mjs
+  h_7886559d21515a 1-291
+module/hot_module_base/lib/hot_module_base.dart
+  h_7886559d21515a 1-33
+module/hot_module_base/lib/src/account_center.dart
+  h_7886559d21515a 1-17
+module/hot_module_base/lib/src/guide_bubble_widget.dart
+  h_7886559d21515a 1-234
+module/hot_module_base/lib/src/int_extension.dart
+  h_7886559d21515a 1-9
+module/hot_module_base/lib/src/model/user.dart
+  h_7886559d21515a 1-13
+module/hot_module_base/lib/src/module_info_part.dart
+  h_7886559d21515a 1-9
+module/hot_module_base/lib/src/module_internal.dart
+  h_7886559d21515a 1-8
+module/hot_module_base/lib/src/module_symbols.dart
+  h_7886559d21515a 1-24
+module/hot_module_base/lib/src/network.dart
+  h_7886559d21515a 1-81
+module/hot_module_base/lib/src/state_log_mixin.dart
+  h_7886559d21515a 1-14
+module/hot_module_base/lib/src/widgets/timetable_date_picker.dart
+  h_7886559d21515a 1-419
+module/hot_module_base/lib/src/widgets/tracker_visibility_widget.dart
+  h_7886559d21515a 1-47
+module/hot_module_base/pubspec.yaml
+  h_7886559d21515a 1-16
+module/hot_plugin_counter/android/.gitignore
+  h_7886559d21515a 1-9
+module/hot_plugin_counter/android/build.gradle.kts
+  h_7886559d21515a 1-51
+module/hot_plugin_counter/android/settings.gradle
+  h_7886559d21515a 1
+module/hot_plugin_counter/android/settings.gradle.kts
+  h_7886559d21515a 1
+module/hot_plugin_counter/android/src/main/AndroidManifest.xml
+  h_7886559d21515a 1-3
+module/hot_plugin_counter/android/src/main/kotlin/com/example/hot_plugin_counter/HotPluginCounterPlugin.kt
+  h_7886559d21515a 1-55
+module/hot_plugin_counter/ios/Classes/HotPluginCounterPlugin.swift
+  h_7886559d21515a 1-44
+module/hot_plugin_counter/ios/hot_plugin_counter.podspec
+  h_7886559d21515a 1-15
+module/hot_plugin_counter/lib/hot_plugin_counter.dart
+  h_7886559d21515a 1-43
+module/hot_plugin_counter/macos/Classes/HotPluginCounterPlugin.swift
+  h_7886559d21515a 1-44
+module/hot_plugin_counter/macos/hot_plugin_counter.podspec
+  h_7886559d21515a 1-15
+module/hot_plugin_counter/pubspec.yaml
+  h_7886559d21515a 1-24
+module/hot_plugin_device_info/android/.gitignore
+  h_7886559d21515a 1-9
+module/hot_plugin_device_info/android/build.gradle.kts
+  h_7886559d21515a 1-51
+module/hot_plugin_device_info/android/settings.gradle
+  h_7886559d21515a 1
+module/hot_plugin_device_info/android/settings.gradle.kts
+  h_7886559d21515a 1
+module/hot_plugin_device_info/android/src/main/AndroidManifest.xml
+  h_7886559d21515a 1-3
+module/hot_plugin_device_info/android/src/main/kotlin/com/example/hot_plugin_device_info/HotPluginDeviceInfoPlugin.kt
+  h_7886559d21515a 1-93
+module/hot_plugin_device_info/ios/Classes/HotPluginDeviceInfoPlugin.swift
+  h_7886559d21515a 1-82
+module/hot_plugin_device_info/ios/hot_plugin_device_info.podspec
+  h_7886559d21515a 1-15
+module/hot_plugin_device_info/lib/hot_plugin_device_info.dart
+  h_7886559d21515a 1-60
+module/hot_plugin_device_info/macos/Classes/HotPluginDeviceInfoPlugin.swift
+  h_7886559d21515a 1-84
+module/hot_plugin_device_info/macos/hot_plugin_device_info.podspec
+  h_7886559d21515a 1-15
+module/hot_plugin_device_info/pubspec.yaml
+  h_7886559d21515a 1-24
+packages/dynamic_flutter/CHANGELOG.md
+  h_7886559d21515a 1-216
+packages/dynamic_flutter/LICENSE
+  h_7886559d21515a 1-21
+packages/dynamic_flutter/README.md
+  h_7886559d21515a 1-180
+packages/dynamic_flutter/README_ZH.md
+  h_7886559d21515a 1-164
+packages/dynamic_flutter/lib/dynamic_flutter.dart
+  h_7886559d21515a 1-83
+packages/dynamic_flutter/lib/src/js_ui/capabilities/animated_list/animated_list_bridge.dart
+  h_7886559d21515a 1-113
+packages/dynamic_flutter/lib/src/js_ui/capabilities/animated_list/animated_list_library.dart
+  h_7886559d21515a 1-15
+packages/dynamic_flutter/lib/src/js_ui/capabilities/animation/animation_bridge.dart
+  h_7886559d21515a 1-389
+packages/dynamic_flutter/lib/src/js_ui/capabilities/animation/animation_from_json.dart
+  h_7886559d21515a 1-82
+packages/dynamic_flutter/lib/src/js_ui/capabilities/animation/animation_library.dart
+  h_7886559d21515a 1-24
+packages/dynamic_flutter/lib/src/js_ui/capabilities/base_widget/base_widget_bridge.dart
+  h_7886559d21515a 1-1434
+packages/dynamic_flutter/lib/src/js_ui/capabilities/base_widget/button_from_json.dart
+  h_7886559d21515a 1-69
+packages/dynamic_flutter/lib/src/js_ui/capabilities/base_widget/icon_from_json.dart
+  h_7886559d21515a 1-27
+packages/dynamic_flutter/lib/src/js_ui/capabilities/base_widget/text_from_json.dart
+  h_7886559d21515a 1-196
+packages/dynamic_flutter/lib/src/js_ui/capabilities/build_context/build_context_bridge.dart
+  h_7886559d21515a 1-181
+packages/dynamic_flutter/lib/src/js_ui/capabilities/build_context/build_context_library.dart
+  h_7886559d21515a 1-22
+packages/dynamic_flutter/lib/src/js_ui/capabilities/cached_network_image/cached_network_image_bridge.dart
+  h_7886559d21515a 1-38
+packages/dynamic_flutter/lib/src/js_ui/capabilities/cached_network_image/cached_network_image_library.dart
+  h_7886559d21515a 1-20
+packages/dynamic_flutter/lib/src/js_ui/capabilities/canvas/canvas_bridge.dart
+  h_7886559d21515a 1-319
+packages/dynamic_flutter/lib/src/js_ui/capabilities/canvas/canvas_from_json.dart
+  h_7886559d21515a 1-369
+packages/dynamic_flutter/lib/src/js_ui/capabilities/canvas/canvas_image_registry.dart
+  h_7886559d21515a 1-67
+packages/dynamic_flutter/lib/src/js_ui/capabilities/canvas/canvas_library.dart
+  h_7886559d21515a 1-22
+packages/dynamic_flutter/lib/src/js_ui/capabilities/change_notifier/change_notifier_bridge.dart
+  h_7886559d21515a 1-69
+packages/dynamic_flutter/lib/src/js_ui/capabilities/change_notifier/change_notifier_library.dart
+  h_7886559d21515a 1-29
+packages/dynamic_flutter/lib/src/js_ui/capabilities/change_notifier/listenable_builder_bridge.dart
+  h_7886559d21515a 1-46
+packages/dynamic_flutter/lib/src/js_ui/capabilities/core/binding_cache.dart
+  h_7886559d21515a 1-354
+packages/dynamic_flutter/lib/src/js_ui/capabilities/core/color_library.dart
+  h_7886559d21515a 1-14
+packages/dynamic_flutter/lib/src/js_ui/capabilities/core/dart_errors_library.dart
+  h_7886559d21515a 1-14
+packages/dynamic_flutter/lib/src/js_ui/capabilities/core/dart_values_library.dart
+  h_7886559d21515a 1-15
+packages/dynamic_flutter/lib/src/js_ui/capabilities/core/from_json/dart_values_from_json.dart
+  h_7886559d21515a 1-85
+packages/dynamic_flutter/lib/src/js_ui/capabilities/core/from_json/input_decoration_from_json.dart
+  h_7886559d21515a 1-44
+packages/dynamic_flutter/lib/src/js_ui/capabilities/core/from_json/layout_from_json.dart
+  h_7886559d21515a 1-245
+packages/dynamic_flutter/lib/src/js_ui/capabilities/core/from_json/painting_from_json.dart
+  h_7886559d21515a 1-353
+packages/dynamic_flutter/lib/src/js_ui/capabilities/core/from_json/widget_enum_from_json.dart
+  h_7886559d21515a 1-47
+packages/dynamic_flutter/lib/src/js_ui/capabilities/core/handle_registry.dart
+  h_7886559d21515a 1-175
+packages/dynamic_flutter/lib/src/js_ui/capabilities/core/object_bridge.dart
+  h_7886559d21515a 1-239
+packages/dynamic_flutter/lib/src/js_ui/capabilities/core/render_object_ops.dart
+  h_7886559d21515a 1-23
+packages/dynamic_flutter/lib/src/js_ui/capabilities/core/ticker_mode_binding.dart
+  h_7886559d21515a 1-138
+packages/dynamic_flutter/lib/src/js_ui/capabilities/cupertino_picker/cupertino_picker_bridge.dart
+  h_7886559d21515a 1-118
+packages/dynamic_flutter/lib/src/js_ui/capabilities/cupertino_picker/cupertino_picker_library.dart
+  h_7886559d21515a 1-23
+packages/dynamic_flutter/lib/src/js_ui/capabilities/dialog/dialog_api.dart
+  h_7886559d21515a 1-38
+packages/dynamic_flutter/lib/src/js_ui/capabilities/dialog/dialog_bridge.dart
+  h_7886559d21515a 1-227
+packages/dynamic_flutter/lib/src/js_ui/capabilities/dialog/dialog_library.dart
+  h_7886559d21515a 1-204
+packages/dynamic_flutter/lib/src/js_ui/capabilities/dismissible/dismissible_bridge.dart
+  h_7886559d21515a 1-92
+packages/dynamic_flutter/lib/src/js_ui/capabilities/dismissible/dismissible_library.dart
+  h_7886559d21515a 1-19
+packages/dynamic_flutter/lib/src/js_ui/capabilities/drag/drag_bridge.dart
+  h_7886559d21515a 1-259
+packages/dynamic_flutter/lib/src/js_ui/capabilities/drag/drag_library.dart
+  h_7886559d21515a 1-18
+packages/dynamic_flutter/lib/src/js_ui/capabilities/drawer/drawer_bridge.dart
+  h_7886559d21515a 1-107
+packages/dynamic_flutter/lib/src/js_ui/capabilities/drawer/drawer_library.dart
+  h_7886559d21515a 1-18
+packages/dynamic_flutter/lib/src/js_ui/capabilities/focus/focus_bridge.dart
+  h_7886559d21515a 1-87
+packages/dynamic_flutter/lib/src/js_ui/capabilities/focus/focus_library.dart
+  h_7886559d21515a 1-21
+packages/dynamic_flutter/lib/src/js_ui/capabilities/js_ui_bootstrap.dart
+  h_7886559d21515a 1-142
+packages/dynamic_flutter/lib/src/js_ui/capabilities/js_ui_capabilities.dart
+  h_7886559d21515a 1-85
+packages/dynamic_flutter/lib/src/js_ui/capabilities/js_ui_library.dart
+  h_7886559d21515a 1-172
+packages/dynamic_flutter/lib/src/js_ui/capabilities/key/key_bridge.dart
+  h_7886559d21515a 1-175
+packages/dynamic_flutter/lib/src/js_ui/capabilities/key/key_library.dart
+  h_7886559d21515a 1-18
+packages/dynamic_flutter/lib/src/js_ui/capabilities/keyboard_listener/keyboard_listener_bridge.dart
+  h_7886559d21515a 1-82
+packages/dynamic_flutter/lib/src/js_ui/capabilities/keyboard_listener/keyboard_listener_library.dart
+  h_7886559d21515a 1-21
+packages/dynamic_flutter/lib/src/js_ui/capabilities/layout_builder/layout_builder_bridge.dart
+  h_7886559d21515a 1-81
+packages/dynamic_flutter/lib/src/js_ui/capabilities/layout_builder/layout_builder_library.dart
+  h_7886559d21515a 1-19
+packages/dynamic_flutter/lib/src/js_ui/capabilities/media_query/media_query_bridge.dart
+  h_7886559d21515a 1-364
+packages/dynamic_flutter/lib/src/js_ui/capabilities/media_query/media_query_library.dart
+  h_7886559d21515a 1-23
+packages/dynamic_flutter/lib/src/js_ui/capabilities/notification_listener/notification_listener_bridge.dart
+  h_7886559d21515a 1-80
+packages/dynamic_flutter/lib/src/js_ui/capabilities/notification_listener/notification_listener_library.dart
+  h_7886559d21515a 1-18
+packages/dynamic_flutter/lib/src/js_ui/capabilities/overlay_portal/overlay_portal_bridge.dart
+  h_7886559d21515a 1-125
+packages/dynamic_flutter/lib/src/js_ui/capabilities/overlay_portal/overlay_portal_library.dart
+  h_7886559d21515a 1-17
+packages/dynamic_flutter/lib/src/js_ui/capabilities/pop_scope/pop_scope_bridge.dart
+  h_7886559d21515a 1-74
+packages/dynamic_flutter/lib/src/js_ui/capabilities/pop_scope/pop_scope_library.dart
+  h_7886559d21515a 1-17
+packages/dynamic_flutter/lib/src/js_ui/capabilities/scroll_controller/scroll_controller_bridge.dart
+  h_7886559d21515a 1-910
+packages/dynamic_flutter/lib/src/js_ui/capabilities/scroll_controller/scroll_controller_library.dart
+  h_7886559d21515a 1-22
+packages/dynamic_flutter/lib/src/js_ui/capabilities/sliver_persistent_header/sliver_persistent_header_bridge.dart
+  h_7886559d21515a 1-93
+packages/dynamic_flutter/lib/src/js_ui/capabilities/sliver_persistent_header/sliver_persistent_header_library.dart
+  h_7886559d21515a 1-20
+packages/dynamic_flutter/lib/src/js_ui/capabilities/tab/tab_bridge.dart
+  h_7886559d21515a 1-208
+packages/dynamic_flutter/lib/src/js_ui/capabilities/tab/tab_from_json.dart
+  h_7886559d21515a 1-33
+packages/dynamic_flutter/lib/src/js_ui/capabilities/tab/tab_library.dart
+  h_7886559d21515a 1-21
+packages/dynamic_flutter/lib/src/js_ui/capabilities/text_editing_controller/text_editing_controller_bridge.dart
+  h_7886559d21515a 1-103
+packages/dynamic_flutter/lib/src/js_ui/capabilities/text_editing_controller/text_editing_controller_library.dart
+  h_7886559d21515a 1-18
+packages/dynamic_flutter/lib/src/js_ui/js_ui_store.dart
+  h_7886559d21515a 1-388
+packages/dynamic_flutter/lib/src/js_ui/js_ui_widget.dart
+  h_7886559d21515a 1-1207
+packages/dynamic_flutter/lib/src/js_ui/js_widget_registry.dart
+  h_7886559d21515a 1-421
+packages/dynamic_flutter/lib/src/js_ui/leak/js_leak_snapshot.dart
+  h_7886559d21515a 1-228
+packages/dynamic_flutter/lib/src/js_ui/leak/leak_stats.dart
+  h_7886559d21515a 1-48
+packages/dynamic_flutter/lib/src/js_ui/runtime_switch_coordinator.dart
+  h_7886559d21515a 1-186
+packages/dynamic_flutter/lib/src/js_ui/ui_fallback.dart
+  h_7886559d21515a 1-49
+packages/dynamic_flutter/lib/src/services/builtin_host_methods.dart
+  h_7886559d21515a 1-80
+packages/dynamic_flutter/lib/src/services/host_methods/asset_host_methods.dart
+  h_7886559d21515a 1-16
+packages/dynamic_flutter/lib/src/services/host_methods/basic_message_channel_host_methods.dart
+  h_7886559d21515a 1-107
+packages/dynamic_flutter/lib/src/services/host_methods/builtin_host_method_group.dart
+  h_7886559d21515a 1-11
+packages/dynamic_flutter/lib/src/services/host_methods/channel_shared.dart
+  h_7886559d21515a 1-20
+packages/dynamic_flutter/lib/src/services/host_methods/event_channel_host_methods.dart
+  h_7886559d21515a 1-49
+packages/dynamic_flutter/lib/src/services/host_methods/js_ui_commit_host_methods.dart
+  h_7886559d21515a 1-24
+packages/dynamic_flutter/lib/src/services/host_methods/js_ui_frame_host_methods.dart
+  h_7886559d21515a 1-43
+packages/dynamic_flutter/lib/src/services/host_methods/log_host_methods.dart
+  h_7886559d21515a 1-22
+packages/dynamic_flutter/lib/src/services/host_methods/method_channel_host_methods.dart
+  h_7886559d21515a 1-78
+packages/dynamic_flutter/lib/src/services/host_methods/native_toast_host_methods.dart
+  h_7886559d21515a 1-27
+packages/dynamic_flutter/lib/src/services/js_runtime_manager.dart
+  h_7886559d21515a 1-1129
+packages/dynamic_flutter/lib/src/utils/dynamic_flutter_assets.dart
+  h_7886559d21515a 1-74
+packages/dynamic_flutter/lib/src/utils/dynamic_flutter_log.dart
+  h_7886559d21515a 1-135
+packages/dynamic_flutter/lib/src/utils/env_flags.dart
+  h_7886559d21515a 1-13
+packages/dynamic_flutter/lib/src/utils/js_asset_resolver.dart
+  h_7886559d21515a 1-36
+packages/dynamic_flutter/lib/src/utils/remote_asset_loader.dart
+  h_7886559d21515a 1-414
+packages/dynamic_flutter/pubspec.yaml
+  h_7886559d21515a 1-27
+packages/dynamic_flutter/test/public_api_naming_test.dart
+  h_7886559d21515a 1-104
+packages/dynamic_flutter_annotations/CHANGELOG.md
+  h_7886559d21515a 1-32
+packages/dynamic_flutter_annotations/LICENSE
+  h_7886559d21515a 1-21
+packages/dynamic_flutter_annotations/README.md
+  h_7886559d21515a 1-184
+packages/dynamic_flutter_annotations/README_ZH.md
+  h_7886559d21515a 1-169
+packages/dynamic_flutter_annotations/lib/dynamic_flutter_annotations.dart
+  h_7886559d21515a 1-8
+packages/dynamic_flutter_annotations/lib/src/annotations.dart
+  h_7886559d21515a 1-76
+packages/dynamic_flutter_annotations/pubspec.yaml
+  h_7886559d21515a 1-10
+packages/dynamic_flutter_generator/CHANGELOG.md
+  h_7886559d21515a 1-430
+packages/dynamic_flutter_generator/LICENSE
+  h_7886559d21515a 1-21
+packages/dynamic_flutter_generator/README.md
+  h_7886559d21515a 1-219
+packages/dynamic_flutter_generator/README_ZH.md
+  h_7886559d21515a 1-191
+packages/dynamic_flutter_generator/build.yaml
+  h_7886559d21515a 1-142
+packages/dynamic_flutter_generator/lib/dynamic_flutter_generator.dart
+  h_7886559d21515a 1-100
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/core_js_builder.dart
+  h_7886559d21515a 1-39
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/animation_js.dart
+  h_7886559d21515a 1-174
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/asset_bundle_js.dart
+  h_7886559d21515a 1-18
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/basic_message_channel_js.dart
+  h_7886559d21515a 1-87
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/canvas_js.dart
+  h_7886559d21515a 1-338
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/change_notifier_js.dart
+  h_7886559d21515a 1-81
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/color_js.dart
+  h_7886559d21515a 1-117
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/component_js.dart
+  h_7886559d21515a 1-181
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/dart_core_js.dart
+  h_7886559d21515a 1-431
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/dart_errors_js.dart
+  h_7886559d21515a 1-65
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/dart_values_js.dart
+  h_7886559d21515a 1-296
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/dialogs_js.dart
+  h_7886559d21515a 1-205
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/drag_js.dart
+  h_7886559d21515a 1-179
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/enum_values_js.dart
+  h_7886559d21515a 1-46
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/event_channel_js.dart
+  h_7886559d21515a 1-69
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/focus_js.dart
+  h_7886559d21515a 1-45
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/future_js.dart
+  h_7886559d21515a 1-229
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/icon_values_js.dart
+  h_7886559d21515a 1-91
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/iterable_js.dart
+  h_7886559d21515a 1-202
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/key_js.dart
+  h_7886559d21515a 1-175
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/keyboard_listener_js.dart
+  h_7886559d21515a 1-175
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/media_query_js.dart
+  h_7886559d21515a 1-430
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/method_channel_js.dart
+  h_7886559d21515a 1-100
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/navigator_js.dart
+  h_7886559d21515a 1-17
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/object_handle_js.dart
+  h_7886559d21515a 1-131
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/overlay_portal_js.dart
+  h_7886559d21515a 1-52
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/scroll_controller_js.dart
+  h_7886559d21515a 1-153
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/state_handle_js.dart
+  h_7886559d21515a 1-45
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/stream_js.dart
+  h_7886559d21515a 1-692
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/style_values_js.dart
+  h_7886559d21515a 1-550
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/tab_controller_js.dart
+  h_7886559d21515a 1-57
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/text_editing_controller_js.dart
+  h_7886559d21515a 1-55
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/timer_js.dart
+  h_7886559d21515a 1-106
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/widgets_binding_js.dart
+  h_7886559d21515a 1-135
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/runtime/build_context_js.dart
+  h_7886559d21515a 1-118
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/runtime/cache_trace_js.dart
+  h_7886559d21515a 1-54
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/runtime/handle_registry_js.dart
+  h_7886559d21515a 1-449
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/runtime/js_extension_js.dart
+  h_7886559d21515a 1-165
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/runtime/key_sig_js.dart
+  h_7886559d21515a 1-58
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/runtime/mini_react_js.dart
+  h_7886559d21515a 1-1963
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/runtime/runtime_js.dart
+  h_7886559d21515a 1-1263
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/analysis/analyze_dart_class.dart
+  h_7886559d21515a 1-1981
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/analysis/class_table.dart
+  h_7886559d21515a 1-143
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/analysis/component_scope.dart
+  h_7886559d21515a 1-669
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/analysis/const_support.dart
+  h_7886559d21515a 1-455
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/analysis/extension_support.dart
+  h_7886559d21515a 1-917
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/analysis/imported_components.dart
+  h_7886559d21515a 1-54
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/class_info.dart
+  h_7886559d21515a 1-354
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/component_builder.dart
+  h_7886559d21515a 1-990
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/project_module_builder.dart
+  h_7886559d21515a 1-596
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/dart2js.dart
+  h_7886559d21515a 1-267
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/element2js.dart
+  h_7886559d21515a 1-1925
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/element_json.dart
+  h_7886559d21515a 1-248
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/js_member.dart
+  h_7886559d21515a 1-111
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/js_translator.dart
+  h_7886559d21515a 1-5051
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/js_value.dart
+  h_7886559d21515a 1-728
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/value_forms.dart
+  h_7886559d21515a 1-332
+packages/dynamic_flutter_generator/lib/src/builders/shared/artifact_protocol.dart
+  h_7886559d21515a 1-61
+packages/dynamic_flutter_generator/lib/src/builders/shared/color_constants.dart
+  h_7886559d21515a 1-225
+packages/dynamic_flutter_generator/lib/src/builders/shared/ctor_signatures.dart
+  h_7886559d21515a 1-706
+packages/dynamic_flutter_generator/lib/src/builders/shared/host_injected.dart
+  h_7886559d21515a 1-142
+packages/dynamic_flutter_generator/lib/src/builders/shared/host_types.dart
+  h_7886559d21515a 1-72
+packages/dynamic_flutter_generator/lib/src/builders/shared/js_class_defs.dart
+  h_7886559d21515a 1-384
+packages/dynamic_flutter_generator/lib/src/builders/shared/js_format.dart
+  h_7886559d21515a 1-135
+packages/dynamic_flutter_generator/lib/src/builders/shared/package_sources.dart
+  h_7886559d21515a 1-229
+packages/dynamic_flutter_generator/lib/src/builders/shared/paths.dart
+  h_7886559d21515a 1-113
+packages/dynamic_flutter_generator/lib/src/builders/shared/runtime_global_types.dart
+  h_7886559d21515a 1-204
+packages/dynamic_flutter_generator/lib/src/builders/shared/sdk_enum_index.dart
+  h_7886559d21515a 1-113
+packages/dynamic_flutter_generator/lib/src/builders/shared/sdk_icons_index.dart
+  h_7886559d21515a 1-112
+packages/dynamic_flutter_generator/lib/src/builders/shared/source_index.dart
+  h_7886559d21515a 1-816
+packages/dynamic_flutter_generator/lib/src/builders/shared/source_location.dart
+  h_7886559d21515a 1-63
+packages/dynamic_flutter_generator/lib/src/builders/ui_host_register/host_register_builder.dart
+  h_7886559d21515a 1-190
+packages/dynamic_flutter_generator/lib/src/builders/ui_patch_archive/patch_archive_builder.dart
+  h_7886559d21515a 1-103
+packages/dynamic_flutter_generator/lib/src/builders/ui_patch_manifest/patch_manifest_builder.dart
+  h_7886559d21515a 1-188
+packages/dynamic_flutter_generator/lib/src/builders/ui_third_party_js/third_party_js_builder.dart
+  h_7886559d21515a 1-56
+packages/dynamic_flutter_generator/lib/src/builders/ui_widget/widget_module_builder.dart
+  h_7886559d21515a 1-1058
+packages/dynamic_flutter_generator/pubspec.yaml
+  h_7886559d21515a 1-25
+publish_packages.sh
+  h_7886559d21515a 1-92
+pubspec.yaml
+  h_7886559d21515a 1-21
+start_patch_server.sh
+  h_7886559d21515a 1-82
+tool/minify_patch.sh
+  h_7886559d21515a 1-193
+tool/mock/app/community.json
+  h_7886559d21515a 1-51
+tool/mock/app/home.json
+  h_7886559d21515a 1-361
+tool/mock/app/home/banner.json
+  h_7886559d21515a 1-124
+tool/mock/app/home/floors.json
+  h_7886559d21515a 1-8
+tool/mock/app/home/grid.json
+  h_7886559d21515a 1-36
+tool/mock/app/home/promo.json
+  h_7886559d21515a 1-28
+tool/mock/app/home/spots.json
+  h_7886559d21515a 1-4834
+tool/mock/app/mine.json
+  h_7886559d21515a 1-15
+tool/mock/app/notifications.json
+  h_7886559d21515a 1-44
+tool/mock/app/orders.json
+  h_7886559d21515a 1-3
+tool/mock/app/orders/list.json
+  h_7886559d21515a 1-2003
+tool/mock/app/posts.json
+  h_7886559d21515a 1-554
+tool/mock/app/search.json
+  h_7886559d21515a 1-3
+tool/mock/app/tabs.json
+  h_7886559d21515a 1-8
+tool/mock/app/user.json
+  h_7886559d21515a 1-27
+tool/mock/hello.json
+  h_7886559d21515a 1-8
+tool/mock/loadUserInfo.json
+  h_7886559d21515a 1-9
+tool/package_apps.sh
+  h_7886559d21515a 1-132
+tool/package_source.sh
+  h_7886559d21515a 1-44
+tool/patch_server.dart
+  h_7886559d21515a 1-43
+tool/server/mock_route.dart
+  h_7886559d21515a 1-79
+tool/server/patch_route.dart
+  h_7886559d21515a 1-110
+tool/server/router.dart
+  h_7886559d21515a 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "dea80e5eafcbebee80398c55af3590ef75803d1e",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
