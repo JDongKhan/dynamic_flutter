@@ -1,0 +1,14 @@
+example/lib/components/compare_pane.dart
+  h_7886559d21515a 9-10,46-47,57,126,130-134,136-137,144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "e8fee923250a8eb3a21308510c24f51ff201427a",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
