@@ -6,7 +6,8 @@ const double kCompareWideBreakpoint = 700;
 /// 统一的「左 vs 右」对比页外壳。
 ///
 /// 宽屏：左右两栏并列（每栏带标题），一眼对照；
-/// 窄屏：只显示一栏，标题栏右侧的按钮在两栏之间切换（默认右栏）。
+/// 窄屏：只显示一栏，标题栏右侧的按钮在两栏之间切换（默认右栏）；
+/// 整页 demo（[innerAppBar]）窄屏不做切换，直接整屏显示入口对应的一侧。
 ///
 /// 「原生组件 vs JS 热更」的所有入口共用这一套外壳（含列表页入口与
 /// 「三方库」「常用组件」内部的详情页），保证宽窄屏行为一致。
@@ -42,8 +43,8 @@ class ComparePane extends StatefulWidget {
   /// 直接铺满一栏（否则会拿到无界高度）。
   final bool fillPane;
 
-  /// 两侧内容各自带 AppBar（如「完整 App」的 AppShell / AppShellJsPage）：
-  /// 窄屏不再叠一层外层 AppBar，改用一条紧凑切换条。
+  /// 两侧内容各自带顶部导航（如「完整 App」的 AppShell / AppShellJsPage）：
+  /// 窄屏不叠任何外层导航条，直接整屏显示入口对应的那一侧。
   final bool innerAppBar;
 
   @override
@@ -53,7 +54,7 @@ class ComparePane extends StatefulWidget {
 class _ComparePaneState extends State<ComparePane> {
   late bool _showRight = widget.initialShowRight;
 
-  /// 窄屏切换按钮（AppBar / 紧凑条共用）。
+  /// 窄屏 AppBar 右侧的切换按钮。
   Widget _switchButton(bool showRight) {
     return TextButton.icon(
       onPressed: () => setState(() => _showRight = !_showRight),
@@ -84,36 +85,6 @@ class _ComparePaneState extends State<ComparePane> {
         header,
         if (widget.fillPane) Expanded(child: body) else body,
       ],
-    );
-  }
-
-  /// 窄屏且两侧自带 AppBar 时的紧凑切换条（标题 + 当前侧 + 切换 + 返回）。
-  Widget _narrowBar(bool showRight) {
-    final canPop = Navigator.of(context).canPop();
-    return Material(
-      color: Theme.of(context).colorScheme.surfaceContainerHighest,
-      child: SizedBox(
-        height: 44,
-        child: Row(
-          children: [
-            if (canPop)
-              IconButton(
-                tooltip: '返回',
-                icon: const Icon(Icons.arrow_back, size: 20),
-                onPressed: () => Navigator.of(context).maybePop(),
-              ),
-            Expanded(
-              child: Text(
-                '${widget.title} · ${showRight ? widget.rightLabel : widget.leftLabel}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-              ),
-            ),
-            _switchButton(showRight),
-          ],
-        ),
-      ),
     );
   }
 
@@ -152,29 +123,25 @@ class _ComparePaneState extends State<ComparePane> {
           );
         }
 
-        // 窄屏：只显示当前一栏，标题栏右侧按钮切换。
+        // 窄屏：只显示当前一栏。
         final showRight = _showRight;
         final child = showRight ? widget.right : widget.left;
         final label = showRight ? widget.rightLabel : widget.leftLabel;
+        final content = widget.fillPane
+            ? child
+            : SingleChildScrollView(
+                child: _pane(label, child),
+              );
         return Scaffold(
+          // 整页 demo（两侧各自带顶部导航）在手机端不再叠切换条：
+          // 直接整屏显示入口对应的那一侧，避免顶部多出一条对比导航。
           appBar: widget.innerAppBar
               ? null
               : AppBar(
                   title: Text(widget.title),
                   actions: [_switchButton(showRight)],
                 ),
-          body: Column(
-            children: [
-              if (widget.innerAppBar) _narrowBar(showRight),
-              Expanded(
-                child: widget.fillPane
-                    ? child
-                    : SingleChildScrollView(
-                        child: _pane(label, child),
-                      ),
-              ),
-            ],
-          ),
+          body: content,
         );
       },
     );
