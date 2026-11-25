@@ -1,0 +1,148 @@
+meituan/.gitignore
+  h_7886559d21515a 1-45
+meituan/README.md
+  h_7886559d21515a 1-47
+meituan/analysis_options.yaml
+  h_7886559d21515a 1-28
+meituan/index.html
+  h_7886559d21515a 1-2024
+meituan/lib/app.dart
+  h_7886559d21515a 1-28
+meituan/lib/base/app_navigator.dart
+  h_7886559d21515a 1-86
+meituan/lib/base/app_routes.dart
+  h_7886559d21515a 1-109
+meituan/lib/base/dev_server.dart
+  h_7886559d21515a 1-4
+meituan/lib/base/patch_config.dart
+  h_7886559d21515a 1-17
+meituan/lib/base/route_mode_panel.dart
+  h_7886559d21515a 1-256
+meituan/lib/base/route_mode_service.dart
+  h_7886559d21515a 1-101
+meituan/lib/base/route_registry.dart
+  h_7886559d21515a 1-87
+meituan/lib/generated/host_methods.dart
+  h_7886559d21515a 1-20
+meituan/lib/main.dart
+  h_7886559d21515a 1-26
+meituan/lib/pages/cart_page.dart
+  h_7886559d21515a 1-455
+meituan/lib/pages/flash_page.dart
+  h_7886559d21515a 1-539
+meituan/lib/pages/home_page.dart
+  h_7886559d21515a 1-591
+meituan/lib/pages/leisure_page.dart
+  h_7886559d21515a 1-435
+meituan/lib/pages/market_page.dart
+  h_7886559d21515a 1-393
+meituan/lib/pages/message_page.dart
+  h_7886559d21515a 1-486
+meituan/lib/pages/mine_page.dart
+  h_7886559d21515a 1-553
+meituan/lib/pages/movie_page.dart
+  h_7886559d21515a 1-382
+meituan/lib/pages/paotui_page.dart
+  h_7886559d21515a 1-413
+meituan/lib/pages/travel_page.dart
+  h_7886559d21515a 1-746
+meituan/lib/pages/tuangou_page.dart
+  h_7886559d21515a 1-407
+meituan/lib/pages/video_page.dart
+  h_7886559d21515a 1-232
+meituan/lib/pages/waimai_page.dart
+  h_7886559d21515a 1-530
+meituan/lib/widgets/mp_tab_bar.dart
+  h_7886559d21515a 1-150
+meituan/lib/widgets/mp_ui.dart
+  h_7886559d21515a 1-267
+meituan/macos/.gitignore
+  h_7886559d21515a 1-7
+meituan/macos/Flutter/Flutter-Debug.xcconfig
+  h_7886559d21515a 1-2
+meituan/macos/Flutter/Flutter-Release.xcconfig
+  h_7886559d21515a 1-2
+meituan/macos/Flutter/GeneratedPluginRegistrant.swift
+  h_7886559d21515a 1-14
+meituan/macos/Podfile
+  h_7886559d21515a 1-46
+meituan/macos/Runner.xcodeproj/project.pbxproj
+  h_7886559d21515a 1-801
+meituan/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme
+  h_7886559d21515a 1-99
+meituan/macos/Runner.xcworkspace/contents.xcworkspacedata
+  h_7886559d21515a 1-10
+meituan/macos/Runner/AppDelegate.swift
+  h_7886559d21515a 1-13
+meituan/macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json
+  h_7886559d21515a 1-68
+meituan/macos/Runner/Base.lproj/MainMenu.xib
+  h_7886559d21515a 1-343
+meituan/macos/Runner/Configs/AppInfo.xcconfig
+  h_7886559d21515a 1-14
+meituan/macos/Runner/Configs/Debug.xcconfig
+  h_7886559d21515a 1-2
+meituan/macos/Runner/Configs/Release.xcconfig
+  h_7886559d21515a 1-2
+meituan/macos/Runner/Configs/Warnings.xcconfig
+  h_7886559d21515a 1-13
+meituan/macos/Runner/DebugProfile.entitlements
+  h_7886559d21515a 1-14
+meituan/macos/Runner/Info.plist
+  h_7886559d21515a 1-32
+meituan/macos/Runner/MainFlutterWindow.swift
+  h_7886559d21515a 1-15
+meituan/macos/Runner/Release.entitlements
+  h_7886559d21515a 1-10
+meituan/macos/RunnerTests/RunnerTests.swift
+  h_7886559d21515a 1-12
+meituan/mock/api/route_mode.json
+  h_7886559d21515a 1-25
+meituan/patch/base/app_navigator.js
+  h_7886559d21515a 1-51
+meituan/patch/flutter.js
+  h_7886559d21515a 1-9916
+meituan/patch/manifest.json
+  h_7886559d21515a 1-16
+meituan/patch/pages/cart_page.js
+  h_7886559d21515a 1-795
+meituan/patch/pages/home_page.js
+  h_7886559d21515a 1-1161
+meituan/patch/pages/message_page.js
+  h_7886559d21515a 1-777
+meituan/patch/pages/mine_page.js
+  h_7886559d21515a 1-1176
+meituan/patch/pages/video_page.js
+  h_7886559d21515a 1-427
+meituan/patch/runtime.js
+  h_7886559d21515a 1-3690
+meituan/patch/widgets/mp_tab_bar.js
+  h_7886559d21515a 1-175
+meituan/pubspec.yaml
+  h_7886559d21515a 1-28
+meituan/server/mock_route.dart
+  h_7886559d21515a 1-76
+meituan/server/patch_route.dart
+  h_7886559d21515a 1-101
+meituan/server/route_mode_route.dart
+  h_7886559d21515a 1-117
+meituan/server/router.dart
+  h_7886559d21515a 1-35
+meituan/server_main.dart
+  h_7886559d21515a 1-60
+meituan/test/app_smoke_test.dart
+  h_7886559d21515a 1-31
+pubspec.yaml
+  h_7886559d21515a 17-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "8c6b8b6a2a331abac43516e8c992cd3e375edceb",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
