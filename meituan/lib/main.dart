@@ -1,0 +1,26 @@
+import 'package:dynamic_flutter/dynamic_flutter.dart';
+import 'package:flutter/material.dart';
+
+import 'app.dart';
+import 'base/app_navigator.dart';
+import 'base/route_mode_panel.dart';
+import 'base/route_mode_service.dart';
+import 'generated/host_methods.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // 路由模式面板是宿主侧 UI（依赖 dart:io），通过回调注入给导航器。
+  AppNavigator.routeModePanelOpener = showRouteModePanel;
+
+  // UI 能力装配（一次完成通道 / 宿主组件表 / 内建与业务宿主方法）。
+  initJsUi(hostMethods: hostMethods);
+
+  // AppNavigator（含 JS 侧路由回调）依赖这个 Navigator。
+  JsRuntimeManager.navigatorKey = appNavigatorKey;
+
+  // 启动时拉取路由模式；失败不影响启动（默认原生）。
+  await RouteModeService.instance.load();
+
+  runApp(const MeituanApp());
+}

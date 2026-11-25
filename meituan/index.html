@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>乐享生活 · 高保真原型</title>
+<style>
+/* ================= 基础 ================= */
+:root{
+  --y:#FFD400; --y2:#FFE24D; --y3:#FFF6D6; --ysoft:#FFF9E5;
+  --ink:#111; --sub:#8B8B8B; --line:#F1F1F1; --bg:#F5F5F5;
+  --red:#FF3B2F; --orange:#FF6B00; --pink:#FF5A7A; --green:#00B96B; --blue:#2F7BFF;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:radial-gradient(1200px 700px at 50% 10%,#2a2d33 0%,#0b0d11 70%);
+  display:flex;align-items:center;justify-content:center;min-height:100vh;color:var(--ink);
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover;background:#ececec}
+svg{display:block}
+.phone{
+  position:relative;width:390px;height:844px;border-radius:54px;overflow:hidden;background:var(--bg);
+  box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 11px #17181c,0 0 0 13px #2b2d33;isolation:isolate;
+}
+.phone::after{
+  content:"";position:absolute;left:50%;bottom:8px;transform:translateX(-50%);
+  width:134px;height:5px;border-radius:3px;background:#111;opacity:.82;z-index:99;pointer-events:none;
+}
+@media (max-width:480px){
+  body{display:block;background:#fff}
+  .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
+}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg);overflow:hidden}
+.screen.active{display:flex}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.muted{color:var(--sub)}
+.small{font-size:11px}
+.bold{font-weight:600}
+.red{color:var(--red)}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 状态栏 */
+.statusbar{
+  height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px 0 28px;font-size:14px;font-weight:600;letter-spacing:.2px;position:relative;z-index:5;
+}
+.statusbar .sb-right{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
+.sig{display:flex;align-items:flex-end;gap:1.5px;height:10px}
+.sig i{width:3px;background:currentColor;border-radius:1px}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:6px}
+.sig i:nth-child(3){height:8px}.sig i:nth-child(4){height:10px}
+.batt{width:23px;height:11.5px;border:1.4px solid currentColor;border-radius:3.5px;position:relative;display:flex;align-items:center;padding:1.6px}
+.batt::after{content:"";position:absolute;right:-3.6px;top:2.6px;width:2px;height:4.6px;background:currentColor;border-radius:0 1px 1px 0}
+.batt b{display:block;height:100%;width:46%;background:currentColor;border-radius:1px}
+.statusbar.light{color:#fff}
+
+/* 主 tab 栏 */
+.tabbar{
+  position:absolute;left:0;right:0;bottom:0;height:78px;padding:8px 6px 24px;display:flex;
+  background:#fff;border-top:.5px solid #ececec;z-index:60;transition:background .2s;
+}
+.tabbar .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:#2b2b2b}
+.tabbar .ico{position:relative;width:29px;height:26px;display:grid;place-items:center;border-radius:14px;transition:.18s}
+.tabbar .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7}
+.tabbar .tab.active{font-weight:600;color:#111}
+.tabbar .tab.active .ico{background:var(--y);width:38px;border-radius:19px}
+.tabbar .tab .tbadge{
+  position:absolute;transform:translate(14px,-9px);min-width:15px;height:15px;padding:0 4px;border-radius:8px;
+  background:var(--red);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;
+}
+.tabbar.dark{background:rgba(10,10,10,.9);border-top-color:rgba(255,255,255,.08)}
+.tabbar.dark .tab{color:rgba(255,255,255,.82)}
+.tabbar.dark .tab.active{color:#fff}
+.tabbar.dark .tab.active .ico{background:var(--y);color:#111}
+
+/* 子页底部导航 */
+.subnav{flex:none;height:76px;display:flex;align-items:flex-start;padding:7px 2px 0;background:#fff;border-top:.5px solid #eee;z-index:30}
+.subnav .sitem{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#555;position:relative}
+.subnav .sico{width:30px;height:30px;display:grid;place-items:center;font-size:19px;border-radius:50%;line-height:1}
+.subnav .sitem.active{color:#111;font-weight:600}
+.subnav .sitem.active .sico{background:var(--y)}
+.subnav .sitem.ai .sico{background:radial-gradient(circle at 30% 30%,#B69CFF,#63D6FF 55%,#FFD36E);color:#fff;box-shadow:0 4px 10px rgba(120,140,255,.35)}
+.subnav .sitem.mid .sico{background:#222;color:#fff}
+.subnav .sitem .sbadge{
+  position:absolute;top:-2px;right:calc(50% - 20px);min-width:15px;height:15px;padding:0 4px;border-radius:8px;
+  background:var(--red);color:#fff;font-size:9px;font-weight:600;display:grid;place-items:center
+}
+
+/* 通用小组件 */
+.pill{display:inline-flex;align-items:center;gap:2px;height:22px;padding:0 8px;border-radius:11px;font-size:11px;font-weight:500}
+.pill.gray{background:#F4F4F4;color:#666}
+.pill.redline{color:var(--red);border:.5px solid rgba(255,59,47,.5);background:#FFF6F5}
+.pill.yellow{background:var(--y);color:#3a2b00;font-weight:600}
+.tag{display:inline-flex;align-items:center;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:500}
+.tag.orange{background:#FFF1E6;color:#FF6B00}
+.tag.green{background:#E9F9F1;color:#00A05C}
+.tag.blue{background:#EAF2FF;color:#2F7BFF}
+.tag.gray{background:#F5F5F5;color:#666}
+.tag.red{background:#FF4B2B;color:#fff}
+.tag.pink{background:#FFEDF1;color:#FF4D6D}
+.sec{margin:8px 8px 0;background:#fff;border-radius:12px;padding:12px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sec-h h3{margin:0;font-size:16px;font-weight:700;letter-spacing:.2px}
+.sec-h .more{font-size:11px;color:#999;display:flex;align-items:center;gap:1px}
+.price{color:var(--red);font-weight:700;font-size:18px;line-height:1}
+.price small{font-size:11px;font-weight:700;margin-right:1px}
+.price .was{color:#A6A6A6;font-size:11px;font-weight:400;margin-left:4px;text-decoration:line-through}
+.chev{width:6px;height:6px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg);display:inline-block;opacity:.55}
+.iconbtn{width:34px;height:34px;display:grid;place-items:center;border-radius:50%}
+.iconbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.avatar{border-radius:10px;overflow:hidden;flex:none;background:#eee}
+
+/* ================= 首页 ================= */
+.hero{background:linear-gradient(180deg,#FFE45C 0%,#FFDD45 58%,#FFF7D9 88%,#F5F5F5 100%);flex:none;padding-bottom:2px}
+.hero .loc{display:flex;align-items:center;gap:3px;padding:2px 16px 9px;font-size:15px;font-weight:600}
+.hero .loc .pin{font-size:13px}
+.searchrow{display:flex;align-items:center;gap:8px;padding:0 12px 12px}
+.searchbox{flex:1;height:40px;background:#fff;border-radius:20px;display:flex;align-items:center;padding:0 4px 0 14px;gap:7px;box-shadow:0 2px 8px rgba(120,90,0,.06)}
+.searchbox .ph{flex:1;font-size:14px;color:#9A9A9A;overflow:hidden;white-space:nowrap}
+.btn-search{height:32px;padding:0 15px;border-radius:16px;background:var(--y);font-size:13px;font-weight:600;color:#3d2f00}
+.scanbtn{width:40px;height:40px;display:grid;place-items:center;color:#222}
+.scanbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7}
+
+.cats{display:grid;grid-template-columns:repeat(5,1fr);row-gap:14px;padding:4px 6px 10px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:11.5px;color:#2a2a2a}
+.cat .ci{
+  width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:27px;line-height:1;
+  background:#fff;box-shadow:0 3px 9px rgba(150,110,0,.10);
+}
+.cat:nth-child(1) .ci{background:linear-gradient(150deg,#FFF3B0,#FFD84D)}
+.cat:nth-child(2) .ci{background:linear-gradient(150deg,#FFF6CC,#FFE066)}
+.cat:nth-child(3) .ci{background:linear-gradient(150deg,#E8F1FF,#BBD6FF)}
+.cat:nth-child(4) .ci{background:linear-gradient(150deg,#FFF1D6,#FFD98A)}
+.cat:nth-child(5) .ci{background:linear-gradient(150deg,#FFF0E6,#FFD2B3)}
+.cat:nth-child(6) .ci{background:linear-gradient(150deg,#EAFBF1,#BDEBD1)}
+.cat:nth-child(7) .ci{background:linear-gradient(150deg,#FFECEC,#FFC3B8)}
+.cat:nth-child(8) .ci{background:linear-gradient(150deg,#F3E9FF,#D3BDFF)}
+.cat:nth-child(9) .ci{background:linear-gradient(150deg,#E8F4FF,#AFD8FF)}
+.cat:nth-child(10) .ci{background:linear-gradient(150deg,#FFEDF3,#FFC2D5)}
+.cat:nth-child(11) .ci{background:linear-gradient(150deg,#FDE9F2,#F8BBD5)}
+.cat:nth-child(12) .ci{background:linear-gradient(150deg,#E7F2FF,#B4D3FF)}
+.cat:nth-child(13) .ci{background:linear-gradient(150deg,#FFF6DC,#FFE08A)}
+.cat:nth-child(14) .ci{background:linear-gradient(150deg,#EAF8E7,#BCE7B0)}
+.cat:nth-child(15) .ci{background:linear-gradient(150deg,#E6F7FA,#A9E2EA)}
+.cat .badge{
+  position:absolute;top:-7px;right:2px;background:#FF4B2B;color:#fff;font-size:8.5px;font-weight:600;
+  padding:1px 4px;border-radius:6px 6px 6px 0;line-height:1.25;
+}
+.dots{display:flex;justify-content:center;gap:4px;padding:0 0 8px}
+.dots i{width:12px;height:3px;border-radius:2px;background:#E3D8A8}
+.dots i.on{background:#8A7A2E}
+
+.feed{display:flex;gap:8px;padding:0 8px 92px}
+.feed .col{flex:1;display:flex;flex-direction:column;gap:8px}
+.card{background:#fff;border-radius:12px;overflow:hidden}
+.elephant{
+  background:linear-gradient(170deg,#12C074 0%,#0EA65F 52%,#0A8E51 100%);
+  padding:16px 14px 0;display:flex;flex-direction:column;align-items:center;color:#fff;position:relative;
+}
+.elephant .ele-logo{font-size:52px;line-height:1;margin-top:6px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.elephant .ele-name{font-size:24px;font-weight:800;letter-spacing:2px;margin-top:4px}
+.elephant .ele-sub{font-size:11px;letter-spacing:5px;opacity:.92;margin-top:3px;padding-left:5px}
+.elephant .ele-strip{margin-top:14px;background:#fff;color:#0B9A58;font-size:12.5px;font-weight:700;width:100%;text-align:center;padding:8px 0;border-radius:8px 8px 0 0;letter-spacing:.5px}
+.elephant .ele-tags{display:flex;gap:6px;background:#fff;padding:0 10px 12px;width:100%;justify-content:center;border-radius:0 0 10px 10px}
+.elephant .ele-tags span{font-size:10px;padding:2px 7px;border-radius:8px;background:#E8F8EF;color:#0B9A58;border:.5px solid #BFEAD3}
+.media-card{display:flex;flex-direction:column}
+.media-card .thumb{position:relative}
+.media-card .thumb img{aspect-ratio:4/3}
+.media-card .body{padding:8px 9px 10px}
+.media-card .meta{font-size:10.5px;color:#888;display:flex;align-items:center;gap:4px;margin-bottom:3px}
+.media-card .title{font-size:13.5px;font-weight:600;line-height:1.35;margin-bottom:4px}
+.media-card .sub{font-size:10.5px;color:#999;margin-bottom:5px}
+.media-card .priceline{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.live-head{display:flex;align-items:center;gap:5px;padding:9px 9px 4px;font-size:13px;font-weight:700}
+.live-badge{background:linear-gradient(90deg,#FF5A7A,#FF2D55);color:#fff;font-size:9px;padding:1px 5px;border-radius:4px;font-weight:600}
+.live-watch{margin-left:auto;font-size:10px;color:#999;font-weight:400;display:flex;align-items:center;gap:1px}
+.live-body{padding:0 9px 10px}
+.live-body .thumb{border-radius:8px;overflow:hidden;margin-bottom:6px}
+.live-body .thumb img{aspect-ratio:16/11}
+.live-price{display:flex;align-items:center;gap:5px;margin-top:2px}
+.gcard{background:#fff;border-radius:12px;overflow:hidden}
+
+/* ================= 视频页 ================= */
+#p-video{background:#000}
+#p-video .vid-bg{position:absolute;inset:0;z-index:0}
+#p-video .vid-bg img{height:100%;object-fit:cover}
+#p-video .shade-top{position:absolute;left:0;right:0;top:0;height:220px;background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,0));z-index:1}
+#p-video .shade-bot{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.15) 60%,rgba(0,0,0,0));z-index:1}
+.vid-top{position:relative;z-index:3;flex:none}
+.vid-nav{display:flex;align-items:center;gap:4px;padding:0 12px;height:40px}
+.vid-nav .back{display:flex;align-items:center;gap:2px;color:#fff;position:relative}
+.vid-nav .back svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+.vid-nav .badge{position:absolute;top:-5px;right:-8px;background:#FF3B30;color:#fff;font-size:9px;min-width:14px;height:14px;border-radius:7px;display:grid;place-items:center;padding:0 3px}
+.vid-tabs{display:flex;align-items:center;gap:20px;flex:1;justify-content:center;font-size:15px;color:rgba(255,255,255,.72)}
+.vid-tabs .vt{position:relative;padding:4px 0}
+.vid-tabs .vt.on{color:#fff;font-size:17px;font-weight:700}
+.vid-tabs .vt.on::after{content:"";position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);width:18px;height:3px;border-radius:2px;background:#fff}
+.vid-search{color:#fff;padding-right:4px}
+.vid-search svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2}
+.vid-caption{position:absolute;left:0;right:0;top:51%;text-align:center;z-index:3;color:#fff;font-size:26px;font-weight:800;letter-spacing:1px;text-shadow:0 2px 10px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.6)}
+.vid-bottom{position:absolute;left:0;right:0;bottom:92px;z-index:3;padding:0 14px;color:#fff}
+.vid-ep{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin-bottom:8px}
+.vid-ep .ico{width:20px;height:20px;border-radius:5px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:11px}
+.vid-ep .tags{display:flex;gap:6px;font-size:11px;font-weight:400;color:rgba(255,255,255,.85)}
+.vid-ep .tags span{background:rgba(255,255,255,.16);padding:2px 7px;border-radius:10px}
+.vid-line{font-size:12.5px;color:rgba(255,255,255,.86);margin-bottom:12px}
+.vid-cta{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.13);backdrop-filter:blur(8px);border-radius:10px;padding:10px 12px;font-size:13px;color:#fff}
+.vid-cta .btn{background:rgba(255,255,255,.22);border:.5px solid rgba(255,255,255,.35);border-radius:14px;padding:5px 12px;font-size:12px}
+
+/* ================= 消息页 ================= */
+.msg-head{flex:none;background:#fff;padding:0 16px 12px;display:flex;flex-direction:column;align-items:stretch}
+.msg-head .head-row{display:flex;align-items:flex-end;justify-content:space-between}
+.msg-head h1{font-size:24px;font-weight:700;margin:0}
+.msg-actions{display:flex;gap:14px}
+.msg-actions .ma{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#555}
+.msg-actions .ma .mi{font-size:17px;line-height:1}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 8px 0}
+.qcard{border-radius:12px;padding:10px 11px;min-height:84px;display:flex;flex-direction:column;gap:8px}
+.qcard.blue{background:linear-gradient(135deg,#EEF4FF,#E3EDFF)}
+.qcard.pink{background:linear-gradient(135deg,#FFF0F3,#FFE7EC)}
+.qcard.yellow{background:linear-gradient(135deg,#FFF8E3,#FFF2CC)}
+.qcard.span2{grid-column:span 2;min-height:0}
+.qcard .qt{font-size:13px;font-weight:700;display:flex;align-items:center;gap:2px}
+.qcard.blue .qt{color:#2F7BFF}.qcard.pink .qt{color:#FF4D6D}.qcard.yellow .qt{color:#E09A00}
+.qcard .qb{display:flex;align-items:center;gap:8px}
+.qcard .qi{width:34px;height:34px;border-radius:9px;background:#fff;display:grid;place-items:center;font-size:19px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.qcard .qn{font-size:12.5px;font-weight:600;line-height:1.3}
+.qcard .qd{font-size:10.5px;color:#8a8a8a;line-height:1.3;margin-top:1px}
+.msg-sec{padding:16px 16px 8px;font-size:12px;color:#8a8a8a}
+.msg-list{background:#fff}
+.msg-row{display:flex;gap:10px;padding:13px 14px;position:relative}
+.msg-row+.msg-row::before{content:"";position:absolute;left:68px;right:14px;top:0;height:.5px;background:#F2F2F2}
+.msg-row .avatar{width:46px;height:46px;border-radius:9px}
+.msg-row .mt{font-size:14.5px;font-weight:600;display:flex;gap:4px;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.msg-row .md{font-size:12.5px;color:#FF6B00;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:250px}
+.msg-row .date{position:absolute;right:14px;top:14px;font-size:10px;color:#B5B5B5}
+.msg-row .dot{position:absolute;right:15px;bottom:16px;width:6px;height:6px;border-radius:50%;background:#C9C9C9}
+.survey{background:#fff;margin-top:8px;padding:14px}
+.survey h4{margin:0 0 10px;font-size:14px;font-weight:600}
+.scale{display:flex;gap:6px}
+.scale .s{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.scale .s b{width:100%;background:#F7F7F7;border-radius:6px;padding:9px 0;text-align:center;font-size:13px;font-weight:500;color:#333}
+.scale .s span{font-size:9px;color:#999;transform:scale(.94)}
+.msg-toast{
+  position:absolute;left:12px;right:12px;bottom:86px;z-index:65;background:rgba(28,28,28,.94);
+  border-radius:10px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:8px;color:#fff;font-size:12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.25)
+}
+.msg-toast .go{background:var(--y);color:#3a2b00;font-weight:700;font-size:12px;padding:5px 12px;border-radius:13px;flex:none}
+.msg-toast .x{color:#9a9a9a;font-size:15px;padding:0 2px;flex:none}
+
+/* ================= 购物车 ================= */
+.cart-head{flex:none;background:#fff;padding:4px 14px 10px}
+.cart-head .t{display:flex;align-items:center;gap:6px}
+.cart-head h1{font-size:27px;font-weight:700;margin:0;letter-spacing:.5px}
+.cart-head .loc{font-size:11.5px;color:#777;display:flex;align-items:center;gap:2px}
+.cart-head .manage{margin-left:auto;font-size:13.5px;color:#333}
+.cart-body{background:#F7F7F7}
+.chips{display:flex;gap:8px;align-items:center;padding:9px 8px 10px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:30px;padding:0 12px;border-radius:15px;background:#fff;border:.5px solid #E9E9E9;font-size:12.5px;color:#444;display:flex;align-items:center;gap:3px}
+.chip.on{background:#FFF6D6;border-color:#FFE07A;color:#7A5B00;font-weight:600}
+.store-card{background:#fff;border-radius:12px;margin:0 8px 8px;padding:12px}
+.store-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.store-h .mini{font-size:10px;font-weight:500;color:#FF6B00;border:.5px solid #FFC89B;background:#FFF6EE;border-radius:4px;padding:1px 4px}
+.store-h .chev{margin-left:2px}
+.radio{width:20px;height:20px;border-radius:50%;border:1.5px solid #D6D6D6;flex:none;background:#fff}
+.exchange{display:flex;align-items:center;gap:6px;margin:10px 0 4px;background:linear-gradient(90deg,#FFF3F0,#FFF9F5);border-radius:8px;padding:7px 9px;font-size:11px}
+.exchange .tag{background:#FFEBE5;color:#FF4B2B}
+.exchange .go{margin-left:auto;color:#FF6B00;font-size:11px;display:flex;align-items:center;gap:2px}
+.prod{display:flex;gap:10px;padding:12px 0 4px;align-items:flex-start}
+.prod .thumb{width:78px;height:78px;border-radius:8px;overflow:hidden;flex:none}
+.prod .info{flex:1;min-width:0}
+.prod .name{font-size:14px;font-weight:600;line-height:1.35}
+.prod .desc{font-size:11px;color:#999;margin-top:5px;display:flex;align-items:center;gap:4px}
+.prod .desc .chev{width:5px;height:5px;flex:none}
+.prod .pl{display:flex;align-items:flex-end;gap:6px;margin-top:6px;justify-content:space-between}
+.prod .pl .p{color:var(--red);font-weight:700;font-size:19px;line-height:1}
+.prod .pl .p small{font-size:11px}
+.prod .down{font-size:10px;color:#FF8A00;margin-top:3px}
+.stepper{display:flex;align-items:center;border:.5px solid #E5E5E5;border-radius:6px;overflow:hidden;height:24px;flex:none}
+.stepper button{width:24px;height:24px;background:#F7F7F7;font-size:14px;color:#555;display:grid;place-items:center}
+.stepper .n{min-width:26px;text-align:center;font-size:12px;border-left:.5px solid #EEE;border-right:.5px solid #EEE;line-height:24px}
+.prod.service-prod .thumb{width:78px;height:78px}
+.prod.service-prod .name{font-size:14px}
+.prod.service-prod .meta{font-size:11px;color:#999;margin-top:5px}
+.prod.service-prod .price{margin-top:7px}
+.settle{
+  position:absolute;left:0;right:0;bottom:78px;z-index:55;background:#fff;border-top:.5px solid #EFEFEF;
+  padding:9px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 -4px 14px rgba(0,0,0,.03)
+}
+.settle .all{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#333}
+.settle .total{margin-left:auto;font-size:12px;color:#333;display:flex;align-items:baseline;gap:3px}
+.settle .total b{font-size:18px;font-weight:700}
+.settle .btn{background:var(--y);color:#3a2b00;font-size:14px;font-weight:700;padding:9px 22px;border-radius:19px}
+
+/* ================= 我的 ================= */
+.mine-head{flex:none;background:linear-gradient(180deg,#FFE05A 0%,#FFE98B 55%,#FFF6DA 100%);padding-bottom:26px;position:relative}
+.mine-top{display:flex;align-items:center;gap:10px;padding:2px 14px 0}
+.mine-avatar{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:32px;flex:none;box-shadow:0 4px 10px rgba(150,110,0,.18)}
+.mine-name{font-size:17px;font-weight:700;letter-spacing:.3px}
+.mine-actions{margin-left:auto;display:flex;gap:8px}
+.glass{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;color:#4a3b00;line-height:1.1;gap:1px}
+.glass span{font-size:14px}
+.member-float{
+  position:relative;margin:12px 12px 0;background:rgba(255,255,255,.92);border-radius:11px;padding:9px 12px;
+  display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(160,120,0,.12)
+}
+.member-float .sub{font-size:10px;color:#999;font-weight:400;margin-left:auto}
+.gold-wrap{margin:8px 12px 0;background:linear-gradient(160deg,#F6DFA9,#E8C173 55%,#D9AE60);border-radius:14px;padding:10px;box-shadow:0 6px 18px rgba(160,110,20,.18)}
+.gold{background:linear-gradient(160deg,#C69A4F 0%,#B9853A 45%,#A9742C 100%);border-radius:11px;padding:12px;color:#FFEFC9;position:relative;overflow:hidden}
+.gold::before{content:"";position:absolute;right:-30px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,235,180,.13)}
+.gold .gt{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:700;color:#FFF2CF}
+.gold .gt .stars{font-size:9px;letter-spacing:1px;color:#FFE3A0}
+.gold .grow-line{font-size:10.5px;color:rgba(255,242,207,.8);margin-top:3px}
+.gold .grow-line b{font-weight:600;color:#FFF6DD}
+.gtiles{display:flex;gap:6px;margin-top:10px}
+.gtile{flex:1;background:rgba(255,255,255,.93);border-radius:9px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b4d1c;font-size:10.5px;font-weight:600}
+.gtile span{font-size:20px;line-height:1}
+.gcells{display:flex;background:#fff;border-radius:10px;margin-top:8px;padding:9px 2px}
+.gcell{flex:1;text-align:center;border-right:.5px solid #F2EBDA}
+.gcell:last-child{border:0}
+.gcell .p{color:#E2371E;font-weight:700;font-size:17px;line-height:1.15}
+.gcell .p small{font-size:10px;margin-right:1px}
+.gcell .l{font-size:9.5px;color:#8a7a5c;margin-top:2px}
+.gcell.cta .btn{background:#FFD400;color:#4a3700;font-weight:700;font-size:10.5px;padding:4px 8px;border-radius:10px;margin-top:2px;display:inline-block}
+.gcell.cta .l{color:#6b5a3a;margin-top:1px}
+.svc-row{display:flex;padding:14px 4px;background:#fff;margin:8px 0 0}
+.svc{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#333;position:relative}
+.svc .si{font-size:23px;line-height:1}
+.svc .num{position:absolute;top:-4px;right:22%;background:#666;color:#fff;font-size:8px;border-radius:7px;padding:0 3px}
+.panel{margin:8px 0 0;background:#fff;padding:12px 14px}
+.panel-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.panel-h h4{margin:0;font-size:15px;font-weight:700}
+.panel-h .more{font-size:11px;color:#999;display:flex;align-items:center;gap:2px}
+.order-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.og{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#333;position:relative}
+.og .oi{font-size:23px;line-height:1}
+.og .rdot{position:absolute;top:-2px;right:24%;width:7px;height:7px;border-radius:50%;background:#FF3B30}
+.wallet{display:flex;align-items:center}
+.wallet .wcol{flex:1;padding:0 4px}
+.wallet .wcol+.wcol{border-left:.5px solid #F0F0F0;padding-left:14px}
+.wallet .wt{font-size:12.5px;color:#333;display:flex;align-items:center;gap:4px}
+.wallet .wv{font-size:23px;font-weight:700;margin-top:6px;line-height:1}
+.wallet .wv small{font-size:12px;font-weight:500}
+.wallet .wd{font-size:10px;color:#FF6B00;margin-top:5px}
+.wallet .chev{opacity:.3}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);row-gap:18px;padding:2px 0}
+.tool{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;color:#333}
+.tool .ti{font-size:23px;line-height:1}
+.mine-scroll{padding-bottom:92px}
+
+/* ================= 子页通用 ================= */
+.sub-status{flex:none}
+.sub-head{flex:none;padding-bottom:10px;position:relative}
+.sub-head .htop{display:flex;align-items:center;gap:8px;padding:0 12px;height:42px}
+.sub-head .back{width:28px;height:28px;display:grid;place-items:center;margin-left:-4px}
+.sub-head .back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2}
+.sub-head h1{margin:0;font-size:17px;font-weight:700}
+.sub-head .hright{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:11.5px}
+.sub-head .htabs{display:flex;gap:16px;font-size:14px;color:rgba(0,0,0,.55);margin-left:6px}
+.sub-head .htabs .on{font-size:15px;font-weight:700;color:#111;position:relative}
+.sub-head .htabs .on::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:16px;height:3px;border-radius:2px;background:#111}
+.loc-line{display:flex;align-items:center;gap:3px;font-size:11.5px;color:#5a5a5a}
+.sub-search{display:flex;align-items:center;gap:8px;padding:6px 12px 2px}
+.sub-search .box{flex:1;height:36px;background:#fff;border-radius:18px;display:flex;align-items:center;gap:7px;padding:0 12px;font-size:13px;color:#9b9b9b;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.sub-search .btn{height:32px;padding:0 15px;border-radius:16px;background:var(--y);font-size:12.5px;font-weight:600;color:#3a2b00;flex:none}
+.sub-scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.sub-scroll::-webkit-scrollbar{display:none}
+.catrow{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:10px 6px 4px}
+.catrow::-webkit-scrollbar{display:none}
+.cc{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:#333}
+.cc .ci{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:25px;line-height:1}
+.chipbar{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:12px;color:#555;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.chipbar::-webkit-scrollbar{display:none}
+.chipbar .f{display:flex;align-items:center;gap:3px;flex:none}
+.chipbar .f.on{color:#FF4B2B;font-weight:600}
+.chipbar .f.hot{color:#FF4B2B;border:.5px solid #FFB9AD;background:#FFF4F2;border-radius:12px;padding:3px 8px}
+.mini-tabs{display:flex;align-items:center;gap:18px;padding:10px 14px 8px;font-size:13.5px;color:#666;overflow-x:auto;scrollbar-width:none}
+.mini-tabs::-webkit-scrollbar{display:none}
+.mini-tabs .on{color:#111;font-weight:700;font-size:15px;position:relative}
+.mini-tabs .on::after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);width:16px;height:3px;background:var(--y);border-radius:2px}
+.list-item{background:#fff;border-radius:12px;margin:8px;padding:10px;display:flex;gap:10px}
+.list-item .thumb{width:110px;height:96px;border-radius:9px;overflow:hidden;flex:none}
+.list-item .li-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.list-item h4{margin:0;font-size:14.5px;font-weight:600;line-height:1.3}
+.list-item .li-meta{font-size:10.5px;color:#999;margin-top:5px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.list-item .li-tags{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.list-item .li-foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;padding-top:6px}
+.grab{background:linear-gradient(90deg,#FF7A2F,#FF3D00);color:#fff;font-size:13px;font-weight:700;border-radius:18px;padding:8px 20px;flex:none}
+.banner-wide{border-radius:12px;overflow:hidden;margin:8px;position:relative}
+.banner-wide img{aspect-ratio:16/7}
+.banner-wide .cap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 16px;color:#fff}
+.subnav-badge{position:absolute;top:-3px;right:calc(50% - 19px);background:#FF3B30;color:#fff;font-size:9px;min-width:14px;height:14px;border-radius:7px;display:grid;place-items:center;padding:0 3px}
+
+/* 外卖页 */
+.waimai-head{background:linear-gradient(180deg,#FFE24D,#FFD83A)}
+.waimai-head .back svg{stroke:#111}
+.chat-fab{width:30px;height:30px;border-radius:50%;background:#FF5A7A;color:#fff;display:grid;place-items:center;font-size:14px;position:relative}
+.chat-fab .b{position:absolute;top:-6px;right:-5px;background:#FF3B30;color:#fff;font-size:9px;border-radius:8px;padding:0 3px;border:1px solid #fff}
+.dual{display:flex;gap:8px;padding:8px}
+.dual .gcard{flex:1;padding:10px}
+.dual .dh{display:flex;align-items:baseline;gap:4px;margin-bottom:8px}
+.dual .dh b{font-size:15px}
+.dual .dh span{font-size:10px;color:#FF6B00}
+.dual .di{display:flex;gap:7px;padding:6px 0;align-items:flex-start}
+.dual .di .thumb{width:56px;height:56px;border-radius:7px;overflow:hidden;flex:none}
+.dual .di .dt{font-size:11.5px;line-height:1.3;font-weight:500}
+.dual .di .dp{color:var(--red);font-size:13px;font-weight:700;margin-top:4px}
+.dual .di .dp small{font-size:9px}
+.dual .badge-free{display:inline-block;background:#FF4B2B;color:#fff;font-size:8px;padding:1px 3px;border-radius:3px;margin-right:3px}
+.merchant{background:#fff;margin:0 8px 8px;border-radius:12px;overflow:hidden}
+.merchant .cover{position:relative}
+.merchant .cover img{aspect-ratio:16/8}
+.merchant .body{padding:10px 12px}
+.merchant h4{margin:0;font-size:16px;font-weight:700}
+.merchant .meta{font-size:11px;color:#777;margin-top:5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.merchant .meta b{color:#FF6B00;font-size:11px}
+.merchant .meta .rt{color:#FF6B00;font-weight:700}
+.merchant .li-tags{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.coffee-banner{margin:0 8px 8px;background:linear-gradient(90deg,#FFF0C2,#FFD84D);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px}
+.coffee-banner .txt{font-size:15px;font-weight:800;color:#5a3d00;letter-spacing:.2px}
+.coffee-banner .txt em{font-style:normal;color:#E2371E}
+.coffee-banner .btn{margin-left:auto;border:.5px solid #7a5c00;border-radius:14px;padding:5px 12px;font-size:11.5px;font-weight:600;color:#5a3d00;flex:none}
+
+/* 团购 */
+.tuangou-head{background:linear-gradient(180deg,#FFF0F4,#FFF7F9 65%,#F5F5F5)}
+.tuangou-head h1{font-size:19px}
+.tg-slogan{background:#FF5A2C;color:#fff;border-radius:3px;padding:1px 5px;font-size:9px;font-weight:500;letter-spacing:.5px}
+.tg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.tg-item{display:flex;gap:8px}
+.tg-item .thumb{width:64px;height:64px;border-radius:8px;overflow:hidden;flex:none;position:relative}
+.tg-item .tn{font-size:12px;font-weight:600;line-height:1.3}
+.tg-item .tp{color:var(--red);font-weight:700;font-size:15px;margin-top:3px}
+.tg-item .tp small{font-size:9px}
+.tg-item .td{font-size:9.5px;color:#B08200;background:#FFF6D9;border-radius:3px;padding:1px 4px;display:inline-block;margin-top:3px}
+.deal{background:#fff;border-radius:12px;margin:8px;padding:10px;display:flex;gap:10px;position:relative}
+.deal .thumb{width:104px;height:104px;border-radius:9px;overflow:hidden;flex:none;position:relative}
+.deal .dt{font-size:15px;font-weight:600;line-height:1.35}
+.deal .dsub{font-size:11px;color:#666;margin-top:6px;line-height:1.35}
+.deal .dmeta{font-size:10px;color:#999;margin-top:6px;display:flex;gap:8px;flex-wrap:wrap}
+.deal .dprice{margin-top:auto;display:flex;align-items:flex-end;gap:6px}
+.deal .grab{position:absolute;right:10px;bottom:10px;padding:6px 14px;font-size:12px}
+.corner-label{position:absolute;left:6px;top:6px;background:rgba(255,90,44,.92);color:#fff;font-size:9px;padding:1px 5px;border-radius:4px}
+.small-pill{background:#FFF1E6;color:#FF6B00;font-size:10px;border-radius:4px;padding:1px 5px}
+
+/* 酒店旅行 hub */
+.travel-head{background:linear-gradient(160deg,#0E2C63 0%,#1B4B96 45%,#3E7CCB 100%);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.travel-head::before{content:"";position:absolute;right:-20px;top:-10px;width:150px;height:120px;background:radial-gradient(circle at 60% 40%,rgba(255,255,255,.22),transparent 65%);}
+.travel-head::after{content:"🌃";position:absolute;right:8px;top:52px;font-size:44px;opacity:.45;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));pointer-events:none;z-index:0}
+.travel-head .statusbar,.travel-head .htop,.travel-tabs{position:relative;z-index:2}
+.travel-tabs{display:flex;align-items:flex-end;gap:0;padding:8px 0 0 16px;overflow-x:auto;scrollbar-width:none;position:relative;z-index:2}
+.travel-tabs::-webkit-scrollbar{display:none}
+.tt{position:relative;flex:none;height:44px;padding:0 9px;border-radius:16px 16px 0 0;background:transparent;color:rgba(255,255,255,.92);font-size:12.5px;display:flex;align-items:center;gap:3px;font-weight:500;white-space:nowrap}
+.tt .tti{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;opacity:.95}
+.tt.on{background:#fff;color:#111;font-weight:700;font-size:13px}
+.tt.on .tti{stroke:#2F7BFF;opacity:1}
+.tt.on::before,.tt.on::after{content:"";position:absolute;bottom:0;width:14px;height:14px;pointer-events:none}
+.tt.on::before{left:-14px;background:radial-gradient(circle at 0 0,transparent 13.5px,#fff 14px)}
+.tt.on::after{right:-14px;background:radial-gradient(circle at 100% 0,transparent 13.5px,#fff 14px)}
+.tt-badge{position:absolute;left:8px;top:-9px;background:#FF3B30;color:#fff;font-size:8.5px;line-height:1.25;padding:1px 4px;border-radius:6px 6px 6px 0;font-weight:600;white-space:nowrap}
+#p-travel .sub-scroll{background:#fff;border-radius:0 18px 0 0}
+#p-travel .formcard{box-shadow:0 1px 8px rgba(30,50,90,.05)}
+#p-travel .cards3 .c3,#p-travel .two-col .col{background:#F7F8FA}
+#p-travel .two-col .tcol-item .thumb{border-radius:7px}
+#p-travel .sub-scroll>.tpanel{padding-top:2px}
+.tpanel{display:none;padding-bottom:10px}
+.tpanel.on{display:block}
+.seg-tabs{display:flex;background:#F2F2F2;border-radius:18px;padding:3px;margin:10px 12px 0}
+.seg-tabs .sg{flex:1;text-align:center;padding:7px 0;font-size:13px;border-radius:15px;color:#666}
+.seg-tabs .sg.on{background:#fff;color:#111;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.formcard{background:#fff;border-radius:12px;margin:10px 12px 0;padding:12px}
+.frow{display:flex;align-items:center;gap:6px;min-height:34px;font-size:14px;color:#222}
+.frow .lbl{font-size:13px;color:#6b6b6b;flex:none}
+.frow .chev{opacity:.4}
+.frow .grow{font-size:13px;color:#9a9a9a}
+.frow .city{font-size:19px;font-weight:700;letter-spacing:.5px}
+.frow .swap{color:#2F7BFF;font-size:18px;margin:0 6px}
+.plane-ico{width:26px;height:26px;border-radius:50%;background:#EAF2FF;color:#2F7BFF;display:grid;place-items:center;font-size:13px;flex:none}
+.big-btn{display:block;width:calc(100% - 24px);margin:12px auto 0;background:var(--y);color:#3a2d00;font-size:15px;font-weight:700;border-radius:24px;padding:12px 0;text-align:center}
+.gold-tip{display:flex;align-items:center;justify-content:center;gap:4px;font-size:10px;color:#B08200;margin-top:10px}
+.cards3{display:flex;gap:8px;margin:10px 12px 0}
+.cards3 .c3{flex:1;background:#fff;border-radius:10px;padding:9px 8px;display:flex;flex-direction:column;gap:3px}
+.cards3 .c3 b{font-size:12.5px;display:flex;align-items:center;gap:3px}
+.cards3 .c3 span{font-size:9.5px;color:#999}
+.cards3 .c3 .cico{font-size:15px}
+.hint-row{display:flex;align-items:center;gap:5px;background:#FFF9E6;border-radius:8px;margin:10px 12px 0;padding:7px 9px;font-size:10.5px;color:#8a6d00}
+.hint-row .sw{margin-left:auto;background:var(--y);border-radius:10px;padding:2px 8px;font-size:10px;font-weight:600;color:#4a3700;flex:none}
+.hint-row .x{color:#b9a25a;flex:none}
+.date-row{display:flex;align-items:center;gap:8px;padding:4px 0 2px;font-size:13px}
+.date-row .d{font-size:17px;font-weight:700}
+.two-col{display:flex;gap:8px;margin:10px 12px 0}
+.two-col .col{flex:1;background:#fff;border-radius:12px;padding:10px}
+.two-col .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.two-col .ch b{font-size:14px}
+.two-col .ch .more{font-size:9.5px;color:#999;display:flex;align-items:center;gap:1px}
+.tcol-item{display:flex;gap:7px;padding:5px 0}
+.tcol-item .thumb{width:48px;height:48px;border-radius:7px;overflow:hidden;flex:none;position:relative}
+.tcol-item .tn{font-size:11px;line-height:1.3;font-weight:500}
+.tcol-item .tp{color:var(--red);font-weight:700;font-size:12.5px;margin-top:3px}
+.tcol-item .tp small{font-size:9px}
+.tcol-item .tt2{font-size:9px;color:#B08200;background:#FFF6D9;border-radius:3px;padding:1px 4px;display:inline-block;margin-top:2px}
+.hotel-grid{display:flex;gap:8px;margin:10px 12px 0}
+.hotel-grid .hg{flex:1;border-radius:10px;overflow:hidden;position:relative;background:#fff}
+.hotel-grid .hg img{aspect-ratio:4/3}
+.hotel-grid .hg .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent);color:#fff;font-size:10px}
+.promo-red{margin:10px 12px 0;background:linear-gradient(90deg,#FF3B30,#FF5A3C);border-radius:10px;padding:10px 12px;color:#fff;display:flex;align-items:center;font-size:14px;font-weight:700;gap:6px}
+.promo-red .go{margin-left:auto;background:#FFE14D;color:#8a3a00;border-radius:12px;padding:3px 10px;font-size:10px;font-weight:700}
+.travel-ai{background:radial-gradient(circle at 30% 30%,#B69CFF,#63D6FF 55%,#FFD36E)!important;color:#fff}
+
+/* 跑腿 */
+.paotui-head{background:linear-gradient(180deg,#FFE96B,#FFDE45 70%,#FFF6D6)}
+.pt-pills{display:flex;gap:8px;padding:6px 14px 0}
+.pt-pill{background:rgba(255,255,255,.72);border-radius:16px;padding:7px 15px;font-size:13px;color:#4a3b00;position:relative;display:flex;align-items:center;gap:3px}
+.pt-pill.on{background:#fff;font-weight:700;box-shadow:0 2px 8px rgba(160,120,0,.15)}
+.pt-badge{position:absolute;top:-7px;right:-8px;background:#FF3B30;color:#fff;font-size:8px;border-radius:8px 8px 8px 0;padding:1px 4px;white-space:nowrap}
+.pt-slogan{display:flex;align-items:flex-start;justify-content:space-between;padding:10px 14px 0;position:relative}
+.pt-slogan .s{font-size:25px;font-weight:900;line-height:1.22;color:#231a00;letter-spacing:1px}
+.pt-slogan .s em{font-style:normal;background:linear-gradient(180deg,transparent 55%,#FFC400 55%,#FFC400 92%,transparent 92%)}
+.pt-slogan .rider{font-size:46px;transform:rotate(-8deg);filter:drop-shadow(0 6px 8px rgba(120,90,0,.25));margin-right:4px}
+.pt-pink{margin:10px 12px 0;background:linear-gradient(100deg,#FF6C8E,#FF9A5A);border-radius:12px 12px 0 0;padding:10px 12px;color:#fff;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.pt-pink .btn{margin-left:auto;background:#fff;color:#FF5A7A;border-radius:13px;padding:4px 12px;font-size:11px;font-weight:700}
+.pt-form{background:#fff;border-radius:0 0 12px 12px;margin:0 12px;padding:12px;position:relative}
+.pt-form .fh{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.pt-form .fh .sp{display:flex;gap:4px;margin-left:auto;font-weight:400}
+.pt-form .fh .sp span{font-size:10px;border:.5px solid #E8E8E8;border-radius:10px;padding:2px 8px;color:#666}
+.pt-form .pt-note{font-size:10px;color:#999;margin-top:7px}
+.addr-block{margin-top:10px;font-size:13px}
+.addr{display:flex;gap:8px;align-items:flex-start;position:relative;padding:7px 0}
+.addr .ab{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;flex:none;color:#fff}
+.addr .ab.take{background:#333}
+.addr .ab.send{background:#FFC400;color:#4a3700}
+.addr .ax{font-size:14px;font-weight:600;line-height:1.4}
+.addr .ax small{display:block;font-size:10px;color:#FF6B00;font-weight:400;margin-top:2px}
+.addr .ad{color:#B5B5B5;font-size:18px;margin-left:auto;padding-right:2px}
+.pt-price{display:flex;align-items:center;gap:4px;background:#FFFDF2;border-radius:10px;padding:8px 10px;margin-top:6px}
+.pt-price .p{color:#E2371E;font-size:22px;font-weight:800;line-height:1}
+.pt-price .p small{font-size:11px}
+.pt-price .pd{font-size:10px;color:#B08200}
+.pt-price .go{margin-left:auto;background:var(--y);color:#4a3700;font-size:15px;font-weight:800;padding:9px 26px;border-radius:18px;flex:none}
+.pt-privacy{text-align:center;font-size:9.5px;color:#B5B5B5;margin-top:8px}
+.pt-services{display:flex;background:#fff;margin:10px 12px 0;border-radius:12px;padding:12px 4px}
+.pt-services .sv{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;color:#333}
+.pt-services .sv .si{font-size:20px;line-height:1}
+.pt-services .sv .si small{font-size:8px;background:#FF4B2B;color:#fff;border-radius:3px;padding:0 2px;vertical-align:top}
+.pt-promos{display:flex;gap:8px;margin:10px 12px 0}
+.pt-promos .pp{flex:1;border-radius:12px;padding:14px 10px;color:#fff;font-size:13px;font-weight:700;background:linear-gradient(120deg,#FF6B4A,#FF3D00);min-height:64px}
+.pt-promos .pp.y{background:linear-gradient(120deg,#FFF0B8,#FFE066);color:#7a5c00;display:flex;align-items:center;justify-content:space-between}
+.pt-promos .pp small{display:block;font-size:9.5px;font-weight:400;opacity:.9;margin-top:3px}
+
+/* 电影 */
+.movie-head{background:#fff}
+.movie-search{display:flex;align-items:center;gap:8px;padding:2px 12px 8px}
+.movie-search .box{flex:1;height:34px;border:.5px solid #FFD9D6;border-radius:17px;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:13px;color:#444}
+.movie-search .hot{background:#FFEDEA;color:#FF4B2B;font-size:9px;font-weight:600;border-radius:3px;padding:1px 4px}
+.movie-banner{margin:0 12px 8px;border-radius:10px;overflow:hidden}
+.movie-banner img{aspect-ratio:16/6}
+.movie-cats{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:6px 8px 8px}
+.movie-cats::-webkit-scrollbar{display:none}
+.movie-cats .mcc{flex:none;width:60px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:#444}
+.movie-cats .mcc .mi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:21px;color:#fff}
+.movie-duo{display:flex;gap:8px;margin:0 8px 8px}
+.movie-duo .md{flex:1;background:#fff;border-radius:12px;padding:10px;min-height:112px}
+.movie-duo .mh{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;margin-bottom:8px}
+.movie-duo .mh .more{margin-left:auto;font-size:9.5px;color:#999;font-weight:400;display:flex;align-items:center;gap:1px}
+.movie-duo .mrow{display:flex;gap:7px;margin-top:7px}
+.movie-duo .thumb{width:34px;height:34px;border-radius:6px;overflow:hidden;flex:none;position:relative}
+.movie-duo .mt2{font-size:10.5px;line-height:1.3}
+.movie-duo .mp{font-size:9px;color:#FF4B2B;margin-top:3px}
+.section-wrap{background:#fff;border-radius:12px;margin:8px;padding:10px 8px}
+.poster-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
+.pg .thumb{border-radius:8px;overflow:hidden;position:relative}
+.pg .thumb img{aspect-ratio:3/4.15}
+.pg .tl{position:absolute;left:3px;top:3px;background:rgba(0,0,0,.55);color:#fff;font-size:7.5px;padding:1px 3px;border-radius:3px}
+.pg .pt{font-size:11px;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.pg .buy{display:block;width:100%;margin-top:5px;background:#FF4B2B;color:#fff;font-size:10.5px;font-weight:600;border-radius:10px;padding:3.5px 0;text-align:center}
+.pg .rg{font-size:8px;color:#FF7A00;margin-top:2px}
+.waiting-badge{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:8px;padding:2px 4px}
+.movie-subnav .sitem.active .sico{background:#fff;border:.5px solid #FFE0D6;color:#FF4B2B}
+
+/* 休闲玩乐 */
+.leisure-head{background:linear-gradient(170deg,#132A52,#1B3F73 45%,#2C5E9E);color:#fff;padding-bottom:0;position:relative;overflow:hidden}
+.leisure-head::before{content:"";position:absolute;right:0;top:0;width:170px;height:150px;background:radial-gradient(circle at 65% 35%,rgba(120,180,255,.35),transparent 65%)}
+.leisure-head .back svg{stroke:#fff}
+.leisure-head h1{color:#fff}
+.leisure-search{display:flex;gap:8px;padding:4px 12px 10px;position:relative;z-index:2}
+.leisure-search .box{flex:1;height:36px;background:#fff;border-radius:18px;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:12px;color:#ff5a2c}
+.leisure-search .btn{background:#FF6B2C;border-radius:18px;color:#fff;font-size:12px;font-weight:600;padding:0 16px;display:grid;place-items:center;flex:none}
+.leisure-banner{margin:0 12px;border-radius:10px 10px 0 0;overflow:hidden;position:relative;z-index:2}
+.leisure-banner img{aspect-ratio:16/6.6}
+.leisure-sheet{background:#fff;border-radius:14px 14px 0 0;margin-top:-12px;position:relative;z-index:3;padding-top:4px}
+.leisure-cats{display:grid;grid-template-columns:repeat(5,1fr);row-gap:14px;padding:10px 4px 6px}
+.lcat{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;color:#333}
+.lcat .li{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:25px;background:linear-gradient(150deg,#EAF2FF,#CFE3FF)}
+.lcat:nth-child(2) .li{background:linear-gradient(150deg,#FFEAF0,#FFC9D9)}
+.lcat:nth-child(3) .li{background:linear-gradient(150deg,#FFF3DA,#FFDFA1)}
+.lcat:nth-child(4) .li{background:linear-gradient(150deg,#E8F7FF,#BFE4FF)}
+.lcat:nth-child(5) .li{background:linear-gradient(150deg,#EFEAFF,#D6C8FF)}
+.lcat:nth-child(6) .li{background:linear-gradient(150deg,#FFF6DC,#FFE08A)}
+.lcat:nth-child(7) .li{background:linear-gradient(150deg,#EAF8EE,#C4EBCF)}
+.lcat:nth-child(8) .li{background:linear-gradient(150deg,#FFF0E8,#FFD3B8)}
+.lcat:nth-child(9) .li{background:linear-gradient(150deg,#FDEAF6,#F7C7E3)}
+.lcat:nth-child(10) .li{background:linear-gradient(150deg,#E9F4FF,#C2DDFF)}
+.lfilter{display:flex;align-items:center;gap:12px;padding:6px 12px 8px;font-size:12px;color:#555;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.lfilter::-webkit-scrollbar{display:none}
+.lfilter .on{background:#FFF0EC;color:#FF6B2C;font-weight:600;border-radius:12px;padding:3px 9px}
+.leisure-item{background:#fff;border-radius:12px;margin:8px;padding:10px;display:flex;gap:10px;position:relative}
+.leisure-item .thumb{width:86px;height:86px;border-radius:9px;overflow:hidden;flex:none}
+.leisure-item h4{margin:0;font-size:15px;font-weight:700}
+.leisure-item .lm{font-size:10px;color:#999;margin-top:4px}
+.leisure-item .lt{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.leisure-item .dist{position:absolute;right:12px;top:12px;font-size:9.5px;color:#999}
+.deal-line{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:11px;color:#555}
+.deal-line .st{background:#FF3B30;color:#fff;font-size:8px;border-radius:3px;padding:1px 3px;flex:none}
+.deal-line .p{color:var(--red);font-weight:700;font-size:14px}
+.deal-line .p small{font-size:9px}
+.deal-line .was{color:#A6A6A6;font-size:9.5px;text-decoration:line-through}
+.deal-line .d{background:#FFF3E6;color:#FF6B00;font-size:8.5px;padding:1px 4px;border-radius:3px}
+.lfloat{position:absolute;right:12px;bottom:120px;width:56px;height:56px;border-radius:50%;background:linear-gradient(160deg,#213B63,#101E36);color:#fff;font-size:9px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 8px 18px rgba(0,0,0,.25);z-index:20;border:2px solid rgba(255,255,255,.25)}
+
+/* 闪购 */
+.flash-head{background:linear-gradient(180deg,#FFF7D9,#FFFDF2 70%,#F5F5F5)}
+.flash-head h1{font-size:19px}
+.gov-pill{background:#2FB36F;color:#fff;font-size:10px;border-radius:10px;padding:3px 8px}
+.flash-search{display:flex;align-items:center;gap:8px;padding:2px 12px 8px}
+.flash-search .box{flex:1;height:34px;background:#fff;border:.5px solid #F0E6C8;border-radius:17px;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:12px;color:#b08a00}
+.flash-search .sbtn{font-size:12px;color:#4a3700;font-weight:600;flex:none}
+.flash-promo{margin:0 8px 8px;background:linear-gradient(100deg,#FFF3D0,#FFE9A8);border-radius:12px;padding:10px 12px;position:relative;overflow:hidden}
+.flash-promo .t{font-size:16px;font-weight:800;color:#5a3d00;letter-spacing:.3px}
+.flash-promo .s{font-size:10px;color:#A07C00;margin-top:4px}
+.flash-promo .btn{display:inline-block;margin-top:6px;background:#FFE14D;border:.5px solid #E0B400;border-radius:11px;font-size:9.5px;padding:3px 8px;color:#5a3d00}
+.flash-promo .img{position:absolute;right:-6px;top:6px;width:146px;height:70px;border-radius:8px;overflow:hidden;opacity:.96}
+.flash-today{background:#fff;border-radius:12px;margin:0 8px 8px;padding:10px 10px 12px}
+.flash-today .th{display:flex;align-items:center;gap:5px;margin-bottom:10px}
+.flash-today .th b{font-size:15px}
+.flash-today .th .off{background:#FFEDEA;color:#FF4B2B;font-size:9px;border-radius:3px;padding:1px 4px}
+.flash-today .th .r{margin-left:auto;font-size:9.5px;color:#FF6B00}
+.flash-prods{display:flex;gap:6px}
+.fprod{flex:1;text-align:center;position:relative}
+.fprod .thumb{aspect-ratio:1;border-radius:8px;overflow:hidden;position:relative}
+.fprod .tp{position:absolute;left:3px;top:3px;background:#FF3B30;color:#fff;font-size:7px;padding:1px 3px;border-radius:3px}
+.fprod .pr{color:var(--red);font-weight:700;font-size:14px;margin-top:5px}
+.fprod .pr small{font-size:9px}
+.fprod .lbl{font-size:8.5px;color:#FF6B00;margin-top:1px;transform:scale(.94)}
+.flash-cats{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:4px 6px 8px}
+.fcat{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9.5px;color:#333}
+.fcat .fi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:linear-gradient(150deg,#FFF6D6,#FFE28A);box-shadow:0 2px 6px rgba(150,110,0,.08)}
+.flash-filter{display:flex;align-items:center;gap:14px;background:#fff;padding:9px 12px;font-size:12px;color:#555;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.flash-filter::-webkit-scrollbar{display:none}
+.flash-filter .on{color:#FF4B2B;font-weight:700}
+.flash-store{background:#fff;border-radius:12px;margin:0 8px 8px;padding:12px}
+.fs-h{display:flex;gap:8px}
+.fs-h .thumb{width:60px;height:60px;border-radius:9px;overflow:hidden;flex:none;position:relative}
+.fs-h .badge2{position:absolute;left:0;bottom:0;right:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent);color:#fff;font-size:7.5px;text-align:center;padding:2px 0}
+.fs-title{font-size:15px;font-weight:700;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.fs-title .tag{font-weight:500}
+.fs-meta{font-size:10px;color:#777;margin-top:5px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fs-meta .rt{color:#FF6B00;font-weight:600}
+.fs-products{display:flex;gap:7px;margin-top:10px}
+.fsp{flex:1;min-width:0}
+.fsp .thumb{aspect-ratio:1;border-radius:8px;overflow:hidden;margin-bottom:4px}
+.fsp .n{font-size:9.5px;color:#555;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fsp .p{color:var(--red);font-weight:700;font-size:13px;margin-top:2px}
+.fsp .p small{font-size:8.5px}
+.fsp .p .was{color:#A6A6A6;font-size:8.5px;font-weight:400;text-decoration:line-through;margin-left:2px}
+.fs-coupon{display:flex;align-items:center;gap:8px;margin-top:10px;background:linear-gradient(90deg,#FFF6F0,#FFF0E6);border-radius:8px;padding:7px 9px}
+.fs-coupon .amount{color:#FF4B2B;font-weight:700;font-size:12px}
+.fs-coupon .cd{font-size:9.5px;color:#8a6a52}
+.fs-coupon .get{margin-left:auto;background:#FF4B2B;color:#fff;border-radius:11px;padding:3px 9px;font-size:9.5px;font-weight:600}
+.flash-cart{position:absolute;right:14px;bottom:110px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.14);display:grid;place-items:center;font-size:21px;z-index:20}
+
+/* 小象超市 */
+.market-head{background:linear-gradient(180deg,#FFF6E3,#FFFDF7 65%,#F5F5F5)}
+.market-head .back svg{stroke:#333}
+.market-search{display:flex;align-items:center;gap:8px;padding:2px 12px 10px}
+.market-search .box{flex:1;height:36px;background:#fff;border:.5px solid #FFE3B8;border-radius:8px;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:12px;color:#c09b54;position:relative}
+.market-search .scan2{position:absolute;left:-1px;top:-1px;bottom:-1px;width:34px;border-radius:7px;background:#FFF3DC;display:grid;place-items:center;font-size:15px}
+.market-search .box .ph2{margin-left:26px}
+.market-search .go{background:#FF8A8A;color:#fff;font-size:12px;border-radius:15px;padding:7px 16px;flex:none}
+.member-card{margin:0 8px 8px;background:linear-gradient(140deg,#FFF1D6,#FFE6BC);border-radius:12px;padding:12px;border:.5px solid #FFE0AC}
+.member-card .mh{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;color:#6b4a00}
+.member-card .mh .v{background:#7a5b12;color:#FFE6A8;font-size:10px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.member-card .ms{font-size:10px;color:#A07C2E;margin-top:4px}
+.member-card .mbtn{margin-left:auto;background:#6b4a00;color:#FFE6A8;border-radius:14px;padding:5px 13px;font-size:11px;font-weight:600;flex:none;align-self:flex-start}
+.mtiles{display:flex;gap:6px;margin-top:10px}
+.mtile{flex:1;background:#fff;border-radius:9px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9.5px;color:#6b5a3a}
+.mtile .mi{font-size:21px}
+.market-cats{display:grid;grid-template-columns:repeat(5,1fr);row-gap:14px;padding:10px 6px 12px;background:#fff;border-radius:12px;margin:0 8px 8px}
+.mcat{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:#333;position:relative}
+.mcat .mci{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:linear-gradient(150deg,#FFF4E6,#FFE2BD);overflow:hidden}
+.mcat:nth-child(3n) .mci{background:linear-gradient(150deg,#FFEFEF,#FFD3D3)}
+.mcat:nth-child(3n+1) .mci{background:linear-gradient(150deg,#EFF8E9,#D6EDC9)}
+.mcat:nth-child(4n) .mci{background:linear-gradient(150deg,#EAF4FF,#CFE2FF)}
+.mcat .mb{position:absolute;top:-4px;right:2px;background:#FF5A2C;color:#fff;font-size:7.5px;border-radius:3px;padding:1px 3px;white-space:nowrap}
+.market-banner{margin:0 8px 8px;border-radius:12px;overflow:hidden;position:relative}
+.market-banner img{aspect-ratio:16/8}
+.market-banner .mbuy{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.9);color:#C0392B;font-size:10px;font-weight:700;border-radius:10px;padding:3px 8px}
+.market-cols{display:flex;gap:8px;margin:0 8px 8px}
+.market-cols .mc{flex:1;background:#fff;border-radius:12px;padding:9px;min-height:86px}
+.market-cols .mc .mch{font-size:13px;font-weight:700;display:flex;align-items:center;gap:4px}
+.market-cols .mc .mcs{font-size:9px;color:#999;margin-top:4px}
+.market-cols .mc .mcp{display:flex;gap:5px;margin-top:8px}
+.market-cols .mc .mcp .thumb{width:34px;height:34px;border-radius:6px;overflow:hidden}
+
+/* 通用图片占位骨架 */
+.thumb{background:#F0F0F0}
+.thumb img{transition:opacity .3s}
+</style>
+</head>
+<body>
+
+<!-- 图标雪碧图 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5.5v-6.5h-5V22H4a1 1 0 0 1-1-1V10.5Z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10.5 9.2 15 12l-4.5 2.8V9.2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.6c0 4.2-4 7.6-9 7.6-1 0-2-.1-2.9-.4L4 21l1.3-3.7C3.9 15.9 3 13.9 3 11.6 3 7.4 7 4 12 4s9 3.4 9 7.6Z" stroke-linejoin="round"/><circle cx="8.6" cy="11.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="11.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.4" cy="11.6" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.2 10.2h9.8L20 7H6.4" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.9"/><path d="M4.5 21c.6-4 3.7-6.2 7.5-6.2s6.9 2.2 7.5 6.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5" stroke-linecap="round"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5M4 12h16" stroke-linecap="round"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5a13 13 0 0 1 18 0M6.5 13a8.5 8.5 0 0 1 11 0M10 16.5a3.6 3.6 0 0 1 4 0" stroke-linecap="round"/><circle cx="12" cy="19.6" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19v-9M3 13h18v6M3 19h18M7 13V9.5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1V13" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21.6 3.4 2.9 10.6l6.3 2.2 2.2 6.3 3.1-5.6 6.5-3.4-9.6 3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-temple" viewBox="0 0 24 24"><path d="M12 3 3 8h18l-9-5ZM5 8v3M9 8v3M15 8v3M19 8v3M4 20h16M6 20v-5h12v5M10 20v-5M14 20v-5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-beach" viewBox="0 0 24 24"><path d="M12 3a8.5 8.5 0 0 1 8.5 8.5H3.5A8.5 8.5 0 0 1 12 3ZM12 11.5V19a2 2 0 0 0 4 0" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="phone" id="phone">
+  <!-- ================= 首页 ================= -->
+  <section class="screen active" id="p-home">
+    <header class="hero">
+      <div class="statusbar">
+        <span>20:15</span>
+        <span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2"><use href="#i-wifi"/></svg><span class="batt"><b></b></span></span>
+      </div>
+      <div class="loc"><span class="pin">📍</span>跃新园小区<span class="chev"></span></div>
+      <div class="searchrow">
+        <div class="searchbox">
+          <span class="ph">欢乐牧场自助餐厅</span>
+          <button class="btn-search">搜索</button>
+        </div>
+        <button class="scanbtn"><svg viewBox="0 0 24 24"><use href="#i-scan"/></svg></button>
+      </div>
+      <div class="cats">
+        <button class="cat" data-go="p-waimai"><span class="ci">🥡</span>外卖</button>
+        <button class="cat" data-go="p-tuangou"><span class="ci">🎟️</span>团购</button>
+        <button class="cat" data-go="p-travel"><span class="ci">🏨</span>酒店民宿</button>
+        <button class="cat" data-go="p-flash"><span class="ci">⚡</span>闪购</button>
+        <button class="cat"><span class="ci">💊</span>看病买药</button>
+        <button class="cat" data-go="p-market"><span class="ci">🐘</span><span class="badge">车厘子</span>小象超市</button>
+        <button class="cat" data-go="p-tuangou"><span class="ci">🍜</span>美食</button>
+        <button class="cat" data-go="p-leisure"><span class="ci">🎡</span>休闲玩乐</button>
+        <button class="cat" data-go="p-travel" data-travel="scenic"><span class="ci">🏛️</span><span class="badge">神券</span>景点游玩</button>
+        <button class="cat" data-go="p-movie"><span class="ci">🎬</span>电影演出</button>
+        <button class="cat" data-go="p-leisure"><span class="ci">💆</span>按摩足疗</button>
+        <button class="cat" data-go="p-travel" data-travel="flight"><span class="ci">✈️</span>机票火车票</button>
+        <button class="cat" data-go="p-paotui"><span class="ci">🏃</span>跑腿</button>
+        <button class="cat"><span class="ci">🍎</span>免费水果</button>
+        <button class="cat" data-go="p-travel" data-travel="tour"><span class="ci">🏖️</span>旅游度假</button>
+      </div>
+      <div class="dots"><i class="on"></i><i></i></div>
+    </header>
+
+    <div class="scroll">
+      <div class="feed">
+        <div class="col">
+          <div class="card elephant">
+            <div class="ele-logo">🐘</div>
+            <div class="ele-name">小象超市</div>
+            <div class="ele-sub">美团自营</div>
+            <div class="ele-strip">生鲜零食百货一站购</div>
+            <div class="ele-tags"><span>小象超市</span><span>最快30分钟</span></div>
+          </div>
+          <div class="card live-card">
+            <div class="live-head">美团直播<span class="live-badge">LIVE</span><span class="live-watch">23.65万观看<span class="chev"></span></span></div>
+            <div class="live-body">
+              <div class="thumb"><img data-img="liveBBQ" alt=""></div>
+              <div class="row" style="gap:4px"><span class="tag orange">团购</span></div>
+              <div class="media-card"><div class="body" style="padding:4px 0 0"><div class="title">宝记烧烤...【吃肉吃到爽】</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card media-card">
+            <div class="thumb"><img data-img="foodTable" alt=""></div>
+            <div class="body">
+              <div class="meta"><span class="tag orange">团购</span>· 2.1km</div>
+              <div class="title"><span style="color:#FF3B2F">神券</span> | 清味小厨3-4人餐</div>
+              <div class="sub">近期买过2次 100%好评</div>
+              <div class="priceline"><span class="price"><small>¥</small>139</span><span class="was" style="color:#A6A6A6;font-size:10.5px">已减281元</span><span style="font-size:10px;color:#999">半年售100+</span></div>
+            </div>
+          </div>
+          <div class="card media-card">
+            <div class="thumb"><img data-img="meatPlatter" alt=""></div>
+            <div class="body">
+              <div class="title" style="color:#0B9A58">【5盒肉双原切】<br>火锅大口吃肉不心疼3-4人餐</div>
+              <div class="sub" style="color:#FF8A00">新客立减 · 免配送费</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 视频 ================= -->
+  <section class="screen" id="p-video">
+    <div class="vid-bg"><img data-img="cabin" alt=""></div>
+    <div class="shade-top"></div>
+    <div class="shade-bot"></div>
+    <div class="vid-top">
+      <div class="statusbar light">
+        <span>20:18</span>
+        <span class="sb-right"><span>818KB/s</span><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="batt"><b></b></span></span>
+      </div>
+      <div class="vid-nav">
+        <button class="back" data-page="p-home"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="badge">1</span></button>
+        <div class="vid-tabs">
+          <span class="vt">畅听</span><span class="vt">小说</span><span class="vt">游戏</span><span class="vt">短剧</span><span class="vt on">推荐</span>
+        </div>
+        <button class="vid-search"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg></button>
+      </div>
+    </div>
+    <div class="vid-caption">先生你干嘛请自重</div>
+    <div class="vid-bottom">
+      <div class="vid-ep"><span class="ico">▶</span>误把神药当成登徒子
+        <span class="tags"><span>现代</span><span>爱情</span><span>神医</span></span>
+      </div>
+      <div class="vid-line">第1集 | 误把神药当成登徒子-第1集</div>
+      <div class="vid-cta"><span>点击观看完整短剧</span><span class="btn">看全集</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 消息 ================= -->
+  <section class="screen" id="p-message">
+    <div class="msg-head">
+      <div class="statusbar" style="padding-left:0;padding-right:0">
+        <span>20:18</span>
+        <span class="sb-right"><span>249KB/s</span><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="batt"><b></b></span></span>
+      </div>
+      <div class="head-row">
+        <h1>消息</h1>
+        <div class="msg-actions">
+          <div class="ma"><span class="mi">🧹</span>清除未读</div>
+          <div class="ma"><span class="mi">⚙️</span>消息设置</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll">
+      <div class="quick">
+        <div class="qcard blue">
+          <div class="qt">订单动态 <span class="chev"></span></div>
+          <div class="qb"><span class="qi">⚡</span><div><div class="qn">美团闪购</div><div class="qd">商品已送达</div></div></div>
+        </div>
+        <div class="qcard pink">
+          <div class="qt">服务提醒 <span class="chev"></span></div>
+          <div class="qb"><span class="qi">💳</span><div><div class="qn">美团钱包</div><div class="qd">您月付11月账单...</div></div></div>
+        </div>
+        <div class="qcard yellow span2">
+          <div class="qt">粉丝福利 <span class="chev"></span></div>
+          <div class="qb"><span class="qi">🎁</span><div><div class="qn">曼玲粥（墨香路...</div><div class="qd">您收到一张满35...</div></div></div>
+        </div>
+      </div>
+      <div class="msg-sec">2周前的消息</div>
+      <div class="msg-list">
+        <div class="msg-row">
+          <div class="avatar"><img data-img="noodle" alt=""></div>
+          <div class="grow">
+            <div class="mt">李真彪盆盆水煮鱼(月苑店)</div>
+            <div class="md">[优惠券] 您收到一张满25减2的李真彪...</div>
+          </div>
+          <span class="date">26/11/10</span><span class="dot"></span>
+        </div>
+        <div class="msg-row">
+          <div class="avatar"><img data-img="hotpotThumb" alt=""></div>
+          <div class="grow">
+            <div class="mt">锅圈食汇火锅烧烤超市(板仓...</div>
+            <div class="md">[邀您点评] 订单已送达，来评价一下吧～</div>
+          </div>
+          <span class="date">26/11/08</span><span class="dot"></span>
+        </div>
+      </div>
+      <div class="survey">
+        <h4>您觉得在本页面查找消息容易吗？</h4>
+        <div class="scale">
+          <div class="s"><b>1</b><span>非常困难</span></div>
+          <div class="s"><b>2</b><span>比较困难</span></div>
+          <div class="s"><b>3</b><span>一般</span></div>
+          <div class="s"><b>4</b><span>比较容易</span></div>
+          <div class="s"><b>5</b><span>非常容易</span></div>
+        </div>
+      </div>
+      <div class="msg-list" style="margin-top:8px">
+        <div class="msg-row">
+          <div class="avatar" style="background:#DDF7E3;display:grid;place-items:center;font-size:20px">💬</div>
+          <div class="grow">
+            <div class="mt">已结束聊天</div>
+            <div class="md" style="color:#999">您的订单已送达，如有配送问题，可先联...</div>
+          </div>
+          <span class="date">26/11/08</span><span class="dot"></span>
+        </div>
+        <div class="msg-row">
+          <div class="avatar" style="background:#FFE2CE;display:grid;place-items:center;font-size:20px">🏪</div>
+          <div class="grow">
+            <div class="mt">美团官方补贴店</div>
+            <div class="md" style="color:#FF6B00">[请您核对订单信息]</div>
+          </div>
+          <span class="date">26/10/08</span><span class="dot"></span>
+        </div>
+        <div class="msg-row">
+          <div class="avatar" style="background:#E3F3E6;display:grid;place-items:center;font-size:20px">🛒</div>
+          <div class="grow">
+            <div class="mt">邻里生活万人药房旗舰店(快...</div>
+            <div class="md" style="color:#999">[请您核对订单信息]</div>
+          </div>
+          <span class="date">26/10/02</span><span class="dot"></span>
+        </div>
+      </div>
+      <div style="height:96px"></div>
+    </div>
+    <div class="msg-toast" id="msgToast">
+      <span>开启通知，获取外卖订单进度</span>
+      <span class="go">去开启</span>
+      <span class="x" onclick="document.getElementById('msgToast').style.display='none'">✕</span>
+    </div>
+  </section>
+
+  <!-- ================= 购物车 ================= -->
+  <section class="screen" id="p-cart">
+    <div class="cart-head">
+      <div class="statusbar" style="height:38px;padding-left:0;padding-right:0">
+        <span>20:19</span>
+        <span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="batt"><b></b></span></span>
+      </div>
+      <div class="t">
+        <h1>购物车</h1>
+        <span class="loc">📍 跃新园小区 <span class="chev"></span></span>
+        <span class="manage">管理</span>
+      </div>
+    </div>
+    <div class="scroll cart-body">
+      <div class="chips">
+        <div class="chip on">全部 (8) <span class="chev" style="transform:rotate(135deg)"></span></div>
+        <div class="chip">⭐ 收藏</div>
+        <div class="chip">常购 <span class="chev"></span></div>
+      </div>
+      <div class="store-card">
+        <div class="store-h"><span class="radio"></span>小象超市 <span class="mini">30分钟达</span><span class="chev"></span></div>
+        <div class="exchange">
+          <span class="tag">全场换购</span><span>满9.9元，可换购超值商品</span>
+          <span class="go">去凑单 <span class="chev"></span></span>
+        </div>
+        <div class="prod">
+          <span class="radio" style="margin-top:26px"></span>
+          <div class="thumb"><img data-img="tomato1" alt=""></div>
+          <div class="info">
+            <div class="name">缤纷什锦小番茄 400g</div>
+            <div class="desc">三种小番茄拼在一起，酸甜脆爽，... <span class="chev"></span></div>
+            <div class="pl">
+              <div>
+                <div class="p"><small>¥</small>10.9</div>
+                <div class="down">比加入时降 ¥0.41</div>
+              </div>
+              <div class="stepper"><button>−</button><span class="n">1</span><button>+</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="prod">
+          <span class="radio" style="margin-top:26px"></span>
+          <div class="thumb"><img data-img="tomato2" alt=""></div>
+          <div class="info">
+            <div class="name">国产千禧小番茄 500g</div>
+            <div class="desc">酸酸甜甜，果肉厚实多汁，一口唤... <span class="chev"></span></div>
+            <div class="pl">
+              <div><div class="p"><small>¥</small>6.99</div></div>
+              <div class="stepper"><button>−</button><span class="n">3</span><button>+</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="store-card">
+        <div class="store-h"><span class="radio"></span>水浒烤肉 <span class="mini">到店吃</span><span class="chev"></span></div>
+        <div class="prod service-prod">
+          <span class="radio" style="margin-top:26px"></span>
+          <div class="thumb"><img data-img="bbqSet" alt=""></div>
+          <div class="info">
+            <div class="name">水浒烤肉双人自助无限量烤肉</div>
+            <div class="meta">周一至周日，免预约</div>
+            <div class="pl">
+              <div><span class="price"><small>¥</small>149</span><span class="was">¥316</span></div>
+              <div class="stepper"><span class="n" style="border:0">×1</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="store-card">
+        <div class="store-h"><span class="radio"></span>京兆刘福记 <span class="mini">到店吃</span><span class="chev"></span></div>
+        <div class="prod service-prod">
+          <span class="radio" style="margin-top:26px"></span>
+          <div class="thumb"><img data-img="duck" alt=""></div>
+          <div class="info">
+            <div class="name">避风塘鸭架半只北京烤鸭套餐</div>
+            <div class="meta">周一至周日，免预约</div>
+            <div class="pl">
+              <div><span class="price"><small>¥</small>68</span><span class="was">¥128</span></div>
+              <div class="stepper"><span class="n" style="border:0">×1</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="height:140px"></div>
+    </div>
+    <div class="settle">
+      <span class="all"><span class="radio"></span>全选</span>
+      <span class="total">合计:<b>¥0</b></span>
+      <button class="btn">结算</button>
+    </div>
+  </section>
+
+  <!-- ================= 我的 ================= -->
+  <section class="screen" id="p-mine">
+    <div class="scroll mine-scroll">
+      <div class="mine-head">
+        <div class="statusbar">
+          <span>20:19</span>
+          <span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="batt"><b></b></span></span>
+        </div>
+        <div class="mine-top">
+          <div class="mine-avatar">🐨</div>
+          <div class="mine-name">MNM7745825...</div>
+          <div class="mine-actions">
+            <div class="glass"><span>🎧</span>客服</div>
+            <div class="glass"><span>⚙️</span>设置</div>
+          </div>
+        </div>
+        <div class="member-float">🐘 会员中心 <span class="chev"></span><span class="sub">查看11项权益</span></div>
+        <div class="gold-wrap">
+          <div class="gold">
+            <div class="gt">🥇 黄金会员 <span class="stars">★★★★★</span></div>
+            <div class="grow-line">成长值 <b>2090</b> / 5000</div>
+            <div class="gtiles">
+              <div class="gtile"><span>🎁</span>惊喜多选1</div>
+              <div class="gtile"><span>💰</span>会员神券包</div>
+              <div class="gtile"><span>🕒</span>延迟退房</div>
+            </div>
+            <div class="gcells">
+              <div class="gcell"><div class="p"><small>¥</small>12</div><div class="l">外卖大额神券</div></div>
+              <div class="gcell"><div class="p"><small>¥</small>12</div><div class="l">堂食膨胀神券</div></div>
+              <div class="gcell"><div class="p"><small>¥</small>9</div><div class="l">堂食神券</div></div>
+              <div class="gcell cta"><div class="l">每日领券</div><span class="btn">一键领取</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-row">
+        <div class="svc"><span class="si">⭐</span>收藏</div>
+        <div class="svc"><span class="si">🕘</span>浏览记录</div>
+        <div class="svc"><span class="si">🎫</span>红包卡券</div>
+        <div class="svc"><span class="si">🪙</span><span class="num">25</span>美团币</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><h4>订单</h4></div>
+        <div class="order-grid">
+          <div class="og"><span class="oi">📋</span>全部订单</div>
+          <div class="og"><span class="oi">🕐</span>待收货/使用</div>
+          <div class="og"><span class="oi">💬</span><span class="rdot"></span>待评价</div>
+          <div class="og"><span class="oi">💴</span>退款售后</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><h4>钱包</h4><span class="more">查看全部 <span class="chev"></span></span></div>
+        <div class="wallet">
+          <div class="wcol">
+            <div class="wt">美团 借钱 <span class="tag red" style="font-size:9px">推荐</span></div>
+            <div class="wv">8,600<small>元</small></div>
+            <div class="wd">点击领：14天免息券</div>
+          </div>
+          <div class="wcol">
+            <div class="wt">美团月付</div>
+            <div class="wv">3<small>张</small></div>
+            <div class="wd" style="color:#999">现金券待领</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="padding-bottom:16px">
+        <div class="tools">
+          <div class="tool"><span class="ti">🧾</span>开发票</div>
+          <div class="tool"><span class="ti">👥</span>小美评审团</div>
+          <div class="tool"><span class="ti">🤝</span>我的公益</div>
+          <div class="tool"><span class="ti">🍱</span>员工餐补</div>
+          <div class="tool"><span class="ti">🏷️</span>入驻美团</div>
+          <div class="tool"><span class="ti">🏪</span>我的店铺</div>
+          <div class="tool"><span class="ti">➕</span>添加商户</div>
+          <div class="tool"><span class="ti">▦</span>更多工具</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 子页：外卖 ================= -->
+  <section class="screen" id="p-waimai">
+    <header class="sub-head waimai-head">
+      <div class="statusbar">
+        <span>20:16</span>
+        <span class="sb-right"><span>598KB/s</span><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="batt"><b></b></span></span>
+      </div>
+      <div class="htop">
+        <button class="back" data-back><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h1>外卖</h1>
+        <div class="htabs"><span class="on">首页</span><span>自取</span></div>
+      </div>
+      <div class="row between" style="padding:0 14px 2px">
+        <div class="loc-line">📍 跃新园小区 <span class="chev"></span></div>
+        <div class="chat-fab">💬<span class="b">27</span></div>
+      </div>
+      <div class="sub-search">
+        <div class="box" style="background:#fff">🔍 杨枝甘露</div>
+        <span class="btn">搜索</span>
+      </div>
+    </header>
+    <div class="sub-scroll">
+      <div class="catrow">
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFE9C9,#FFD08A)">🍜</span>美食</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFE4EF,#FFC0D8)">🧋</span>甜点饮品</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#E6F2FF,#BBD8FF)">🏪</span>超市便利</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#E6F8E7,#B7E8BA)">🍎</span>蔬菜水果</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFF4D6,#FFDD8A)">💊</span>看病买药</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#EEE7FF,#CFC3FF)">🍚</span>晚餐</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFEFE3,#FFC9A8)">🍱</span>拼好饭</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFE7E5,#FFBDB8)">🪙</span>天天津贴</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFECF4,#FFC2DA)">🏃</span>跑腿</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFE8F3,#FFC0DC)">💐</span>浪漫鲜花</div>
+      </div>
+      <div class="dots" style="padding:0 0 6px"><i class="on"></i><i></i></div>
+
+      <div class="dual">
+        <div class="gcard">
+          <div class="dh"><b>晚餐一口价</b><span>0元起送</span></div>
+          <div class="di">
+            <div class="thumb"><img data-img="latte" alt=""></div>
+            <div><div class="dt"><span class="badge-free">免配送费</span>瑞幸咖啡</div><div class="dt" style="color:#666;font-weight:400">茉莉花香拿铁</div><div class="dp"><small>¥</small>12.9<span style="font-size:9px;color:#999;font-weight:400"> 到手价</span></div></div>
+          </div>
+          <div class="di">
+            <div class="thumb"><img data-img="skewers" alt=""></div>
+            <div><div class="dt"><span class="badge-free">免配送费</span>阿杜烧烤-龙</div><div class="dt" style="color:#666;font-weight:400">招牌神串串桶-单</div><div class="dp"><small>¥</small>26.9<span style="font-size:9px;color:#999;font-weight:400"> 到手价</span></div></div>
+          </div>
+        </div>
+        <div class="gcard">
+          <div class="dh"><b>神券手</b><span style="color:#999">品质精选省心价</span></div>
+          <div class="di">
+            <div class="thumb"><img data-img="merchantBBQ" alt=""></div>
+            <div><div class="dt">蒙卡尔烧烤店</div><div class="dt" style="color:#666;font-weight:400">5串羊肉串+5</div><div class="dp"><small>¥</small>25<span style="font-size:9px;color:#999;font-weight:400"> 低至5.8折</span></div></div>
+          </div>
+          <div class="di">
+            <div class="thumb"><img data-img="skewers" alt=""></div>
+            <div><div class="dt">徐人徐味</div><div class="dt" style="color:#666;font-weight:400">5串现烤肉筋+</div><div class="dp"><small>¥</small>19.9<span style="font-size:9px;color:#999;font-weight:400"> 买贵必赔</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec" style="padding:10px 12px">
+        <div class="row between">
+          <div class="row" style="gap:6px"><b style="font-size:17px">附近商家</b><span class="small" style="color:#FF6B00">特价外卖</span><span class="tag orange">一键下单</span></div>
+          <span class="chev" style="opacity:.3"></span>
+        </div>
+      </div>
+
+      <div class="merchant">
+        <div class="cover"><img data-img="merchantBBQ" alt=""></div>
+        <div class="body">
+          <h4>新疆和田热合曼烧烤(墨香山</h4>
+          <div class="meta"><span class="rt">4.4分</span><span>月售100+</span><span>人均￥32</span><span style="margin-left:auto;color:#2F7BFF">美团快送</span></div>
+          <div class="meta"><span>起送￥35</span><span>免配送费</span><span style="margin-left:auto">2.6km</span><span style="color:#FF6B00">⚡ 20分钟</span></div>
+          <div class="li-tags">
+            <span class="tag orange">大众点评高分店铺</span><span class="tag orange">点评收录3年</span>
+          </div>
+          <div class="li-tags">
+            <span class="tag green">堂食店</span><span class="pill redline" style="height:20px">神券 满33减12</span><span class="tag orange">新客减2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="coffee-banner">
+        <span style="font-size:26px">☕</span>
+        <div class="txt">大牌咖啡 每日<em>五折</em>起</div>
+        <span class="btn">立即抢</span>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <nav class="subnav">
+      <div class="sitem active"><span class="sico">🥡</span>外卖</div>
+      <div class="sitem"><span class="sico">🎟️</span>神券</div>
+      <div class="sitem"><span class="sico">📋</span>订单</div>
+      <div class="sitem"><span class="sico">🙂</span>我的</div>
+    </nav>
+  </section>
+
+  <!-- ================= 子页：团购 ================= -->
+  <section class="screen" id="p-tuangou">
+    <header class="sub-head tuangou-head">
+      <div class="statusbar">
+        <span>20:16</span>
+        <span class="sb-right"><span>510KB/s</span><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="batt"><b></b></span></span>
+      </div>
+      <div class="htop">
+        <button class="back" data-back><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h1>团购</h1>
+        <span class="tg-slogan">吃喝玩乐 全站低价</span>
+        <div class="loc-line" style="margin-left:auto">跃新园小区 <span class="chev"></span></div>
+      </div>
+      <div class="sub-search" style="padding-top:2px">
+        <div class="box">🔍 自助餐</div>
+        <span class="btn">搜索</span>
+        <span style="font-size:11px;color:#555;display:flex;flex-direction:column;align-items:center;gap:1px"><span style="font-size:15px">📋</span>订单</span>
+      </div>
+    </header>
+    <div class="sub-scroll">
+      <div class="sec" style="margin-top:8px">
+        <div class="sec-h">
+          <div class="row" style="gap:5px"><h3>特价团</h3><span class="small" style="color:#FF6B00">天天有低价</span></div>
+          <span class="more">查看更多 <span class="chev"></span></span>
+        </div>
+        <div class="tg-grid">
+          <div class="tg-item">
+            <div class="thumb"><img data-img="burger" alt=""><span class="corner-label">特色堡4选1</span></div>
+            <div><div class="tn">麦当劳</div><div class="tn" style="font-weight:400;color:#666;font-size:11px">【升级加薯】随心配1</div><div class="tp"><small>¥</small>13</div><span class="td">已抢52%</span></div>
+          </div>
+          <div class="tg-item">
+            <div class="thumb"><img data-img="burger2" alt=""><span class="corner-label">特色堡4选1</span></div>
+            <div><div class="tn">塔斯汀中国汉堡</div><div class="tn" style="font-weight:400;color:#666;font-size:11px">【爆款汉堡】单堡4</div><div class="tp"><small>¥</small>7</div><span class="td">5.6折</span></div>
+          </div>
+          <div class="tg-item">
+            <div class="thumb"><img data-img="lemonade" alt=""></div>
+            <div><div class="tn">蜜雪冰城</div><div class="tn" style="font-weight:400;color:#666;font-size:11px">满杯百香果</div><div class="tp"><small>¥</small>6</div><span class="td">8.8折</span></div>
+          </div>
+          <div class="tg-item">
+            <div class="thumb"><img data-img="meatballs" alt=""><span class="corner-label">送3盒火锅丸子</span></div>
+            <div><div class="tn">锅圈食汇火锅烧</div><div class="tn" style="font-weight:400;color:#666;font-size:11px">8选3火锅丸子</div><div class="tp"><small>¥</small>9</div><span class="td">6.6折</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="catrow" style="background:#fff;margin:0 8px;border-radius:12px;padding:12px 6px">
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFE9C9,#FFD08A)">🔥</span>推荐</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFE6D5,#FFC39E)">🍽️</span>美食</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#F3E9FF,#D6C2FF)">🎡</span>休闲玩乐</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFE4F0,#FFBFD9)">💇</span>丽人美发</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFE9F6,#FFC0E2)">💆</span>按摩足疗</div>
+        <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#E8F5E6,#C3E8BE)">🧋</span>奶茶咖啡</div>
+      </div>
+
+      <div class="chipbar">
+        <span class="f">附近 <span class="chev" style="transform:rotate(135deg)"></span></span>
+        <span class="f">排序 <span class="chev" style="transform:rotate(135deg)"></span></span>
+        <span class="f">1km内</span>
+        <span class="f hot">神券膨胀</span>
+        <span class="f">上新推荐</span>
+        <span class="f">高</span>
+      </div>
+
+      <div class="deal">
+        <div class="thumb"><img data-img="buffet" alt=""><span class="corner-label">特价团</span></div>
+        <div class="li-body">
+          <div class="dt">欢乐牧场主题自助料理【江苏六店|单人畅吃】原切牛肉 + 烤生...</div>
+          <div class="dsub">热卖1万+ | 含推荐菜红虾、烤生蚝</div>
+          <div class="dmeta"><span style="color:#FF6B00;font-weight:600">4.8分</span><span>山西路烤肉自助好评第1名</span><span style="margin-left:auto">5.7km</span></div>
+          <div class="dprice"><span class="price"><small>¥</small>71</span><span class="was" style="font-size:10px">5.6折</span><span class="was">¥128</span></div>
+          <span class="small-pill">特价团</span>
+        </div>
+        <span class="grab">抢</span>
+      </div>
+      <div class="deal">
+        <div class="thumb"><img data-img="meatPlatter" alt=""><span class="corner-label">特价团</span></div>
+        <div class="li-body">
+          <div class="dt">邱翠花·自助火锅【惠锅限量】单人牛肉无限续自助火锅(不含锅...</div>
+          <div class="dsub">热卖1万+ | 含推荐菜雪花上脑、极上脆骨</div>
+          <div class="dmeta"><span style="color:#FF6B00;font-weight:600">4.4分</span><span>南京万寿店</span><span style="margin-left:auto">4.2km</span></div>
+          <div class="dprice"><span class="price"><small>¥</small>57.62</span><span class="was" style="font-size:10px">2.1折</span><span class="was">¥276</span></div>
+          <span class="small-pill">特价团</span>
+        </div>
+        <span class="grab">抢</span>
+      </div>
+      <div class="deal">
+        <div class="thumb"><img data-img="buffet" alt=""><span class="corner-label">特价团</span></div>
+        <div class="li-body">
+          <div class="dt">欢乐牧场主题自助料理【双人畅吃】原切牛肉 + 烤生蚝 + 牛排自...</div>
+          <div class="dsub">热卖1万+ | 含推荐菜红虾、烤生蚝</div>
+          <div class="dmeta"><span style="color:#FF6B00;font-weight:600">4.8分</span><span>山西路烤肉自助好评第1名</span><span style="margin-left:auto">5.7km</span></div>
+          <div class="dprice"><span class="price"><small>¥</small>149</span><span class="was" style="font-size:10px">5.9折</span><span class="was">¥256</span></div>
+          <span class="small-pill">特价团</span>
+        </div>
+        <span class="grab">抢</span>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+  </section>
+
+  <!-- ================= 子页：酒店旅行（4 个面板） ================= -->
+  <section class="screen" id="p-travel">
+    <header class="sub-head travel-head">
+      <div class="statusbar light">
+        <span>20:18</span>
+        <span class="sb-right"><span>96.6KB/s</span><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="batt"><b></b></span></span>
+      </div>
+      <div class="htop">
+        <button class="back" data-back><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke-linecap="round" stroke-linejoin="round" style="stroke:#fff"/></svg></button>
+        <h1 style="color:#fff">酒店旅行</h1>
+      </div>
+      <div class="travel-tabs">
+        <button class="tt on" data-tpanel="tp-hotel"><span class="tt-badge">230减18</span><svg class="tti" viewBox="0 0 24 24"><use href="#i-bed"/></svg>酒店民宿</button>
+        <button class="tt" data-tpanel="tp-flight"><svg class="tti" viewBox="0 0 24 24"><use href="#i-plane"/></svg>机票火车票</button>
+        <button class="tt" data-tpanel="tp-scenic"><svg class="tti" viewBox="0 0 24 24"><use href="#i-temple"/></svg>景点游玩</button>
+        <button class="tt" data-tpanel="tp-tour"><svg class="tti" viewBox="0 0 24 24"><use href="#i-beach"/></svg>旅游度假</button>
+      </div>
+    </header>
+    <div class="sub-scroll">
+      <!-- 酒店民宿 -->
+      <div class="tpanel on" id="tp-hotel">
+        <div class="seg-tabs">
+          <span class="sg on">国内</span><span class="sg">民宿</span><span class="sg">钟点房</span><span class="sg">短租</span><span class="sg">海外</span>
+        </div>
+        <div class="formcard" style="padding-bottom:6px">
+          <div class="frow"><span class="city">绍兴</span><span class="chev"></span><span class="grow" style="margin-left:14px">🔍 位置/品牌/酒店</span><span style="color:#2F7BFF;font-size:17px">◎</span></div>
+          <div class="hint-row" style="margin:8px 0 6px">
+            <span>您是否想去“南京，跃新园小区”</span><span class="sw">立即切换</span><span class="x">✕</span>
+          </div>
+          <div class="date-row"><span class="d">11.25</span>住<span style="color:#bbb">—</span><span class="d">11.26</span>离<span class="small muted">共1晚</span><span class="chev" style="margin-left:auto"></span></div>
+          <div class="date-row" style="justify-content:flex-end;padding-bottom:2px"><span class="small muted">1间 · 1成人 · 0儿童</span><span class="chev"></span></div>
+        </div>
+        <button class="big-btn">找酒店</button>
+        <div class="gold-tip">🥇 黄金会员 享预订 9 折起、免费升房等 8 项权益 <span class="chev"></span></div>
+        <div class="cards3">
+          <div class="c3"><b><span class="cico">🏷️</span>特价酒店</b><span>好酒店 真便宜</span></div>
+          <div class="c3"><b><span class="cico">🎟️</span>酒店团购</b><span>全国通兑百元起</span></div>
+          <div class="c3"><b><span class="cico">🧭</span>旅行攻略</b><span>美团官方精选</span></div>
+        </div>
+        <div class="promo-red">跟着小象去旅游 抢1005元券包 <span class="go">抢</span></div>
+        <div class="hotel-grid">
+          <div class="hg"><img data-img="hotelRoom" alt=""><div class="cap">🏨 酒店 · 仓桥直街</div></div>
+          <div class="hg"><img data-img="minsu" alt=""><div class="cap">🏠 酒店 · 鲁迅故居</div></div>
+        </div>
+      </div>
+
+      <!-- 机票火车票 -->
+      <div class="tpanel" id="tp-flight">
+        <div class="seg-tabs">
+          <span class="sg on">机票</span><span class="sg">火车票</span><span class="sg">汽车票</span>
+        </div>
+        <div class="seg-tabs" style="margin-top:8px;width:180px;background:#F7F7F7">
+          <span class="sg on">单程</span><span class="sg">往返</span>
+        </div>
+        <div class="formcard" style="padding-top:4px">
+          <div class="frow" style="padding:6px 0">
+            <span class="city">南京</span>
+            <span class="swap">✈️</span>
+            <span class="city">绍兴</span>
+          </div>
+          <div class="frow" style="border-top:.5px solid #F2F2F2;border-bottom:.5px solid #F2F2F2;padding:9px 0">
+            <span style="font-size:17px;font-weight:700">11月25日</span><span class="small muted">今天</span><span class="chev" style="margin-left:auto"></span>
+          </div>
+          <div class="frow" style="padding:9px 0 2px">
+            <span class="small" style="background:#F4F6FF;color:#2F7BFF;border-radius:6px;padding:4px 9px">经济舱</span>
+            <span class="small muted" style="margin-left:8px">公务/头等舱</span>
+            <span class="small muted" style="margin-left:auto">1成人 · 0儿童 · 0婴儿</span>
+            <span class="chev"></span>
+          </div>
+        </div>
+        <button class="big-btn">找机票</button>
+        <div style="text-align:center;font-size:10.5px;color:#2F7BFF;margin-top:10px">单单返现金 内测模式邀请您进入，出差返百元 <span class="chev"></span></div>
+        <div class="two-col">
+          <div class="col">
+            <div class="ch"><b>特价机票 <span style="font-size:13px">✈️</span></b></div>
+            <div class="tcol-item" style="justify-content:space-between"><span class="small">南京 → 大连</span><span style="color:var(--red);font-weight:700;font-size:12px">¥150<small>起</small></span></div>
+            <div class="tcol-item" style="justify-content:space-between"><span class="small">南京 → 揭阳</span><span style="color:var(--red);font-weight:700;font-size:12px">¥184<small>起</small></span></div>
+          </div>
+          <div class="col">
+            <div class="ch"><b>权益卡 <span style="font-size:13px">🎫</span></b></div>
+            <div style="display:flex;gap:6px">
+              <div style="flex:1;background:#EAF2FF;border-radius:8px;height:52px;display:grid;place-items:center;font-size:10px;color:#2F7BFF;text-align:center;padding:4px">超多航线<br>随时可退</div>
+              <div style="flex:1;background:#EAF9EE;border-radius:8px;height:52px;display:grid;place-items:center;font-size:10px;color:#0B9A58;text-align:center;padding:4px">青春<br>省飞</div>
+            </div>
+            <div class="small muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>权益卡次卡</span><span>青年权益卡</span></div>
+          </div>
+        </div>
+        <div class="banner-wide"><img data-img="lake" alt=""><div class="cap"><div style="font-size:15px;font-weight:800">观演专享 领出行好礼</div><div style="font-size:10px;opacity:.85;margin-top:4px">演出门票 + 机票一站式预订</div></div></div>
+      </div>
+
+      <!-- 景点游玩 -->
+      <div class="tpanel" id="tp-scenic">
+        <div class="formcard" style="padding-bottom:8px">
+          <div class="frow"><span class="city" style="font-size:16px">南京</span><span class="chev"></span><span class="grow" style="margin-left:14px">🔍 热门景点</span></div>
+        </div>
+        <button class="big-btn" style="margin-top:8px">找景点</button>
+        <div class="two-col">
+          <div class="col">
+            <div class="ch"><b>天天特价 <span style="font-size:12px">🔥</span></b><span class="more"><span class="chev"></span></span></div>
+            <div class="tcol-item"><div class="thumb"><img data-img="lake" alt=""></div><div><div class="tn">南京欢乐谷-【秋假专...</div><div class="tp"><small>¥</small>97<small>起</small></div></div></div>
+            <div class="tcol-item"><div class="thumb"><img data-img="museum" alt=""></div><div><div class="tn">大报恩寺遗址景区-【双人...</div><div class="tp"><small>¥</small>163<small>起</small></div></div></div>
+          </div>
+          <div class="col">
+            <div class="ch"><b>游玩榜单 <span style="font-size:12px">🏆</span></b><span class="more"><span class="chev"></span></span></div>
+            <div class="tcol-item"><div class="thumb"><img data-img="lake" alt=""></div><div><div class="tn">南京欢乐谷大摆锤</div><span class="tt2">必玩乐园 TOP1</span></div></div>
+            <div class="tcol-item"><div class="thumb"><img data-img="minsu" alt=""></div><div><div class="tn">红山森林动物园</div><span class="tt2">周末遛娃 TOP1</span></div></div>
+          </div>
+        </div>
+        <div class="mini-tabs"><span class="on">推荐</span><span>热点</span><span>路线</span><span>赏秋揽胜</span><span>城市潮玩</span></div>
+        <div class="chipbar" style="padding-top:2px"><span class="f hot">神券膨胀</span><span class="f">位置距离 <span class="chev" style="transform:rotate(135deg)"></span></span><span class="f">交通时长 <span class="chev" style="transform:rotate(135deg)"></span></span><span class="f">排序 <span class="chev" style="transform:rotate(135deg)"></span></span></div>
+        <div class="hotel-grid">
+          <div class="hg"><img data-img="lake" alt=""><div class="cap" style="padding-top:26px"><b style="font-size:14px">金秋出发看世界</b><div style="font-size:10px;margin-top:2px">境外门票低至5折起</div><span style="display:inline-block;margin-top:5px;background:#FFC400;color:#5a3d00;border-radius:9px;padding:2px 8px;font-size:9px;font-weight:700">点击抢购</span></div></div>
+          <div class="hg"><img data-img="museum" alt=""><div class="cap"><div style="font-size:8px;color:#FFE07A">全网低价 · 今日必囤爆款</div><div style="font-size:11px;font-weight:600;margin-top:2px">中国科举博物馆-夫子庙必游文化地标</div><div class="row" style="gap:4px;margin-top:3px"><span style="color:#FFD84D;font-weight:800;font-size:14px">¥49</span><span style="font-size:8px;opacity:.7;text-decoration:line-through">¥50</span><span style="margin-left:auto;background:#FF3B30;border-radius:9px;padding:2px 7px;font-size:8px;font-weight:700">抢购</span></div></div></div>
+        </div>
+      </div>
+
+      <!-- 旅游度假 -->
+      <div class="tpanel" id="tp-tour">
+        <div class="formcard" style="padding-bottom:8px">
+          <div class="frow"><span class="city" style="font-size:16px">南京</span><span class="small muted">出发</span><span class="chev"></span><span class="grow" style="margin-left:12px">🔍 杭州</span></div>
+        </div>
+        <button class="big-btn" style="margin-top:8px">找套餐</button>
+        <div class="catrow" style="background:#fff;margin:10px 12px 0;border-radius:12px;padding:12px 4px">
+          <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#E7F7E6,#BEE8BC)">👥</span>跟团/小团游</div>
+          <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#E6F2FF,#B9D8FF)">🚌</span>一日游</div>
+          <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFE8EF,#FFC3D5)">👨‍👩‍👧</span>家庭出游</div>
+          <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFE9F7,#FFC0E4)">🏰</span>乐园套餐</div>
+          <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#E8F0FF,#C0D3FF)">🚗</span>租车自驾</div>
+          <div class="cc"><span class="ci" style="background:linear-gradient(150deg,#FFEFD8,#FFD79B)">🎫</span>亲子</div>
+        </div>
+        <div class="two-col">
+          <div class="col">
+            <div class="ch"><b>周边游 <span style="font-size:12px">🚗</span></b><span class="more">更多 <span class="chev"></span></span></div>
+            <div class="tcol-item"><div class="thumb"><img data-img="lake" alt=""><span class="corner-label">杭州</span></div><div><div class="tn">太湖龙之梦大马戏套餐</div><div class="small muted" style="font-size:9px;margin-top:2px">2天1晚</div><div class="tp"><small>¥</small>693<small>起</small></div></div></div>
+            <div class="tcol-item"><div class="thumb"><img data-img="museum" alt=""><span class="corner-label">苏州</span></div><div><div class="tn">游园林拙政园·寒山寺</div><div class="small muted" style="font-size:9px;margin-top:2px">11.26 周四</div><div class="tp"><small>¥</small>63<small>起</small></div></div></div>
+            <div class="tcol-item"><div class="thumb"><img data-img="minsu" alt=""><span class="corner-label">合肥</span></div><div><div class="tn">合肥融创乐园双人套餐</div><div class="small muted" style="font-size:9px;margin-top:2px">2天1晚</div><div class="tp"><small>¥</small>328<small>起</small></div></div></div>
+          </div>
+          <div class="col">
+            <div class="ch"><b>热门路线 <span style="font-size:12px">🗺️</span></b><span class="more">更多 <span class="chev"></span></span></div>
+            <div class="tcol-item"><div class="thumb"><img data-img="poster6" alt=""><span class="corner-label">北京</span></div><div><div class="tn">故宫博物院·逛胡同听京剧</div><div class="small muted" style="font-size:9px;margin-top:2px">5天4晚</div><div class="tp"><small>¥</small>1035<small>起</small></div></div></div>
+            <div class="tcol-item"><div class="thumb"><img data-img="lake" alt=""><span class="corner-label">喀什</span></div><div><div class="tn">奔赴帕米尔·邂逅白沙湖</div><div class="small muted" style="font-size:9px;margin-top:2px">3天2晚</div><div class="tp"><small>¥</small>1001<small>起</small></div></div></div>
+            <div class="tcol-item"><div class="thumb"><img data-img="hotelRoom" alt=""><span class="corner-label">西宁</span></div><div><div class="tn">青甘天空之境·飞天旅拍</div><div class="small muted" style="font-size:9px;margin-top:2px">5天4晚</div><div class="tp"><small>¥</small>1661<small>起</small></div></div></div>
+          </div>
+        </div>
+        <div class="chipbar"><span class="f hot">神券</span><span class="f">全部品类 <span class="chev" style="transform:rotate(135deg)"></span></span><span class="f">游玩天数 <span class="chev" style="transform:rotate(135deg)"></span></span><span class="f">景点 <span class="chev" style="transform:rotate(135deg)"></span></span></div>
+        <div class="hotel-grid">
+          <div class="hg"><img data-img="lake" alt=""><div class="cap"><b style="font-size:14px">小团游 · 美团好品</b><div style="font-size:10px;margin-top:2px">人少 · 价好 · 无忧退 · 不满意必赔</div></div></div>
+          <div class="hg"><img data-img="poster6" alt=""><div class="cap" style="padding-top:26px"><b style="font-size:13px">经典大团 · 故宫深度游</b><div style="font-size:9.5px;margin-top:2px">纯玩无购物</div></div></div>
+        </div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <nav class="subnav">
+      <div class="sitem active"><span class="sico">🏨</span>酒店旅行</div>
+      <div class="sitem"><span class="sico">⭐</span>收藏/浏览</div>
+      <div class="sitem ai"><span class="sico">✦</span>旅行助手</div>
+      <div class="sitem"><span class="sico">📋</span>行程/订单</div>
+      <div class="sitem"><span class="sico">🙂</span>我的</div>
+    </nav>
+  </section>
+
+  <!-- ================= 子页：跑腿 ================= -->
+  <section class="screen" id="p-paotui">
+    <header class="sub-head paotui-head">
+      <div class="statusbar">
+        <span>20:18</span>
+        <span class="sb-right"><span>395KB/s</span><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="batt"><b></b></span></span>
+      </div>
+      <div class="htop">
+        <button class="back" data-back><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h1>跑腿</h1>
+        <span class="loc-line" style="margin-left:-2px">南京市 <span class="chev"></span></span>
+        <span style="margin-left:auto;font-size:18px">🎧</span>
+      </div>
+      <div class="pt-pills">
+        <div class="pt-pill on">🧺 帮取送</div>
+        <div class="pt-pill">🛍️ 帮我买</div>
+        <div class="pt-pill">🙋 帮个忙 <span class="pt-badge">帮搬运</span></div>
+      </div>
+      <div class="pt-slogan">
+        <div class="s">“随叫随到<br><em>省时省心</em>”</div>
+        <div class="rider">🛵</div>
+      </div>
+    </header>
+    <div class="sub-scroll">
+      <div class="pt-pink">🎁 限时领新人福利 <span class="btn">领18元券</span></div>
+      <div class="pt-form">
+        <div class="fh">帮送 <span style="color:#bbb;font-weight:400">·</span> 帮取 <span style="color:#bbb;font-weight:400">·</span> 1对1急送 <span style="font-size:11px;color:#999;font-weight:400">1对1急送</span>
+          <div class="sp"><span>两轮车</span><span>汽车</span></div>
+        </div>
+        <div class="pt-note">附近有242位骑手，预计1分钟内接单</div>
+        <div class="addr-block">
+          <div class="addr">
+            <span class="ab take">取</span>
+            <div class="grow"><div class="ax">跃新园小区-4栋-4单元</div><div class="ax" style="color:#ccc;font-size:12px;font-weight:400">请填发件人</div></div>
+            <span class="ad">⟨</span>
+          </div>
+          <div class="addr">
+            <span class="ab send">收</span>
+            <div style="flex:1;border:1px solid #EFEFEF;border-radius:10px;padding:8px 10px;font-size:14px;color:#bbb;display:flex;align-items:center">
+              送到哪里？
+              <span style="margin-left:auto;border:1px solid #eee;border-radius:11px;padding:2px 9px;font-size:10px;color:#666">地址簿</span>
+            </div>
+          </div>
+        </div>
+        <div class="pt-price">
+          <div><div class="p"><small>¥</small>4<span style="font-size:12px">起</span></div><div class="pd">券后已减4元</div></div>
+          <button class="go">去下单</button>
+        </div>
+        <div class="pt-privacy">🎧 隐藏真实手机号码，保护您的隐私</div>
+      </div>
+      <div class="pt-services">
+        <div class="sv"><span class="si">🎫<small>新升级</small></span>帮我办事</div>
+        <div class="sv"><span class="si">🍽️</span>餐厅取号</div>
+        <div class="sv"><span class="si">🧺</span>点餐帮取</div>
+        <div class="sv"><span class="si">📦</span>帮取快递</div>
+        <div class="sv"><span class="si">💬</span>更多服务</div>
+      </div>
+      <div class="pt-promos">
+        <div class="pp">美团跑腿<small>神券大抢购</small></div>
+        <div class="pp y"><div>充值赠<small>1个红包可用</small></div><span>✕</span></div>
+      </div>
+      <div style="height:10px"></div>
+    </div>
+    <nav class="subnav">
+      <div class="sitem active"><span class="sico">🏃</span>跑腿</div>
+      <div class="sitem"><span class="sico">📋</span>订单</div>
+      <div class="sitem"><span class="sico">🙂</span>我的</div>
+    </nav>
+  </section>
+
+  <!-- ================= 子页：电影演出 ================= -->
+  <section class="screen" id="p-movie">
+    <header class="sub-head movie-head">
+      <div class="statusbar">
+        <span>20:18</span>
+        <span class="sb-right"><span>553KB/s</span><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="batt"><b></b></span></span>
+      </div>
+      <div class="htop" style="height:36px">
+        <button class="back" data-back><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="movie-search" style="flex:1;padding:0 4px 0 0">
+          <div class="box">🔍 跨年演唱会 <span class="hot">HOT</span></div>
+        </div>
+      </div>
+      <div class="movie-banner"><img data-img="movieBanner" alt=""></div>
+    </header>
+    <div class="sub-scroll">
+      <div class="movie-cats" style="background:#fff;margin:0 8px 8px;border-radius:12px;padding:12px 6px">
+        <div class="mcc"><span class="mi" style="background:linear-gradient(150deg,#FFD9A8,#FFB560)">🎬</span>电影/影院</div>
+        <div class="mcc"><span class="mi" style="background:linear-gradient(150deg,#FFC2D2,#FF8FAE)">🎤</span>演唱会</div>
+        <div class="mcc"><span class="mi" style="background:linear-gradient(150deg,#D6C6FF,#B096FF)">🎭</span>演出</div>
+        <div class="mcc"><span class="mi" style="background:linear-gradient(150deg,#FFB9C9,#FF7C9C)">🎙️</span>喜剧脱口秀</div>
+        <div class="mcc"><span class="mi" style="background:linear-gradient(150deg,#C9C0FF,#8E7DFF)">🖼️</span>休闲展览</div>
+        <div class="mcc"><span class="mi" style="background:linear-gradient(150deg,#FFC8B0,#FF8F66)">🎪</span>爆款</div>
+      </div>
+      <div class="movie-duo">
+        <div class="md">
+          <div class="mh">🎫 抢票播报站 <span class="more">薛之谦杭州 <span class="chev"></span></span></div>
+          <div class="mrow"><div class="thumb"><img data-img="poster5" alt=""></div><div><div class="mt2">2026 欧阳娜娜「Playli...</div><div class="mp">正在热抢 ⚡</div></div></div>
+        </div>
+        <div class="md">
+          <div class="mh">🛍️ 爆款周边 <span class="more">MmmGoods <span class="chev"></span></span></div>
+          <div class="mrow"><div class="thumb"><img data-img="poster1" alt=""></div><div><div class="mt2">复仇者联盟 5 新品热卖</div><div class="mp">官方正版 🎁</div></div></div>
+        </div>
+      </div>
+      <div class="section-wrap">
+        <div class="sec-h"><h3>热门电影演出</h3><span class="more">查看全部 <span class="chev"></span></span></div>
+        <div class="poster-grid">
+          <div class="pg"><div class="thumb"><img data-img="poster1" alt=""><span class="tl">IMAX 2D</span></div><div class="pt">饥饿游戏: 鸣...</div><div class="rg">暂无评分</div><span class="buy">购票</span></div>
+          <div class="pg"><div class="thumb"><img data-img="poster2" alt=""><span class="tl">中国巨幕</span></div><div class="pt">神探之痕迹</div><div class="rg">猫眼评分 9.6</div><span class="buy">购票</span></div>
+          <div class="pg"><div class="thumb"><img data-img="poster3" alt=""><span class="tl">IMAX 2D</span></div><div class="pt">生化危机：终...</div><div class="rg">暂无评分</div><span class="buy">购票</span></div>
+          <div class="pg"><div class="thumb"><img data-img="poster4" alt=""><span class="tl">CINITY</span></div><div class="pt">什么夫妇</div><div class="rg">猫眼评分 9.1</div><span class="buy">购票</span></div>
+          <div class="pg"><div class="thumb"><img data-img="poster6" alt=""></div><div class="pt">南京风起金...</div><div class="rg">话剧音乐剧</div><span class="buy">购票</span></div>
+          <div class="pg"><div class="thumb"><img data-img="poster5" alt=""></div><div class="pt">黄丽玲 A-Li...</div><div class="rg">演唱会</div><span class="buy">购票</span></div>
+          <div class="pg"><div class="thumb"><img data-img="poster4" alt=""><span class="tl">脱口秀</span></div><div class="pt">【二狗推荐...</div><div class="rg">脱口秀</div><span class="buy">购票</span></div>
+          <div class="pg"><div class="thumb"><img data-img="poster2" alt=""></div><div class="pt">谭咏麟与您...</div><div class="rg">演唱会</div><span class="buy">购票</span></div>
+        </div>
+      </div>
+      <div class="section-wrap">
+        <div class="sec-h"><h3>待映电影</h3><span class="more">即将上映 · 引进片专区 · 全部124部 <span class="chev"></span></span></div>
+        <div class="poster-grid">
+          <div class="pg"><div class="thumb"><img data-img="poster3" alt=""><span class="waiting-badge">86.1万想看</span></div></div>
+          <div class="pg"><div class="thumb"><img data-img="poster1" alt=""><span class="waiting-badge">1.2万想看</span></div></div>
+          <div class="pg"><div class="thumb"><img data-img="poster4" alt=""><span class="waiting-badge">3.5万想看</span></div></div>
+          <div class="pg"><div class="thumb"><img data-img="poster6" alt=""><span class="waiting-badge">613想看</span></div></div>
+        </div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <nav class="subnav movie-subnav">
+      <div class="sitem"><span class="sico">🎬</span>首页</div>
+      <div class="sitem"><span class="sico">📽️</span>电影/影院</div>
+      <div class="sitem"><span class="sico">🎤</span>演出</div>
+      <div class="sitem"><span class="sico">🙂</span>我的</div>
+    </nav>
+  </section>
+
+  <!-- ================= 子页：休闲玩乐 ================= -->
+  <section class="screen" id="p-leisure">
+    <header class="sub-head leisure-head">
+      <div class="statusbar light">
+        <span>20:18</span>
+        <span class="sb-right"><span>128KB/s</span><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="batt"><b></b></span></span>
+      </div>
+      <div class="htop">
+        <button class="back" data-back><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h1>休闲玩乐</h1>
+        <span style="font-size:10.5px;color:rgba(255,255,255,.75);margin-left:6px">📍 跃新园小...<span class="chev" style="border-color:rgba(255,255,255,.75)"></span></span>
+      </div>
+      <div class="leisure-search">
+        <div class="box">🔥 密室主题榜全新发布</div>
+        <span class="btn">搜索</span>
+      </div>
+      <div class="leisure-banner"><img data-img="escape" alt=""></div>
+    </header>
+    <div class="sub-scroll" style="margin-top:-12px;background:transparent">
+      <div class="leisure-sheet">
+        <div class="leisure-cats">
+          <div class="lcat"><span class="li">👍</span>推荐</div>
+          <div class="lcat"><span class="li">💆</span>按摩足疗</div>
+          <div class="lcat"><span class="li">🛁</span>洗浴汗蒸</div>
+          <div class="lcat"><span class="li">🎤</span>KTV</div>
+          <div class="lcat"><span class="li">💻</span>网吧电竞</div>
+          <div class="lcat"><span class="li">🎬</span>私人影院</div>
+          <div class="lcat"><span class="li">🎱</span>台球馆</div>
+          <div class="lcat"><span class="li">🃏</span>棋牌室</div>
+          <div class="lcat"><span class="li">🧩</span>组局活动</div>
+          <div class="lcat"><span class="li">🎭</span>演出赛事</div>
+        </div>
+        <div class="dots" style="padding-bottom:6px"><i class="on" style="background:#FF6B2C"></i><i></i></div>
+        <div class="lfilter">
+          <span class="on">全部</span><span>推拿养生</span><span>SPA</span><span>休闲足浴</span>
+        </div>
+        <div class="lfilter" style="padding-top:0">
+          <span>附近 <span class="chev" style="transform:rotate(135deg)"></span></span>
+          <span>智能排序 <span class="chev" style="transform:rotate(135deg)"></span></span>
+          <span>筛选 <span class="chev" style="transform:rotate(135deg)"></span></span>
+          <span style="color:#FF6B2C">🕐 1小时内可订</span>
+          <span style="color:#FF6B2C">神券</span>
+        </div>
+        <div class="leisure-item">
+          <div class="thumb"><img data-img="spa" alt=""></div>
+          <div class="grow">
+            <h4>洛尘轩轻奢SPA养生</h4>
+            <div class="lm"><span style="color:#FF7A00;font-weight:600">3.4分</span> 400+人消费</div>
+            <div class="lt"><span class="tag gray">精油SPA</span><span class="tag gray">珠江路沿线</span></div>
+            <div class="deal-line"><span class="st">神券+</span><span class="small" style="color:#FF6B2C">珠江路沿线SPA销量第8名</span></div>
+            <div class="deal-line"><span class="p"><small>¥</small>215</span><span class="was">6.6折</span><span class="was">¥329</span><span class="d">【手艺绽放】镇店团队</span></div>
+            <div class="deal-line"><span class="p"><small>¥</small>194</span><span class="was">4.9折</span><span class="was">¥399</span><span class="d">【即刻预约】过程很...</span></div>
+          </div>
+          <span class="dist">直线 5.2km</span>
+          <span style="position:absolute;right:10px;bottom:10px;background:#FFF3E6;color:#FF6B00;font-size:8.5px;padding:1px 5px;border-radius:3px">90天低价</span>
+        </div>
+        <div class="leisure-item">
+          <div class="thumb"><img data-img="massage" alt=""></div>
+          <div class="grow">
+            <h4>凯康盲人推拿</h4>
+            <div class="lm">暂无星级 3人消费</div>
+            <div class="lt"><span class="tag gray">推拿养生</span><span class="tag gray">鼓楼区</span></div>
+            <div class="deal-line"><span class="st">神券+</span></div>
+            <div class="deal-line"><span class="p"><small>¥</small>14.9</span><span class="was">2.8折</span><span class="was">¥53.6</span><span class="d">除湿拔罐 15 分钟</span></div>
+            <div class="deal-line"><span class="p"><small>¥</small>23.8</span><span class="was">4.2折</span><span class="was">¥58</span><span class="d">全身任选刮痧 | 祛湿刮痧</span></div>
+          </div>
+          <span class="dist">直线 4.2km</span>
+        </div>
+        <div style="height:10px"></div>
+      </div>
+    </div>
+    <div class="lfloat"><span style="font-size:16px">🏆</span>密室主题榜</div>
+    <nav class="subnav">
+      <div class="sitem active"><span class="sico">🎡</span>休闲玩乐</div>
+      <div class="sitem"><span class="sico">🎟️</span>优惠</div>
+      <div class="sitem ai"><span class="sico">✦</span>小团</div>
+      <div class="sitem"><span class="sico">📍</span>附近活动</div>
+      <div class="sitem"><span class="sico">📋</span>订单</div>
+    </nav>
+  </section>
+
+  <!-- ================= 子页：闪购 ================= -->
+  <section class="screen" id="p-flash">
+    <header class="sub-head flash-head">
+      <div class="statusbar">
+        <span>20:17</span>
+        <span class="sb-right"><span>169KB/s</span><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="batt"><b></b></span></span>
+      </div>
+      <div class="htop">
+        <button class="back" data-back><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h1>闪购</h1>
+        <span class="loc-line" style="margin-left:-2px">跃新园小区 <span class="chev"></span></span>
+        <span class="hright"><span class="gov-pill">国家补贴</span><span>⋯</span></span>
+      </div>
+      <div class="flash-search">
+        <div class="box">🔍 价探秋冬好物低至5折</div>
+        <span class="sbtn">搜索</span>
+      </div>
+      <div class="flash-promo">
+        <div class="t">冬日暖锅 即刻到家</div>
+        <div class="s">领券满49减12元 <span class="chev"></span></div>
+        <span class="btn">领券满49减12元 ›</span>
+        <div class="img"><img data-img="drinksRow" alt=""></div>
+      </div>
+    </header>
+    <div class="sub-scroll">
+      <div class="flash-today">
+        <div class="th"><b>每日神价</b><span class="off">官方补贴 天天低价!</span><span class="r">你有12元优惠待领取 <span class="chev"></span></span></div>
+        <div class="flash-prods">
+          <div class="fprod"><div class="thumb"><img data-img="cola" alt=""><span class="tp">预估到手</span></div><div class="pr"><small>¥</small>4.9</div><div class="lbl">到手价</div></div>
+          <div class="fprod"><div class="thumb"><img data-img="beer" alt=""><span class="tp">预估到手</span></div><div class="pr"><small>¥</small>7.9</div><div class="lbl">到手价</div></div>
+          <div class="fprod"><div class="thumb"><img data-img="milkTea" alt=""><span class="tp">预估到手</span></div><div class="pr"><small>¥</small>16</div><div class="lbl">到手价</div></div>
+          <div class="fprod"><div class="thumb"><img data-img="drinksRow" alt=""><span class="tp">预估到手</span></div><div class="pr"><small>¥</small>4.9</div><div class="lbl">到手价</div></div>
+        </div>
+      </div>
+      <div class="flash-cats">
+        <div class="fcat"><span class="fi">⭐</span>附近商家</div>
+        <div class="fcat"><span class="fi" style="background:linear-gradient(150deg,#E8F4FF,#BFDCFF)">🏪</span>超市便利</div>
+        <div class="fcat"><span class="fi" style="background:linear-gradient(150deg,#E9F8E8,#C2EAC2)">🥬</span>蔬菜水果</div>
+        <div class="fcat"><span class="fi" style="background:linear-gradient(150deg,#FFEDE6,#FFCFB8)">🍷</span>名酒精酿</div>
+        <div class="fcat"><span class="fi" style="background:linear-gradient(150deg,#F0E9FF,#D4C6FF)">📱</span>手机家电</div>
+        <div class="fcat"><span class="fi" style="background:linear-gradient(150deg,#FFE9F3,#FFC3DD)">💄</span>美妆个护</div>
+      </div>
+      <div class="flash-filter">
+        <span>综合排序 <span class="chev" style="transform:rotate(135deg)"></span></span>
+        <span class="on">神券商家</span>
+        <span>15分钟达</span>
+        <span>免配送费</span>
+        <span style="margin-left:auto">⚙</span>
+      </div>
+      <div class="flash-store">
+        <div class="fs-h">
+          <div class="thumb"><img data-img="veg" alt=""><span class="badge2">火锅季</span></div>
+          <div class="grow">
+            <div class="fs-title"><span class="tag orange">美团自营</span>小象超市（玄武红山...<span class="tag gray">商家自配</span></div>
+            <div class="fs-meta"><span class="rt">4.6分</span><span>起送¥19.8</span><span>满¥35免配送费</span><span style="margin-left:auto">3.0km</span></div>
+            <div class="fs-meta"><span>玄武区零食酒饮销量第9名</span><span style="margin-left:auto">月售8000+</span></div>
+          </div>
+        </div>
+        <div class="fs-coupon">
+          <div><div class="amount">¥6</div><div class="cd">满79可用 · 全店通用</div></div>
+          <span class="get">去领取</span>
+        </div>
+        <div class="fs-products">
+          <div class="fsp"><div class="thumb"><img data-img="meatPlatter" alt=""></div><div class="n">原切牛肉卷</div><div class="p"><small>¥</small>48.9<span class="was">¥68</span></div></div>
+          <div class="fsp"><div class="thumb"><img data-img="tomato1" alt=""></div><div class="n">缤纷小番茄 400g</div><div class="p"><small>¥</small>17.31<span class="was">¥27</span></div></div>
+          <div class="fsp"><div class="thumb"><img data-img="tomato2" alt=""></div><div class="n">千禧小番茄 500g</div><div class="p"><small>¥</small>4.69<span class="was">¥7.9</span></div></div>
+          <div class="fsp"><div class="thumb"><img data-img="skewers" alt=""></div><div class="n">烧烤肉串</div><div class="p"><small>¥</small>16.8<span class="was">¥28</span></div></div>
+        </div>
+      </div>
+      <div class="flash-store">
+        <div class="fs-h">
+          <div class="thumb"><img data-img="burger" alt=""></div>
+          <div class="grow">
+            <div class="fs-title"><span class="tag blue">品牌</span>好想来品牌零食（花园路店<span class="tag gray">美团配送</span></div>
+            <div class="fs-meta"><span class="rt">4.4分</span><span>起送¥20</span><span>满¥20免配送费</span><span style="margin-left:auto">1.8km</span></div>
+            <div class="fs-meta"><span>最近3小时10+人下单</span><span style="margin-left:auto">月售...</span></div>
+          </div>
+        </div>
+        <div class="fs-products">
+          <div class="fsp"><div class="thumb"><img data-img="lemonade" alt=""></div><div class="n">冰鲜柠檬水</div><div class="p"><small>¥</small>6.9</div></div>
+          <div class="fsp"><div class="thumb"><img data-img="burger2" alt=""></div><div class="n">香辣鸡腿堡</div><div class="p"><small>¥</small>12.9</div></div>
+          <div class="fsp"><div class="thumb"><img data-img="meatballs" alt=""></div><div class="n">火锅丸子拼盘</div><div class="p"><small>¥</small>9.9</div></div>
+          <div class="fsp"><div class="thumb"><img data-img="duck" alt=""></div><div class="n">烤鸭半只</div><div class="p"><small>¥</small>29.9</div></div>
+        </div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <div class="flash-cart">🛒</div>
+    <nav class="subnav">
+      <div class="sitem active"><span class="sico">⚡</span>闪购</div>
+      <div class="sitem"><span class="sico">🧧</span>奥雪生日会</div>
+      <div class="sitem mid"><span class="sico">🎟️</span>神券</div>
+      <div class="sitem"><span class="sico">🏠</span>宅家</div>
+      <div class="sitem"><span class="sico">📋</span>订单</div>
+    </nav>
+  </section>
+
+  <!-- ================= 子页：小象超市 ================= -->
+  <section class="screen" id="p-market">
+    <header class="sub-head market-head">
+      <div class="statusbar">
+        <span>20:17</span>
+        <span class="sb-right"><span>1.37MB/s</span><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="batt"><b></b></span></span>
+      </div>
+      <div class="htop">
+        <button class="back" data-back><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h1>小象超市</h1>
+        <span class="loc-line" style="margin-left:-2px">📍 跃新园小区-4栋 <span class="chev"></span></span>
+      </div>
+      <div class="market-search">
+        <div class="box"><span class="scan2">⟳</span><span class="ph2">车厘子礼盒139.9元</span></div>
+        <span class="go">搜索</span>
+      </div>
+    </header>
+    <div class="sub-scroll">
+      <div class="member-card">
+        <div class="member-card-h row">
+          <div class="mh"><span class="v">V</span> 小象会员专享权益</div>
+          <span class="mbtn">去开卡</span>
+        </div>
+        <div class="ms">预计年省1025元，不回本包退</div>
+        <div class="mtiles">
+          <div class="mtile"><span class="mi">🏷️</span>会员折上折</div>
+          <div class="mtile"><span class="mi">🚚</span>周周免运费</div>
+          <div class="mtile"><span class="mi">🛡️</span>不回本包退</div>
+          <div class="mtile"><span class="mi">🎧</span>专属客服</div>
+        </div>
+      </div>
+      <div class="market-cats">
+        <div class="mcat"><span class="mci">🍒</span><span class="mb">涌泉蜜桔</span>水果鲜花</div>
+        <div class="mcat"><span class="mci">🥦</span>蔬菜豆制品</div>
+        <div class="mcat"><span class="mci">🥩</span><span class="mb">谷饲</span>肉禽蛋</div>
+        <div class="mcat"><span class="mci">🐟</span>海鲜水产</div>
+        <div class="mcat"><span class="mci">🥛</span>乳品烘焙</div>
+        <div class="mcat"><span class="mci">🍱</span><span class="mb">黑松露</span>熟食快手菜</div>
+        <div class="mcat"><span class="mci">🥟</span>冻品面点</div>
+        <div class="mcat"><span class="mci">🍺</span>酒水饮料</div>
+        <div class="mcat"><span class="mci">🍪</span>休闲零食</div>
+        <div class="mcat"><span class="mci">🍚</span>粮油调味</div>
+        <div class="mcat"><span class="mci">🍲</span>火锅到家</div>
+        <div class="mcat"><span class="mci">🐘</span>小象独家</div>
+        <div class="mcat"><span class="mci">🧴</span>日用清洁</div>
+        <div class="mcat"><span class="mci">💄</span><span class="mb">真5折</span>个护美妆</div>
+        <div class="mcat"><span class="mci">🥗</span>轻食沙拉</div>
+      </div>
+      <div class="dots" style="margin-top:-8px;padding-bottom:8px"><i class="on" style="background:#FF8A00"></i><i></i></div>
+      <div class="market-banner"><img data-img="cherries" alt=""><span class="mbuy">GO ›</span></div>
+      <div class="market-cols">
+        <div class="mc">
+          <div class="mch">🌙 夜场秒杀</div>
+          <div class="mcs">每晚6点 准时开抢</div>
+          <div class="mcp"><div class="thumb"><img data-img="tomato1" alt=""></div><div class="thumb"><img data-img="veg" alt=""></div></div>
+        </div>
+        <div class="mc">
+          <div class="mch">✅ 严选好物</div>
+          <div class="mcs">品质保障 · 假一赔十</div>
+          <div class="mcp"><div class="thumb"><img data-img="milkTea" alt=""></div><div class="thumb"><img data-img="tomato2" alt=""></div></div>
+        </div>
+        <div class="mc" style="background:linear-gradient(150deg,#FFF5D6,#FFE9A8)">
+          <div class="mch">🎫 领券</div>
+          <div class="mcs">福利中心 · 每天领</div>
+          <div class="mcp"><span style="font-size:26px">🧧</span></div>
+        </div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
+    <nav class="subnav">
+      <div class="sitem active"><span class="sico">👍</span>推荐</div>
+      <div class="sitem"><span class="sico">▦</span>分类</div>
+      <div class="sitem mid"><span class="sico">🛡️</span>不回本包退</div>
+      <div class="sitem"><span class="sico">🛒</span><span class="subnav-badge">4</span>购物车</div>
+      <div class="sitem"><span class="sico">🙂</span>我的</div>
+    </nav>
+  </section>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-page="p-home"><span class="ico"><svg><use href="#i-home"/></svg></span>推荐</button>
+    <button class="tab" data-page="p-video"><span class="ico"><svg><use href="#i-video"/></svg><span class="tbadge">1</span></span>视频</button>
+    <button class="tab" data-page="p-message"><span class="ico"><svg><use href="#i-chat"/></svg></span>消息</button>
+    <button class="tab" data-page="p-cart"><span class="ico"><svg><use href="#i-cart"/></svg></span>购物车</button>
+    <button class="tab" data-page="p-mine"><span class="ico"><svg><use href="#i-user"/></svg></span>我的</button>
+  </nav>
+</div>
+
+<script>
+/* ---------- 本地图片资源 ---------- */
+const PHOTO = {
+  foodTable:'assets/food_table.jpg',
+  liveBBQ:'assets/skewers.jpg',
+  meatPlatter:'assets/meat_platter.jpg',
+  cabin:'assets/cabin.jpg',
+  noodle:'assets/buffet.jpg',
+  hotpotThumb:'assets/food_table.jpg',
+  tomato1:'assets/tomato_mix.jpg',
+  tomato2:'assets/tomato_plain.jpg',
+  bbqSet:'assets/buffet.jpg',
+  duck:'assets/duck.jpg',
+  latte:'assets/latte.jpg',
+  skewers:'assets/skewers.jpg',
+  merchantBBQ:'assets/skewers.jpg',
+  burger:'assets/burger.jpg',
+  burger2:'assets/burger.jpg',
+  lemonade:'assets/lemonade.jpg',
+  meatballs:'assets/meat_platter.jpg',
+  buffet:'assets/buffet.jpg',
+  hotelRoom:'assets/hotel_room.jpg',
+  minsu:'assets/guesthouse.jpg',
+  lake:'assets/lake.jpg',
+  museum:'assets/museum.jpg',
+  movieBanner:'assets/movie_banner.jpg',
+  poster1:'assets/poster1.jpg',
+  poster2:'assets/poster2.jpg',
+  poster3:'assets/poster3.jpg',
+  poster4:'assets/poster4.jpg',
+  poster5:'assets/poster3.jpg',
+  poster6:'assets/museum.jpg',
+  escape:'assets/escape.jpg',
+  spa:'assets/spa.jpg',
+  massage:'assets/spa.jpg',
+  cola:'assets/cola.jpg',
+  beer:'assets/beer.jpg',
+  milkTea:'assets/drinks_row.jpg',
+  drinksRow:'assets/drinks_row.jpg',
+  cherries:'assets/cherries.jpg',
+  veg:'assets/veg.jpg'
+};
+document.querySelectorAll('img[data-img]').forEach(el=>{
+  const src=PHOTO[el.dataset.img];
+  if(!src) return;
+  el.loading='lazy';
+  el.src=src;
+});
+
+/* ---------- 页面导航 ---------- */
+(function(){
+  const MAIN=['p-home','p-video','p-message','p-cart','p-mine'];
+  const tabbar=document.getElementById('tabbar');
+  let stack=['p-home'];
+
+  function scrollOf(id){
+    const s=document.getElementById(id);
+    return s && (s.querySelector('.scroll')||s.querySelector('.sub-scroll'));
+  }
+  function show(id,push){
+    const target=document.getElementById(id);
+    if(!target) return;
+    document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+    const isMain=MAIN.includes(id);
+    tabbar.style.display=isMain?'flex':'none';
+    const dark=id==='p-video';
+    tabbar.classList.toggle('dark',dark);
+    tabbar.style.background=dark?'rgba(10,10,10,.92)':'#fff';
+    tabbar.style.borderTopColor=dark?'rgba(255,255,255,.08)':'#ececec';
+    tabbar.querySelectorAll('.tab').forEach(t=>{
+      t.style.color=dark?'rgba(255,255,255,.92)':'';
+    });
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));
+    const sc=scrollOf(id); if(sc) sc.scrollTop=0;
+    if(push) stack.push(id);
+  }
+  window.__showPage=show;
+
+  tabbar.querySelectorAll('.tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      stack=[btn.dataset.page];
+      show(btn.dataset.page,false);
+    });
+  });
+
+  document.querySelectorAll('[data-page]').forEach(btn=>{
+    if(btn.closest('#tabbar')) return;
+    btn.addEventListener('click',()=>{
+      stack=[btn.dataset.page];
+      show(btn.dataset.page,false);
+    });
+  });
+
+  document.querySelectorAll('[data-go]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.dataset.go;
+      const travel=btn.dataset.travel;
+      show(id,true);
+      if(travel) activateTravel(travel);
+    });
+  });
+
+  document.querySelectorAll('[data-back]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(stack.length<2){ show('p-home',false); stack=['p-home']; return; }
+      stack.pop();
+      show(stack[stack.length-1],false);
+    });
+  });
+
+  /* 酒店旅行面板 */
+  const travelPills=document.querySelectorAll('.tt');
+  function activateTravel(key){
+    const map={hotel:'tp-hotel',flight:'tp-flight',scenic:'tp-scenic',tour:'tp-tour'};
+    const panelId=map[key]||'tp-hotel';
+    document.querySelectorAll('.tpanel').forEach(p=>p.classList.toggle('on',p.id===panelId));
+    travelPills.forEach(t=>t.classList.toggle('on',t.dataset.tpanel===panelId));
+    const sc=scrollOf('p-travel'); if(sc) sc.scrollTop=0;
+  }
+  travelPills.forEach(pill=>{
+    pill.addEventListener('click',()=>{
+      document.querySelectorAll('.tpanel').forEach(p=>p.classList.toggle('on',p.id===pill.dataset.tpanel));
+      travelPills.forEach(t=>t.classList.toggle('on',t===pill));
+      const sc=scrollOf('p-travel'); if(sc) sc.scrollTop=0;
+    });
+  });
+
+  /* 轻交互：评分 / 地址建议关闭 */
+  document.querySelectorAll('.scale .s b').forEach(b=>{
+    b.addEventListener('click',()=>{
+      b.parentElement.parentElement.querySelectorAll('b').forEach(x=>{x.style.background='#F7F7F7';x.style.color='#333';x.style.fontWeight='500';});
+      b.style.background='#FFF1B8';b.style.color='#7A5B00';b.style.fontWeight='700';
+    });
+  });
+  document.querySelectorAll('.hint-row .x, .pt-promos .pp span, .msg-toast .x').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const box=el.closest('.hint-row')||el.closest('.pp')||el.closest('.msg-toast');
+      if(box) box.style.display='none';
+    });
+  });
+
+  /* 子页里的普通标签切换（首页/自取、机票类型等）——仅视觉反馈 */
+  document.querySelectorAll('.htabs,.seg-tabs,.mini-tabs,.chipbar,.flash-filter').forEach(group=>{
+    group.addEventListener('click',e=>{
+      const item=e.target.closest('.on,span');
+      if(!item||!group.contains(item)) return;
+      group.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));
+      if(item.tagName==='SPAN') item.classList.add('on');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+import 'package:flutter/material.dart';
+
+import '../base/app_navigator.dart';
+
+/// 全局配色（与 HTML 原型一致）。
+class MpColors {
+  const MpColors._();
+
+  static const Color yellow = Color(0xFFFFD400);
+  static const Color yellowSoft = Color(0xFFFFF4C9);
+  static const Color ink = Color(0xFF111111);
+  static const Color sub = Color(0xFF8B8B8B);
+  static const Color line = Color(0xFFF1F1F1);
+  static const Color bg = Color(0xFFF5F5F5);
+  static const Color red = Color(0xFFFF3B2F);
+  static const Color orange = Color(0xFFFF6B00);
+  static const Color green = Color(0xFF00B96B);
+  static const Color blue = Color(0xFF2F7BFF);
+}
+
+/// 白色圆角分区。
+class MpSection extends StatelessWidget {
+  const MpSection({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(12),
+    this.margin = const EdgeInsets.fromLTRB(8, 8, 8, 0),
+    this.radius = 12,
+  });
+
+  final Widget child;
+  final EdgeInsets padding;
+  final EdgeInsets margin;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: margin,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFFFF),
+        borderRadius: BorderRadius.circular(radius),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// 小标签。
+class MpTag extends StatelessWidget {
+  const MpTag({
+    super.key,
+    required this.text,
+    this.bg = const Color(0xFFFFF1E6),
+    this.fg = const Color(0xFFFF6B00),
+    this.fontSize = 10,
+  });
+
+  final String text;
+  final Color bg;
+  final Color fg;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(fontSize: fontSize, color: fg, fontWeight: FontWeight.w500),
+      ),
+    );
+  }
+}
+
+/// 固定尺寸圆角图片。
+class MpThumb extends StatelessWidget {
+  const MpThumb({
+    super.key,
+    required this.image,
+    required this.width,
+    required this.height,
+    this.radius = 8,
+  });
+
+  final String image;
+  final double width;
+  final double height;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: Image.asset(image, width: width, height: height, fit: BoxFit.cover),
+    );
+  }
+}
+
+/// 二级页面通用返回头。
+class MpSubHeader extends StatelessWidget {
+  const MpSubHeader({
+    super.key,
+    required this.title,
+    required this.background,
+    this.titleColor = const Color(0xFF111111),
+    this.subtitle,
+    this.subtitleColor,
+    this.trailing,
+    this.bottom,
+  });
+
+  final String title;
+  final Color background;
+  final Color titleColor;
+  final String? subtitle;
+  final Color? subtitleColor;
+  final Widget? trailing;
+  final Widget? bottom;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: background,
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 4, 12, 8),
+              child: Row(
+                children: [
+                  IconButton(
+                    onPressed: () => AppNavigator.back(),
+                    icon: Icon(Icons.chevron_left_rounded, size: 28, color: titleColor),
+                  ),
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: titleColor,
+                    ),
+                  ),
+                  if (subtitle != null)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 6),
+                      child: Text(
+                        subtitle!,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: subtitleColor ?? titleColor,
+                        ),
+                      ),
+                    ),
+                  const Spacer(),
+                  ?trailing,
+                ],
+              ),
+            ),
+            ?bottom,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 场景页底部导航（仅原生页面使用）。
+class MpSubNav extends StatelessWidget {
+  const MpSubNav({super.key, required this.items, required this.active});
+
+  /// 形如「🥡|外卖」的字符串列表。
+  final List<String> items;
+  final int active;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: const Color(0xFFFFFFFF),
+      padding: const EdgeInsets.fromLTRB(2, 7, 2, 8),
+      child: Row(
+        children: [
+          for (var i = 0; i < items.length; i++)
+            Expanded(child: _navItem(i)),
+        ],
+      ),
+    );
+  }
+
+  Widget _navItem(int index) {
+    final parts = items[index].split('|');
+    final icon = parts.isNotEmpty ? parts[0] : '⦿';
+    final label = parts.length > 1 ? parts[1] : '';
+    final bool on = index == active;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 30,
+          height: 26,
+          decoration: BoxDecoration(
+            color: on ? MpColors.yellow : const Color(0x00000000),
+            borderRadius: BorderRadius.circular(13),
+          ),
+          alignment: Alignment.center,
+          child: Text(icon, style: const TextStyle(fontSize: 16)),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 10,
+            color: on ? const Color(0xFF111111) : const Color(0xFF666666),
+            fontWeight: on ? FontWeight.w600 : FontWeight.w400,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// 通用横向筛选条。
+class MpChipRow extends StatelessWidget {
+  const MpChipRow({super.key, required this.labels, this.active = 0});
+
+  final List<String> labels;
+  final int active;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      child: Row(
+        children: [
+          for (var i = 0; i < labels.length; i++)
+            Container(
+              margin: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              decoration: BoxDecoration(
+                color: i == active ? MpColors.yellowSoft : const Color(0xFFFFFFFF),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: i == active ? const Color(0xFFFFE07A) : const Color(0xFFE9E9E9),
+                  width: 0.6,
+                ),
+              ),
+              child: Text(
+                labels[i],
+                style: TextStyle(
+                  fontSize: 12,
+                  color: i == active ? const Color(0xFF7A5B00) : const Color(0xFF444444),
+                  fontWeight: i == active ? FontWeight.w600 : FontWeight.w400,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,51 @@
+// GENERATED CODE - DO NOT EDIT
+// 由 dynamic_flutter_generator 从 lib/base/app_navigator.dart 自动生成
+// 重新生成：dart run build_runner build
+
+import '../flutter.js';
+
+// 模型 MpRoutes
+export class MpRoutes {
+  constructor() {
+  }
+  // 命名构造 MpRoutes._
+  static _(args) {
+    const __o = new MpRoutes(args);
+    return __o;
+  }
+}
+MpRoutes.home = "/home";
+MpRoutes.video = "/video";
+MpRoutes.message = "/message";
+MpRoutes.cart = "/cart";
+MpRoutes.mine = "/mine";
+MpRoutes.waimai = "/waimai";
+MpRoutes.tuangou = "/tuangou";
+MpRoutes.travel = "/travel";
+MpRoutes.paotui = "/paotui";
+MpRoutes.movie = "/movie";
+MpRoutes.leisure = "/leisure";
+MpRoutes.flash = "/flash";
+MpRoutes.market = "/market";
+
+// 模型 AppNavigator
+export class AppNavigator {
+  constructor() {
+  }
+  static openTab(route) {
+    return _app_host_.invoke("openTab", Array.prototype.slice.call(arguments));
+  }
+  static openPage(route) {
+    return _app_host_.invoke("openPage", Array.prototype.slice.call(arguments));
+  }
+  static back() {
+    return _app_host_.invoke("back", Array.prototype.slice.call(arguments));
+  }
+  static async openRouteModePanel() {
+    return _app_host_.invoke("openRouteModePanel", Array.prototype.slice.call(arguments));
+  }
+  static async toast(message) {
+    return _app_host_.invoke("toast", Array.prototype.slice.call(arguments));
+  }
+}
+

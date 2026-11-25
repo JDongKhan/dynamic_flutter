@@ -1,0 +1,25 @@
+{
+  "default": "native",
+  "jsCapable": [
+    "/home",
+    "/video",
+    "/message",
+    "/cart",
+    "/mine"
+  ],
+  "routes": {
+    "/home": "native",
+    "/video": "native",
+    "/message": "native",
+    "/cart": "native",
+    "/mine": "native",
+    "/waimai": "native",
+    "/tuangou": "native",
+    "/travel": "native",
+    "/paotui": "native",
+    "/movie": "native",
+    "/leisure": "native",
+    "/flash": "native",
+    "/market": "native"
+  }
+}

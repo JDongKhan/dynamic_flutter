@@ -1,0 +1,20 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+//
+// 由 dynamic_flutter_generator 的 hostRegisterBuilder 扫描全包
+// `@HostInjected` 方法生成。用法（main() 里交给 initJsUi 统一装配）：
+//
+//   initJsUi(libraries: [...], hostMethods: hostMethods);
+//
+// 每项形状固定：{name: 通道名, handler: 宿主实现}。
+
+import '../base/app_navigator.dart';
+
+/// 本包全部 `@HostInjected` 宿主方法：`{name: 通道名, handler: 实现}`。
+/// 交给 `initJsUi(hostMethods: hostMethods)` 一次注册。
+List<Map<String, Object?>> get hostMethods => [
+  {'name': 'back', 'handler': AppNavigator.back},
+  {'name': 'openPage', 'handler': AppNavigator.openPage},
+  {'name': 'openRouteModePanel', 'handler': AppNavigator.openRouteModePanel},
+  {'name': 'openTab', 'handler': AppNavigator.openTab},
+  {'name': 'toast', 'handler': AppNavigator.toast},
+];

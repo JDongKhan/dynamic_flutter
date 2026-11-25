@@ -1,0 +1,16 @@
+{
+  "name": "meituan_app",
+  "protocol": "0.14.2",
+  "buildTime": "2026-11-25T22:46:55.669374",
+  "resources": {
+    "flutter.js": "e5bd819540bc177d1b1c4c07cbc585b982bc6dce0693ef5f5a029d00b2a04361",
+    "runtime.js": "d2203adda5b0f68ab4e3e883169aaae9ccc7ca9469e3fb7a898d07100e4353eb",
+    "pages/cart_page.js": "47173bf4e0b9ebb127a4af9590ffdb6d3192a0eb2af6e2ed1d34daa20934e019",
+    "pages/message_page.js": "f111aaf64bc8cf63442fb215ec69bf8bc9b1812151c036a14b1e1869f046a5e5",
+    "pages/video_page.js": "65e10dd17cdff1dbcabdaa5edc75d92b23193da4b2e9d6d1343519e49264973e",
+    "pages/home_page.js": "a03b363437a897d35255cd74e27c3150064550cefcebe02532b7787a7d994609",
+    "pages/mine_page.js": "8b78115b18e2759ef4b3304fecac1384e4ca97502456c259fc34711e2b458813",
+    "base/app_navigator.js": "d473e0f79d3def8b77213b799a4a1eec818932062997a417e47e8492b7eff979",
+    "widgets/mp_tab_bar.js": "856553cbd45f7ab93778590ef359baa11ee5cf916391f7f6678619214331986e"
+  }
+}

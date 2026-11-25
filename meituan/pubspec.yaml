@@ -1,0 +1,28 @@
+name: meituan_app
+description: "美团风格高保真 App：原生页面 + dynamic_flutter JS 页面，路由模式由服务端接口控制。"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dynamic_flutter:
+    path: ../packages/dynamic_flutter
+  dynamic_flutter_annotations:
+    path: ../packages/dynamic_flutter_annotations
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.4.13
+  dynamic_flutter_generator:
+    path: ../packages/dynamic_flutter_generator
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
