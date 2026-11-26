@@ -55,6 +55,8 @@ export class WaimaiVm extends ChangeNotifier {
     this.onTime = false;
     this.payId = "monthly";
     this.paid = false;
+    this.paidAmount = "0.00";
+    this.paidSaved = "0.00";
   }
   get ready() {
     return ((__nn(this.address) != null) && (__nn(this.floors) != null));
@@ -103,6 +105,10 @@ export class WaimaiVm extends ChangeNotifier {
     this.addressIndex = picked;
     this.notifyListeners();
   }
+  setDeliveryMode(mode) {
+    this.deliveryMode = mode;
+    this.notifyListeners();
+  }
   get storeName() {
     return ((__nn(this.merchant) == null) ? "" : "" + this.merchant["name"]);
   }
@@ -147,17 +153,13 @@ export class WaimaiVm extends ChangeNotifier {
   }
   async openStore(item) {
     this.merchant = item;
-    if ((__nn(this.storeDoc) == null)) {
-      this.storeDoc = await MpApi.get("assets/api/waimai/store.json");
-    }
-    if ((__nn(this.payDoc) == null)) {
-      this.payDoc = await MpApi.get("assets/api/waimai/pay.json");
-    }
+    this.storeDoc ??= await MpApi.get("assets/api/waimai/store.json");
+    this.payDoc ??= await MpApi.get("assets/api/waimai/pay.json");
     this.store = null;
     if ((__nn(this.storeDoc) != null)) {
       const menus = this.storeDoc["menus"];
       const byMenu = menus["" + item["menu"]];
-      this.store = ((__nn(byMenu) != null) ? byMenu : menus["lucai"]);
+      this.store = (byMenu ?? menus["lucai"]);
     }
     this.shopCat = 0;
     this.lines.clear();
@@ -482,6 +484,8 @@ export class WaimaiVm extends ChangeNotifier {
     this.notifyListeners();
   }
   pay() {
+    this.paidAmount = this.payableText;
+    this.paidSaved = this.savedText;
     this.paid = true;
     this.step = WaimaiVm.stepDone;
     this.lines.clear();
@@ -495,7 +499,10 @@ export class WaimaiVm extends ChangeNotifier {
     this.sheetOpen = false;
     this.notifyListeners();
   }
-  async goBack() {
+  async viewOrder() {
+    await AppNavigator.toast("订单已提交，可在「订单」里查看配送进度");
+  }
+  goBack() {
     if ((this.step === WaimaiVm.stepDone)) {
       this.step = WaimaiVm.stepHome;
       this.notifyListeners();
@@ -507,7 +514,7 @@ export class WaimaiVm extends ChangeNotifier {
       this.notifyListeners();
       return;
     }
-    await AppNavigator.back();
+    AppNavigator.back();
   }
   get payGroups() {
     return ((__nn(this.payDoc) == null) ? null : this.payDoc["groups"]);

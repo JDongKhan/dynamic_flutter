@@ -214,12 +214,8 @@ class WaimaiVm extends ChangeNotifier {
   /// 进入某家店：加载菜单、清空购物车、切到店铺点菜页。
   Future<void> openStore(dynamic item) async {
     merchant = item;
-    if (storeDoc == null) {
-      storeDoc = await MpApi.get('assets/api/waimai/store.json');
-    }
-    if (payDoc == null) {
-      payDoc = await MpApi.get('assets/api/waimai/pay.json');
-    }
+    storeDoc ??= await MpApi.get('assets/api/waimai/store.json');
+    payDoc ??= await MpApi.get('assets/api/waimai/pay.json');
     store = null;
     if (storeDoc != null) {
       final dynamic menus = storeDoc['menus'];
