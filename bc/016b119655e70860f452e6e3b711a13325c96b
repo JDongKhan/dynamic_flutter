@@ -1,0 +1,18 @@
+meituan/lib/pages/home_page.dart
+  h_7886559d21515a 154,192-193,199-200,301,339,357-358,392,412,419-435,440,443,465-466,468-483,488,494,496-503,507,513,518,660-679
+meituan/patch/manifest.json
+  h_7886559d21515a 4,16
+meituan/patch/pages/home_page.js
+  h_7886559d21515a 7,19,175-176,572-622,629-826,850,856,874-876,880,882,921,942,955,977-978,980-990,993-1006,1011,1018,1021,1024-1036,1039,1045,1054,1063
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "bc016b119655e70860f452e6e3b711a13325c96b",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
