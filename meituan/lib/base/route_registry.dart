@@ -30,6 +30,14 @@ class MpRouteInfo {
 /// 全部路由：5 个主 Tab + 8 个场景页，均有 JS 版本。
 const List<MpRouteInfo> mpRouteInfos = <MpRouteInfo>[
   MpRouteInfo(
+    route: '/',
+    label: '主壳',
+    group: '主壳',
+    hasJs: true,
+    component: 'MainShell',
+    entry: 'pages/main_shell.js',
+  ),
+  MpRouteInfo(
     route: MpRoutes.home,
     label: '首页',
     group: '主 Tab',

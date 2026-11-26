@@ -4,10 +4,11 @@
 
 ## 结构
 
-- `lib/pages/`：5 个主 Tab（首页 / 视频 / 消息 / 购物车 / 我的）+ 8 个场景页（外卖 / 团购 / 酒店旅行 / 跑腿 / 电影 / 休闲 / 闪购 / 超市），全部带 `@PatchEntry`，各自产出 JS 版本。
-- `lib/base/`：命名路由表、导航入口、路由模式服务、模式面板。
+- `lib/pages/`：主壳 `MainShell`（5 个主 Tab 的原生 / JS 共用实现）+ 5 个主 Tab 页面（首页 / 视频 / 消息 / 购物车 / 我的）+ 8 个场景页（外卖 / 团购 / 酒店旅行 / 跑腿 / 电影 / 休闲 / 闪购 / 超市），全部带 `@PatchEntry`，各自产出 JS 版本。
+- `lib/base/`：命名路由表、导航入口、路由模式服务、模式面板；`shell_host.dart` 是主壳宿主（决定整壳原生 / JS），`mp_tab_host(.dart/_impl.dart)` 负责按路由模式分发每个 Tab 的内容。
 - `lib/widgets/`：底部导航与通用 UI。
-- `server_main.dart` + `server/`：仿照仓库 `tool/` 的本地服务（patch 静态资源 / mock 接口 / 路由模式 API）。
+- `server_main.dart` + `server/`：仿照仓库 `tool/` 的本地服务（patch 静态资源，端口 8766）。
+- `assets/api/`：所有 mock 数据与路由模式配置（直接读 asset，不需要启服务）。
 - `patch/`：`build_runner` 产物（不要手改）。
 
 ## 运行
@@ -37,13 +38,16 @@ fvm flutter run -d macos
 
 ## 路由模式
 
-首页右上角「路由模式」打开面板（原生 / JS 都可打开），切换后写回服务端：
+首页筛选行右侧「路由模式」打开面板，每个路由（含「主壳」`/`）可切换原生 / JS。
 
-- `GET  /api/route-mode`：当前配置 + 可切换路由。
-- `POST /api/route-mode`，body `{"route":"/video","mode":"js"}`：切换并持久化到 `mock/api/route_mode.json`。
+- 配置来源：`assets/api/route_mode.json`，默认全部 JS。
+- 面板切换只改本次运行的内存（不写文件、不请求服务），重启回到 asset 的默认值。
+- `jsCapable` 之外的路由永远原生；`jsCapable` 内按 `routes` 里的 `js` / `native` 决定。
+- 主壳与主 Tab 切换后立即按新模式重建；场景页在下一次进入该路由时生效。
 
-配置含义：`jsCapable` 之外的路由永远原生；`jsCapable` 内按 `routes` 里的 `js` / `native` 决定。
-主 Tab 会立即按新模式重建；场景页在下一次进入该路由时生效。
+主壳是受控的：当前 Tab 由宿主 `ShellHost` 持有并下发（JS 侧为 `params.active`），
+底部 Tab 点击统一走 `AppNavigator.openTab` 回到宿主切换，因此整壳在原生 / JS 之间切换时
+Tab 状态不丢；已打开过的 Tab 用 `Visibility(maintainState)` 保活。
 
 ## 验证
 

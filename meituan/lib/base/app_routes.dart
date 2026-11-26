@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 
 import '../pages/flash_page.dart';
 import '../pages/leisure_page.dart';
-import '../pages/main_shell.dart';
+import 'shell_host.dart';
 import '../pages/market_page.dart';
 import '../pages/movie_page.dart';
 import '../pages/paotui_page.dart';
@@ -48,7 +48,7 @@ Route<dynamic>? appOnGenerateRoute(RouteSettings settings) {
     debugPrint('[route] $route -> shell(tab)');
     return MaterialPageRoute<void>(
       settings: settings,
-      builder: (_) => MainShell(initialTab: route),
+      builder: (_) => ShellHost(initialTab: route),
     );
   }
 

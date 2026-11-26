@@ -38,7 +38,9 @@ class _RouteModeSheetState extends State<RouteModeSheet> {
   @override
   void initState() {
     super.initState();
-    _refresh();
+    // 打开时直接展示当前内存里的模式（启动时已 load 过）；不重新读 asset，
+    // 否则面板里刚切的值会被默认配置覆盖。需要重读用标题栏的刷新按钮。
+    _message = _service.lastError;
   }
 
   Future<void> _refresh() async {
@@ -78,6 +80,7 @@ class _RouteModeSheetState extends State<RouteModeSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final shells = mpRouteInfos.where((e) => e.group == '主壳').toList();
     final tabs = mpRouteInfos.where((e) => e.group == '主 Tab').toList();
     final scenes = mpRouteInfos.where((e) => e.group == '场景页').toList();
     return Container(
@@ -153,6 +156,15 @@ class _RouteModeSheetState extends State<RouteModeSheet> {
               key: ValueKey<int>(_revision),
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 22),
               children: [
+                if (shells.isNotEmpty) ...[
+                  _section('主壳 · 可切换版本'),
+                  for (final info in shells)
+                    _switchRow(
+                      info,
+                      _service.modeFor(info.route) == RouteModeService.modeJs,
+                    ),
+                  const SizedBox(height: 14),
+                ],
                 _section('主 Tab · 可切换版本'),
                 for (final info in tabs)
                   _switchRow(

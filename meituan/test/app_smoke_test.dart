@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meituan_app/app.dart';
 import 'package:meituan_app/base/api_client.dart';
+import 'package:meituan_app/base/mp_tab_host.dart';
+import 'package:meituan_app/base/mp_tab_host_impl.dart';
 import 'package:meituan_app/base/route_mode_service.dart';
 import 'package:meituan_app/base/route_registry.dart';
 
@@ -76,6 +78,8 @@ void main() {
   //（切换只影响内存，不改 asset）。
   setUp(() async {
     MpApi.fetcher = _fakeFetch;
+    // 主壳只通过注入的 builder 取 tab 内容（与 main() 的装配一致）。
+    installTabHost();
     for (final info in mpRouteInfos) {
       await RouteModeService.instance.setMode(info.route, RouteModeService.modeNative);
     }
@@ -83,6 +87,7 @@ void main() {
 
   tearDown(() {
     MpApi.fetcher = null;
+    mpTabHostBuilder = null;
   });
 
   testWidgets('原生路由：首页 → 外卖 → 返回 → 视频 tab', (tester) async {

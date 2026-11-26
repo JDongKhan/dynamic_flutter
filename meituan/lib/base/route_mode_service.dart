@@ -43,28 +43,39 @@ class RouteModeService {
   }
 
   Future<void> load() async {
+    final before = _signature();
     try {
       final body = await rootBundle.loadString('assets/api/route_mode.json');
       _apply(jsonDecode(body));
       error = null;
       loaded = true;
-      revision.value++;
     } catch (e) {
       // asset 缺失 / 解析失败：保持内置默认（全 js），页面照常可用。
       error = '读取路由模式失败：$e';
       loaded = false;
       debugPrint('[route-mode] $error');
-      revision.value++;
     }
+    // 只有配置真的变了才通知：面板里的「刷新」不会让主壳白重建一次。
+    if (_signature() != before) revision.value++;
   }
 
   /// 切换只影响当前进程内存；不写文件、不发请求。
   Future<void> setMode(String route, String mode) async {
     if (!isJsCapable(route)) return;
-    _modes[route] = mode == modeJs ? modeJs : modeNative;
+    final next = mode == modeJs ? modeJs : modeNative;
     error = null;
     loaded = true;
+    if (modeFor(route) == next) return;
+    _modes[route] = next;
     revision.value++;
+  }
+
+  /// 当前生效配置的快照：用于判断 load() 前后是否真的发生了变化。
+  String _signature() {
+    final keys = _modes.keys.toList()..sort();
+    final routes = keys.map((k) => '$k=${_modes[k]}').join(',');
+    final capable = _jsCapable.toList()..sort();
+    return '$_defaultMode|$routes|${capable.join(',')}';
   }
 
   void _apply(Object? data) {

@@ -1,6 +1,7 @@
 {
   "default": "js",
   "jsCapable": [
+    "/",
     "/home",
     "/video",
     "/message",
@@ -16,6 +17,7 @@
     "/market"
   ],
   "routes": {
+    "/": "js",
     "/home": "js",
     "/video": "js",
     "/message": "js",

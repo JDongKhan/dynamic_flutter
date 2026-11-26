@@ -7,6 +7,7 @@ import 'base/api_client.dart';
 import 'base/api_asset.dart';
 import 'base/app_navigator.dart';
 import 'base/host_widgets.dart';
+import 'base/mp_tab_host_impl.dart';
 import 'base/route_mode_panel.dart';
 import 'base/route_mode_service.dart';
 import 'base/scan_route.dart';
@@ -27,10 +28,12 @@ Future<void> main() async {
   // 扫码：原生页面，不参与翻译。
   AppNavigator.qrScanner = openScannerRoute;
 
-  // UI 能力装配（一次完成通道 / 宿主组件表 / 内建与业务宿主方法）。
+  // 主壳 Tab 内容的分发实现（原生页面 / JS 产物）。
+  installTabHost();
+
   // UI 能力装配（一次完成通道 / 宿主组件表 / 内建与业务宿主方法）。
   initJsUi(
-    libraries: const <JsUiLibrary>[MediaLibrary()],
+    libraries: const <JsUiLibrary>[HostWidgetsLibrary()],
     hostMethods: hostMethods,
   );
 
