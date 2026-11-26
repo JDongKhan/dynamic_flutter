@@ -2,9 +2,10 @@
 ///
 /// - 5 个主 Tab 统一进入主壳 MainShell，底部切换是原位切换（不是路由跳转）；
 /// - 主 Tab 的原生 / JS 版本由 MainShell 按服务端模式决定；
-/// - 8 个场景页是普通命名路由，push 进入、back 返回主壳。
+/// - 8 个场景页同样按服务端模式选择原生页面或 JS 产物，push 进入、back 返回主壳。
 library;
 
+import 'package:dynamic_flutter/dynamic_flutter.dart';
 import 'package:flutter/material.dart';
 
 import '../pages/flash_page.dart';
@@ -17,6 +18,8 @@ import '../pages/travel_page.dart';
 import '../pages/tuangou_page.dart';
 import '../pages/waimai_page.dart';
 import 'app_navigator.dart';
+import 'patch_config.dart';
+import 'route_mode_service.dart';
 import 'route_registry.dart';
 
 const Set<String> _tabRoutes = {
@@ -46,6 +49,18 @@ Route<dynamic>? appOnGenerateRoute(RouteSettings settings) {
     return MaterialPageRoute<void>(
       settings: settings,
       builder: (_) => MainShell(initialTab: route),
+    );
+  }
+
+  if (info.hasJs &&
+      RouteModeService.instance.modeFor(route) == RouteModeService.modeJs) {
+    debugPrint('[route] $route -> js');
+    return MaterialPageRoute<void>(
+      settings: settings,
+      builder: (_) => JsUiWidget(
+        jsAsset: patchUrl(info.component, info.entry),
+        showBuildTime: true,
+      ),
     );
   }
 

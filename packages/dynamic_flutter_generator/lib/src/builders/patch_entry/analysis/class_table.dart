@@ -19,7 +19,17 @@ import '../../shared/source_index.dart';
 /// 翻译只有一个入口（[translateClass]）：任意类引用到的名字（字段类型、
 /// 方法体构造、build 树自定义组件）都在这张表里按同一规则解析；widget 类
 /// 条目标记 isComponent，不作为模型内联、组件类型字段不当模型构造。
-Map<String, ClassInfo> buildClassTable(CompilationUnit unit, String sourcePath) {
+/// [includeSameFilePrivate]：是否把**本文件（含同库 part）的私有类**也收进表。
+///
+/// 默认 false（面向产物 import 的公共视图）。顶层常量翻译需要它：常量初始化器
+/// 里的 `const kItems = [_Item(...)]` 引用的私有模型类必须能被解析，否则整条
+/// 常量判为不可翻译（并连带丢掉引用方的 props）。跨文件私有名永不收（Dart
+/// 本身也不可见）。
+Map<String, ClassInfo> buildClassTable(
+  CompilationUnit unit,
+  String sourcePath, {
+  bool includeSameFilePrivate = false,
+}) {
   // 两阶段：先收集类声明，再据**全量类名表**求每个类的依赖
   // （referencedClassNames 统一在 dart2js 层，builder 不自行计算）。
   // 值里的 CompilationUnit 是类的声明单元（本类 / 所在 import 文件）——
@@ -34,7 +44,8 @@ Map<String, ClassInfo> buildClassTable(CompilationUnit unit, String sourcePath) 
     String? importerPath,
   }) {
     final name = d.name.lexeme;
-    if (name.startsWith('_') || decls.containsKey(name)) return;
+    if (decls.containsKey(name)) return;
+    if (name.startsWith('_') && !(includeSameFilePrivate && sameFile)) return;
     // import 的 show / hide：被隐藏 / 未 show 的类不进入可见类表。
     if (!sameFile &&
         importer != null &&

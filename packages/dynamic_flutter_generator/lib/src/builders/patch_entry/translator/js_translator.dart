@@ -144,9 +144,9 @@ String? exprToJs(
     } else if (runtimeGlobalNamespaces().contains(e.prefix.name)) {
       // 前缀是运行时注入的小写命名空间（如 `double.infinity`）→ 同名模块导出。
       base = e.prefix.name;
-    } else if (e.prefix.name.isNotEmpty &&
-        RegExp(r'^[A-Z]').hasMatch(e.prefix.name)) {
-      // prefix 是大写开头的外部类名（如 Network.post）→ 原样保留。
+    } else if (isClassName(e.prefix.name)) {
+      // prefix 是类名（含私有 `_Xxx`：跳过前导下划线后首字母大写）→ 原样保留。
+      // 例：`Network.post` / `_TravelTab.earSize`（私有组件类的 static const）。
       _warnUnsupportedSdkEnum(e.prefix.name);
       // 真实引用到「类 / 枚举的静态常量」：通知导入方登记归属（三方包枚举由
       // 宿主 js/<package>.js 导出，import 必须在这里按源码事实补，而不是扫产物

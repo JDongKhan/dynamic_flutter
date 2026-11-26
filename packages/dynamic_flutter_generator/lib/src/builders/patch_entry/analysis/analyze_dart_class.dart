@@ -489,8 +489,14 @@ class _TypeRefCollector extends RecursiveAstVisitor<void> {
     super.visitNamedType(node);
   }
 
+  /// 构造 / 静态调用 / 静态访问的接收者名字 → 类名（含私有类 `_Xxx`）：
+  /// 跳过前导下划线后首字母大写（与 translator 的 isClassName 同一口径）。
   void _addClassLikeName(String n) {
-    if (n.isNotEmpty && n[0] == n[0].toUpperCase()) names.add(n);
+    var i = 0;
+    while (i < n.length && n[i] == '_') {
+      i++;
+    }
+    if (i < n.length && n[i] == n[i].toUpperCase()) names.add(n);
   }
 
   void _addValueName(String n) {

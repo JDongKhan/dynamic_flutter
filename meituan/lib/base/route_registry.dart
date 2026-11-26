@@ -27,7 +27,7 @@ class MpRouteInfo {
   final String entry;
 }
 
-/// 全部路由：5 个主 tab（均有 JS 版本）+ 8 个场景页（仅原生）。
+/// 全部路由：5 个主 Tab + 8 个场景页，均有 JS 版本。
 const List<MpRouteInfo> mpRouteInfos = <MpRouteInfo>[
   MpRouteInfo(
     route: MpRoutes.home,
@@ -69,14 +69,70 @@ const List<MpRouteInfo> mpRouteInfos = <MpRouteInfo>[
     component: 'MinePage',
     entry: 'pages/mine_page.js',
   ),
-  MpRouteInfo(route: MpRoutes.waimai, label: '外卖', group: '场景页'),
-  MpRouteInfo(route: MpRoutes.tuangou, label: '团购', group: '场景页'),
-  MpRouteInfo(route: MpRoutes.travel, label: '酒店旅行', group: '场景页'),
-  MpRouteInfo(route: MpRoutes.paotui, label: '跑腿', group: '场景页'),
-  MpRouteInfo(route: MpRoutes.movie, label: '电影演出', group: '场景页'),
-  MpRouteInfo(route: MpRoutes.leisure, label: '休闲玩乐', group: '场景页'),
-  MpRouteInfo(route: MpRoutes.flash, label: '闪购', group: '场景页'),
-  MpRouteInfo(route: MpRoutes.market, label: '小象超市', group: '场景页'),
+  MpRouteInfo(
+    route: MpRoutes.waimai,
+    label: '外卖',
+    group: '场景页',
+    hasJs: true,
+    component: 'WaimaiPage',
+    entry: 'pages/waimai_page.js',
+  ),
+  MpRouteInfo(
+    route: MpRoutes.tuangou,
+    label: '团购',
+    group: '场景页',
+    hasJs: true,
+    component: 'TuangouPage',
+    entry: 'pages/tuangou_page.js',
+  ),
+  MpRouteInfo(
+    route: MpRoutes.travel,
+    label: '酒店旅行',
+    group: '场景页',
+    hasJs: true,
+    component: 'TravelPage',
+    entry: 'pages/travel_page.js',
+  ),
+  MpRouteInfo(
+    route: MpRoutes.paotui,
+    label: '跑腿',
+    group: '场景页',
+    hasJs: true,
+    component: 'PaotuiPage',
+    entry: 'pages/paotui_page.js',
+  ),
+  MpRouteInfo(
+    route: MpRoutes.movie,
+    label: '电影演出',
+    group: '场景页',
+    hasJs: true,
+    component: 'MoviePage',
+    entry: 'pages/movie_page.js',
+  ),
+  MpRouteInfo(
+    route: MpRoutes.leisure,
+    label: '休闲玩乐',
+    group: '场景页',
+    hasJs: true,
+    component: 'LeisurePage',
+    entry: 'pages/leisure_page.js',
+  ),
+  MpRouteInfo(
+    route: MpRoutes.flash,
+    label: '闪购',
+    group: '场景页',
+    hasJs: true,
+    component: 'FlashPage',
+    entry: 'pages/flash_page.js',
+  ),
+  MpRouteInfo(
+    route: MpRoutes.market,
+    label: '小象超市',
+    group: '场景页',
+    hasJs: true,
+    component: 'MarketPage',
+    entry: 'pages/market_page.js',
+  ),
 ];
 
 MpRouteInfo? mpRouteInfoOf(String route) {

@@ -13,6 +13,7 @@ library;
 import 'package:analyzer/dart/ast/ast.dart';
 
 import 'element2js.dart';
+import 'js_value.dart';
 
 /// 去掉空值键（保序）：Dart `null` 与字符串 `'null'`（[TreeShape] 对 NullLiteral
 /// 的产出）都算空。

@@ -1,15 +1,24 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.2",
-  "buildTime": "2026-11-26T07:59:06.655068",
+  "buildTime": "2026-11-26T08:54:46.908545",
   "resources": {
-    "flutter.js": "e5bd819540bc177d1b1c4c07cbc585b982bc6dce0693ef5f5a029d00b2a04361",
+    "flutter.js": "6533a1324ef223f56f5e531af6d22ced3d591e5ebb88fb42e5abd76c2af940ca",
     "runtime.js": "d2203adda5b0f68ab4e3e883169aaae9ccc7ca9469e3fb7a898d07100e4353eb",
+    "pages/market_page.js": "af1a61a6378014134d70e68293286ccd34bb053795e412a53a9af0dc73a547ab",
     "pages/cart_page.js": "0e9b2e8b32f878b8bf4dbac620514e7cd9c805a1296192c86e51e2e8a2397c4f",
+    "pages/waimai_page.js": "6681d7db3625d3f83615ac944c81a63b3c7a9a0a4b9744a858527b90ef3b8156",
     "pages/message_page.js": "4600e6221f9f286b05cb84510bc574488592f36397df4e1a8446719de5983250",
+    "pages/paotui_page.js": "c61dbefac097254b43d84ca01c3e2e4357a364c70b6f3d636b059f6d3e6fa766",
+    "pages/tuangou_page.js": "5ee1c46b5e2ff5ef1b2b1d9c7083c83a92b69954ed3a492efdd761b436010a19",
     "pages/video_page.js": "465e310515c9e0d0c5749ba3e665e00cb5637faf3263a88638df46fed864c403",
     "pages/home_page.js": "db9458f1bc82c0b1ec2208f99fea90628a9c97b290a1be77128eda7e9734f0a5",
+    "pages/movie_page.js": "a1af80d3918cdc7599bc51f7aee326329ae3367e6c29813d114a64a839ec499b",
+    "pages/flash_page.js": "f0fdcf412404fd494ebe89d45b3dcf0c86415fe6416695fdb5582364df90f083",
+    "pages/leisure_page.js": "35af4a9612d825584edb02f08ce2166b21ec59df91f8c5af28846614a9b1e2aa",
+    "pages/travel_page.js": "6d5779d80ff89fd009f4fdd184e3546af8f1b293327e71366a016630bf2a3ff3",
     "pages/mine_page.js": "33f303ef9f93b48483853d0d2d2d60de40c531729efe1e840fbd85427ac929a5",
-    "base/app_navigator.js": "d473e0f79d3def8b77213b799a4a1eec818932062997a417e47e8492b7eff979"
+    "base/app_navigator.js": "d473e0f79d3def8b77213b799a4a1eec818932062997a417e47e8492b7eff979",
+    "widgets/mp_ui.js": "ee75209b8431f159542de7c89d5c950abf26bf6007f3524405a1b259003d25e1"
   }
 }

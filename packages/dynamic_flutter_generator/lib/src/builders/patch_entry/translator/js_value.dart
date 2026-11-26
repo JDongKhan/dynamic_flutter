@@ -394,6 +394,9 @@ const Map<String, String> sdkSuperClassMap = {
   'InheritedWidget': 'InheritedWidget',
   // CustomPainter：JS 侧值类（canvas_js.dart），子类 `paint` 被宿主录制重放。
   'CustomPainter': 'CustomPainter',
+  // CustomClipper：JS 侧值类（canvas_js.dart），子类 `getClip` 被宿主按尺寸
+  // 同步求值（ClipPath 的裁剪路径）。
+  'CustomClipper': 'CustomClipper',
 };
 
 // ---------------------------------------------------------------------------
@@ -725,4 +728,17 @@ abstract class ExprRenderer {
   /// 本文件可见的顶层常量名（widget 树里 `kBrand` 这类引用要与方法体翻译
   /// 共用同一份作用域）。
   Set<String> get globalConsts;
+}
+
+/// 名字是否形如**类名**：跳过前导下划线后首字母大写。
+///
+/// `Image` / `_OrderCard`（私有组件类）是类名；`_model` / `context` / `build`
+/// 是实例成员。用于区分「组件构造」与「实例方法调用」等语法形态，与 widget
+/// 类型无关。翻译层多处共用这一份判定（不得各自复制）。
+bool isClassName(String name) {
+  var n = name;
+  while (n.startsWith('_')) {
+    n = n.substring(1);
+  }
+  return n.isNotEmpty && n[0] == n[0].toUpperCase();
 }

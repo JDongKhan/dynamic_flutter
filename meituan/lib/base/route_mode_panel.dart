@@ -161,27 +161,11 @@ class _RouteModeSheetState extends State<RouteModeSheet> {
                     _service.modeFor(info.route) == RouteModeService.modeJs,
                   ),
                 const SizedBox(height: 14),
-                _section('场景页 · 仅原生'),
+                _section('场景页 · 可切换版本'),
                 for (final info in scenes)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 9),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            '${info.label}  ${info.route}',
-                            style: const TextStyle(
-                              fontSize: 13,
-                              color: Color(0xFF6F6F6F),
-                            ),
-                          ),
-                        ),
-                        const Text(
-                          '原生',
-                          style: TextStyle(fontSize: 11, color: Color(0xFFA6A6A6)),
-                        ),
-                      ],
-                    ),
+                  _switchRow(
+                    info,
+                    _service.modeFor(info.route) == RouteModeService.modeJs,
                   ),
                 const SizedBox(height: 18),
                 Text(
@@ -191,8 +175,8 @@ class _RouteModeSheetState extends State<RouteModeSheet> {
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  '切换后主壳会立即按新模式重建对应 tab（无需重新进入页面）；'
-                  '底部 tab 是原位切换，不会产生页面推入动画。',
+                  '主 Tab 切换后主壳会立即按新模式重建对应 tab（无需重新进入页面）；'
+                  '场景页在下一次进入该路由时生效。底部 tab 是原位切换，不会产生页面推入动画。',
                   style: TextStyle(fontSize: 10, color: Color(0xFFA6A6A6)),
                 ),
               ],

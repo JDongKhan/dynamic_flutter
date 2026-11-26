@@ -2,6 +2,14 @@
 
 ## 未发布
 
+**新增语法 / 能力（只做加法，无破坏性协议变更）：`?expr` null-aware 集合元素、常量里的同文件私有模型类、`ClipPath` / `CustomClipper`。**
+
+- `?expr`（null-aware element）→ `...((expr) != null ? [expr] : [])`：`element2js.dart` 的 `_nullAwareAsArray`，widget children 与普通列表共用同一形态；此前会报 `不支持的 collection element` 并整块丢弃。
+- 顶层常量初始化器里的**同文件私有模型类**（`const k = [_Item(...)]`）现在可翻译：常量翻译用 `buildClassTable(includeSameFilePrivate: true)` 的补充类表；产物把「引用本产物类」的常量拆到**全部类声明之后**写入（`earlyConsts` / `lateConsts`），并把常量初始化器引用的同文件类接进依赖队列（否则 `new _Item(...)` 指向不存在的类）。
+- 值位置上的 `Owner.member` 允许**私有类**前缀（`_TravelTab.earSize`）：`isClassName` 统一挪到 `js_value.dart`，`exprToJs` 与依赖收集（`_addClassLikeName`）同一口径。
+- 新增 `ClipPath` 宿主渲染（`capabilities/canvas/canvas_bridge.dart` 的 `r.register('ClipPath', …)` + `_JsClipper`）；`flutter.js` 补 `CustomClipper`（`sync:false` 的 `clipper` 句柄 + `__record(size)`）、`Path.combine` 与 `Offset.zero`；宿主 `pathFromJson` 支持 `combine` 指令（含 `PathOperation` 映射）。
+- 手册同步：第 05 章 `?expr`、表达式表（私有类静态成员）、函数表（顶层常量 + TDZ 排序）、第 18 章（ClipPath / CustomClipper / Path.combine / Offset.zero）。
+
 **修复 Android（旧版 QuickJS）加载 `flutter.js` 报 `ReferenceError: X is not initialized`；无协议变更。**
 
 - 有初始化器的类静态字段改为**类声明之后赋值**（`class C {…}` + `C.f = init;`），不再发类体内的 `static f = init;`。Android 侧 flutter_js 内置的 QuickJS 版本较旧，在静态字段初始化期间引用自身类名（`static zero = new Size(...)`、`C.other`、枚举成员等）会误报 TDZ；JSC（iOS/macOS）不受影响。类外赋值在所有引擎上语义一致，仍按源码声明序执行。

@@ -31,6 +31,7 @@ import 'package:build/build.dart' show log;
 import '../../shared/ctor_signatures.dart';
 import '../../shared/source_location.dart';
 import 'js_translator.dart';
+import 'js_value.dart';
 import 'value_forms.dart';
 import 'element2js.dart';
 

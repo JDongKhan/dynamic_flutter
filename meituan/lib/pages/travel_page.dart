@@ -1,9 +1,11 @@
+import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 
 import '../base/app_navigator.dart';
 import '../widgets/mp_ui.dart';
 
-/// 酒店旅行场景页（仅原生）：4 个分段面板。
+/// 酒店旅行场景页（同一份代码同时产出原生与 JS 版本）：4 个分段面板。
+@PatchEntry()
 class TravelPage extends StatefulWidget {
   const TravelPage({super.key});
 

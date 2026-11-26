@@ -1,9 +1,11 @@
+import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 
 import '../base/app_navigator.dart';
 import '../widgets/mp_ui.dart';
 
-/// 电影演出场景页（仅原生，不参与翻译）。
+/// 电影演出场景页（同一份代码同时产出原生与 JS 版本）。
+@PatchEntry()
 class MoviePage extends StatelessWidget {
   const MoviePage({super.key});
 

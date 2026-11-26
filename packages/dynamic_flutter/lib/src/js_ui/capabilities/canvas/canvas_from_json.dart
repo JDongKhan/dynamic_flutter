@@ -300,11 +300,38 @@ Path? pathFromJson(Object? v) {
           }
           path.addPolygon(offsets, raw[2] == true);
         }
+      case 'combine':
+        // `Path.combine(op, a, b)`：两条子路径各自解析后用 dart:ui 组合。
+        final op = pathOperationFromJson(raw[1]);
+        final a = pathFromJson(raw[2]);
+        final b = pathFromJson(raw[3]);
+        if (op == null || a == null || b == null) {
+          JsLog.error('CustomPaint: Path.combine 实参非法: $raw');
+        } else {
+          path.addPath(Path.combine(op, a, b), Offset.zero);
+        }
       default:
         JsLog.error('CustomPaint: 未知 Path 指令 "$name"');
     }
   }
   return path;
+}
+
+/// JS 侧的 `PathOperation` 名字 → dart:ui 枚举。
+PathOperation? pathOperationFromJson(Object? v) {
+  switch ('$v') {
+    case 'difference':
+      return PathOperation.difference;
+    case 'intersect':
+      return PathOperation.intersect;
+    case 'union':
+      return PathOperation.union;
+    case 'xor':
+      return PathOperation.xor;
+    case 'reverseDifference':
+      return PathOperation.reverseDifference;
+  }
+  return null;
 }
 
 /// TextPainter 已支持的排版选项（其余键一律报错，不静默忽略）。

@@ -1,8 +1,10 @@
+import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 
 import '../widgets/mp_ui.dart';
 
-/// 外卖场景页（仅原生，不参与翻译）。
+/// 外卖场景页（同一份代码同时产出原生与 JS 版本）。
+@PatchEntry()
 class WaimaiPage extends StatelessWidget {
   const WaimaiPage({super.key});
 

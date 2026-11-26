@@ -148,6 +148,16 @@ TopLevelConstResolver buildTopLevelConstResolver(
   // 其声明文件（而非本组件文件）import 的模型类，本文件的 [classTable] 里没有
   // 这些类，会导致整条常量被判为「不可翻译」。这里按需并入，已有条目优先。
   final effectiveTable = <String, ClassInfo>{...classTable};
+  // 本文件（含同库 part）的**私有类**：类表默认只收公共类，但常量初始化器
+  // 完全可以用私有模型构造（`const _catItems = [_CatData(...)]`）。不补进来的
+  // 话整条常量会被判为不可翻译，引用它的 props 也跟着丢。
+  for (final e in buildClassTable(
+    unit,
+    sourcePath,
+    includeSameFilePrivate: true,
+  ).entries) {
+    effectiveTable.putIfAbsent(e.key, () => e.value);
+  }
   for (final (u, file) in foreignUnits) {
     for (final e in buildClassTable(u, file).entries) {
       effectiveTable.putIfAbsent(e.key, () => e.value);

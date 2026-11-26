@@ -332,6 +332,8 @@ class ElementTranslateContext implements ExprRenderer {
       // 负责产出「被展开的数组表达式」，否则 `...items` 会被写成 `...[items]`
       // （多包一层数组，children 被运行时判为非元素列表，整列变空）。
       if (e is SpreadElement) return '...${_collectionArrayJs(e)}';
+      // `?expr`（null-aware 元素）：值为 null 时不进入列表，等价 JS 三元。
+      if (e is NullAwareElement) return '...${_nullAwareAsArray(e)}';
       throw FormatException('不支持的 collection element: ${e.toSource()}');
     } catch (err) {
       // 单个集合元素（如 `...[...]` spread）无法翻译：告警丢弃该元素，
@@ -350,6 +352,16 @@ class ElementTranslateContext implements ExprRenderer {
         ? '[]'
         : _collectionArrayJs(e.elseElement!);
     return '($cond ? $thenJs : $elseJs)';
+  }
+
+  /// `?expr`（null-aware 元素）→ `(expr != null ? [expr] : [])`。
+  ///
+  /// Dart 语义：值为 null 时该元素不进入集合。JS 侧用三元 + 数组字面量表达，
+  /// 与 if 元素同一形态（spread 由调用方按位置加）。
+  String _nullAwareAsArray(NullAwareElement e) {
+    final valueJs = jsDataExpr(e.value);
+    final itemJs = _collectionArrayJs(e.value);
+    return '(($valueJs) != null ? $itemJs : [])';
   }
 
   /// for 循环 → JS IIFE 展开数组（循环变量 var 提升在 IIFE 内，body 直接引用）。
@@ -430,6 +442,8 @@ class ElementTranslateContext implements ExprRenderer {
     }
     if (e is IfElement) return _ifAsArray(e);
     if (e is ForElement) return _forAsArray(e);
+    // `?expr`：null 时不进入数组。
+    if (e is NullAwareElement) return _nullAwareAsArray(e);
     // `...<list>` / `...<field>`：展开内层元素。
     //   - 内层是**列表字面量**（widget 列表）：逐元素走 [translateElement]
     //     渲染成元素数组（`...[Positioned(...), Positioned(...)]`）。
@@ -1911,15 +1925,5 @@ void _warnDegrade(
   );
 }
 
-/// 名字是否形如**类名**：跳过前导下划线后首字母大写。
-///
-/// `Image` / `_OrderCard`（私有组件类）是类名；`_model` / `context` / `build`
-/// 是实例成员。用于区分「组件构造」与「实例方法调用」等语法形态，与 widget
-/// 类型无关。翻译层多处共用这一份判定（不得各自复制）。
-bool isClassName(String name) {
-  var n = name;
-  while (n.startsWith('_')) {
-    n = n.substring(1);
-  }
-  return n.isNotEmpty && n[0] == n[0].toUpperCase();
-}
+/// 名字是否形如**类名**：见 js_value.dart 的 isClassName（全层共用一份判定）。
+

@@ -150,6 +150,13 @@ const String canvasJsSource = r'''
       this.ops.push(['addPolygon', points, close === true]);
     }
     reset() { this.ops = []; }
+    // `Path.combine(op, a, b)`：记录一条组合指令，宿主用 dart:ui 的
+    // `Path.combine` 还原（嵌套路径的 ops 递归解析）。
+    static combine(op, path1, path2) {
+      var p = new Path({});
+      p.ops.push(['combine', op, path1, path2]);
+      return p;
+    }
     toJSON() { return { ops: this.ops }; }
   }
 
@@ -333,6 +340,33 @@ const String canvasJsSource = r'''
       var size = new Size(sizeJson);
       this.paint(canvas, size);
       return canvas;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // CustomClipper：值类 + 句柄（`clipper`）。
+  //
+  // 与 CustomPainter 同一模式（sync:false）：宿主在**绘制阶段**需要同步拿到
+  // 裁剪路径，故 JS 侧只登记句柄，真正求值发生在宿主 `getClip(size)` 时
+  //（`__jsui.call(id, 'call', {method:'__record', args:[size]})`）；
+  // `__record` 返回 Path，JSON 化后是 `{ops:[…]}`，由宿主 pathFromJson 还原。
+  export class CustomClipper {
+    constructor(props) {
+      props = __positionalArgs(props, []);
+      if (props.reclip != null) {
+        __warn('CustomClipper.reclip 暂不支持（父组件重建即重新裁剪）');
+      }
+      this.__id = __registerHandle(this, 'clipper', {
+        sync: false,
+        meta: { type: (this.constructor && this.constructor.name) || 'CustomClipper' }
+      });
+    }
+    getClip(size) { return new Path({}); }
+    shouldReclip(oldClipper) { return true; }
+    toJSON() { return { __handle: this.__id }; }
+    // 宿主入口：以 size 求值一次 getClip，返回 Path（JSON 形态 {ops:[…]}）。
+    __record(sizeJson) {
+      return this.getClip(new Size(sizeJson));
     }
   }
 ''';

@@ -4,7 +4,7 @@
 
 ## 结构
 
-- `lib/pages/`：5 个主 Tab（首页 / 视频 / 消息 / 购物车 / 我的，带 `@PatchEntry`，同时产出 JS）+ 8 个原生场景页（外卖 / 团购 / 酒店旅行 / 跑腿 / 电影 / 休闲 / 闪购 / 超市）。
+- `lib/pages/`：5 个主 Tab（首页 / 视频 / 消息 / 购物车 / 我的）+ 8 个场景页（外卖 / 团购 / 酒店旅行 / 跑腿 / 电影 / 休闲 / 闪购 / 超市），全部带 `@PatchEntry`，各自产出 JS 版本。
 - `lib/base/`：命名路由表、导航入口、路由模式服务、模式面板。
 - `lib/widgets/`：底部导航与通用 UI。
 - `server_main.dart` + `server/`：仿照仓库 `tool/` 的本地服务（patch 静态资源 / mock 接口 / 路由模式 API）。
@@ -43,6 +43,7 @@ fvm flutter run -d macos
 - `POST /api/route-mode`，body `{"route":"/video","mode":"js"}`：切换并持久化到 `mock/api/route_mode.json`。
 
 配置含义：`jsCapable` 之外的路由永远原生；`jsCapable` 内按 `routes` 里的 `js` / `native` 决定。
+主 Tab 会立即按新模式重建；场景页在下一次进入该路由时生效。
 
 ## 验证
 

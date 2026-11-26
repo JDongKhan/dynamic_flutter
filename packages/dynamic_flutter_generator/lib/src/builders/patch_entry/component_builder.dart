@@ -426,6 +426,20 @@ class ComponentBuilder implements Builder {
       }
     }
 
+    // 顶层常量初始化器里构造 / 引用的**同文件类**（含私有模型类）：
+    // 它们的 `new X(...)` 会出现在常量 JS 里，类定义必须一起产出。常量不经过
+    // translateClass 的依赖收集，故在这里单独接进依赖队列。
+    final constClassDeps = <String>{};
+    for (final e in libraryUnits) {
+      for (final d
+          in e.$2.declarations.whereType<TopLevelVariableDeclaration>()) {
+        for (final v in d.variables.variables) {
+          if (!constResolver.sameFile.containsKey(v.name.lexeme)) continue;
+          constClassDeps.addAll(dependenciesOf(v));
+        }
+      }
+    }
+
     // 按依赖关系递归：从根类的 dependencies 做 BFS（组件与普通类同一套）——
     //   - 同文件**有产物**的组件（@PatchEntry / 私有 widget 类）→ 翻译进同一产物；
     //   - 同文件普通类（模型/共享类）→ 翻译为产物内可见的 inline class；
@@ -440,6 +454,7 @@ class ComponentBuilder implements Builder {
       for (final c in exportedClasses) ...c.dependencies,
       // 扩展成员体里构造/引用的类走同一条递归：同文件的内联、跨文件的 import。
       for (final e in extensions) ...e.dependencies,
+      ...constClassDeps,
     ];
     while (depQueue.isNotEmpty) {
       final dep = depQueue.removeLast();
@@ -791,10 +806,34 @@ String _renderJsProduct(
 
   // 本文件顶层常量：内联在产物顶部（`export const kBanners = [...]`），供本产物
   // 内的类与其它产物按名引用。私有常量不 export（仅本产物内可见）。
-  if (consts.isNotEmpty) {
+  //
+  // 例外：初始化器里构造 / 引用**本产物类**的常量（`const kItems = [_Item(...)]`）
+  // 必须排在类声明之后——`class` 有 TDZ，先求值会抛
+  // `Cannot access '_Item' before initialization`。
+  final productClassNames = <String>{
+    for (final c in [...inlineClasses, ...exportedClasses])
+      ...c.mixinApplications.map((a) => a.layer.name),
+    for (final c in [...inlineClasses, ...exportedClasses]) c.name,
+  };
+  bool referencesProductClass(String js) {
+    for (final n in productClassNames) {
+      // 只认值位置形态：构造 `new X(` / 静态成员 `X.`，避免字符串里的同名文字。
+      final re = RegExp('(\\bnew\\s+${RegExp.escape(n)}\\s*\\()'
+          '|(\\b${RegExp.escape(n)}\\s*\\.)');
+      if (re.hasMatch(js)) return true;
+    }
+    return false;
+  }
+
+  final earlyConsts = <String, String>{};
+  final lateConsts = <String, String>{};
+  for (final e in consts.entries) {
+    (referencesProductClass(e.value) ? lateConsts : earlyConsts)[e.key] = e.value;
+  }
+  if (earlyConsts.isNotEmpty) {
     b
       ..writeln()
-      ..write(renderTopLevelConstBody(consts));
+      ..write(renderTopLevelConstBody(earlyConsts));
   }
 
   // 本产物内的全部类，按**基类在前**排序输出：`class` 声明有 TDZ
@@ -842,6 +881,13 @@ String _renderJsProduct(
   }
   for (final call in mixinCalls) {
     b.writeln(call);
+  }
+
+  // 依赖本产物类的顶层常量：放在全部类声明之后求值（见上方 earlyConsts 说明）。
+  if (lateConsts.isNotEmpty) {
+    b
+      ..writeln()
+      ..write(renderTopLevelConstBody(lateConsts));
   }
 
   // 本文件声明的 `extension`：注册语句写在声明处（求值本产物即注册成员）。

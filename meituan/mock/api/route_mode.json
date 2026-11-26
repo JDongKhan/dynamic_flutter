@@ -5,7 +5,15 @@
     "/video",
     "/message",
     "/cart",
-    "/mine"
+    "/mine",
+    "/waimai",
+    "/tuangou",
+    "/travel",
+    "/paotui",
+    "/movie",
+    "/leisure",
+    "/flash",
+    "/market"
   ],
   "routes": {
     "/home": "native",
@@ -13,13 +21,13 @@
     "/message": "js",
     "/cart": "js",
     "/mine": "js",
-    "/waimai": "native",
-    "/tuangou": "native",
-    "/travel": "native",
-    "/paotui": "native",
-    "/movie": "native",
-    "/leisure": "native",
-    "/flash": "native",
-    "/market": "native"
+    "/waimai": "js",
+    "/tuangou": "js",
+    "/travel": "js",
+    "/paotui": "js",
+    "/movie": "js",
+    "/leisure": "js",
+    "/flash": "js",
+    "/market": "js"
   }
 }

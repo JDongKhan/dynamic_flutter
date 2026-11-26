@@ -19,10 +19,11 @@ import '../../../services/js_runtime_manager.dart';
 import '../../../utils/dynamic_flutter_log.dart';
 import '../../js_widget_registry.dart';
 import '../core/from_json/dart_values_from_json.dart';
+import '../core/from_json/layout_from_json.dart';
 import 'canvas_from_json.dart';
 import 'canvas_image_registry.dart';
 
-/// CustomPaint 宿主组件注册（能力库钩子）。
+/// CustomPaint / ClipPath 宿主组件注册（能力库钩子）。
 void registerCanvasWidgets(JsWidgetRegistry r) {
   r.register('CustomPaint', (c) {
     return CustomPaint(
@@ -35,6 +36,17 @@ void registerCanvasWidgets(JsWidgetRegistry r) {
       size: c.size('size') ?? Size.zero,
       isComplex: c.bool_('isComplex') ?? false,
       willChange: c.bool_('willChange') ?? false,
+      child: c.children['child'] as Widget?,
+    );
+  });
+
+  // ClipPath：clipper 是 JS `CustomClipper` 句柄，裁剪路径在绘制阶段同步求值
+  //（与 CustomPainter 同一套「JS 求值 + 宿主还原」机制，见 [_JsClipper]）。
+  r.register('ClipPath', (c) {
+    return ClipPath(
+      key: c.key,
+      clipper: _clipperFromProp(c.props['clipper']),
+      clipBehavior: c.clipBehavior('clipBehavior') ?? Clip.antiAlias,
       child: c.children['child'] as Widget?,
     );
   });
@@ -316,4 +328,76 @@ class _JsPainter extends CustomPainter {
   void _badOp(String name, List<dynamic> op) {
     JsLog.error('CustomPaint: 绘制指令 "$name" 实参非法: $op');
   }
+}
+
+/// `ClipPath.clipper` prop（`{'__handle': id}`）→ 宿主 clipper。
+CustomClipper<Path>? _clipperFromProp(Object? raw) {
+  if (raw == null) return null;
+  if (raw is Map) {
+    final id = raw['__handle'];
+    if (id is String && id.isNotEmpty) return _JsClipper(id);
+  }
+  JsLog.error('ClipPath: clipper 不是 CustomClipper 句柄: $raw');
+  return null;
+}
+
+/// JS `CustomClipper` 句柄的宿主代理：按尺寸同步求值 getClip。
+///
+/// 与 [_JsPainter] 同一机制：JS 侧句柄以 `sync:false` 登记，宿主在裁剪阶段
+/// 同步调用 `__record(size)` 取回 Path 的 `{ops:[…]}`，按尺寸缓存。
+class _JsClipper extends CustomClipper<Path> {
+  _JsClipper(this.handleId);
+
+  /// JS 侧句柄 id（`js:clipper#N`）。
+  final String handleId;
+
+  final Map<String, Path> _pathBySize = {};
+  bool _failed = false;
+
+  @override
+  Path getClip(Size size) {
+    final cacheKey = '${size.width}x${size.height}';
+    final cached = _pathBySize[cacheKey];
+    if (cached != null) return cached;
+    if (_failed) return _noClip(size);
+
+    final code =
+        'JSON.stringify(__jsui.call(${jsonEncode(handleId)}, "call", '
+        '{"method":"__record","args":[{"width":${size.width},'
+        '"height":${size.height}}]}))';
+    final result = JsRuntimeManager.instance.evaluate(code);
+    if (result.isError) {
+      _failed = true;
+      return _noClip(size);
+    }
+    final text = result.stringResult;
+    if (text.isEmpty || text == 'undefined' || text == 'null') {
+      _failed = true;
+      JsLog.error('ClipPath: clipper($handleId) 求值失败（句柄可能已释放）');
+      return _noClip(size);
+    }
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(text);
+    } catch (e) {
+      _failed = true;
+      JsLog.error('ClipPath: clipper 求值结果不是合法 JSON: $e');
+      return _noClip(size);
+    }
+    final path = pathFromJson(decoded);
+    if (path == null) {
+      _failed = true;
+      JsLog.error('ClipPath: clipper 返回的 Path 形态非法: $text');
+      return _noClip(size);
+    }
+    _pathBySize[cacheKey] = path;
+    return path;
+  }
+
+  /// 求值失败时的兜底：整块可见（不裁剪），保证子树仍按原样渲染。
+  Path _noClip(Size size) => Path()..addRect(Offset.zero & size);
+
+  @override
+  bool shouldReclip(covariant _JsClipper oldClipper) =>
+      oldClipper.handleId != handleId;
 }
