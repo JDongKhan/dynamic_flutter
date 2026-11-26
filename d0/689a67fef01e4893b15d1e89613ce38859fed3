@@ -1,0 +1,14 @@
+meituan/lib/pages/travel_page.dart
+  h_7886559d21515a 25-54,98-101,103,105-132,144-150,152-154,158,162-194,196-210,213-232,238-259
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "d0689a67fef01e4893b15d1e89613ce38859fed3",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
