@@ -1,0 +1,46 @@
+meituan/README.md
+  h_7886559d21515a 7-8,10-11,41,43-46,48-50
+meituan/assets/api/route_mode.json
+  h_7886559d21515a 4,20
+meituan/lib/base/app_routes.dart
+  h_7886559d21515a 13,51
+meituan/lib/base/host_widgets.dart
+  h_7886559d21515a 3,8,10-11,14,27-30
+meituan/lib/base/mp_tab_host.dart
+  h_7886559d21515a 1-24
+meituan/lib/base/mp_tab_host_impl.dart
+  h_7886559d21515a 1-47
+meituan/lib/base/route_mode_panel.dart
+  h_7886559d21515a 41-43,83,159-167
+meituan/lib/base/route_mode_service.dart
+  h_7886559d21515a 46,58-59,65,68-69,73-80
+meituan/lib/base/route_registry.dart
+  h_7886559d21515a 32-39
+meituan/lib/base/shell_host.dart
+  h_7886559d21515a 1-80
+meituan/lib/main.dart
+  h_7886559d21515a 10,31-33,36
+meituan/lib/pages/main_shell.dart
+  h_7886559d21515a 1,5,8-14,16,18,24,33-35,40,42,46-53,61-62,65-71
+meituan/patch/base/mp_tab_host.js
+  h_7886559d21515a 1-11
+meituan/patch/manifest.json
+  h_7886559d21515a 4,15,26-28
+meituan/patch/pages/main_shell.js
+  h_7886559d21515a 1-65
+meituan/patch/widgets/mp_tab_bar.js
+  h_7886559d21515a 1-175
+meituan/test/app_smoke_test.dart
+  h_7886559d21515a 6-7,81-82,90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "d06ccab7a5a26a8c67b767ae009ef7028a0e7a40",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
