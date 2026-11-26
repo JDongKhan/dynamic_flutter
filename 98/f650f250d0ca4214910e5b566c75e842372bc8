@@ -1,0 +1,42 @@
+meituan/README.md
+  h_7886559d21515a 20-28
+meituan/lib/base/app_navigator.dart
+  h_7886559d21515a 42-44,48,51-54
+meituan/lib/base/app_routes.dart
+  h_7886559d21515a 3-5,12,19-28,44-52,55
+meituan/lib/base/route_mode_panel.dart
+  h_7886559d21515a 194-195
+meituan/lib/base/route_mode_service.dart
+  h_7886559d21515a 13-14,25-27,59,85
+meituan/lib/pages/main_shell.dart
+  h_7886559d21515a 1-128
+meituan/lib/pages/video_page.dart
+  h_7886559d21515a 53
+meituan/mock/api/route_mode.json
+  h_7886559d21515a 12-15
+meituan/patch/manifest.json
+  h_7886559d21515a 4,8-13
+meituan/patch/pages/cart_page.js
+  h_7886559d21515a 86
+meituan/patch/pages/home_page.js
+  h_7886559d21515a 6,34
+meituan/patch/pages/message_page.js
+  h_7886559d21515a 53
+meituan/patch/pages/mine_page.js
+  h_7886559d21515a 33
+meituan/patch/pages/video_page.js
+  h_7886559d21515a 6,76
+meituan/server_main.dart
+  h_7886559d21515a 32-51,80-113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "98f650f250d0ca4214910e5b566c75e842372bc8",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
