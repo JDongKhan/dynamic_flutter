@@ -1,0 +1,46 @@
+{
+  "cards": [
+    {
+      "title": "晚餐一口价",
+      "sub": "0元起送",
+      "items": [
+        {
+          "image": "assets/latte.jpg",
+          "free": true,
+          "name": "瑞幸咖啡",
+          "desc": "茉莉花香拿铁",
+          "price": "12.9",
+          "note": "到手价"
+        },
+        {
+          "image": "assets/skewers.jpg",
+          "free": true,
+          "name": "阿杜烧烤-龙",
+          "desc": "招牌神串串桶-单",
+          "price": "26.9",
+          "note": "到手价"
+        }
+      ]
+    },
+    {
+      "title": "神券手",
+      "sub": "品质精选省心价",
+      "items": [
+        {
+          "image": "assets/meat_platter.jpg",
+          "name": "蒙卡尔烧烤店",
+          "desc": "5串羊肉串+5",
+          "price": "25",
+          "note": "低至5.8折"
+        },
+        {
+          "image": "assets/skewers.jpg",
+          "name": "徐人徐味",
+          "desc": "5串现烤肉筋+",
+          "price": "19.9",
+          "note": "买贵必赔"
+        }
+      ]
+    }
+  ]
+}

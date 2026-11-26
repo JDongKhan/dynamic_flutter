@@ -1,0 +1,211 @@
+{
+  "items": [
+    {
+      "image": "assets/duck.jpg",
+      "name": "东东卤菜店",
+      "menu": "lucai",
+      "minFee": 20,
+      "rating": "4.6",
+      "sales": "月售100+",
+      "avg": "人均￥25",
+      "minOrder": "起送￥20",
+      "free": true,
+      "distance": "0.4km",
+      "time": "15分钟",
+      "delivery": "美团快送",
+      "tags": [
+        { "text": "新客减3", "kind": "red" },
+        { "text": "神券 满32减11", "kind": "red" },
+        { "text": "免配送费", "kind": "green" }
+      ]
+    },
+    {
+      "image": "assets/skewers.jpg",
+      "name": "新疆和田热合曼烧烤(墨香山)",
+      "menu": "bbq",
+      "minFee": 35,
+      "rating": "4.4",
+      "sales": "月售2000+",
+      "avg": "人均￥32",
+      "minOrder": "起送￥35",
+      "free": true,
+      "distance": "2.6km",
+      "time": "20分钟",
+      "delivery": "美团快送",
+      "tags": [
+        { "text": "大众点评高分店铺" },
+        { "text": "点评收录3年" },
+        { "text": "堂食店", "kind": "green" },
+        { "text": "神券 满33减12", "kind": "red" },
+        { "text": "新客减2" }
+      ]
+    },
+    {
+      "image": "assets/meat_platter.jpg",
+      "name": "阿杜烧烤·龙虾馆(月苑店)",
+      "menu": "bbq",
+      "minFee": 30,
+      "rating": "4.6",
+      "sales": "月售3200+",
+      "avg": "人均￥46",
+      "minOrder": "起送￥30",
+      "free": false,
+      "distance": "1.8km",
+      "time": "25分钟",
+      "delivery": "商家配送",
+      "tags": [
+        { "text": "品质联盟" },
+        { "text": "神券 满50减20", "kind": "red" },
+        { "text": "免配送费" , "kind": "green" }
+      ]
+    },
+    {
+      "image": "assets/food_table.jpg",
+      "name": "李真彪盆盆水煮鱼(月苑店)",
+      "menu": "lucai",
+      "minFee": 28,
+      "rating": "4.7",
+      "sales": "月售1500+",
+      "avg": "人均￥38",
+      "minOrder": "起送￥28",
+      "free": true,
+      "distance": "1.2km",
+      "time": "18分钟",
+      "delivery": "美团快送",
+      "tags": [
+        { "text": "回头客多" },
+        { "text": "神券 满25减2", "kind": "red" },
+        { "text": "新店特惠", "kind": "green" }
+      ]
+    },
+    {
+      "image": "assets/burger.jpg",
+      "name": "麦当劳(墨香路店)",
+      "menu": "fast",
+      "minFee": 0,
+      "rating": "4.8",
+      "sales": "月售5600+",
+      "avg": "人均￥42",
+      "minOrder": "起送￥0",
+      "free": true,
+      "distance": "0.9km",
+      "time": "15分钟",
+      "delivery": "美团快送",
+      "tags": [
+        { "text": "大牌品质" },
+        { "text": "满40减12", "kind": "red" },
+        { "text": "0元起送", "kind": "green" }
+      ]
+    },
+    {
+      "image": "assets/latte.jpg",
+      "name": "瑞幸咖啡(月苑南路店)",
+      "menu": "drink",
+      "minFee": 20,
+      "rating": "4.9",
+      "sales": "月售8000+",
+      "avg": "人均￥18",
+      "minOrder": "起送￥20",
+      "free": false,
+      "distance": "0.6km",
+      "time": "12分钟",
+      "delivery": "美团快送",
+      "tags": [
+        { "text": "每日首单立减" },
+        { "text": "满2件6折", "kind": "red" }
+      ]
+    },
+    {
+      "image": "assets/drinks_row.jpg",
+      "name": "沪上阿姨·鲜果茶(月苑店)",
+      "menu": "drink",
+      "minFee": 15,
+      "rating": "4.5",
+      "sales": "月售4100+",
+      "avg": "人均￥16",
+      "minOrder": "起送￥15",
+      "free": true,
+      "distance": "1.5km",
+      "time": "20分钟",
+      "delivery": "美团快送",
+      "tags": [
+        { "text": "第二杯半价" },
+        { "text": "限时特价", "kind": "red" }
+      ]
+    },
+    {
+      "image": "assets/tomato_mix.jpg",
+      "name": "曼玲粥(墨香路店)",
+      "menu": "lucai",
+      "minFee": 20,
+      "rating": "4.6",
+      "sales": "月售1800+",
+      "avg": "人均￥22",
+      "minOrder": "起送￥20",
+      "free": true,
+      "distance": "2.1km",
+      "time": "22分钟",
+      "delivery": "美团快送",
+      "tags": [
+        { "text": "粥品热销榜" },
+        { "text": "满35减6", "kind": "red" },
+        { "text": "堂食店", "kind": "green" }
+      ]
+    },
+    {
+      "image": "assets/beer.jpg",
+      "name": "老王炸鸡·鲜啤(玄武店)",
+      "menu": "bbq",
+      "minFee": 25,
+      "rating": "4.3",
+      "sales": "月售2600+",
+      "avg": "人均￥29",
+      "minOrder": "起送￥25",
+      "free": false,
+      "distance": "3.2km",
+      "time": "30分钟",
+      "delivery": "商家配送",
+      "tags": [
+        { "text": "夜宵首选" },
+        { "text": "满49减10", "kind": "red" }
+      ]
+    },
+    {
+      "image": "assets/buffet.jpg",
+      "name": "欢乐牧场自助餐厅(龙蟠路店)",
+      "menu": "fast",
+      "minFee": 0,
+      "rating": "4.2",
+      "sales": "月售900+",
+      "avg": "人均￥78",
+      "minOrder": "起送￥0",
+      "free": true,
+      "distance": "3.8km",
+      "time": "35分钟",
+      "delivery": "美团快送",
+      "tags": [
+        { "text": "自助餐" },
+        { "text": "满99减30", "kind": "red" },
+        { "text": "0元起送", "kind": "green" }
+      ]
+    },
+    {
+      "image": "assets/veg.jpg",
+      "name": "沙县小吃(月苑直营店)",
+      "menu": "lucai",
+      "minFee": 12,
+      "rating": "4.4",
+      "sales": "月售3500+",
+      "avg": "人均￥15",
+      "minOrder": "起送￥12",
+      "free": true,
+      "distance": "0.8km",
+      "time": "16分钟",
+      "delivery": "美团快送",
+      "tags": [
+        { "text": "平价好店" },
+        { "text": "满20减5", "kind": "red" }
+      ]
+    }
+  ]
+}

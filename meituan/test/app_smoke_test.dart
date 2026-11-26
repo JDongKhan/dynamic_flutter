@@ -70,6 +70,58 @@ Future<Object?> _fakeFetch(String path) async {
       ],
     };
   }
+  if (path == 'assets/api/waimai/address.json') {
+    return {
+      'selected': 0,
+      'addresses': [
+        {'name': '跃新园小区', 'detail': '玄武区'},
+      ],
+    };
+  }
+  if (path == 'assets/api/waimai/floors.json') {
+    return {
+      'floors': [
+        {'id': 'cats', 'type': 'cats', 'file': 'assets/api/waimai/cats.json'},
+        {
+          'id': 'nearby',
+          'type': 'sectionTitle',
+          'title': '附近商家',
+          'subtitle': '特价外卖',
+          'badge': '一键下单',
+        },
+        {'id': 'merchants', 'type': 'merchants', 'file': 'assets/api/waimai/merchants.json'},
+      ],
+    };
+  }
+  if (path == 'assets/api/waimai/cats.json') {
+    return {
+      'pageSize': 10,
+      'items': [
+        for (var i = 0; i < 20; i++) {'emoji': '🍜', 'label': '分类$i', 'route': ''},
+      ],
+    };
+  }
+  if (path == 'assets/api/waimai/merchants.json') {
+    return {
+      'items': [
+        {
+          'image': 'assets/skewers.jpg',
+          'name': '新疆和田热合曼烧烤(墨香山)',
+          'rating': '4.4',
+          'sales': '月售2000+',
+          'avg': '人均￥32',
+          'minOrder': '起送￥35',
+          'free': true,
+          'distance': '2.6km',
+          'time': '20分钟',
+          'delivery': '美团快送',
+          'tags': [
+            {'text': '大众点评高分店铺'},
+          ],
+        },
+      ],
+    };
+  }
   return null;
 }
 

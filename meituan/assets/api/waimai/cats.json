@@ -1,0 +1,25 @@
+{
+  "pageSize": 10,
+  "items": [
+    { "emoji": "🍜", "label": "美食", "route": "/tuangou" },
+    { "emoji": "🧋", "label": "甜点饮品", "route": "/tuangou" },
+    { "emoji": "🏪", "label": "超市便利", "route": "/market" },
+    { "emoji": "🍎", "label": "蔬菜水果", "route": "/market" },
+    { "emoji": "💊", "label": "看病买药", "route": "" },
+    { "emoji": "🍚", "label": "晚餐", "route": "/tuangou" },
+    { "emoji": "🍱", "label": "拼好饭", "route": "/tuangou" },
+    { "emoji": "🪙", "label": "天天津贴", "route": "" },
+    { "emoji": "🏃", "label": "跑腿", "route": "/paotui" },
+    { "emoji": "💐", "label": "浪漫鲜花", "route": "/flash" },
+    { "emoji": "🍲", "label": "火锅", "route": "/tuangou" },
+    { "emoji": "🍣", "label": "日料", "route": "/tuangou" },
+    { "emoji": "🧁", "label": "奶茶", "route": "/tuangou" },
+    { "emoji": "🍗", "label": "炸鸡", "route": "/tuangou" },
+    { "emoji": "🥟", "label": "早餐", "route": "/tuangou" },
+    { "emoji": "🌙", "label": "夜宵", "route": "/tuangou" },
+    { "emoji": "🍇", "label": "水果", "route": "/market" },
+    { "emoji": "🏥", "label": "药店", "route": "" },
+    { "emoji": "🛒", "label": "便利店", "route": "/market" },
+    { "emoji": "🍛", "label": "家常菜", "route": "/tuangou" }
+  ]
+}
