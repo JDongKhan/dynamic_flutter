@@ -21,7 +21,7 @@ class MeituanApp extends StatelessWidget {
         scaffoldBackgroundColor: MpColors.bg,
       ),
       // 根路由 '/' 在 app_routes 中等价于首页，避免 initialRoute 深链生成两份首页。
-      initialRoute: '/',
+      initialRoute: '/mine',
       onGenerateRoute: appOnGenerateRoute,
     );
   }
