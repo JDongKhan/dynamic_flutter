@@ -131,7 +131,14 @@ class ComponentBuilder implements Builder {
     // 翻译只按名字在这张表里解析依赖（见 analyze_dart_class.dart）。
     // 提前于 importResolver 声明：后者要用类表兜底解析「经 mixin 带入」的
     // 跨文件组件依赖。
-    final classTable = buildClassTable(parsed.unit, inputId.path);
+    // 同文件私有类一起进类表：组件里对 `_HomeCats.bgs` 这类「纯静态私有类」的
+    // 引用，只有能查到类定义才能产出 `class _HomeCats {…}`，否则产物只剩引用
+    // （`Can't find variable: _HomeCats`）。
+    final classTable = buildClassTable(
+      parsed.unit,
+      inputId.path,
+      includeSameFilePrivate: true,
+    );
     // 本文件可见的 extension 运算符（目标类型 → 运算符 → `__op$…`）：
     // 调用点按接收者静态类型改写，类自身运算符优先（见 js_translator）。
     final extensionOperators =
