@@ -1,0 +1,14 @@
+meituan/lib/app.dart
+  h_7886559d21515a 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "b4da8bfeaed66f1b2b7932173e7a4bcc6aeea760",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
