@@ -1,0 +1,174 @@
+meituan/android/.gitignore
+  h_7886559d21515a 1-14
+meituan/android/app/build.gradle.kts
+  h_7886559d21515a 1-44
+meituan/android/app/src/debug/AndroidManifest.xml
+  h_7886559d21515a 1-7
+meituan/android/app/src/main/AndroidManifest.xml
+  h_7886559d21515a 1-45
+meituan/android/app/src/main/kotlin/com/example/meituan_app/MainActivity.kt
+  h_7886559d21515a 1-5
+meituan/android/app/src/main/res/drawable-v21/launch_background.xml
+  h_7886559d21515a 1-12
+meituan/android/app/src/main/res/drawable/launch_background.xml
+  h_7886559d21515a 1-12
+meituan/android/app/src/main/res/values-night/styles.xml
+  h_7886559d21515a 1-18
+meituan/android/app/src/main/res/values/styles.xml
+  h_7886559d21515a 1-18
+meituan/android/app/src/profile/AndroidManifest.xml
+  h_7886559d21515a 1-7
+meituan/android/build.gradle.kts
+  h_7886559d21515a 1-24
+meituan/android/gradle.properties
+  h_7886559d21515a 1-2
+meituan/android/gradle/wrapper/gradle-wrapper.properties
+  h_7886559d21515a 1-5
+meituan/android/settings.gradle.kts
+  h_7886559d21515a 1-26
+meituan/assets/api/home/address.json
+  h_7886559d21515a 1-8
+meituan/assets/api/home/cats.json
+  h_7886559d21515a 2-3,18-33
+meituan/assets/api/home/feed.json
+  h_7886559d21515a 1-105
+meituan/assets/api/home/floors.json
+  h_7886559d21515a 1-23
+meituan/ios/.gitignore
+  h_7886559d21515a 1-34
+meituan/ios/Flutter/AppFrameworkInfo.plist
+  h_7886559d21515a 1-24
+meituan/ios/Flutter/Debug.xcconfig
+  h_7886559d21515a 1-2
+meituan/ios/Flutter/Release.xcconfig
+  h_7886559d21515a 1-2
+meituan/ios/Podfile
+  h_7886559d21515a 1-43
+meituan/ios/Runner.xcodeproj/project.pbxproj
+  h_7886559d21515a 1-623
+meituan/ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+  h_7886559d21515a 1-7
+meituan/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme
+  h_7886559d21515a 1-101
+meituan/ios/Runner.xcworkspace/contents.xcworkspacedata
+  h_7886559d21515a 1-7
+meituan/ios/Runner/AppDelegate.swift
+  h_7886559d21515a 1-16
+meituan/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json
+  h_7886559d21515a 1-122
+meituan/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json
+  h_7886559d21515a 1-23
+meituan/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md
+  h_7886559d21515a 1-5
+meituan/ios/Runner/Base.lproj/LaunchScreen.storyboard
+  h_7886559d21515a 1-37
+meituan/ios/Runner/Base.lproj/Main.storyboard
+  h_7886559d21515a 1-26
+meituan/ios/Runner/Info.plist
+  h_7886559d21515a 1-70
+meituan/ios/Runner/Runner-Bridging-Header.h
+  h_7886559d21515a 1
+meituan/ios/Runner/SceneDelegate.swift
+  h_7886559d21515a 1-6
+meituan/ios/RunnerTests/RunnerTests.swift
+  h_7886559d21515a 1-12
+meituan/lib/base/api_asset.dart
+  h_7886559d21515a 1,3-4,9-10,12-13,15,18
+meituan/lib/base/api_client.dart
+  h_7886559d21515a 3-6,8
+meituan/lib/main.dart
+  h_7886559d21515a 6,18-19
+meituan/lib/pages/cart_page.dart
+  h_7886559d21515a 31
+meituan/lib/pages/home_page.dart
+  h_7886559d21515a 7,9-12,22-25,27,29,38-41,44-49,54-60,62-69,74,76-77,112,122,134-136,149,151-168,172-176,187-189,191-197,208,213,268-270,318-326,330-370,372-376,378-384,386-388,390,394-396,402-407,409-411,415-421,426,431-432,435-453,515-516,526-618,633,665-775,791,793-797,799-824,834-835,842,844-849,863,927,962-963,1002
+meituan/lib/pages/mine_page.dart
+  h_7886559d21515a 300,373
+meituan/linux/.gitignore
+  h_7886559d21515a 1
+meituan/linux/CMakeLists.txt
+  h_7886559d21515a 1-128
+meituan/linux/flutter/CMakeLists.txt
+  h_7886559d21515a 1-88
+meituan/linux/flutter/generated_plugin_registrant.cc
+  h_7886559d21515a 1-15
+meituan/linux/flutter/generated_plugin_registrant.h
+  h_7886559d21515a 1-15
+meituan/linux/flutter/generated_plugins.cmake
+  h_7886559d21515a 1-25
+meituan/linux/runner/CMakeLists.txt
+  h_7886559d21515a 1-26
+meituan/linux/runner/main.cc
+  h_7886559d21515a 1-6
+meituan/linux/runner/my_application.cc
+  h_7886559d21515a 1-148
+meituan/linux/runner/my_application.h
+  h_7886559d21515a 1-21
+meituan/patch/manifest.json
+  h_7886559d21515a 4,9,15,20
+meituan/patch/pages/cart_page.js
+  h_7886559d21515a 22
+meituan/patch/pages/home_page.js
+  h_7886559d21515a 7,13-16,18,20,27-30,35-40,44-54,56-57,60,62-63,107,109,115,123,129,141-143,155,158,160-177,182-191,205,215-218,220-371,374,380-381,387,390-417,419-420,423,425-459,461-495,497-509,516-517,523,527-566,570,573,576,579-582,584-635,640-686,691-693,696-699,705-716,719-779,782-785,788,791-794,800-801,807-809,812-824,828,832-844,913-1134,1137-1160,1180-1182,1184,1202,1212,1222,1226,1254-1256,1258,1276,1290,1294,1304,1310,1317,1321-1323,1331,1337,1348,1357,1361,1391-1393,1395,1406,1414,1421,1425,1430,1437,1447,1449,1456
+meituan/patch/pages/mine_page.js
+  h_7886559d21515a 470,573
+meituan/pubspec.yaml
+  h_7886559d21515a 29-30
+meituan/test/app_smoke_test.dart
+  h_7886559d21515a 7,9-36,38-47,49-52,70
+meituan/test/cart_interaction_test.dart
+  h_7886559d21515a 8
+meituan/test/home_interaction_test.dart
+  h_7886559d21515a 8,10-33,54,60,63
+meituan/test/widget_test.dart
+  h_7886559d21515a 1-30
+meituan/web/index.html
+  h_7886559d21515a 1-46
+meituan/web/manifest.json
+  h_7886559d21515a 1-35
+meituan/windows/.gitignore
+  h_7886559d21515a 1-17
+meituan/windows/CMakeLists.txt
+  h_7886559d21515a 1-108
+meituan/windows/flutter/CMakeLists.txt
+  h_7886559d21515a 1-109
+meituan/windows/flutter/generated_plugin_registrant.cc
+  h_7886559d21515a 1-14
+meituan/windows/flutter/generated_plugin_registrant.h
+  h_7886559d21515a 1-15
+meituan/windows/flutter/generated_plugins.cmake
+  h_7886559d21515a 1-25
+meituan/windows/runner/CMakeLists.txt
+  h_7886559d21515a 1-40
+meituan/windows/runner/Runner.rc
+  h_7886559d21515a 1-121
+meituan/windows/runner/flutter_window.cpp
+  h_7886559d21515a 1-71
+meituan/windows/runner/flutter_window.h
+  h_7886559d21515a 1-33
+meituan/windows/runner/main.cpp
+  h_7886559d21515a 1-43
+meituan/windows/runner/resource.h
+  h_7886559d21515a 1-16
+meituan/windows/runner/runner.exe.manifest
+  h_7886559d21515a 1-14
+meituan/windows/runner/utils.cpp
+  h_7886559d21515a 1-65
+meituan/windows/runner/utils.h
+  h_7886559d21515a 1-19
+meituan/windows/runner/win32_window.cpp
+  h_7886559d21515a 1-288
+meituan/windows/runner/win32_window.h
+  h_7886559d21515a 1-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "2ef1f212a2a1b307aaeecc4216b514ccfe462177",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
