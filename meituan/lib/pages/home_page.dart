@@ -1,29 +1,162 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 
+import '../base/api_client.dart';
 import '../base/app_navigator.dart';
 
-/// 首页（主 Tab）：黄色搜索头 + 15 宫格 + 双列信息流。
+/// 首页（主 Tab）：黄色搜索头 + 定位选择 + 15 宫格 + 筛选 + 双列信息流。
 ///
-/// 页面只依赖 [AppNavigator] 做跳转，不 import 任何场景页，天然解耦；
+/// 数据来自 mock 接口 `/api/home`（宿主代发请求，原生 / JS 共用同一条通道）；
+/// 交互：定位切换、筛选切换（推荐 / 附近 / 销量）、分类宫格跳转。
 /// 标 `@PatchEntry` 后同一份代码会产出 JS 版本（`pages/home_page.js`）。
 @PatchEntry()
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  dynamic _data;
+  bool _failed = false;
+  int _address = 0;
+  int _filter = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final data = await MpApi.get('/api/home');
+    if (!mounted) return;
+    setState(() {
+      _data = data;
+      _failed = data == null;
+      _address = 0;
+      _filter = 0;
+    });
+  }
+
+  Future<void> _pickAddress() async {
+    final addresses = _data['addresses'];
+    final List<dynamic> labels = [];
+    for (var i = 0; i < addresses.length; i++) {
+      labels.add('${addresses[i]['name']} · ${addresses[i]['detail']}');
+    }
+    final picked = await AppNavigator.showOptionSheet('选择收货地址', labels);
+    if (picked == null || !mounted) return;
+    setState(() {
+      _address = picked;
+    });
+  }
+
+  /// 按筛选重排信息流：0 推荐（接口顺序）/ 1 附近（距离升序）/ 2 销量（降序）。
+  List<dynamic> _sortedFeed(dynamic feed) {
+    final List<dynamic> out = [];
+    for (var i = 0; i < feed.length; i++) {
+      out.add(feed[i]);
+    }
+    if (_filter == 1) {
+      for (var i = 0; i < out.length; i++) {
+        for (var j = i + 1; j < out.length; j++) {
+          if (out[j]['distanceKm'] < out[i]['distanceKm']) {
+            final tmp = out[i];
+            out[i] = out[j];
+            out[j] = tmp;
+          }
+        }
+      }
+    } else if (_filter == 2) {
+      for (var i = 0; i < out.length; i++) {
+        for (var j = i + 1; j < out.length; j++) {
+          if (out[j]['sales'] > out[i]['sales']) {
+            final tmp = out[i];
+            out[i] = out[j];
+            out[j] = tmp;
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  Widget _feedCard(dynamic item) {
+    final type = item['type'];
+    if (type == 'elephant') return const _ElephantCard();
+    if (type == 'live') return _LiveCard(data: item);
+    if (type == 'food') return _FoodCard(data: item);
+    return _CutCard(data: item);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    if (_data == null) {
+      return Scaffold(
+        backgroundColor: const Color(0xFFF5F5F5),
+        body: Center(
+          child: _failed
+              ? InkWell(
+                  onTap: _load,
+                  child: const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Text(
+                      '接口加载失败，点此重试',
+                      style: TextStyle(fontSize: 13, color: Color(0xFF888888)),
+                    ),
+                  ),
+                )
+              : const Text(
+                  '加载中…',
+                  style: TextStyle(fontSize: 13, color: Color(0xFF888888)),
+                ),
+        ),
+      );
+    }
+    final addresses = _data['addresses'];
+    final feed = _sortedFeed(_data['feed']);
+    final List<Widget> left = [];
+    final List<Widget> right = [];
+    for (var i = 0; i < feed.length; i++) {
+      final card = _feedCard(feed[i]);
+      if (i % 2 == 0) {
+        left.add(card);
+      } else {
+        right.add(card);
+      }
+    }
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
       body: Column(
         children: [
-          const _HomeHeader(),
+          _HomeHeader(
+            addressName: '${addresses[_address]['name']}',
+            onTapAddress: _pickAddress,
+            cats: _data['cats'],
+          ),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.only(bottom: 10),
-              children: const [
-                _HomeFeed(),
-                SizedBox(height: 12),
+              children: [
+                _HomeFilters(
+                  labels: _data['filters'],
+                  active: _filter,
+                  onTap: (i) => setState(() => _filter = i),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: Column(children: left)),
+                      const SizedBox(width: 8),
+                      Expanded(child: Column(children: right)),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
               ],
             ),
           ),
@@ -34,7 +167,15 @@ class HomePage extends StatelessWidget {
 }
 
 class _HomeHeader extends StatelessWidget {
-  const _HomeHeader();
+  const _HomeHeader({
+    required this.addressName,
+    required this.onTapAddress,
+    required this.cats,
+  });
+
+  final String addressName;
+  final VoidCallback onTapAddress;
+  final dynamic cats;
 
   @override
   Widget build(BuildContext context) {
@@ -60,13 +201,25 @@ class _HomeHeader extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 8, 12, 10),
               child: Row(
                 children: [
-                  const Icon(Icons.location_on, size: 16, color: Color(0xFF333333)),
-                  const SizedBox(width: 3),
-                  const Text(
-                    '跃新园小区',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                  InkWell(
+                    onTap: onTapAddress,
+                    borderRadius: BorderRadius.circular(8),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.location_on, size: 16, color: Color(0xFF333333)),
+                          const SizedBox(width: 3),
+                          Text(
+                            addressName,
+                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                          ),
+                          const Icon(Icons.chevron_right, size: 18, color: Color(0xFF333333)),
+                        ],
+                      ),
+                    ),
                   ),
-                  const Icon(Icons.chevron_right, size: 18, color: Color(0xFF333333)),
                   const Spacer(),
                   InkWell(
                     onTap: () => AppNavigator.openRouteModePanel(),
@@ -138,7 +291,7 @@ class _HomeHeader extends StatelessWidget {
                 ],
               ),
             ),
-            const _HomeCats(),
+            _HomeCats(cats: cats),
             const SizedBox(height: 4),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -171,71 +324,52 @@ class _HomeHeader extends StatelessWidget {
 }
 
 class _HomeCats extends StatelessWidget {
-  const _HomeCats();
+  const _HomeCats({required this.cats});
+
+  final dynamic cats;
+
+  /// 宫格底色（与原型一致；数据只驱动文案 / 路由 / 角标）。
+  static const List<int> _bgs = [
+    0xFFFFF3B0, 0xFFFFF6CC, 0xFFE8F1FF, 0xFFFFF1D6, 0xFFFFF0E6,
+    0xFFEAFBF1, 0xFFFFECEC, 0xFFF3E9FF, 0xFFE8F4FF, 0xFFFFEDF3,
+    0xFFFDE9F2, 0xFFE7F2FF, 0xFFFFF6DC, 0xFFEAF8E7, 0xFFE6F7FA,
+  ];
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 6),
-          child: Row(
-            children: [
-              Expanded(child: _HomeCat(emoji: '🥡', label: '外卖', route: MpRoutes.waimai, bg: Color(0xFFFFF3B0))),
-              Expanded(child: _HomeCat(emoji: '🎟️', label: '团购', route: MpRoutes.tuangou, bg: Color(0xFFFFF6CC))),
-              Expanded(child: _HomeCat(emoji: '🏨', label: '酒店民宿', route: MpRoutes.travel, bg: Color(0xFFE8F1FF))),
-              Expanded(child: _HomeCat(emoji: '⚡', label: '闪购', route: MpRoutes.flash, bg: Color(0xFFFFF1D6))),
-              Expanded(child: _HomeCat(emoji: '💊', label: '看病买药', route: '', bg: Color(0xFFFFF0E6))),
-            ],
+        for (var r = 0; r < 3; r++)
+          Padding(
+            padding: EdgeInsets.only(bottom: r == 2 ? 0 : 8),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: Row(
+                children: [
+                  for (var c = 0; c < 5; c++)
+                    Expanded(
+                      child: _HomeCat(
+                        data: cats[r * 5 + c],
+                        bg: _bgs[r * 5 + c],
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
-        ),
-        SizedBox(height: 8),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 6),
-          child: Row(
-            children: [
-              Expanded(child: _HomeCat(emoji: '🐘', label: '小象超市', route: MpRoutes.market, bg: Color(0xFFEAFBF1), badge: '车厘子')),
-              Expanded(child: _HomeCat(emoji: '🍜', label: '美食', route: MpRoutes.tuangou, bg: Color(0xFFFFECEC))),
-              Expanded(child: _HomeCat(emoji: '🎡', label: '休闲玩乐', route: MpRoutes.leisure, bg: Color(0xFFF3E9FF))),
-              Expanded(child: _HomeCat(emoji: '🏛️', label: '景点游玩', route: MpRoutes.travel, bg: Color(0xFFE8F4FF), badge: '神券')),
-              Expanded(child: _HomeCat(emoji: '🎬', label: '电影演出', route: MpRoutes.movie, bg: Color(0xFFFFEDF3))),
-            ],
-          ),
-        ),
-        SizedBox(height: 8),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 6),
-          child: Row(
-            children: [
-              Expanded(child: _HomeCat(emoji: '💆', label: '按摩足疗', route: MpRoutes.leisure, bg: Color(0xFFFDE9F2))),
-              Expanded(child: _HomeCat(emoji: '✈️', label: '机票火车票', route: MpRoutes.travel, bg: Color(0xFFE7F2FF))),
-              Expanded(child: _HomeCat(emoji: '🏃', label: '跑腿', route: MpRoutes.paotui, bg: Color(0xFFFFF6DC))),
-              Expanded(child: _HomeCat(emoji: '🍎', label: '免费水果', route: '', bg: Color(0xFFEAF8E7))),
-              Expanded(child: _HomeCat(emoji: '🏖️', label: '旅游度假', route: MpRoutes.travel, bg: Color(0xFFE6F7FA))),
-            ],
-          ),
-        ),
       ],
     );
   }
 }
 
 class _HomeCat extends StatelessWidget {
-  const _HomeCat({
-    required this.emoji,
-    required this.label,
-    required this.route,
-    required this.bg,
-    this.badge,
-  });
+  const _HomeCat({required this.data, required this.bg});
 
-  final String emoji;
-  final String label;
-  final String route;
-  final Color bg;
-  final String? badge;
+  final dynamic data;
+  final int bg;
 
   void _open() {
+    final route = data['route'];
     if (route != '') {
       AppNavigator.openPage(route);
     }
@@ -243,8 +377,9 @@ class _HomeCat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String badge = '${data['badge'] ?? ''}';
     return InkWell(
-      onTap: () => _open(),
+      onTap: _open,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Column(
@@ -256,13 +391,16 @@ class _HomeCat extends StatelessWidget {
                   width: 46,
                   height: 46,
                   decoration: BoxDecoration(
-                    color: bg,
+                    color: Color(bg),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   alignment: Alignment.center,
-                  child: Text(emoji, style: const TextStyle(fontSize: 25)),
+                  child: Text(
+                    '${data['emoji']}',
+                    style: const TextStyle(fontSize: 25),
+                  ),
                 ),
-                if (badge != null)
+                if (badge != '')
                   Positioned(
                     top: -7,
                     right: -8,
@@ -273,7 +411,7 @@ class _HomeCat extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        badge!,
+                        badge,
                         style: const TextStyle(fontSize: 8, color: Color(0xFFFFFFFF)),
                       ),
                     ),
@@ -281,7 +419,10 @@ class _HomeCat extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 5),
-            Text(label, style: const TextStyle(fontSize: 11, color: Color(0xFF2A2A2A))),
+            Text(
+              '${data['label']}',
+              style: const TextStyle(fontSize: 11, color: Color(0xFF2A2A2A)),
+            ),
           ],
         ),
       ),
@@ -289,35 +430,47 @@ class _HomeCat extends StatelessWidget {
   }
 }
 
-class _HomeFeed extends StatelessWidget {
-  const _HomeFeed();
+/// 信息流筛选条：推荐 / 附近 / 销量。
+class _HomeFilters extends StatelessWidget {
+  const _HomeFilters({
+    required this.labels,
+    required this.active,
+    required this.onTap,
+  });
+
+  final dynamic labels;
+  final int active;
+  final ValueChanged<int> onTap;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
+      padding: const EdgeInsets.fromLTRB(8, 4, 8, 2),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: const [
-          Expanded(
-            child: Column(
-              children: [
-                _ElephantCard(),
-                SizedBox(height: 8),
-                _LiveCard(),
-              ],
+        children: [
+          for (var i = 0; i < labels.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: InkWell(
+                onTap: () => onTap(i),
+                borderRadius: BorderRadius.circular(14),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: i == active ? const Color(0xFFFFD400) : const Color(0xFFFFFFFF),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Text(
+                    '${labels[i]}',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: i == active ? FontWeight.w700 : FontWeight.w400,
+                      color: i == active ? const Color(0xFF3D2F00) : const Color(0xFF666666),
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ),
-          SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              children: [
-                _FoodCard(),
-                SizedBox(height: 8),
-                _CutCard(),
-              ],
-            ),
-          ),
         ],
       ),
     );
@@ -378,9 +531,9 @@ class _ElephantCard extends StatelessWidget {
               color: Color(0xFFFFFFFF),
               borderRadius: BorderRadius.vertical(bottom: Radius.circular(8)),
             ),
-            child: Row(
+            child: const Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: const [
+              children: [
                 _MiniTag(text: '小象超市'),
                 SizedBox(width: 4),
                 _MiniTag(text: '最快30分钟'),
@@ -413,7 +566,9 @@ class _MiniTag extends StatelessWidget {
 }
 
 class _LiveCard extends StatelessWidget {
-  const _LiveCard();
+  const _LiveCard({required this.data});
+
+  final dynamic data;
 
   @override
   Widget build(BuildContext context) {
@@ -440,27 +595,30 @@ class _LiveCard extends StatelessWidget {
                   child: const Text('LIVE', style: TextStyle(fontSize: 8, color: Color(0xFFFFFFFF))),
                 ),
                 const Spacer(),
-                const Text('23.65万观看', style: TextStyle(fontSize: 9.5, color: Color(0xFF999999))),
+                Text(
+                  '${data['audience']}',
+                  style: const TextStyle(fontSize: 9.5, color: Color(0xFF999999)),
+                ),
                 const Icon(Icons.chevron_right, size: 13, color: Color(0xFF999999)),
               ],
             ),
           ),
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: Image.asset('assets/skewers.jpg', width: double.infinity, height: 128, fit: BoxFit.cover),
+            child: Image.asset(data['image'], width: double.infinity, height: 128, fit: BoxFit.cover),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(9, 6, 9, 10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                _HomeTag(text: '团购'),
-                SizedBox(height: 4),
+              children: [
+                _HomeTag(text: '${data['tag']}'),
+                const SizedBox(height: 4),
                 Text(
-                  '宝记烧烤…【吃肉吃到爽】',
+                  '${data['title']}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                 ),
               ],
             ),
@@ -493,7 +651,9 @@ class _HomeTag extends StatelessWidget {
 }
 
 class _FoodCard extends StatelessWidget {
-  const _FoodCard();
+  const _FoodCard({required this.data});
+
+  final dynamic data;
 
   @override
   Widget build(BuildContext context) {
@@ -506,41 +666,50 @@ class _FoodCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image.asset('assets/food_table.jpg', width: double.infinity, height: 128, fit: BoxFit.cover),
+          Image.asset(data['image'], width: double.infinity, height: 128, fit: BoxFit.cover),
           Padding(
             padding: const EdgeInsets.fromLTRB(9, 8, 9, 10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
-                  children: const [
-                    _HomeTag(text: '团购'),
-                    SizedBox(width: 4),
-                    Text('· 2.1km', style: TextStyle(fontSize: 10, color: Color(0xFF888888))),
+                  children: [
+                    _HomeTag(text: '${data['tag']}'),
+                    const SizedBox(width: 4),
+                    Text(
+                      '${data['distance']}',
+                      style: const TextStyle(fontSize: 10, color: Color(0xFF888888)),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  '神券 | 清味小厨3-4人餐',
+                Text(
+                  '${data['title']}',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, height: 1.3),
+                  style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, height: 1.3),
                 ),
                 const SizedBox(height: 3),
-                const Text(
-                  '近期买过2次 100%好评',
-                  style: TextStyle(fontSize: 10, color: Color(0xFF999999)),
+                Text(
+                  '${data['desc']}',
+                  style: const TextStyle(fontSize: 10, color: Color(0xFF999999)),
                 ),
                 const SizedBox(height: 5),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
-                  children: const [
-                    Text('¥', style: TextStyle(fontSize: 11, color: Color(0xFFFF3B2F), fontWeight: FontWeight.w700)),
-                    Text('139', style: TextStyle(fontSize: 18, color: Color(0xFFFF3B2F), fontWeight: FontWeight.w700)),
-                    SizedBox(width: 4),
+                  children: [
+                    const Text(
+                      '¥',
+                      style: TextStyle(fontSize: 11, color: Color(0xFFFF3B2F), fontWeight: FontWeight.w700),
+                    ),
                     Text(
-                      '已减281元',
-                      style: TextStyle(fontSize: 10, color: Color(0xFFFF8A00)),
+                      '${data['price']}',
+                      style: const TextStyle(fontSize: 18, color: Color(0xFFFF3B2F), fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      '${data['cut']}',
+                      style: const TextStyle(fontSize: 10, color: Color(0xFFFF8A00)),
                     ),
                   ],
                 ),
@@ -554,7 +723,9 @@ class _FoodCard extends StatelessWidget {
 }
 
 class _CutCard extends StatelessWidget {
-  const _CutCard();
+  const _CutCard({required this.data});
+
+  final dynamic data;
 
   @override
   Widget build(BuildContext context) {
@@ -567,18 +738,26 @@ class _CutCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image.asset('assets/meat_platter.jpg', width: double.infinity, height: 120, fit: BoxFit.cover),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(9, 8, 9, 10),
+          Image.asset(data['image'], width: double.infinity, height: 120, fit: BoxFit.cover),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(9, 8, 9, 10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '【5盒肉双原切】\n火锅大口吃肉不心疼3-4人餐',
-                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Color(0xFF0B9A58), height: 1.35),
+                  '${data['title']}',
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF0B9A58),
+                    height: 1.35,
+                  ),
                 ),
-                SizedBox(height: 5),
-                Text('新客立减 · 免配送费', style: TextStyle(fontSize: 10, color: Color(0xFFFF8A00))),
+                const SizedBox(height: 5),
+                Text(
+                  '${data['subtitle']}',
+                  style: const TextStyle(fontSize: 10, color: Color(0xFFFF8A00)),
+                ),
               ],
             ),
           ),

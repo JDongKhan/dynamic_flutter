@@ -2,6 +2,10 @@
 
 ## 未发布
 
+**修复 JS 页面里 `width: double.infinity` 等非有限数 props 在宿主侧丢值（图片不撑满卡片）；无协议变更。**
+
+- JS → 宿主的 JSON 无法表达非有限数（`JSON.stringify(Infinity)` → `null`），`Image(width: double.infinity)` 因此退化成像素宽度，与原生渲染不一致。运行时出方向桥（`__sendToHost`）与宿主同步拉取（`_pullJson` 的 `JSON.stringify(..., __jsonSafe)`）统一把非有限数编成 `"Infinity"` / `"-Infinity"` / `"NaN"`，宿主 `double_` / `num_` 原义还原；既有「null 按 ∞ 还原」的约束通道不变。
+
 **修复 JS 页面右上角构建时间角标出现「两行黄色下划线」、字号异常；无协议变更。**
 
 - `JsUiWidget` 的 `_BuildTimeBadge` 是 JS 内容之外的宿主叠加层，不在任何 `Material` 之下，`Text` 会继承 `MaterialApp` 的「无 Material 祖先」兜底样式（monospace + w900 + 黄色 `TextDecorationStyle.double` 下划线）。现在按 `_JsLoadErrorView` 的同一写法用 `Material(type: MaterialType.transparency)` 包住角标，文字回到正常 10px。

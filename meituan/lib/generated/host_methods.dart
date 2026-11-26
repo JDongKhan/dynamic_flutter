@@ -7,14 +7,17 @@
 //
 // 每项形状固定：{name: 通道名, handler: 宿主实现}。
 
+import '../base/api_client.dart';
 import '../base/app_navigator.dart';
 
 /// 本包全部 `@HostInjected` 宿主方法：`{name: 通道名, handler: 实现}`。
 /// 交给 `initJsUi(hostMethods: hostMethods)` 一次注册。
 List<Map<String, Object?>> get hostMethods => [
+  {'name': 'get', 'handler': MpApi.get},
   {'name': 'back', 'handler': AppNavigator.back},
   {'name': 'openPage', 'handler': AppNavigator.openPage},
   {'name': 'openRouteModePanel', 'handler': AppNavigator.openRouteModePanel},
   {'name': 'openTab', 'handler': AppNavigator.openTab},
+  {'name': 'showOptionSheet', 'handler': AppNavigator.showOptionSheet},
   {'name': 'toast', 'handler': AppNavigator.toast},
 ];

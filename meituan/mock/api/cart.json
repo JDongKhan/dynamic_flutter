@@ -1,0 +1,60 @@
+{
+  "stores": [
+    {
+      "name": "小象超市",
+      "tag": "30分钟达",
+      "exchange": "全场换购 满9.9元，可换购超值商品",
+      "lines": [
+        {
+          "image": "assets/tomato_mix.jpg",
+          "name": "缤纷什锦小番茄 400g",
+          "desc": "三种小番茄拼在一起，酸甜脆爽…",
+          "price": 10.9,
+          "count": 1,
+          "down": "比加入时降 ¥0.41",
+          "checked": true
+        },
+        {
+          "image": "assets/tomato_plain.jpg",
+          "name": "国产千禧小番茄 500g",
+          "desc": "酸酸甜甜，果肉厚实多汁，一口唤…",
+          "price": 6.99,
+          "count": 3,
+          "checked": true
+        }
+      ]
+    },
+    {
+      "name": "水浒烤肉",
+      "tag": "到店吃",
+      "lines": [
+        {
+          "image": "assets/buffet.jpg",
+          "name": "水浒烤肉双人自助无限量烤肉",
+          "desc": "周一至周日，免预约",
+          "price": 149,
+          "count": 1,
+          "oldPrice": "¥316",
+          "service": true,
+          "checked": true
+        }
+      ]
+    },
+    {
+      "name": "京兆刘福记",
+      "tag": "到店吃",
+      "lines": [
+        {
+          "image": "assets/duck.jpg",
+          "name": "避风塘鸭架半只北京烤鸭套餐",
+          "desc": "周一至周日，免预约",
+          "price": 68,
+          "count": 1,
+          "oldPrice": "¥128",
+          "service": true,
+          "checked": false
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@ import 'package:dynamic_flutter/dynamic_flutter.dart';
 import 'package:flutter/material.dart';
 
 import 'app.dart';
+import 'base/api_client.dart';
+import 'base/api_http.dart';
 import 'base/app_navigator.dart';
 import 'base/route_mode_panel.dart';
 import 'base/route_mode_service.dart';
@@ -12,6 +14,9 @@ Future<void> main() async {
 
   // 路由模式面板是宿主侧 UI（依赖 dart:io），通过回调注入给导航器。
   AppNavigator.routeModePanelOpener = showRouteModePanel;
+
+  // 模拟接口的真实请求实现（含 dart:io，只在这里注入给数据通道）。
+  MpApi.fetcher = httpGetJson;
 
   // UI 能力装配（一次完成通道 / 宿主组件表 / 内建与业务宿主方法）。
   initJsUi(hostMethods: hostMethods);

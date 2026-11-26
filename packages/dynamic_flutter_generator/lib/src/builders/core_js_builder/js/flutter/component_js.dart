@@ -119,6 +119,11 @@ const String componentJsSource = r'''
     deactivate() {}
     dispose() {}
 
+    // Dart `State.mounted`：组件实例是否仍处于挂载状态。语义与 Flutter 一致——
+    // 构造 / initState 期为 true，`__markUnmounted` 置位后为 false；异步回调里
+    // 的 `if (!mounted) return;` 据此避免向已卸载实例 setState。
+    get mounted() { return !this.__unmounted; }
+
     // 空 build：Dart 里 `State.build` 是抽象方法，但 SDK mixin
     // （AutomaticKeepAliveClientMixin 等）会在自己的 build 里调用 `super.build`。
     // 这些 SDK mixin 不参与翻译，产物中的 `super.build(context)` 因此落到这里。

@@ -860,8 +860,10 @@ abstract class _JsHostBaseState<T extends _JsHostBase> extends State<T> {
 /// `__jsui.pullSlot`。失败时返回 `(null, 错误文本)`，由调用方渲染明确的错误
 /// 视图（不静默降级）。
 (Object?, String?) _pullJson(String expression, String what) {
+  // 与出方向桥同一份编码（`__jsonSafe`）：非有限数（`double.infinity`）编成
+  // 字符串，避免 `JSON.stringify(Infinity)` 变 null 导致 props 丢值。
   final result = JsRuntimeManager.instance.evaluate(
-    'JSON.stringify($expression)',
+    'JSON.stringify($expression, __jsonSafe)',
   );
   if (result.isError) {
     JsLog.error('js_ui pull failed ($what): ${result.stringResult}');

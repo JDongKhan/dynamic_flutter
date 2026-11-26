@@ -74,6 +74,69 @@ class AppNavigator {
     await opener();
   }
 
+  /// 通用选项面板：JS 侧没有 `showModalBottomSheet`，统一由宿主弹出，
+  /// 回传选中下标（取消返回 null）。
+  @HostInjected()
+  static Future<int?> showOptionSheet(String title, List<dynamic> options) async {
+    final ctx = JsRuntimeManager.navigatorKey?.currentContext;
+    if (ctx == null) return null;
+    return showModalBottomSheet<int>(
+      context: ctx,
+      backgroundColor: const Color(0xFFFFFFFF),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (sheetCtx) {
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                    InkWell(
+                      onTap: () => Navigator.of(sheetCtx).pop(),
+                      child: const Icon(Icons.close_rounded, size: 18, color: Color(0xFF999999)),
+                    ),
+                  ],
+                ),
+              ),
+              for (var i = 0; i < options.length; i++)
+                InkWell(
+                  onTap: () => Navigator.of(sheetCtx).pop(i),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                    decoration: const BoxDecoration(
+                      border: Border(top: BorderSide(color: Color(0xFFF2F2F2), width: 0.5)),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            '${options[i]}',
+                            style: const TextStyle(fontSize: 13),
+                          ),
+                        ),
+                        const Icon(Icons.chevron_right, size: 18, color: Color(0xFFBBBBBB)),
+                      ],
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 8),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   /// 轻提示（原生 / JS 页面共用）。
   @HostInjected()
   static Future<void> toast(String message) async {

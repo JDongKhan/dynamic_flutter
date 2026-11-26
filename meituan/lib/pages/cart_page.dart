@@ -1,85 +1,205 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 
-/// 购物车 tab：按店铺分组的商品列表 + 底部结算条。
+import '../base/api_client.dart';
+import '../base/app_navigator.dart';
+
+/// 购物车 tab：按店铺分组的商品列表 + 勾选 / 加减 / 合计 / 结算。
 ///
-/// 数据直接写在 build 的 widget 树里（不使用顶层常量数据对象），
-/// 保证 native 与 JS 两侧渲染一致。
+/// 数据来自 mock 接口 `/api/cart`（宿主代发请求，原生 / JS 共用同一条通道）；
+/// 勾选、全选、数量增减都在页面内实时计算，结算走宿主轻提示。
 @PatchEntry()
-class CartPage extends StatelessWidget {
+class CartPage extends StatefulWidget {
   const CartPage({super.key});
 
   @override
+  State<CartPage> createState() => _CartPageState();
+}
+
+class _CartPageState extends State<CartPage> {
+  dynamic _data;
+  bool _failed = false;
+  int _chip = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final data = await MpApi.get('/api/cart');
+    if (!mounted) return;
+    setState(() {
+      _data = data;
+      _failed = data == null;
+      _chip = 0;
+    });
+  }
+
+  int _lineCount() {
+    int n = 0;
+    final stores = _data['stores'];
+    for (var i = 0; i < stores.length; i++) {
+      final lines = stores[i]['lines'];
+      for (var j = 0; j < lines.length; j++) {
+        n = n + 1;
+      }
+    }
+    return n;
+  }
+
+  void _toggleLine(dynamic line) {
+    setState(() {
+      line['checked'] = line['checked'] != true;
+    });
+  }
+
+  void _toggleStore(dynamic store) {
+    setState(() {
+      final lines = store['lines'];
+      bool all = true;
+      for (var i = 0; i < lines.length; i++) {
+        if (lines[i]['checked'] != true) all = false;
+      }
+      for (var i = 0; i < lines.length; i++) {
+        lines[i]['checked'] = !all;
+      }
+    });
+  }
+
+  void _changeCount(dynamic line, int delta) {
+    final next = line['count'] + delta;
+    if (next < 1) return;
+    setState(() {
+      line['count'] = next;
+    });
+  }
+
+  bool _allChecked() {
+    bool all = true;
+    final stores = _data['stores'];
+    for (var i = 0; i < stores.length; i++) {
+      final lines = stores[i]['lines'];
+      for (var j = 0; j < lines.length; j++) {
+        if (lines[j]['checked'] != true) all = false;
+      }
+    }
+    return all;
+  }
+
+  void _toggleAll() {
+    final bool target = !_allChecked();
+    setState(() {
+      final stores = _data['stores'];
+      for (var i = 0; i < stores.length; i++) {
+        final lines = stores[i]['lines'];
+        for (var j = 0; j < lines.length; j++) {
+          lines[j]['checked'] = target;
+        }
+      }
+    });
+  }
+
+  int _checkedCount() {
+    int n = 0;
+    final stores = _data['stores'];
+    for (var i = 0; i < stores.length; i++) {
+      final lines = stores[i]['lines'];
+      for (var j = 0; j < lines.length; j++) {
+        if (lines[j]['checked'] == true) n = n + 1;
+      }
+    }
+    return n;
+  }
+
+  double _total() {
+    double sum = 0;
+    final stores = _data['stores'];
+    for (var i = 0; i < stores.length; i++) {
+      final lines = stores[i]['lines'];
+      for (var j = 0; j < lines.length; j++) {
+        if (lines[j]['checked'] == true) {
+          sum = sum + lines[j]['price'] * lines[j]['count'];
+        }
+      }
+    }
+    return sum;
+  }
+
+  void _settle() {
+    final n = _checkedCount();
+    if (n == 0) {
+      AppNavigator.toast('请先选择要结算的商品');
+      return;
+    }
+    AppNavigator.toast('已选 $n 件，合计 ¥${_total().toStringAsFixed(2)}');
+  }
+
+  @override
   Widget build(BuildContext context) {
+    if (_data == null) {
+      return Scaffold(
+        backgroundColor: const Color(0xFFF5F5F5),
+        body: Center(
+          child: _failed
+              ? InkWell(
+                  onTap: _load,
+                  child: const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Text(
+                      '接口加载失败，点此重试',
+                      style: TextStyle(fontSize: 13, color: Color(0xFF888888)),
+                    ),
+                  ),
+                )
+              : const Text(
+                  '加载中…',
+                  style: TextStyle(fontSize: 13, color: Color(0xFF888888)),
+                ),
+        ),
+      );
+    }
+    final stores = _data['stores'];
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
       body: Column(
         children: [
           const _CartHeader(),
-          const _CartChips(),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.only(top: 2, bottom: 10),
-              children: [
-                _StoreShell(
-                  name: '小象超市',
-                  tag: '30分钟达',
-                  exchange: '全场换购 满9.9元，可换购超值商品',
-                  child: Column(
-                    children: const [
-                      _CartLine(
-                        image: 'assets/tomato_mix.jpg',
-                        name: '缤纷什锦小番茄 400g',
-                        desc: '三种小番茄拼在一起，酸甜脆爽…',
-                        price: '10.9',
-                        down: '比加入时降 ¥0.41',
-                      ),
-                      _CartLine(
-                        image: 'assets/tomato_plain.jpg',
-                        name: '国产千禧小番茄 500g',
-                        desc: '酸酸甜甜，果肉厚实多汁，一口唤…',
-                        price: '6.99',
-                        count: '3',
-                      ),
-                    ],
-                  ),
-                ),
-                _StoreShell(
-                  name: '水浒烤肉',
-                  tag: '到店吃',
-                  child: Column(
-                    children: const [
-                      _CartLine(
-                        image: 'assets/buffet.jpg',
-                        name: '水浒烤肉双人自助无限量烤肉',
-                        desc: '周一至周日，免预约',
-                        price: '149',
-                        oldPrice: '¥316',
-                        isService: true,
-                      ),
-                    ],
-                  ),
-                ),
-                _StoreShell(
-                  name: '京兆刘福记',
-                  tag: '到店吃',
-                  child: Column(
-                    children: const [
-                      _CartLine(
-                        image: 'assets/duck.jpg',
-                        name: '避风塘鸭架半只北京烤鸭套餐',
-                        desc: '周一至周日，免预约',
-                        price: '68',
-                        oldPrice: '¥128',
-                        isService: true,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+          _CartChips(
+            total: _lineCount(),
+            active: _chip,
+            onTap: (i) => setState(() => _chip = i),
           ),
-          const _SettleBar(),
+          Expanded(
+            child: _chip == 0
+                ? ListView(
+                    padding: const EdgeInsets.only(top: 2, bottom: 10),
+                    children: [
+                      for (var i = 0; i < stores.length; i++)
+                        _StoreShell(
+                          store: stores[i],
+                          onToggleStore: _toggleStore,
+                          onToggleLine: _toggleLine,
+                          onMinus: (line) => _changeCount(line, -1),
+                          onPlus: (line) => _changeCount(line, 1),
+                        ),
+                    ],
+                  )
+                : Center(
+                    child: Text(
+                      _chip == 1 ? '暂无收藏商品' : '暂无常购商品',
+                      style: const TextStyle(fontSize: 13, color: Color(0xFF999999)),
+                    ),
+                  ),
+          ),
+          _SettleBar(
+            total: _total().toStringAsFixed(2),
+            count: _checkedCount(),
+            allChecked: _allChecked(),
+            onToggleAll: _toggleAll,
+            onSettle: _settle,
+          ),
         ],
       ),
     );
@@ -116,7 +236,15 @@ class _CartHeader extends StatelessWidget {
 }
 
 class _CartChips extends StatelessWidget {
-  const _CartChips();
+  const _CartChips({
+    required this.total,
+    required this.active,
+    required this.onTap,
+  });
+
+  final int total;
+  final int active;
+  final ValueChanged<int> onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -124,12 +252,24 @@ class _CartChips extends StatelessWidget {
       color: const Color(0xFFF7F7F7),
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
       child: Row(
-        children: const [
-          _CartChip(text: '全部 (8)', active: true),
-          SizedBox(width: 8),
-          _CartChip(text: '⭐ 收藏'),
-          SizedBox(width: 8),
-          _CartChip(text: '常购'),
+        children: [
+          _CartChip(
+            text: '全部 ($total)',
+            active: active == 0,
+            onTap: () => onTap(0),
+          ),
+          const SizedBox(width: 8),
+          _CartChip(
+            text: '⭐ 收藏',
+            active: active == 1,
+            onTap: () => onTap(1),
+          ),
+          const SizedBox(width: 8),
+          _CartChip(
+            text: '常购',
+            active: active == 2,
+            onTap: () => onTap(2),
+          ),
         ],
       ),
     );
@@ -137,29 +277,38 @@ class _CartChips extends StatelessWidget {
 }
 
 class _CartChip extends StatelessWidget {
-  const _CartChip({required this.text, this.active = false});
+  const _CartChip({
+    required this.text,
+    this.active = false,
+    required this.onTap,
+  });
 
   final String text;
   final bool active;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-      decoration: BoxDecoration(
-        color: active ? const Color(0xFFFFF6D6) : const Color(0xFFFFFFFF),
-        borderRadius: BorderRadius.circular(15),
-        border: Border.all(
-          color: active ? const Color(0xFFFFE07A) : const Color(0xFFE9E9E9),
-          width: 0.6,
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(15),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        decoration: BoxDecoration(
+          color: active ? const Color(0xFFFFF6D6) : const Color(0xFFFFFFFF),
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(
+            color: active ? const Color(0xFFFFE07A) : const Color(0xFFE9E9E9),
+            width: 0.6,
+          ),
         ),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 12,
-          color: active ? const Color(0xFF7A5B00) : const Color(0xFF444444),
-          fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 12,
+            color: active ? const Color(0xFF7A5B00) : const Color(0xFF444444),
+            fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+          ),
         ),
       ),
     );
@@ -168,19 +317,32 @@ class _CartChip extends StatelessWidget {
 
 class _StoreShell extends StatelessWidget {
   const _StoreShell({
-    required this.name,
-    required this.tag,
-    required this.child,
-    this.exchange,
+    required this.store,
+    required this.onToggleStore,
+    required this.onToggleLine,
+    required this.onMinus,
+    required this.onPlus,
   });
 
-  final String name;
-  final String tag;
-  final Widget child;
-  final String? exchange;
+  final dynamic store;
+  final void Function(dynamic store) onToggleStore;
+  final void Function(dynamic line) onToggleLine;
+  final void Function(dynamic line) onMinus;
+  final void Function(dynamic line) onPlus;
+
+  bool _allChecked() {
+    final lines = store['lines'];
+    bool all = true;
+    for (var i = 0; i < lines.length; i++) {
+      if (lines[i]['checked'] != true) all = false;
+    }
+    return all;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final lines = store['lines'];
+    final String exchange = '${store['exchange'] ?? ''}';
     return Container(
       margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       padding: const EdgeInsets.all(12),
@@ -192,9 +354,12 @@ class _StoreShell extends StatelessWidget {
         children: [
           Row(
             children: [
-              const _Radio(),
+              _Radio(checked: _allChecked(), onTap: () => onToggleStore(store)),
               const SizedBox(width: 8),
-              Text(name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+              Text(
+                '${store['name']}',
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+              ),
               const SizedBox(width: 6),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
@@ -203,12 +368,15 @@ class _StoreShell extends StatelessWidget {
                   borderRadius: BorderRadius.circular(4),
                   border: Border.all(color: const Color(0xFFFFC89B), width: 0.5),
                 ),
-                child: Text(tag, style: const TextStyle(fontSize: 9, color: Color(0xFFFF6B00))),
+                child: Text(
+                  '${store['tag']}',
+                  style: const TextStyle(fontSize: 9, color: Color(0xFFFF6B00)),
+                ),
               ),
               const Icon(Icons.chevron_right, size: 16, color: Color(0xFF666666)),
             ],
           ),
-          if (exchange != null)
+          if (exchange != '')
             Container(
               margin: const EdgeInsets.only(top: 8, bottom: 2),
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 7),
@@ -222,17 +390,22 @@ class _StoreShell extends StatelessWidget {
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      exchange!,
+                      exchange,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 10.5),
                     ),
                   ),
-                  const Text('去凑单 ›', style: TextStyle(fontSize: 10.5, color: Color(0xFFFF6B00))),
                 ],
               ),
             ),
-          child,
+          for (var i = 0; i < lines.length; i++)
+            _CartLine(
+              line: lines[i],
+              onToggle: () => onToggleLine(lines[i]),
+              onMinus: () => onMinus(lines[i]),
+              onPlus: () => onPlus(lines[i]),
+            ),
         ],
       ),
     );
@@ -241,37 +414,35 @@ class _StoreShell extends StatelessWidget {
 
 class _CartLine extends StatelessWidget {
   const _CartLine({
-    required this.image,
-    required this.name,
-    required this.desc,
-    required this.price,
-    this.oldPrice,
-    this.count = '1',
-    this.down,
-    this.isService = false,
+    required this.line,
+    required this.onToggle,
+    required this.onMinus,
+    required this.onPlus,
   });
 
-  final String image;
-  final String name;
-  final String desc;
-  final String price;
-  final String? oldPrice;
-  final String count;
-  final String? down;
-  final bool isService;
+  final dynamic line;
+  final VoidCallback onToggle;
+  final VoidCallback onMinus;
+  final VoidCallback onPlus;
 
   @override
   Widget build(BuildContext context) {
+    final String oldPrice = '${line['oldPrice'] ?? ''}';
+    final String down = '${line['down'] ?? ''}';
+    final bool service = line['service'] == true;
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(padding: EdgeInsets.only(top: 26), child: _Radio()),
+          Padding(
+            padding: const EdgeInsets.only(top: 26),
+            child: _Radio(checked: line['checked'] == true, onTap: onToggle),
+          ),
           const SizedBox(width: 8),
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: Image.asset(image, width: 76, height: 76, fit: BoxFit.cover),
+            child: Image.asset(line['image'], width: 76, height: 76, fit: BoxFit.cover),
           ),
           const SizedBox(width: 9),
           Expanded(
@@ -279,14 +450,14 @@ class _CartLine extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  name,
+                  '${line['name']}',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, height: 1.35),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  desc,
+                  '${line['desc']}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 10.5, color: Color(0xFF999999)),
@@ -295,16 +466,19 @@ class _CartLine extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    const Text('¥', style: TextStyle(fontSize: 10, color: Color(0xFFFF3B2F), fontWeight: FontWeight.w700)),
+                    const Text(
+                      '¥',
+                      style: TextStyle(fontSize: 10, color: Color(0xFFFF3B2F), fontWeight: FontWeight.w700),
+                    ),
                     Text(
-                      price,
+                      '${line['price']}',
                       style: const TextStyle(fontSize: 18, color: Color(0xFFFF3B2F), fontWeight: FontWeight.w700),
                     ),
-                    if (oldPrice != null)
+                    if (oldPrice != '')
                       Padding(
                         padding: const EdgeInsets.only(left: 4),
                         child: Text(
-                          oldPrice!,
+                          oldPrice,
                           style: const TextStyle(
                             fontSize: 10,
                             color: Color(0xFFA6A6A6),
@@ -313,16 +487,23 @@ class _CartLine extends StatelessWidget {
                         ),
                       ),
                     const Spacer(),
-                    if (isService)
-                      Text('×$count', style: const TextStyle(fontSize: 12, color: Color(0xFF555555)))
+                    if (service)
+                      Text(
+                        '×${line['count']}',
+                        style: const TextStyle(fontSize: 12, color: Color(0xFF555555)),
+                      )
                     else
-                      _Stepper(count: count),
+                      _Stepper(
+                        count: '${line['count']}',
+                        onMinus: onMinus,
+                        onPlus: onPlus,
+                      ),
                   ],
                 ),
-                if (down != null)
+                if (down != '')
                   Padding(
                     padding: const EdgeInsets.only(top: 3),
-                    child: Text(down!, style: const TextStyle(fontSize: 9.5, color: Color(0xFFFF8A00))),
+                    child: Text(down, style: const TextStyle(fontSize: 9.5, color: Color(0xFFFF8A00))),
                   ),
               ],
             ),
@@ -334,26 +515,46 @@ class _CartLine extends StatelessWidget {
 }
 
 class _Radio extends StatelessWidget {
-  const _Radio();
+  const _Radio({required this.checked, required this.onTap});
+
+  final bool checked;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 20,
-      height: 20,
-      decoration: BoxDecoration(
-        color: const Color(0xFFFFFFFF),
-        shape: BoxShape.circle,
-        border: Border.all(color: const Color(0xFFD6D6D6), width: 1.4),
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        width: 20,
+        height: 20,
+        decoration: BoxDecoration(
+          color: checked ? const Color(0xFFFFD400) : const Color(0xFFFFFFFF),
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: checked ? const Color(0xFFFFD400) : const Color(0xFFD6D6D6),
+            width: 1.4,
+          ),
+        ),
+        alignment: Alignment.center,
+        child: checked
+            ? const Icon(Icons.check_rounded, size: 13, color: Color(0xFF3A2B00))
+            : null,
       ),
     );
   }
 }
 
 class _Stepper extends StatelessWidget {
-  const _Stepper({required this.count});
+  const _Stepper({
+    required this.count,
+    required this.onMinus,
+    required this.onPlus,
+  });
 
   final String count;
+  final VoidCallback onMinus;
+  final VoidCallback onPlus;
 
   @override
   Widget build(BuildContext context) {
@@ -365,12 +566,15 @@ class _Stepper extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 24,
-            height: 23,
-            color: const Color(0xFFF7F7F7),
-            alignment: Alignment.center,
-            child: const Text('−', style: TextStyle(fontSize: 13, color: Color(0xFF555555))),
+          InkWell(
+            onTap: onMinus,
+            child: Container(
+              width: 24,
+              height: 23,
+              color: const Color(0xFFF7F7F7),
+              alignment: Alignment.center,
+              child: const Text('−', style: TextStyle(fontSize: 13, color: Color(0xFF555555))),
+            ),
           ),
           Container(
             width: 26,
@@ -383,12 +587,15 @@ class _Stepper extends StatelessWidget {
             ),
             child: Text(count, style: const TextStyle(fontSize: 11)),
           ),
-          Container(
-            width: 24,
-            height: 23,
-            color: const Color(0xFFF7F7F7),
-            alignment: Alignment.center,
-            child: const Text('+', style: TextStyle(fontSize: 13, color: Color(0xFF555555))),
+          InkWell(
+            onTap: onPlus,
+            child: Container(
+              width: 24,
+              height: 23,
+              color: const Color(0xFFF7F7F7),
+              alignment: Alignment.center,
+              child: const Text('+', style: TextStyle(fontSize: 13, color: Color(0xFF555555))),
+            ),
           ),
         ],
       ),
@@ -397,7 +604,19 @@ class _Stepper extends StatelessWidget {
 }
 
 class _SettleBar extends StatelessWidget {
-  const _SettleBar();
+  const _SettleBar({
+    required this.total,
+    required this.count,
+    required this.allChecked,
+    required this.onToggleAll,
+    required this.onSettle,
+  });
+
+  final String total;
+  final int count;
+  final bool allChecked;
+  final VoidCallback onToggleAll;
+  final VoidCallback onSettle;
 
   @override
   Widget build(BuildContext context) {
@@ -409,22 +628,41 @@ class _SettleBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const _Radio(),
-          const SizedBox(width: 6),
-          const Text('全选', style: TextStyle(fontSize: 12.5)),
+          InkWell(
+            onTap: onToggleAll,
+            borderRadius: BorderRadius.circular(4),
+            child: Row(
+              children: [
+                _Radio(checked: allChecked, onTap: onToggleAll),
+                const SizedBox(width: 6),
+                const Text('全选', style: TextStyle(fontSize: 12.5)),
+              ],
+            ),
+          ),
           const Spacer(),
           const Text('合计:', style: TextStyle(fontSize: 12)),
-          const Text('¥0', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          Text(
+            '¥$total',
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          ),
           const SizedBox(width: 10),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 9),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFD400),
-              borderRadius: BorderRadius.circular(19),
-            ),
-            child: const Text(
-              '结算',
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF3A2B00)),
+          InkWell(
+            onTap: onSettle,
+            borderRadius: BorderRadius.circular(19),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 9),
+              decoration: BoxDecoration(
+                color: count > 0 ? const Color(0xFFFFD400) : const Color(0xFFE9E9E9),
+                borderRadius: BorderRadius.circular(19),
+              ),
+              child: Text(
+                '结算',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: count > 0 ? const Color(0xFF3A2B00) : const Color(0xFFAAAAAA),
+                ),
+              ),
             ),
           ),
         ],

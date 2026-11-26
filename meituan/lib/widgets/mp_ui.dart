@@ -171,7 +171,7 @@ class MpSubHeader extends StatelessWidget {
   }
 }
 
-/// 场景页底部导航（仅原生页面使用）。
+/// 场景页底部导航（原生与 JS 共用）。
 class MpSubNav extends StatelessWidget {
   const MpSubNav({super.key, required this.items, required this.active});
 

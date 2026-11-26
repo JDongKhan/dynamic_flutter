@@ -1,12 +1,12 @@
 
-// ===== 【1】运行环境｜IIFE 入口 + 全局对象 + 日志全局（版本 608f32ed） =====
+// ===== 【1】运行环境｜IIFE 入口 + 全局对象 + 日志全局（版本 5023cea3） =====
 
 (function () {
   var G = typeof globalThis !== 'undefined'
     ? globalThis
     : Function('return this')();
-  if (G.__jsui && G.__jsuiVersion === '608f32ed') { return; }
-  G.__jsuiVersion = '608f32ed';
+  if (G.__jsui && G.__jsuiVersion === '5023cea3') { return; }
+  G.__jsuiVersion = '5023cea3';
 
 
 if (typeof G.__modules === 'undefined') {
@@ -669,9 +669,21 @@ __defineProtoMember(Map.prototype, {
   // `__sendToHost` 是运行时**内部**的低层发送（不对外暴露）；对外的唯一入口是
   // `_app_host_.invoke`（见【3】），它等于 `__sendToHost` + Promise 回填。
   var __APP_BRIDGE = '_app_bridge_';
+  // JSON 无法表达非有限数：`JSON.stringify(Infinity)` 会变成 `null`。props 里
+  // `width: double.infinity` / `height: double.infinity` 这类写法因此在宿主侧
+  // 退化成「未设置」（图片只按原始像素宽度铺开，而不是撑满父级）。这里在
+  // **唯一出方向出口**把非有限数编成字符串（`"Infinity"` / `"-Infinity"` /
+  // `"NaN"`），宿主侧 `double.tryParse` / `num.tryParse` 按同名同义还原。
+  function __jsonSafe(key, value) {
+    return (typeof value === 'number' && !isFinite(value)) ? String(value) : value;
+  }
+  // 宿主在 build 期同步拉取（`__jsui.pull` / `pullSlot`）时，自己会包一层
+  // `JSON.stringify(...)`；那层也必须用同一份编码，否则组件首次 build 的
+  // props 仍会把 ∞ 丢成 null。故把编码器挂到全局给宿主表达式用。
+  G.__jsonSafe = __jsonSafe;
   function __sendToHost(channel, data) {
     if (typeof sendMessage !== 'function') { return; }
-    sendMessage(__APP_BRIDGE, JSON.stringify({ ch: channel, data: data }));
+    sendMessage(__APP_BRIDGE, JSON.stringify({ ch: channel, data: data }, __jsonSafe));
   }
 
   function __emitOp(op) {

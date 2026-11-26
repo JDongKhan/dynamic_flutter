@@ -9,6 +9,7 @@
 - 值位置上的 `Owner.member` 允许**私有类**前缀（`_TravelTab.earSize`）：`isClassName` 统一挪到 `js_value.dart`，`exprToJs` 与依赖收集（`_addClassLikeName`）同一口径。
 - 新增 `ClipPath` 宿主渲染（`capabilities/canvas/canvas_bridge.dart` 的 `r.register('ClipPath', …)` + `_JsClipper`）；`flutter.js` 补 `CustomClipper`（`sync:false` 的 `clipper` 句柄 + `__record(size)`）、`Path.combine` 与 `Offset.zero`；宿主 `pathFromJson` 支持 `combine` 指令（含 `PathOperation` 映射）。
 - 手册同步：第 05 章 `?expr`、表达式表（私有类静态成员）、函数表（顶层常量 + TDZ 排序）、第 18 章（ClipPath / CustomClipper / Path.combine / Offset.zero）。
+- **非有限数跨桥编码**：`JSON.stringify(Infinity)` 会变成 `null`，导致 props 里的 `width: double.infinity` 在宿主侧退化成「未设置」（`Image` 只按原始像素宽度铺开、不撑满父级，与原生不一致）。出方向唯一出口 `__sendToHost` 的 `JSON.stringify` 加 `__jsonSafe` replacer，把 `Infinity` / `-Infinity` / `NaN` 编成同名字符串，宿主 `double.tryParse` / `num.tryParse` 原义还原；同一编码器挂 `G.__jsonSafe`，宿主 `_pullJson`（组件 build 同步拉取）的 `JSON.stringify` 也带上它，两条下发路径一致。既有「null 按 ∞ 还原」的约束通道不变。
 
 **修复 Android（旧版 QuickJS）加载 `flutter.js` 报 `ReferenceError: X is not initialized`；无协议变更。**
 
@@ -17,6 +18,8 @@
 - `_writeStaticFields` 拆为 `_writeStaticFieldDecls`（无初始化器的 `static f;`）与 `_writeStaticFieldAssignments`（类外赋值）；规则已同步到语法翻译手册「构造、字段、方法、static」章节。
 - 新增语法手册第 19 章「运行引擎与平台约束」：登记 Android QuickJS 2021-03-27 与 iOS / macOS JSC 的最低系统版本（iOS 14.5+ / macOS 11+，约束来自静态类字段与 ES2020 语法）、两端禁用 API 清单、微任务入口规则（所有求值走 `_eval` / `_evaluateAndDrainJobs`，`SetTimeout` 通道按需排空）。example 的 `IPHONEOS_DEPLOYMENT_TARGET` / `MACOSX_DEPLOYMENT_TARGET` 同步改为 `14.5` / `11.0`。仅文档与示例配置，无代码与协议变更。
 - **构建期循环 import 告警**：`ui_patch_manifest` 在计算资源 hash 的同时扫描全部 `patch/**.js` 的 import 图，按 DFS 检出环并 `log.warning`（不阻断构建），提示「运行期仅支持方法体等延迟引用」。规则已写入手册第 13 章。
+- **新增 `State.mounted`**：`flutter.js` 的 `Component` 注入 `get mounted() { return !this.__unmounted; }`（`__markUnmounted` 置位），异步回调里的 `if (!mounted) return;` 与 Flutter 同义。此前产物里没有该 getter，`!mounted` 恒为 `true`，异步加载完成后会被直接 return 掉。手册「构造、字段、方法、static」章节补行。
+- **修复实例字段默认值**：`dynamic` / `Object` 类型且无初始化器的实例字段此前按 `isBasicType` 落成 `0`，导致 `_data == null` 判空失效（首帧就去取 `_data['key']`，报 `undefined is not an object`）。现与 Dart 语义一致落 `null`（可空类型 / 非基本类型同为 `null`，`int/double/num` 仍为 `0`）。`analyze_dart_class.dart` 的 `_defaultInitial`，手册同章节补行。
 
 ## 0.14.2
 

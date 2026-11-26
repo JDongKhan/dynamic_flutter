@@ -44,6 +44,9 @@ export class AppNavigator {
   static async openRouteModePanel() {
     return _app_host_.invoke("openRouteModePanel", Array.prototype.slice.call(arguments));
   }
+  static async showOptionSheet(title, options) {
+    return _app_host_.invoke("showOptionSheet", Array.prototype.slice.call(arguments));
+  }
   static async toast(message) {
     return _app_host_.invoke("toast", Array.prototype.slice.call(arguments));
   }

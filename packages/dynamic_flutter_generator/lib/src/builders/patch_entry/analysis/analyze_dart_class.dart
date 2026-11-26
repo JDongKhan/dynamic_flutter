@@ -1789,6 +1789,10 @@ String _defaultInitial(String typeName) {
   // 筛成空列表）。
   if (typeName.trim().endsWith('?')) return 'null';
   final t = eraseType(typeName);
+  // `dynamic` / `Object` 没有「类型默认值」：Dart 无初始化器即 null。
+  // 填 0 会让 `x == null` 的判空直接失效（未加载的数据被当成有效值，
+  // 页面在首帧就去取 `x['key']`）。
+  if (t == 'dynamic' || t == 'Object') return 'null';
   if (t == 'String') return "''";
   if (t == 'bool') return 'false';
   if (t == 'List' || t == 'Set' || t == 'Iterable') return '[]';
