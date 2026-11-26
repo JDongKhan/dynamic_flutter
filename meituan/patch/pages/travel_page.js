@@ -100,6 +100,151 @@ export class TravelPage extends StatefulWidget {
   }
 }
 
+// 组件 _TravelTab
+export class _TravelTab extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.icon = (args && args.icon !== undefined) ? args.icon : null;
+    this.label = (args && args.label !== undefined) ? args.label : '';
+    this.active = (args && args.active !== undefined) ? args.active : false;
+    this.onTap = (args && args.onTap !== undefined) ? args.onTap : null;
+    this.badge = (args && args.badge !== undefined) ? args.badge : null;
+  }
+  build(context) {
+    return new Stack({
+      "clipBehavior": Clip.none,
+      "children": [
+        new InkWell({
+          "onTap": this.onTap,
+          "borderRadius": (this.__k0 || (this.__k0 = BorderRadius.vertical({
+            "top": Radius.circular({
+              "radius": 14
+            })
+          }))),
+          "child": new Container({
+            "height": 42,
+            "padding": (this.__k1 || (this.__k1 = EdgeInsets.symmetric({
+              "horizontal": 8
+            }))),
+            "decoration": new BoxDecoration({
+              "color": this.active ? (this.__k2 || (this.__k2 = new Color({
+                "value": 0xFFFFFFFF
+              }))) : (this.__k3 || (this.__k3 = new Color({
+                "value": 0x00000000
+              }))),
+              "borderRadius": (this.__k0 || (this.__k0 = BorderRadius.vertical({
+                "top": Radius.circular({
+                  "radius": 14
+                })
+              })))
+            }),
+            "child": new Row({
+              "mainAxisSize": MainAxisSize.min,
+              "children": [
+                new Icon({
+                  "size": 15,
+                  "color": this.active ? (this.__k4 || (this.__k4 = new Color({
+                    "value": 0xFF2F7BFF
+                  }))) : (this.__k5 || (this.__k5 = new Color({
+                    "value": 0xE6FFFFFF
+                  }))),
+                  "icon": this.icon
+                }),
+                (this.__k6 || (this.__k6 = new SizedBox({
+                  "width": 3
+                }))),
+                new Text({
+                  "style": new TextStyle({
+                    "fontSize": 12,
+                    "fontWeight": this.active ? FontWeight.w700 : FontWeight.w400,
+                    "color": this.active ? (this.__k7 || (this.__k7 = new Color({
+                      "value": 0xFF111111
+                    }))) : (this.__k5 || (this.__k5 = new Color({
+                      "value": 0xE6FFFFFF
+                    })))
+                  }),
+                  "data": this.label
+                })
+              ]
+            })
+          })
+        }),
+        ...(this.active ? [new Positioned({
+            "left": (-_TravelTab.earSize),
+            "bottom": 0,
+            "child": (this.__k8 || (this.__k8 = new _TabEar({
+              "left": true
+            })))
+          })] : []),
+        ...(this.active ? [new Positioned({
+            "right": (-_TravelTab.earSize),
+            "bottom": 0,
+            "child": (this.__k9 || (this.__k9 = new _TabEar({
+              "left": false
+            })))
+          })] : []),
+        ...((__nn(this.badge) != null) ? [new Positioned({
+            "left": 2,
+            "top": (-9),
+            "child": new Container({
+              "padding": (this.__k10 || (this.__k10 = EdgeInsets.symmetric({
+                "horizontal": 4,
+                "vertical": 1
+              }))),
+              "decoration": new BoxDecoration({
+                "color": (this.__k11 || (this.__k11 = new Color({
+                  "value": 0xFFFF3B30
+                }))),
+                "borderRadius": BorderRadius.circular({
+                  "radius": 4
+                })
+              }),
+              "child": new Text({
+                "style": (this.__k12 || (this.__k12 = new TextStyle({
+                  "color": Colors.white,
+                  "fontSize": 8,
+                  "fontWeight": FontWeight.w600
+                }))),
+                "data": this.badge
+              })
+            })
+          })] : [])
+      ]
+    });
+  }
+}
+_TravelTab.earSize = 14;
+
+// 组件 _TabEar
+export class _TabEar extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.left = (args && args.left !== undefined) ? args.left : false;
+  }
+  build(context) {
+    return new SizedBox({
+      "width": _TravelTab.earSize,
+      "height": _TravelTab.earSize,
+      "child": new ClipPath({
+        "clipper": new _EarClipper({
+          "left": this.left
+        }),
+        "child": new Container({
+          "color": (this.__k0 || (this.__k0 = new Color({
+            "value": 0xFFFFFFFF
+          })))
+        })
+      })
+    });
+  }
+}
+
 // 组件 _TourPanel
 export class _TourPanel extends StatelessWidget {
   constructor(args) {
@@ -1579,151 +1724,6 @@ export class _TravelHeader extends StatelessWidget {
               })
             })
           ]
-        })
-      })
-    });
-  }
-}
-
-// 组件 _TravelTab
-export class _TravelTab extends StatelessWidget {
-  constructor(args) {
-    super(args);
-    this.__applyProps(args);
-  }
-  __applyProps(args) {
-    this.icon = (args && args.icon !== undefined) ? args.icon : null;
-    this.label = (args && args.label !== undefined) ? args.label : '';
-    this.active = (args && args.active !== undefined) ? args.active : false;
-    this.onTap = (args && args.onTap !== undefined) ? args.onTap : null;
-    this.badge = (args && args.badge !== undefined) ? args.badge : null;
-  }
-  build(context) {
-    return new Stack({
-      "clipBehavior": Clip.none,
-      "children": [
-        new InkWell({
-          "onTap": this.onTap,
-          "borderRadius": (this.__k0 || (this.__k0 = BorderRadius.vertical({
-            "top": Radius.circular({
-              "radius": 14
-            })
-          }))),
-          "child": new Container({
-            "height": 42,
-            "padding": (this.__k1 || (this.__k1 = EdgeInsets.symmetric({
-              "horizontal": 8
-            }))),
-            "decoration": new BoxDecoration({
-              "color": this.active ? (this.__k2 || (this.__k2 = new Color({
-                "value": 0xFFFFFFFF
-              }))) : (this.__k3 || (this.__k3 = new Color({
-                "value": 0x00000000
-              }))),
-              "borderRadius": (this.__k0 || (this.__k0 = BorderRadius.vertical({
-                "top": Radius.circular({
-                  "radius": 14
-                })
-              })))
-            }),
-            "child": new Row({
-              "mainAxisSize": MainAxisSize.min,
-              "children": [
-                new Icon({
-                  "size": 15,
-                  "color": this.active ? (this.__k4 || (this.__k4 = new Color({
-                    "value": 0xFF2F7BFF
-                  }))) : (this.__k5 || (this.__k5 = new Color({
-                    "value": 0xE6FFFFFF
-                  }))),
-                  "icon": this.icon
-                }),
-                (this.__k6 || (this.__k6 = new SizedBox({
-                  "width": 3
-                }))),
-                new Text({
-                  "style": new TextStyle({
-                    "fontSize": 12,
-                    "fontWeight": this.active ? FontWeight.w700 : FontWeight.w400,
-                    "color": this.active ? (this.__k7 || (this.__k7 = new Color({
-                      "value": 0xFF111111
-                    }))) : (this.__k5 || (this.__k5 = new Color({
-                      "value": 0xE6FFFFFF
-                    })))
-                  }),
-                  "data": this.label
-                })
-              ]
-            })
-          })
-        }),
-        ...(this.active ? [new Positioned({
-            "left": (-_TravelTab.earSize),
-            "bottom": 0,
-            "child": (this.__k8 || (this.__k8 = new _TabEar({
-              "left": true
-            })))
-          })] : []),
-        ...(this.active ? [new Positioned({
-            "right": (-_TravelTab.earSize),
-            "bottom": 0,
-            "child": (this.__k9 || (this.__k9 = new _TabEar({
-              "left": false
-            })))
-          })] : []),
-        ...((__nn(this.badge) != null) ? [new Positioned({
-            "left": 2,
-            "top": (-9),
-            "child": new Container({
-              "padding": (this.__k10 || (this.__k10 = EdgeInsets.symmetric({
-                "horizontal": 4,
-                "vertical": 1
-              }))),
-              "decoration": new BoxDecoration({
-                "color": (this.__k11 || (this.__k11 = new Color({
-                  "value": 0xFFFF3B30
-                }))),
-                "borderRadius": BorderRadius.circular({
-                  "radius": 4
-                })
-              }),
-              "child": new Text({
-                "style": (this.__k12 || (this.__k12 = new TextStyle({
-                  "color": Colors.white,
-                  "fontSize": 8,
-                  "fontWeight": FontWeight.w600
-                }))),
-                "data": this.badge
-              })
-            })
-          })] : [])
-      ]
-    });
-  }
-}
-_TravelTab.earSize = 14;
-
-// 组件 _TabEar
-export class _TabEar extends StatelessWidget {
-  constructor(args) {
-    super(args);
-    this.__applyProps(args);
-  }
-  __applyProps(args) {
-    this.left = (args && args.left !== undefined) ? args.left : false;
-  }
-  build(context) {
-    return new SizedBox({
-      "width": _TravelTab.earSize,
-      "height": _TravelTab.earSize,
-      "child": new ClipPath({
-        "clipper": new _EarClipper({
-          "left": this.left
-        }),
-        "child": new Container({
-          "color": (this.__k0 || (this.__k0 = new Color({
-            "value": 0xFFFFFFFF
-          })))
         })
       })
     });

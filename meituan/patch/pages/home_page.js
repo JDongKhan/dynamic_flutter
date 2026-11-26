@@ -6,6 +6,18 @@ import { MpApi } from '../base/api_client.js';
 import { AppNavigator } from '../base/app_navigator.js';
 import { Alignment, Border, BorderRadius, BorderSide, BoxDecoration, BoxFit, Center, Clip, ClipRRect, Color, Column, Container, CrossAxisAlignment, CustomScrollView, EdgeInsets, Expanded, FontWeight, GestureDetector, HitTestBehavior, Icon, Icons, Image, InkWell, LinearGradient, MainAxisAlignment, MainAxisSize, Padding, PageView, Positioned, Radius, Row, SafeArea, Scaffold, SizedBox, SliverToBoxAdapter, Spacer, Stack, StatefulWidget, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../flutter.js';
 
+// 模型 _HomeCats
+export class _HomeCats {
+  constructor() {
+  }
+  // 命名构造 _HomeCats._
+  static _(args) {
+    const __o = new _HomeCats(args);
+    return __o;
+  }
+}
+_HomeCats.bgs = [0xFFFFF3B0, 0xFFFFF6CC, 0xFFE8F1FF, 0xFFFFF1D6, 0xFFFFF0E6, 0xFFEAFBF1, 0xFFFFECEC, 0xFFF3E9FF, 0xFFE8F4FF, 0xFFFFEDF3, 0xFFFDE9F2, 0xFFE7F2FF, 0xFFFFF6DC, 0xFFEAF8E7, 0xFFE6F7FA];
+
 // 组件 HomePage
 export class HomePage extends StatefulWidget {
   constructor(args) {
