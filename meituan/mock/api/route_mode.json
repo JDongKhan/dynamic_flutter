@@ -16,7 +16,7 @@
     "/market"
   ],
   "routes": {
-    "/home": "native",
+    "/home": "js",
     "/video": "js",
     "/message": "js",
     "/cart": "js",

@@ -2,6 +2,10 @@
 
 ## 未发布
 
+**修复 JS 页面右上角构建时间角标出现「两行黄色下划线」、字号异常；无协议变更。**
+
+- `JsUiWidget` 的 `_BuildTimeBadge` 是 JS 内容之外的宿主叠加层，不在任何 `Material` 之下，`Text` 会继承 `MaterialApp` 的「无 Material 祖先」兜底样式（monospace + w900 + 黄色 `TextDecorationStyle.double` 下划线）。现在按 `_JsLoadErrorView` 的同一写法用 `Material(type: MaterialType.transparency)` 包住角标，文字回到正常 10px。
+
 **修复 Android（QuickJS）上 JS 侧 `await` 宿主调用后不恢复，界面一直 loading；无协议变更。**
 
 - `JsRuntimeManager` 的求值统一走 `_evaluateAndDrainJobs`：`evaluate` 之后调用 `runtime.executePendingJob()` 排空 Promise 微任务。QuickJS（Android）的 `evaluate` 不会自动执行微任务，宿主 `_app_host_.resolve(...)` 回填后 `await` 的续体停在队列里（如 `Network.post` 成功后 `AppShellVm.load()` 永不返回、也无报错）；JSC（iOS/macOS）的 `executePendingJob` 是空实现，无副作用。

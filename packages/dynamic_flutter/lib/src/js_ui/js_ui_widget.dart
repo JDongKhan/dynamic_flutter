@@ -641,18 +641,24 @@ class _BuildTimeBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IgnorePointer(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.55),
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: Text(
-          label,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 10,
-            height: 1.2,
+      // 角标是 JS 内容之外的宿主叠加层，不在任何 Material 之下：必须自带
+      // Material，否则 Text 会命中 MaterialApp 的「无 Material 祖先」兜底样式
+      //（monospace + w900 + 黄色双下划线），表现为日期下面两行下划线。
+      child: Material(
+        type: MaterialType.transparency,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: 0.55),
+            borderRadius: BorderRadius.circular(6),
+          ),
+          child: Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 10,
+              height: 1.2,
+            ),
           ),
         ),
       ),
