@@ -26,7 +26,6 @@ class _HomePageState extends State<HomePage> {
   bool _failed = false;
   int _addressIndex = 0;
   int _filter = 0;
-  bool _sheetOpen = false;
 
   @override
   void initState() {
@@ -51,22 +50,21 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
-  void _openAddressSheet() {
-    setState(() {
-      _sheetOpen = true;
-    });
+  Future<void> _scan() async {
+    final code = await AppNavigator.scanQrCode();
+    if (code == null || !mounted) return;
+    await AppNavigator.toast('扫码结果：$code');
   }
 
-  void _closeAddressSheet() {
+  /// 地址弹层用路由打开，内容是一个独立的 JS 页面（`AddressSheet`）。
+  Future<void> _openAddressSheet() async {
+    final picked = await AppNavigator.openAddressSheet(
+      _address['addresses'],
+      _addressIndex,
+    );
+    if (picked == null || !mounted) return;
     setState(() {
-      _sheetOpen = false;
-    });
-  }
-
-  void _pickAddress(int index) {
-    setState(() {
-      _addressIndex = index;
-      _sheetOpen = false;
+      _addressIndex = picked;
     });
   }
 
@@ -146,15 +144,13 @@ class _HomePageState extends State<HomePage> {
     }
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
-      body: Stack(
-        children: [
-          CustomScrollView(
-            slivers: [
+      body: CustomScrollView(
+        slivers: [
               SliverToBoxAdapter(
                 child: _HomeHeader(
                   addressName: '${addresses[_addressIndex]['name']}',
-                  onTapAddress: _openAddressSheet,
-                  onTapScan: () => AppNavigator.toast('扫一扫即将开放'),
+                  onTapAddress: () => _openAddressSheet(),
+                  onTapScan: () => _scan(),
                 ),
               ),
               SliverToBoxAdapter(
@@ -186,15 +182,6 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
               const SliverToBoxAdapter(child: SizedBox(height: 12)),
-            ],
-          ),
-          if (_sheetOpen)
-            _AddressSheet(
-              addresses: addresses,
-              selected: _addressIndex,
-              onPick: _pickAddress,
-              onClose: _closeAddressSheet,
-            ),
         ],
       ),
     );
@@ -662,117 +649,6 @@ class _HomeFilters extends StatelessWidget {
   }
 }
 
-/// 收货地址弹层：页面自绘（遮罩 + 底部面板），不依赖宿主弹层，因此 JS 版本同样可翻译。
-class _AddressSheet extends StatelessWidget {
-  const _AddressSheet({
-    required this.addresses,
-    required this.selected,
-    required this.onPick,
-    required this.onClose,
-  });
-
-  final dynamic addresses;
-  final int selected;
-  final ValueChanged<int> onPick;
-  final VoidCallback onClose;
-
-  @override
-  Widget build(BuildContext context) {
-    return Positioned.fill(
-      child: GestureDetector(
-        onTap: onClose,
-        behavior: HitTestBehavior.opaque,
-        child: Container(
-          color: const Color(0x66000000),
-          alignment: Alignment.bottomCenter,
-          child: GestureDetector(
-            onTap: () {},
-            child: Container(
-              width: double.infinity,
-              decoration: const BoxDecoration(
-                color: Color(0xFFFFFFFF),
-                borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-              ),
-              child: SafeArea(
-                top: false,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 14, 12, 6),
-                      child: Row(
-                        children: [
-                          const Expanded(
-                            child: Text(
-                              '选择收货地址',
-                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-                            ),
-                          ),
-                          InkWell(
-                            onTap: onClose,
-                            child: const Icon(
-                              Icons.close_rounded,
-                              size: 18,
-                              color: Color(0xFF999999),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    for (var i = 0; i < addresses.length; i++)
-                      InkWell(
-                        onTap: () => onPick(i),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-                          decoration: const BoxDecoration(
-                            border: Border(
-                              top: BorderSide(color: Color(0xFFF2F2F2), width: 0.5),
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      '${addresses[i]['name']}',
-                                      style: const TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 3),
-                                    Text(
-                                      '${addresses[i]['detail']}',
-                                      style: const TextStyle(
-                                        fontSize: 11,
-                                        color: Color(0xFF999999),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              if (i == selected)
-                                const Icon(Icons.check_rounded, size: 18, color: Color(0xFFFFB300))
-                              else
-                                const SizedBox(width: 18),
-                            ],
-                          ),
-                        ),
-                      ),
-                    const SizedBox(height: 8),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _ElephantCard extends StatelessWidget {
   const _ElephantCard();
 
@@ -976,9 +852,13 @@ class _FoodCard extends StatelessWidget {
                       style: const TextStyle(fontSize: 18, color: Color(0xFFFF3B2F), fontWeight: FontWeight.w700),
                     ),
                     const SizedBox(width: 4),
-                    Text(
-                      '${data['cut']}',
-                      style: const TextStyle(fontSize: 10, color: Color(0xFFFF8A00)),
+                    Flexible(
+                      child: Text(
+                        '${data['cut']}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 10, color: Color(0xFFFF8A00)),
+                      ),
                     ),
                   ],
                 ),

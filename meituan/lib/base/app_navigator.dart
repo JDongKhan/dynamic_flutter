@@ -74,6 +74,38 @@ class AppNavigator {
     await opener();
   }
 
+  /// 扫码实现（宿主注入：`scan_route.dart`）。扫码页是原生的，不参与翻译。
+  static Future<String?> Function()? qrScanner;
+
+  /// 打开原生扫码页，返回扫码内容（取消返回 null）。
+  @HostInjected()
+  static Future<String?> scanQrCode() async {
+    final scanner = qrScanner;
+    if (scanner == null) return null;
+    return await scanner();
+  }
+
+  /// 收货地址弹层的打开实现（宿主注入：`address_sheet_route.dart`）。
+  ///
+  /// 弹层用路由（DialogRoute）打开，内容是一个独立的 JsUiWidget（`AddressSheet`），
+  /// 因此弹层 UI 与页面一样走 JS 翻译。注入而不是直接 import，保持本文件
+  /// 「不依赖补丁地址 / 页面」的边界。
+  static Future<int?> Function(dynamic addresses, int selected)? addressSheetOpener;
+
+  /// 打开收货地址选择弹层，返回选中下标（取消返回 null）。
+  @HostInjected()
+  static Future<int?> openAddressSheet(dynamic addresses, int selected) async {
+    final opener = addressSheetOpener;
+    if (opener == null) return null;
+    return await opener(addresses, selected);
+  }
+
+  /// JS 弹层点选 / 取消的唯一出口：关闭当前弹层路由并回传下标（-1 = 取消）。
+  @HostInjected()
+  static Future<void> closeAddressSheet(int index) async {
+    JsRuntimeManager.navigatorKey?.currentState?.pop(index);
+  }
+
   /// 通用选项面板：JS 侧没有 `showModalBottomSheet`，统一由宿主弹出，
   /// 回传选中下标（取消返回 null）。
   @HostInjected()

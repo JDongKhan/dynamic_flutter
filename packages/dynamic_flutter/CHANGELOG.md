@@ -2,6 +2,10 @@
 
 ## 未发布
 
+**修复补丁走 asset 时入口路径多出尾部 `?`（`Unable to load asset: "patch/pages/x.js?"`）；无协议变更。**
+
+- `JsUiWidget` 剥离 query 用 `Uri.replace(queryParameters: {})`，结果会保留一个空 `?`。网络补丁只看 `isRemote` 不受影响，但本地 asset 补丁会因文件名对不上直接加载失败。`js_ui_widget.dart` 的 `_boot` 现在显式去掉尾部问号，网络与本地两种补丁源共用同一条路径。
+
 **修复 JS 页面里 `width: double.infinity` 等非有限数 props 在宿主侧丢值（图片不撑满卡片）；无协议变更。**
 
 - JS → 宿主的 JSON 无法表达非有限数（`JSON.stringify(Infinity)` → `null`），`Image(width: double.infinity)` 因此退化成像素宽度，与原生渲染不一致。运行时出方向桥（`__sendToHost`）与宿主同步拉取（`_pullJson` 的 `JSON.stringify(..., __jsonSafe)`）统一把非有限数编成 `"Infinity"` / `"-Infinity"` / `"NaN"`，宿主 `double_` / `num_` 原义还原；既有「null 按 ∞ 还原」的约束通道不变。

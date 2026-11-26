@@ -1,5 +1,5 @@
 {
-  "default": "native",
+  "default": "js",
   "jsCapable": [
     "/home",
     "/video",

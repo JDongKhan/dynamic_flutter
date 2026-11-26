@@ -20,6 +20,7 @@
 - **构建期循环 import 告警**：`ui_patch_manifest` 在计算资源 hash 的同时扫描全部 `patch/**.js` 的 import 图，按 DFS 检出环并 `log.warning`（不阻断构建），提示「运行期仅支持方法体等延迟引用」。规则已写入手册第 13 章。
 - **新增 `State.mounted`**：`flutter.js` 的 `Component` 注入 `get mounted() { return !this.__unmounted; }`（`__markUnmounted` 置位），异步回调里的 `if (!mounted) return;` 与 Flutter 同义。此前产物里没有该 getter，`!mounted` 恒为 `true`，异步加载完成后会被直接 return 掉。手册「构造、字段、方法、static」章节补行。
 - **修复实例字段默认值**：`dynamic` / `Object` 类型且无初始化器的实例字段此前按 `isBasicType` 落成 `0`，导致 `_data == null` 判空失效（首帧就去取 `_data['key']`，报 `undefined is not an object`）。现与 Dart 语义一致落 `null`（可空类型 / 非基本类型同为 `null`，`int/double/num` 仍为 `0`）。`analyze_dart_class.dart` 的 `_defaultInitial`，手册同章节补行。
+- **修复组件内同文件私有类的收集**：组件里引用 `<code>_HomeCats.bgs</code>` 这类「纯静态私有类」时，依赖收集到了引用但类表里没有该私有类，产物只剩引用（运行期 `Can't find variable: _HomeCats`）。`component_builder.dart` 改用 `buildClassTable(includeSameFilePrivate: true)`，同文件私有类随依赖求交一并输出；手册同章节补行。
 
 ## 0.14.2
 

@@ -15,9 +15,12 @@ import '../base/app_navigator.dart';
 List<Map<String, Object?>> get hostMethods => [
   {'name': 'get', 'handler': MpApi.get},
   {'name': 'back', 'handler': AppNavigator.back},
+  {'name': 'closeAddressSheet', 'handler': AppNavigator.closeAddressSheet},
+  {'name': 'openAddressSheet', 'handler': AppNavigator.openAddressSheet},
   {'name': 'openPage', 'handler': AppNavigator.openPage},
   {'name': 'openRouteModePanel', 'handler': AppNavigator.openRouteModePanel},
   {'name': 'openTab', 'handler': AppNavigator.openTab},
+  {'name': 'scanQrCode', 'handler': AppNavigator.scanQrCode},
   {'name': 'showOptionSheet', 'handler': AppNavigator.showOptionSheet},
   {'name': 'toast', 'handler': AppNavigator.toast},
 ];

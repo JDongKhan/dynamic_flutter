@@ -2,11 +2,13 @@ import 'package:dynamic_flutter/dynamic_flutter.dart';
 import 'package:flutter/material.dart';
 
 import 'app.dart';
+import 'base/address_sheet_route.dart';
 import 'base/api_client.dart';
 import 'base/api_asset.dart';
 import 'base/app_navigator.dart';
 import 'base/route_mode_panel.dart';
 import 'base/route_mode_service.dart';
+import 'base/scan_route.dart';
 import 'generated/host_methods.dart';
 
 Future<void> main() async {
@@ -17,6 +19,12 @@ Future<void> main() async {
 
   // 模拟接口的本地实现（assets/api/**，不需要启动服务），只在这里注入给数据通道。
   MpApi.fetcher = loadAssetJson;
+
+  // 地址弹层：路由打开 + 内容是 JS 页面（`AddressSheet`）。
+  AppNavigator.addressSheetOpener = openAddressSheetRoute;
+
+  // 扫码：原生页面，不参与翻译。
+  AppNavigator.qrScanner = openScannerRoute;
 
   // UI 能力装配（一次完成通道 / 宿主组件表 / 内建与业务宿主方法）。
   initJsUi(hostMethods: hostMethods);

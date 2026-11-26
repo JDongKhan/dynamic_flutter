@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meituan_app/app.dart';
 import 'package:meituan_app/base/api_client.dart';
+import 'package:meituan_app/base/route_mode_service.dart';
+import 'package:meituan_app/base/route_registry.dart';
 
 /// 最小首页楼层数据（测试不依赖 asset 加载）。
 Future<Object?> _fakeFetch(String path) async {
@@ -49,12 +51,34 @@ Future<Object?> _fakeFetch(String path) async {
       ],
     };
   }
+  if (path == 'assets/api/video/feed.json') {
+    return {
+      'tabs': ['推荐'],
+      'activeTab': 0,
+      'items': [
+        {
+          'url': '',
+          'cover': 'assets/skewers.jpg',
+          'title': '误把神药当成登徒子',
+          'subtitle': '第1集',
+          'author': '@短剧小剧场',
+          'likes': '12.3万',
+          'tags': ['现代'],
+        },
+      ],
+    };
+  }
   return null;
 }
 
 void main() {
-  setUp(() {
+  // 本用例验证「原生路由」链路：路由模式默认全 js，这里显式切回 native
+  //（切换只影响内存，不改 asset）。
+  setUp(() async {
     MpApi.fetcher = _fakeFetch;
+    for (final info in mpRouteInfos) {
+      await RouteModeService.instance.setMode(info.route, RouteModeService.modeNative);
+    }
   });
 
   tearDown(() {

@@ -4,7 +4,7 @@
 
 import { MpApi } from '../base/api_client.js';
 import { AppNavigator } from '../base/app_navigator.js';
-import { Alignment, Border, BorderRadius, BorderSide, BoxDecoration, BoxFit, Center, Clip, ClipRRect, Color, Column, Container, CrossAxisAlignment, CustomScrollView, EdgeInsets, Expanded, FontWeight, GestureDetector, HitTestBehavior, Icon, Icons, Image, InkWell, LinearGradient, MainAxisAlignment, MainAxisSize, Padding, PageView, Positioned, Radius, Row, SafeArea, Scaffold, SizedBox, SliverToBoxAdapter, Spacer, Stack, StatefulWidget, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../flutter.js';
+import { Alignment, BorderRadius, BoxDecoration, BoxFit, Center, Clip, ClipRRect, Color, Column, Container, CrossAxisAlignment, CustomScrollView, EdgeInsets, Expanded, Flexible, FontWeight, Icon, Icons, Image, InkWell, LinearGradient, MainAxisAlignment, MainAxisSize, Padding, PageView, Positioned, Row, SafeArea, Scaffold, SizedBox, SliverToBoxAdapter, Spacer, Stack, StatefulWidget, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../flutter.js';
 
 // 模型 _HomeCats
 export class _HomeCats {
@@ -29,7 +29,6 @@ export class HomePage extends StatefulWidget {
     this._failed = false;
     this._addressIndex = 0;
     this._filter = 0;
-    this._sheetOpen = false;
   }
   initState() {
     super.initState();
@@ -53,20 +52,20 @@ export class HomePage extends StatefulWidget {
       this._filter = 0;
     });
   }
-  _openAddressSheet() {
-    this.setState(() => {
-      this._sheetOpen = true;
-    });
+  async _scan() {
+    const code = await AppNavigator.scanQrCode();
+    if (((__nn(code) == null) || (!!this.__unmounted))) {
+      return;
+    }
+    await AppNavigator.toast("扫码结果：" + code);
   }
-  _closeAddressSheet() {
+  async _openAddressSheet() {
+    const picked = await AppNavigator.openAddressSheet(this._address["addresses"], this._addressIndex);
+    if (((__nn(picked) == null) || (!!this.__unmounted))) {
+      return;
+    }
     this.setState(() => {
-      this._sheetOpen = false;
-    });
-  }
-  _pickAddress(index) {
-    this.setState(() => {
-      this._addressIndex = index;
-      this._sheetOpen = false;
+      this._addressIndex = picked;
     });
   }
   _sortedFeed(items) {
@@ -167,223 +166,69 @@ export class HomePage extends StatefulWidget {
       "backgroundColor": (this.__k0 || (this.__k0 = new Color({
         "value": 0xFFF5F5F5
       }))),
-      "body": new Stack({
-        "children": [
-          new CustomScrollView({
-            "slivers": [
-              new SliverToBoxAdapter({
-                "child": new _HomeHeader({
-                  "addressName": "" + addresses[this._addressIndex]["name"],
-                  "onTapAddress": () => this._openAddressSheet(),
-                  "onTapScan": () => AppNavigator.toast("扫一扫即将开放")
-                })
-              }),
-              new SliverToBoxAdapter({
-                "child": new _CatsPager({
-                  "items": this._cats["items"],
-                  "pageSize": this._cats["pageSize"]
-                })
-              }),
-              new SliverToBoxAdapter({
-                "child": new _HomeFilters({
-                  "labels": this._feed["filters"],
-                  "active": this._filter,
-                  "onTap": (i) => { this.setState(() => {
-                      this._filter = i;
-                    }); }
-                })
-              }),
-              ...(() => { var out = []; for (let i = 0; (i < floors.length); (i++)) { out.push.apply(out, [new SliverToBoxAdapter({
-                      "child": new _Floor({
-                        "data": floors[i]
-                      })
-                    })]); } return out; })(),
-              new SliverToBoxAdapter({
-                "child": new Padding({
-                  "padding": (this.__k3 || (this.__k3 = EdgeInsets.fromLTRB({
-                    "bottom": 0,
-                    "left": 8,
-                    "right": 8,
-                    "top": 4
-                  }))),
-                  "child": new Row({
-                    "crossAxisAlignment": CrossAxisAlignment.start,
-                    "children": [
-                      new Expanded({
-                        "child": new Column({
-                          "children": left
-                        })
-                      }),
-                      (this.__k4 || (this.__k4 = new SizedBox({
-                        "width": 8
-                      }))),
-                      new Expanded({
-                        "child": new Column({
-                          "children": right
-                        })
-                      })
-                    ]
-                  })
-                })
-              }),
-              (this.__k5 || (this.__k5 = new SliverToBoxAdapter({
-                "child": new SizedBox({
-                  "height": 12
-                })
-              })))
-            ]
+      "body": new CustomScrollView({
+        "slivers": [
+          new SliverToBoxAdapter({
+            "child": new _HomeHeader({
+              "addressName": "" + addresses[this._addressIndex]["name"],
+              "onTapAddress": () => { return this._openAddressSheet(); },
+              "onTapScan": () => { return this._scan(); }
+            })
           }),
-          ...(this._sheetOpen ? [new _AddressSheet({
-              "addresses": addresses,
-              "selected": this._addressIndex,
-              "onPick": (__a0) => this._pickAddress(__a0),
-              "onClose": () => this._closeAddressSheet()
-            })] : [])
-        ]
-      })
-    });
-  }
-}
-
-// 组件 _AddressSheet
-export class _AddressSheet extends StatelessWidget {
-  constructor(args) {
-    super(args);
-    this.__applyProps(args);
-  }
-  __applyProps(args) {
-    this.addresses = (args && args.addresses !== undefined) ? args.addresses : null;
-    this.selected = (args && args.selected !== undefined) ? args.selected : 0;
-    this.onPick = (args && args.onPick !== undefined) ? args.onPick : null;
-    this.onClose = (args && args.onClose !== undefined) ? args.onClose : null;
-  }
-  build(context) {
-    return Positioned.fill({
-      "child": new GestureDetector({
-        "onTap": this.onClose,
-        "behavior": HitTestBehavior.opaque,
-        "child": new Container({
-          "color": (this.__k0 || (this.__k0 = new Color({
-            "value": 0x66000000
-          }))),
-          "alignment": Alignment.bottomCenter,
-          "child": new GestureDetector({
-            "onTap": () => {},
-            "child": new Container({
-              "width": double.infinity,
-              "decoration": (this.__k1 || (this.__k1 = new BoxDecoration({
-                "borderRadius": BorderRadius.vertical({
-                  "top": Radius.circular({
-                    "radius": 16
+          new SliverToBoxAdapter({
+            "child": new _CatsPager({
+              "items": this._cats["items"],
+              "pageSize": this._cats["pageSize"]
+            })
+          }),
+          new SliverToBoxAdapter({
+            "child": new _HomeFilters({
+              "labels": this._feed["filters"],
+              "active": this._filter,
+              "onTap": (i) => { this.setState(() => {
+                  this._filter = i;
+                }); }
+            })
+          }),
+          ...(() => { var out = []; for (let i = 0; (i < floors.length); (i++)) { out.push.apply(out, [new SliverToBoxAdapter({
+                  "child": new _Floor({
+                    "data": floors[i]
                   })
-                }),
-                "color": new Color({
-                  "value": 0xFFFFFFFF
-                })
+                })]); } return out; })(),
+          new SliverToBoxAdapter({
+            "child": new Padding({
+              "padding": (this.__k3 || (this.__k3 = EdgeInsets.fromLTRB({
+                "bottom": 0,
+                "left": 8,
+                "right": 8,
+                "top": 4
               }))),
-              "child": new SafeArea({
-                "top": false,
-                "child": new Column({
-                  "mainAxisSize": MainAxisSize.min,
-                  "children": [
-                    new Padding({
-                      "padding": (this.__k2 || (this.__k2 = EdgeInsets.fromLTRB({
-                        "bottom": 6,
-                        "left": 16,
-                        "right": 12,
-                        "top": 14
-                      }))),
-                      "child": new Row({
-                        "children": [
-                          (this.__k3 || (this.__k3 = new Expanded({
-                            "child": new Text({
-                              "style": new TextStyle({
-                                "fontSize": 14,
-                                "fontWeight": FontWeight.w700
-                              }),
-                              "data": "选择收货地址"
-                            })
-                          }))),
-                          new InkWell({
-                            "onTap": this.onClose,
-                            "child": (this.__k4 || (this.__k4 = new Icon({
-                              "color": new Color({
-                                "value": 0xFF999999
-                              }),
-                              "icon": Icons.close_rounded,
-                              "size": 18
-                            })))
-                          })
-                        ]
-                      })
-                    }),
-                    ...(() => { var out = []; for (let i = 0; (i < this.addresses.length); (i++)) { out.push.apply(out, [new InkWell({
-                            "onTap": () => this.onPick(i),
-                            "child": new Container({
-                              "padding": (this.__k5 || (this.__k5 = EdgeInsets.symmetric({
-                                "horizontal": 16,
-                                "vertical": 13
-                              }))),
-                              "decoration": (this.__k6 || (this.__k6 = new BoxDecoration({
-                                "border": new Border({
-                                  "top": new BorderSide({
-                                    "color": new Color({
-                                      "value": 0xFFF2F2F2
-                                    }),
-                                    "width": 0.5
-                                  })
-                                })
-                              }))),
-                              "child": new Row({
-                                "children": [
-                                  new Expanded({
-                                    "child": new Column({
-                                      "crossAxisAlignment": CrossAxisAlignment.start,
-                                      "children": [
-                                        new Text({
-                                          "style": (this.__k7 || (this.__k7 = new TextStyle({
-                                            "fontSize": 13,
-                                            "fontWeight": FontWeight.w600
-                                          }))),
-                                          "data": "" + this.addresses[i]["name"]
-                                        }),
-                                        (this.__k8 || (this.__k8 = new SizedBox({
-                                          "height": 3
-                                        }))),
-                                        new Text({
-                                          "style": (this.__k9 || (this.__k9 = new TextStyle({
-                                            "color": new Color({
-                                              "value": 0xFF999999
-                                            }),
-                                            "fontSize": 11
-                                          }))),
-                                          "data": "" + this.addresses[i]["detail"]
-                                        })
-                                      ]
-                                    })
-                                  }),
-                                  ...((__nn(i) === __nn(this.selected)) ? [(this.__k10 || (this.__k10 = new Icon({
-                                      "color": new Color({
-                                        "value": 0xFFFFB300
-                                      }),
-                                      "icon": Icons.check_rounded,
-                                      "size": 18
-                                    })))] : [(this.__k11 || (this.__k11 = new SizedBox({
-                                      "width": 18
-                                    })))])
-                                ]
-                              })
-                            })
-                          })]); } return out; })(),
-                    (this.__k12 || (this.__k12 = new SizedBox({
-                      "height": 8
-                    })))
-                  ]
-                })
+              "child": new Row({
+                "crossAxisAlignment": CrossAxisAlignment.start,
+                "children": [
+                  new Expanded({
+                    "child": new Column({
+                      "children": left
+                    })
+                  }),
+                  (this.__k4 || (this.__k4 = new SizedBox({
+                    "width": 8
+                  }))),
+                  new Expanded({
+                    "child": new Column({
+                      "children": right
+                    })
+                  })
+                ]
               })
             })
-          })
-        })
+          }),
+          (this.__k5 || (this.__k5 = new SliverToBoxAdapter({
+            "child": new SizedBox({
+              "height": 12
+            })
+          })))
+        ]
       })
     });
   }
@@ -1369,14 +1214,18 @@ export class _FoodCard extends StatelessWidget {
                     (this.__k3 || (this.__k3 = new SizedBox({
                       "width": 4
                     }))),
-                    new Text({
-                      "style": (this.__k12 || (this.__k12 = new TextStyle({
-                        "color": new Color({
-                          "value": 0xFFFF8A00
-                        }),
-                        "fontSize": 10
-                      }))),
-                      "data": "" + this.data["cut"]
+                    new Flexible({
+                      "child": new Text({
+                        "maxLines": 1,
+                        "overflow": TextOverflow.ellipsis,
+                        "style": (this.__k12 || (this.__k12 = new TextStyle({
+                          "color": new Color({
+                            "value": 0xFFFF8A00
+                          }),
+                          "fontSize": 10
+                        }))),
+                        "data": "" + this.data["cut"]
+                      })
                     })
                   ]
                 })

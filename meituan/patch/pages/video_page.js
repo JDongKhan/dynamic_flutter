@@ -2,84 +2,218 @@
 // 由 dynamic_flutter_generator 从 lib/pages/video_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
+import { MpApi } from '../base/api_client.js';
 import { AppNavigator } from '../base/app_navigator.js';
 import { MpRoutes } from '../base/app_navigator.js';
-import { Align, Alignment, BorderRadius, BoxDecoration, BoxFit, Clip, Color, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, Icons, Image, InkWell, LinearGradient, Padding, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextStyle } from '../flutter.js';
+import { Alignment, Axis, BorderRadius, BoxDecoration, BoxFit, Center, Color, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, Icons, Image, InkWell, Padding, PageView, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StackFit, StatefulWidget, StatelessWidget, Text, TextOverflow, TextStyle } from '../flutter.js';
 
 // 组件 VideoPage
-export class VideoPage extends StatelessWidget {
+export class VideoPage extends StatefulWidget {
   constructor(args) {
     super(args);
+    this._data = null;
+    this._failed = false;
+    this._tab = 0;
+  }
+  initState() {
+    super.initState();
+    this._load();
+  }
+  async _load() {
+    const data = await MpApi.get("assets/api/video/feed.json");
+    if ((!!this.__unmounted)) {
+      return;
+    }
+    this.setState(() => {
+      this._data = data;
+      this._failed = (__nn(data) == null);
+      this._tab = ((__nn(data) == null) ? 0 : data["activeTab"]);
+    });
   }
   build(context) {
+    if ((__nn(this._data) == null)) {
+      return new Scaffold({
+        "backgroundColor": (this.__k0 || (this.__k0 = new Color({
+          "value": 0xFF000000
+        }))),
+        "body": new Center({
+          "child": this._failed ? new InkWell({
+            "onTap": () => this._load(),
+            "child": (this.__k1 || (this.__k1 = new Padding({
+              "child": new Text({
+                "style": new TextStyle({
+                  "fontSize": 13,
+                  "color": new Color({
+                    "value": 0xB3FFFFFF
+                  })
+                }),
+                "data": "数据加载失败，点此重试"
+              }),
+              "padding": EdgeInsets.all({
+                "value": 16
+              })
+            })))
+          }) : (this.__k2 || (this.__k2 = new Text({
+            "data": "加载中…",
+            "style": new TextStyle({
+              "fontSize": 13,
+              "color": new Color({
+                "value": 0xB3FFFFFF
+              })
+            })
+          })))
+        })
+      });
+    }
+    const items = this._data["items"];
     return new Scaffold({
       "backgroundColor": (this.__k0 || (this.__k0 = new Color({
         "value": 0xFF000000
       }))),
       "body": new Stack({
         "children": [
-          Positioned.fill({
-            "child": Image.asset({
-              "fit": BoxFit.cover,
-              "name": "assets/cabin.jpg"
-            })
+          new PageView({
+            "scrollDirection": Axis.vertical,
+            "children": [
+              ...(() => { var out = []; for (let i = 0; (i < items.length); (i++)) { out.push.apply(out, [new _VideoItem({
+                      "data": items[i]
+                    })]); } return out; })()
+            ]
           }),
-          Positioned.fill({
-            "child": new DecoratedBox({
-              "decoration": new BoxDecoration({
-                "gradient": new LinearGradient({
-                  "begin": Alignment.topCenter,
-                  "end": Alignment.bottomCenter,
-                  "colors": [
-                    new Color({
-                      "value": 0xB3000000
-                    }),
-                    new Color({
-                      "value": 0x00000000
-                    }),
-                    new Color({
-                      "value": 0x00000000
-                    }),
-                    new Color({
-                      "value": 0xD9000000
-                    })
-                  ],
-                  "stops": [
-                    0.0,
-                    0.24,
-                    0.56,
-                    1.0
-                  ]
-                })
-              })
-            })
-          }),
-          (this.__k1 || (this.__k1 = new _VideoTop({}))),
-          (this.__k2 || (this.__k2 = new Align({
-            "alignment": new Alignment({
-              "x": 0.0,
-              "y": 0.06
-            }),
-            "child": new Text({
-              "style": new TextStyle({
-                "fontSize": 25,
-                "fontWeight": FontWeight.w800,
-                "letterSpacing": 1,
-                "color": new Color({
-                  "value": 0xFFFFFFFF
-                })
-              }),
-              "data": "先生你干嘛请自重"
-            })
-          }))),
-          (this.__k3 || (this.__k3 = new Positioned({
-            "bottom": 14,
-            "child": new _VideoBottom({}),
-            "left": 14,
-            "right": 14
-          })))
+          new _VideoTop({
+            "tabs": this._data["tabs"],
+            "active": this._tab,
+            "onTap": (i) => { this.setState(() => {
+                this._tab = i;
+              }); }
+          })
         ]
       })
+    });
+  }
+}
+
+// 组件 _VideoTop
+export class _VideoTop extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.tabs = (args && args.tabs !== undefined) ? args.tabs : null;
+    this.active = (args && args.active !== undefined) ? args.active : 0;
+    this.onTap = (args && args.onTap !== undefined) ? args.onTap : null;
+  }
+  build(context) {
+    return new SafeArea({
+      "bottom": false,
+      "child": new Column({
+        "children": [
+          new Padding({
+            "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
+              "bottom": 0,
+              "left": 12,
+              "right": 14,
+              "top": 4
+            }))),
+            "child": new Row({
+              "children": [
+                new InkWell({
+                  "onTap": () => AppNavigator.openTab(MpRoutes.home),
+                  "child": (this.__k1 || (this.__k1 = new Icon({
+                    "color": new Color({
+                      "value": 0xFFFFFFFF
+                    }),
+                    "icon": Icons.chevron_left_rounded,
+                    "size": 28
+                  })))
+                }),
+                (this.__k2 || (this.__k2 = new SizedBox({
+                  "width": 10
+                }))),
+                ...(() => { var out = []; for (let i = 0; (i < this.tabs.length); (i++)) { out.push.apply(out, [new InkWell({
+                        "onTap": () => this.onTap(i),
+                        "child": new Padding({
+                          "padding": (this.__k3 || (this.__k3 = EdgeInsets.symmetric({
+                            "horizontal": 8
+                          }))),
+                          "child": new Column({
+                            "children": [
+                              new Text({
+                                "style": new TextStyle({
+                                  "fontSize": (__nn(i) === __nn(this.active)) ? 16 : 14,
+                                  "fontWeight": (__nn(i) === __nn(this.active)) ? FontWeight.w700 : FontWeight.w400,
+                                  "color": (__nn(i) === __nn(this.active)) ? (this.__k4 || (this.__k4 = new Color({
+                                    "value": 0xFFFFFFFF
+                                  }))) : (this.__k5 || (this.__k5 = new Color({
+                                    "value": 0xBFFFFFFF
+                                  })))
+                                }),
+                                "data": "" + this.tabs[i]
+                              }),
+                              (this.__k6 || (this.__k6 = new SizedBox({
+                                "height": 2
+                              }))),
+                              new SizedBox({
+                                "width": 18,
+                                "height": 3,
+                                "child": new DecoratedBox({
+                                  "decoration": new BoxDecoration({
+                                    "color": (__nn(i) === __nn(this.active)) ? (this.__k4 || (this.__k4 = new Color({
+                                      "value": 0xFFFFFFFF
+                                    }))) : (this.__k7 || (this.__k7 = new Color({
+                                      "value": 0x00000000
+                                    })))
+                                  })
+                                })
+                              })
+                            ]
+                          })
+                        })
+                      })]); } return out; })(),
+                (this.__k8 || (this.__k8 = new Spacer({}))),
+                (this.__k9 || (this.__k9 = new Icon({
+                  "color": new Color({
+                    "value": 0xFFFFFFFF
+                  }),
+                  "icon": Icons.search_rounded,
+                  "size": 23
+                })))
+              ]
+            })
+          })
+        ]
+      })
+    });
+  }
+}
+
+// 组件 _VideoItem
+export class _VideoItem extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.data = (args && args.data !== undefined) ? args.data : null;
+  }
+  build(context) {
+    return new Stack({
+      "fit": StackFit.expand,
+      "children": [
+        Image.asset({
+          "fit": BoxFit.cover,
+          "name": "" + this.data["cover"]
+        }),
+        new Positioned({
+          "left": 14,
+          "right": 14,
+          "bottom": 26,
+          "child": new _VideoBottom({
+            "data": this.data
+          })
+        })
+      ]
     });
   }
 }
@@ -88,8 +222,13 @@ export class VideoPage extends StatelessWidget {
 export class _VideoBottom extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.data = (args && args.data !== undefined) ? args.data : null;
   }
   build(context) {
+    const tags = this.data["tags"];
     return new Column({
       "crossAxisAlignment": CrossAxisAlignment.start,
       "children": [
@@ -118,58 +257,81 @@ export class _VideoBottom extends StatelessWidget {
             (this.__k2 || (this.__k2 = new SizedBox({
               "width": 6
             }))),
-            (this.__k3 || (this.__k3 = new Text({
-              "data": "误把神药当成登徒子",
-              "style": new TextStyle({
-                "fontSize": 15,
-                "fontWeight": FontWeight.w700,
-                "color": new Color({
-                  "value": 0xFFFFFFFF
-                })
+            new Expanded({
+              "child": new Text({
+                "maxLines": 1,
+                "overflow": TextOverflow.ellipsis,
+                "style": (this.__k3 || (this.__k3 = new TextStyle({
+                  "color": new Color({
+                    "value": 0xFFFFFFFF
+                  }),
+                  "fontSize": 15,
+                  "fontWeight": FontWeight.w700
+                }))),
+                "data": "" + this.data["title"]
               })
-            }))),
+            }),
             (this.__k2 || (this.__k2 = new SizedBox({
               "width": 6
             }))),
-            (this.__k4 || (this.__k4 = new _VideoTag({
-              "text": "现代"
-            }))),
-            (this.__k5 || (this.__k5 = new SizedBox({
-              "width": 4
-            }))),
-            (this.__k6 || (this.__k6 = new _VideoTag({
-              "text": "爱情"
-            }))),
-            (this.__k5 || (this.__k5 = new SizedBox({
-              "width": 4
-            }))),
-            (this.__k7 || (this.__k7 = new _VideoTag({
-              "text": "神医"
-            })))
+            ...(() => { var out = []; for (let i = 0; (i < tags.length); (i++)) { out.push.apply(out, [new Padding({
+                    "padding": (this.__k4 || (this.__k4 = EdgeInsets.only({
+                      "left": 4
+                    }))),
+                    "child": new _VideoTag({
+                      "text": "" + tags[i]
+                    })
+                  })]); } return out; })()
           ]
         }),
-        (this.__k8 || (this.__k8 = new SizedBox({
+        (this.__k5 || (this.__k5 = new SizedBox({
           "height": 8
         }))),
-        (this.__k9 || (this.__k9 = new Text({
-          "data": "第1集 | 误把神药当成登徒子-第1集",
-          "style": new TextStyle({
-            "fontSize": 12,
-            "color": new Color({
-              "value": 0xD9FFFFFF
+        new Row({
+          "children": [
+            new Text({
+              "style": (this.__k6 || (this.__k6 = new TextStyle({
+                "color": new Color({
+                  "value": 0xD9FFFFFF
+                }),
+                "fontSize": 12
+              }))),
+              "data": "" + this.data["subtitle"]
+            }),
+            (this.__k7 || (this.__k7 = new SizedBox({
+              "width": 8
+            }))),
+            new Text({
+              "style": (this.__k8 || (this.__k8 = new TextStyle({
+                "color": new Color({
+                  "value": 0x99FFFFFF
+                }),
+                "fontSize": 11
+              }))),
+              "data": "" + this.data["author"]
+            }),
+            (this.__k9 || (this.__k9 = new Spacer({}))),
+            new Text({
+              "style": (this.__k10 || (this.__k10 = new TextStyle({
+                "color": new Color({
+                  "value": 0xE6FFFFFF
+                }),
+                "fontSize": 11
+              }))),
+              "data": "♥ " + this.data["likes"]
             })
-          })
-        }))),
-        (this.__k10 || (this.__k10 = new SizedBox({
+          ]
+        }),
+        (this.__k11 || (this.__k11 = new SizedBox({
           "height": 10
         }))),
         new Container({
-          "padding": (this.__k11 || (this.__k11 = EdgeInsets.symmetric({
+          "padding": (this.__k12 || (this.__k12 = EdgeInsets.symmetric({
             "horizontal": 12,
             "vertical": 10
           }))),
           "decoration": new BoxDecoration({
-            "color": (this.__k12 || (this.__k12 = new Color({
+            "color": (this.__k13 || (this.__k13 = new Color({
               "value": 0x22FFFFFF
             }))),
             "borderRadius": BorderRadius.circular({
@@ -178,7 +340,7 @@ export class _VideoBottom extends StatelessWidget {
           }),
           "child": new Row({
             "children": [
-              (this.__k13 || (this.__k13 = new Expanded({
+              (this.__k14 || (this.__k14 = new Expanded({
                 "child": new Text({
                   "style": new TextStyle({
                     "fontSize": 13,
@@ -190,7 +352,7 @@ export class _VideoBottom extends StatelessWidget {
                 })
               }))),
               new Container({
-                "padding": (this.__k14 || (this.__k14 = EdgeInsets.symmetric({
+                "padding": (this.__k15 || (this.__k15 = EdgeInsets.symmetric({
                   "horizontal": 12,
                   "vertical": 5
                 }))),
@@ -202,7 +364,7 @@ export class _VideoBottom extends StatelessWidget {
                     "radius": 14
                   })
                 }),
-                "child": (this.__k15 || (this.__k15 = new Text({
+                "child": (this.__k16 || (this.__k16 = new Text({
                   "data": "看全集",
                   "style": new TextStyle({
                     "fontSize": 12,
@@ -251,165 +413,6 @@ export class _VideoTag extends StatelessWidget {
           "fontSize": 10
         }))),
         "data": this.text
-      })
-    });
-  }
-}
-
-// 组件 _VideoTop
-export class _VideoTop extends StatelessWidget {
-  constructor(args) {
-    super(args);
-  }
-  build(context) {
-    return new SafeArea({
-      "bottom": false,
-      "child": new Column({
-        "children": [
-          new Padding({
-            "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
-              "bottom": 0,
-              "left": 12,
-              "right": 14,
-              "top": 4
-            }))),
-            "child": new Row({
-              "children": [
-                new InkWell({
-                  "onTap": () => AppNavigator.openTab(MpRoutes.home),
-                  "child": new Stack({
-                    "clipBehavior": Clip.none,
-                    "children": [
-                      (this.__k1 || (this.__k1 = new Icon({
-                        "color": new Color({
-                          "value": 0xFFFFFFFF
-                        }),
-                        "icon": Icons.chevron_left_rounded,
-                        "size": 28
-                      }))),
-                      new Positioned({
-                        "top": (-4),
-                        "right": (-6),
-                        "child": new Container({
-                          "padding": (this.__k2 || (this.__k2 = EdgeInsets.symmetric({
-                            "horizontal": 4
-                          }))),
-                          "height": 14,
-                          "decoration": new BoxDecoration({
-                            "color": (this.__k3 || (this.__k3 = new Color({
-                              "value": 0xFFFF3B2F
-                            }))),
-                            "borderRadius": BorderRadius.circular({
-                              "radius": 7
-                            })
-                          }),
-                          "alignment": Alignment.center,
-                          "child": (this.__k4 || (this.__k4 = new Text({
-                            "data": "1",
-                            "style": new TextStyle({
-                              "fontSize": 9,
-                              "color": new Color({
-                                "value": 0xFFFFFFFF
-                              }),
-                              "height": 1
-                            })
-                          })))
-                        })
-                      })
-                    ]
-                  })
-                }),
-                (this.__k5 || (this.__k5 = new SizedBox({
-                  "width": 14
-                }))),
-                (this.__k6 || (this.__k6 = new Text({
-                  "data": "畅听",
-                  "style": new TextStyle({
-                    "fontSize": 14,
-                    "color": new Color({
-                      "value": 0xBFFFFFFF
-                    })
-                  })
-                }))),
-                (this.__k7 || (this.__k7 = new SizedBox({
-                  "width": 16
-                }))),
-                (this.__k8 || (this.__k8 = new Text({
-                  "data": "小说",
-                  "style": new TextStyle({
-                    "fontSize": 14,
-                    "color": new Color({
-                      "value": 0xBFFFFFFF
-                    })
-                  })
-                }))),
-                (this.__k7 || (this.__k7 = new SizedBox({
-                  "width": 16
-                }))),
-                (this.__k9 || (this.__k9 = new Text({
-                  "data": "游戏",
-                  "style": new TextStyle({
-                    "fontSize": 14,
-                    "color": new Color({
-                      "value": 0xBFFFFFFF
-                    })
-                  })
-                }))),
-                (this.__k7 || (this.__k7 = new SizedBox({
-                  "width": 16
-                }))),
-                (this.__k10 || (this.__k10 = new Text({
-                  "data": "短剧",
-                  "style": new TextStyle({
-                    "fontSize": 14,
-                    "color": new Color({
-                      "value": 0xBFFFFFFF
-                    })
-                  })
-                }))),
-                (this.__k7 || (this.__k7 = new SizedBox({
-                  "width": 16
-                }))),
-                (this.__k11 || (this.__k11 = new Column({
-                  "children": [
-                    new Text({
-                      "style": new TextStyle({
-                        "fontSize": 16,
-                        "fontWeight": FontWeight.w700,
-                        "color": new Color({
-                          "value": 0xFFFFFFFF
-                        })
-                      }),
-                      "data": "推荐"
-                    }),
-                    new SizedBox({
-                      "height": 2
-                    }),
-                    new SizedBox({
-                      "width": 18,
-                      "height": 3,
-                      "child": new DecoratedBox({
-                        "decoration": new BoxDecoration({
-                          "color": new Color({
-                            "value": 0xFFFFFFFF
-                          })
-                        })
-                      })
-                    })
-                  ]
-                }))),
-                (this.__k12 || (this.__k12 = new Spacer({}))),
-                (this.__k13 || (this.__k13 = new Icon({
-                  "color": new Color({
-                    "value": 0xFFFFFFFF
-                  }),
-                  "icon": Icons.search_rounded,
-                  "size": 23
-                })))
-              ]
-            })
-          })
-        ]
       })
     });
   }

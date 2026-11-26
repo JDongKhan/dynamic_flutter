@@ -1,11 +1,13 @@
-import 'package:dynamic_flutter/dynamic_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:meituan_app/app.dart';
 import 'package:meituan_app/base/api_client.dart';
+import 'package:meituan_app/base/app_navigator.dart';
 import 'package:meituan_app/pages/home_page.dart';
 
-/// 首页定位选择器：点击地址 → 页面自绘弹层 → 选中后 header 更新。
+/// 首页定位选择器：点击地址 → 路由弹层 → 选中后 header 更新。
+///
+/// 弹层本身是独立的 JS 页面（`AddressSheet`），测试里只验证首页对结果的处理：
+/// 注入一个固定返回下标的 opener，避免依赖 JS 运行时。
 Future<Object?> _homeFetch(String path) async {
   if (path == 'assets/api/home/address.json') {
     return {
@@ -36,30 +38,25 @@ Future<Object?> _homeFetch(String path) async {
 void main() {
   setUp(() {
     MpApi.fetcher = _homeFetch;
-    JsRuntimeManager.navigatorKey = appNavigatorKey;
+    AppNavigator.addressSheetOpener = (addresses, selected) async => 1;
   });
 
   tearDown(() {
     MpApi.fetcher = null;
+    AppNavigator.addressSheetOpener = null;
   });
 
   testWidgets('首页：定位选择器切换收货地址', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(navigatorKey: appNavigatorKey, home: const HomePage()),
-    );
+    await tester.pumpWidget(const MaterialApp(home: HomePage()));
     await tester.pumpAndSettle();
 
     expect(find.text('跃新园小区'), findsOneWidget);
 
-    // 点击顶部地址 → 页面自绘弹层。
+    // 点击顶部地址 → 弹层（测试里由注入的 opener 直接返回下标）。
     await tester.tap(find.text('跃新园小区'));
     await tester.pumpAndSettle();
-    expect(find.text('选择收货地址'), findsOneWidget);
 
-    // 选「父母家」→ header 地址更新。
-    await tester.tap(find.text('父母家'));
-    await tester.pumpAndSettle();
     expect(find.text('父母家'), findsOneWidget);
-    expect(find.text('选择收货地址'), findsNothing);
+    expect(find.text('跃新园小区'), findsNothing);
   });
 }

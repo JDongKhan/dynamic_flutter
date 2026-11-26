@@ -1,18 +1,16 @@
 /// 原生 / JS 路由模式服务（宿主侧）。
 ///
-/// 启动时从 meituan 服务端读取 `/api/route-mode`：
-///   {"default":"native","jsCapable":["/home",...],"routes":{"/video":"js",...}}
-/// 首页的「路由模式」面板可修改并写回服务端。
+/// 初始值从 asset 读取（`assets/api/route_mode.json`），**默认全部走 js**；
+/// 首页的「路由模式」面板切换后**只改内存**（不写文件、不发请求），
+/// 重启 App 即回到 asset 的默认值。
 ///
-/// 页面不要 import 本文件：它依赖 dart:io，只服务宿主路由决策。
+/// 页面不要 import 本文件：它是宿主路由决策的唯一来源。
 library;
 
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-
-import 'dev_server.dart';
+import 'package:flutter/services.dart';
 
 class RouteModeService {
   RouteModeService._();
@@ -25,7 +23,7 @@ class RouteModeService {
   /// 模式变更通知：主壳监听后清空 tab 缓存，按新模式重建。
   final ValueNotifier<int> revision = ValueNotifier<int>(0);
 
-  String _defaultMode = modeNative;
+  String _defaultMode = modeJs;
   final Map<String, String> _modes = <String, String>{};
   final Set<String> _jsCapable = <String>{};
 
@@ -35,68 +33,49 @@ class RouteModeService {
   String get defaultMode => _defaultMode;
   String? get lastError => error;
 
-  bool isJsCapable(String route) => _jsCapable.contains(route);
+  /// 空表视为「全部路由都支持 js」——asset 缺失时也保持默认 js 可用。
+  bool isJsCapable(String route) =>
+      _jsCapable.isEmpty || _jsCapable.contains(route);
 
   String modeFor(String route) {
-    if (!_jsCapable.contains(route)) return modeNative;
+    if (!isJsCapable(route)) return modeNative;
     return _modes[route] ?? _defaultMode;
   }
 
   Future<void> load() async {
-    final client = HttpClient()
-      ..connectionTimeout = const Duration(seconds: 4);
     try {
-      final uri = Uri.parse('$devServerBaseUrl/api/route-mode');
-      final req = await client.getUrl(uri);
-      final res = await req.close().timeout(const Duration(seconds: 4));
-      final body = await res.transform(utf8.decoder).join();
-      if (res.statusCode != 200) {
-        throw StateError('HTTP ${res.statusCode}: $body');
-      }
+      final body = await rootBundle.loadString('assets/api/route_mode.json');
       _apply(jsonDecode(body));
       error = null;
       loaded = true;
       revision.value++;
     } catch (e) {
+      // asset 缺失 / 解析失败：保持内置默认（全 js），页面照常可用。
       error = '读取路由模式失败：$e';
       loaded = false;
-      stderr.writeln('[route-mode] $error');
-    } finally {
-      client.close(force: true);
+      debugPrint('[route-mode] $error');
+      revision.value++;
     }
   }
 
+  /// 切换只影响当前进程内存；不写文件、不发请求。
   Future<void> setMode(String route, String mode) async {
-    final client = HttpClient()
-      ..connectionTimeout = const Duration(seconds: 4);
-    try {
-      final uri = Uri.parse('$devServerBaseUrl/api/route-mode');
-      final req = await client.postUrl(uri);
-      req.headers.contentType = ContentType.json;
-      req.write(jsonEncode({'route': route, 'mode': mode}));
-      final res = await req.close().timeout(const Duration(seconds: 4));
-      final body = await res.transform(utf8.decoder).join();
-      if (res.statusCode != 200) {
-        throw StateError('HTTP ${res.statusCode}: $body');
-      }
-      _apply(jsonDecode(body));
-      error = null;
-      loaded = true;
-      revision.value++;
-    } catch (e) {
-      error = '保存路由模式失败：$e';
-      stderr.writeln('[route-mode] $error');
-      rethrow;
-    } finally {
-      client.close(force: true);
-    }
+    if (!isJsCapable(route)) return;
+    _modes[route] = mode == modeJs ? modeJs : modeNative;
+    error = null;
+    loaded = true;
+    revision.value++;
   }
 
   void _apply(Object? data) {
     if (data is! Map) return;
-    _defaultMode = data['default'] == modeJs ? modeJs : modeNative;
+    // 默认 js：asset 未声明 default（或声明成别的值）时一律按 js。
+    _defaultMode = data['default'] == modeNative ? modeNative : modeJs;
     _jsCapable.clear();
-    _jsCapable.addAll((data['jsCapable'] as List? ?? const []).whereType<String>());
+    final capable = data['jsCapable'];
+    if (capable is List) {
+      _jsCapable.addAll(capable.whereType<String>());
+    }
     _modes.clear();
     final routes = data['routes'];
     if (routes is Map) {

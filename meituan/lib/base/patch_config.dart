@@ -1,5 +1,6 @@
 /// 补丁包地址：所有 JsUiWidget 都从这里取。
 ///
+/// 补丁仍由本地服务分发（`meituan/server_main.dart` 暴露 `meituan/patch/`）。
 /// 只允许宿主侧文件引用；页面（会参与翻译）不要 import 本文件。
 library;
 

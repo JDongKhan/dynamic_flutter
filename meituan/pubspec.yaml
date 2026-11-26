@@ -13,6 +13,7 @@ dependencies:
     path: ../packages/dynamic_flutter
   dynamic_flutter_annotations:
     path: ../packages/dynamic_flutter_annotations
+  mobile_scanner: ^7.5.0
 
 dev_dependencies:
   flutter_test:
@@ -28,3 +29,4 @@ flutter:
     - assets/
     - assets/api/
     - assets/api/home/
+    - assets/api/video/

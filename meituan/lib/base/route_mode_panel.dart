@@ -1,13 +1,12 @@
 /// 「路由模式」面板（宿主侧 UI）：控制每个主 Tab 打开原生版还是 JS 版。
 ///
-/// 数据来自服务端 `/api/route-mode`；切换后立即写回服务端，同时更新宿主缓存，
-/// 下一次进入对应路由即生效。
+/// 初始值来自 asset（`assets/api/route_mode.json`，默认全部 js）；切换后只改
+/// 内存并通知主壳重建，不影响文件、也不请求服务，重启即回到默认值。
 library;
 
 import 'package:dynamic_flutter/dynamic_flutter.dart';
 import 'package:flutter/material.dart';
 
-import 'dev_server.dart';
 import 'route_mode_service.dart';
 import 'route_registry.dart';
 
@@ -66,13 +65,13 @@ class _RouteModeSheetState extends State<RouteModeSheet> {
       setState(() {
         _busy = false;
         _revision++;
-        _message = '已保存：$route → ${toJs ? 'JS 版本' : '原生版本'}';
+        _message = '已切换（仅本次运行）：$route → ${toJs ? 'JS 版本' : '原生版本'}';
       });
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _busy = false;
-        _message = '保存失败：$e';
+        _message = '切换失败：$e';
       });
     }
   }
@@ -169,8 +168,8 @@ class _RouteModeSheetState extends State<RouteModeSheet> {
                   ),
                 const SizedBox(height: 18),
                 Text(
-                  '服务端：$devServerBaseUrl/api/route-mode'
-                  '${_service.loaded ? '' : '（未连接，使用本地缓存）'}',
+                  '配置来源：assets/api/route_mode.json（默认全部 JS，切换只影响本次运行）'
+                  '${_service.loaded ? '' : '（读取失败，使用内置默认）'}',
                   style: const TextStyle(fontSize: 10, color: Color(0xFFA6A6A6)),
                 ),
                 const SizedBox(height: 6),

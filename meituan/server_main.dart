@@ -1,8 +1,10 @@
 /// meituan App 本地服务入口（仿照仓库 `tool/patch_server.dart` 的两类路由）。
 ///
 ///   - `/patch/*`、`/`        → [PatchRoute]（meituan/patch/ 静态产物）
-///   - `/api/route-mode`      → [RouteModeRoute]（原生 / JS 路由模式配置，可读写）
 ///   - 其余路径                → [MockRoute]（meituan/mock/ 下按路径对应的 json）
+///
+/// 路由模式与页面数据已改为读 assets（`assets/api/**`），服务端不再提供
+/// `/api/route-mode`。
 ///
 /// 启动（两种位置都可以，服务会自动识别 meituan 工程根）：
 ///   - 在 meituan/ 下：`dart server_main.dart`

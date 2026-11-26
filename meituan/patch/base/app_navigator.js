@@ -44,6 +44,15 @@ export class AppNavigator {
   static async openRouteModePanel() {
     return _app_host_.invoke("openRouteModePanel", Array.prototype.slice.call(arguments));
   }
+  static async scanQrCode() {
+    return _app_host_.invoke("scanQrCode", Array.prototype.slice.call(arguments));
+  }
+  static async openAddressSheet(addresses, selected) {
+    return _app_host_.invoke("openAddressSheet", Array.prototype.slice.call(arguments));
+  }
+  static async closeAddressSheet(index) {
+    return _app_host_.invoke("closeAddressSheet", Array.prototype.slice.call(arguments));
+  }
   static async showOptionSheet(title, options) {
     return _app_host_.invoke("showOptionSheet", Array.prototype.slice.call(arguments));
   }

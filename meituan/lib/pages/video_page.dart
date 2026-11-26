@@ -1,57 +1,77 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 
+import '../base/api_client.dart';
 import '../base/app_navigator.dart';
 
-/// 视频 tab：全屏短剧封面 + 顶部频道 + 底部信息条。
+/// 视频 tab：数据来自 `assets/api/video/feed.json`，竖向 [PageView] 上下滑动。
+/// 每一页的视频由宿主组件 [MpVideo] 播放（自定义组件注册，JS 侧同名类可用）。
 @PatchEntry()
-class VideoPage extends StatelessWidget {
+class VideoPage extends StatefulWidget {
   const VideoPage({super.key});
 
   @override
+  State<VideoPage> createState() => _VideoPageState();
+}
+
+class _VideoPageState extends State<VideoPage> {
+  dynamic _data;
+  bool _failed = false;
+  int _tab = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final dynamic data = await MpApi.get('assets/api/video/feed.json');
+    if (!mounted) return;
+    setState(() {
+      _data = data;
+      _failed = data == null;
+      _tab = data == null ? 0 : data['activeTab'];
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    if (_data == null) {
+      return Scaffold(
+        backgroundColor: const Color(0xFF000000),
+        body: Center(
+          child: _failed
+              ? InkWell(
+                  onTap: _load,
+                  child: const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Text(
+                      '数据加载失败，点此重试',
+                      style: TextStyle(fontSize: 13, color: Color(0xB3FFFFFF)),
+                    ),
+                  ),
+                )
+              : const Text('加载中…', style: TextStyle(fontSize: 13, color: Color(0xB3FFFFFF))),
+        ),
+      );
+    }
+    final items = _data['items'];
     return Scaffold(
       backgroundColor: const Color(0xFF000000),
       body: Stack(
         children: [
-          Positioned.fill(
-            child: Image.asset('assets/cabin.jpg', fit: BoxFit.cover),
+          PageView(
+            scrollDirection: Axis.vertical,
+            children: [
+              for (var i = 0; i < items.length; i++)
+                _VideoItem(data: items[i]),
+            ],
           ),
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: const [
-                    Color(0xB3000000),
-                    Color(0x00000000),
-                    Color(0x00000000),
-                    Color(0xD9000000),
-                  ],
-                  stops: const [0.0, 0.24, 0.56, 1.0],
-                ),
-              ),
-            ),
-          ),
-          const _VideoTop(),
-          const Align(
-            alignment: Alignment(0.0, 0.06),
-            child: Text(
-              '先生你干嘛请自重',
-              style: TextStyle(
-                fontSize: 25,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1,
-                color: Color(0xFFFFFFFF),
-              ),
-            ),
-          ),
-          const Positioned(
-            left: 14,
-            right: 14,
-            bottom: 14,
-            child: _VideoBottom(),
+          _VideoTop(
+            tabs: _data['tabs'],
+            active: _tab,
+            onTap: (i) => setState(() => _tab = i),
           ),
         ],
       ),
@@ -59,8 +79,38 @@ class VideoPage extends StatelessWidget {
   }
 }
 
+class _VideoItem extends StatelessWidget {
+  const _VideoItem({required this.data});
+
+  final dynamic data;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Image.asset('${data['cover']}', fit: BoxFit.cover),
+        Positioned(
+          left: 14,
+          right: 14,
+          bottom: 26,
+          child: _VideoBottom(data: data),
+        ),
+      ],
+    );
+  }
+}
+
 class _VideoTop extends StatelessWidget {
-  const _VideoTop();
+  const _VideoTop({
+    required this.tabs,
+    required this.active,
+    required this.onTap,
+  });
+
+  final dynamic tabs;
+  final int active;
+  final ValueChanged<int> onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -74,55 +124,38 @@ class _VideoTop extends StatelessWidget {
               children: [
                 InkWell(
                   onTap: () => AppNavigator.openTab(MpRoutes.home),
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      const Icon(Icons.chevron_left_rounded, size: 28, color: Color(0xFFFFFFFF)),
-                      Positioned(
-                        top: -4,
-                        right: -6,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          height: 14,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFF3B2F),
-                            borderRadius: BorderRadius.circular(7),
+                  child: const Icon(Icons.chevron_left_rounded, size: 28, color: Color(0xFFFFFFFF)),
+                ),
+                const SizedBox(width: 10),
+                for (var i = 0; i < tabs.length; i++)
+                  InkWell(
+                    onTap: () => onTap(i),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Column(
+                        children: [
+                          Text(
+                            '${tabs[i]}',
+                            style: TextStyle(
+                              fontSize: i == active ? 16 : 14,
+                              fontWeight: i == active ? FontWeight.w700 : FontWeight.w400,
+                              color: i == active ? const Color(0xFFFFFFFF) : const Color(0xBFFFFFFF),
+                            ),
                           ),
-                          alignment: Alignment.center,
-                          child: const Text(
-                            '1',
-                            style: TextStyle(fontSize: 9, color: Color(0xFFFFFFFF), height: 1),
+                          const SizedBox(height: 2),
+                          SizedBox(
+                            width: 18,
+                            height: 3,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: i == active ? const Color(0xFFFFFFFF) : const Color(0x00000000),
+                              ),
+                            ),
                           ),
-                        ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: 14),
-                const Text('畅听', style: TextStyle(fontSize: 14, color: Color(0xBFFFFFFF))),
-                const SizedBox(width: 16),
-                const Text('小说', style: TextStyle(fontSize: 14, color: Color(0xBFFFFFFF))),
-                const SizedBox(width: 16),
-                const Text('游戏', style: TextStyle(fontSize: 14, color: Color(0xBFFFFFFF))),
-                const SizedBox(width: 16),
-                const Text('短剧', style: TextStyle(fontSize: 14, color: Color(0xBFFFFFFF))),
-                const SizedBox(width: 16),
-                const Column(
-                  children: [
-                    Text(
-                      '推荐',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFFFFFFFF)),
-                    ),
-                    SizedBox(height: 2),
-                    SizedBox(
-                      width: 18,
-                      height: 3,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(color: Color(0xFFFFFFFF)),
-                      ),
-                    ),
-                  ],
-                ),
                 const Spacer(),
                 const Icon(Icons.search_rounded, size: 23, color: Color(0xFFFFFFFF)),
               ],
@@ -135,10 +168,13 @@ class _VideoTop extends StatelessWidget {
 }
 
 class _VideoBottom extends StatelessWidget {
-  const _VideoBottom();
+  const _VideoBottom({required this.data});
+
+  final dynamic data;
 
   @override
   Widget build(BuildContext context) {
+    final tags = data['tags'];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -155,22 +191,40 @@ class _VideoBottom extends StatelessWidget {
               child: const Icon(Icons.play_arrow_rounded, size: 14, color: Color(0xFFFFFFFF)),
             ),
             const SizedBox(width: 6),
-            const Text(
-              '误把神药当成登徒子',
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFFFFFFFF)),
+            Expanded(
+              child: Text(
+                '${data['title']}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFFFFFFFF)),
+              ),
             ),
             const SizedBox(width: 6),
-            const _VideoTag(text: '现代'),
-            const SizedBox(width: 4),
-            const _VideoTag(text: '爱情'),
-            const SizedBox(width: 4),
-            const _VideoTag(text: '神医'),
+            for (var i = 0; i < tags.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(left: 4),
+                child: _VideoTag(text: '${tags[i]}'),
+              ),
           ],
         ),
         const SizedBox(height: 8),
-        const Text(
-          '第1集 | 误把神药当成登徒子-第1集',
-          style: TextStyle(fontSize: 12, color: Color(0xD9FFFFFF)),
+        Row(
+          children: [
+            Text(
+              '${data['subtitle']}',
+              style: const TextStyle(fontSize: 12, color: Color(0xD9FFFFFF)),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              '${data['author']}',
+              style: const TextStyle(fontSize: 11, color: Color(0x99FFFFFF)),
+            ),
+            const Spacer(),
+            Text(
+              '♥ ${data['likes']}',
+              style: const TextStyle(fontSize: 11, color: Color(0xE6FFFFFF)),
+            ),
+          ],
         ),
         const SizedBox(height: 10),
         Container(

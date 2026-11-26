@@ -169,7 +169,12 @@ class JsUiWidgetState extends State<JsUiWidget> {
         throw StateError('jsAsset 缺少 ?component=xxx 参数：${widget.jsAsset}');
       }
       // 剥离 query 后的真实资源地址（zip 下载 / asset 加载用）。
-      final realAsset = uri.replace(queryParameters: {}).toString();
+      // `Uri.replace(queryParameters: {})` 会留下一个空 `?`（`x.js?`），asset
+      // 名会因此对不上，故显式去掉尾部问号。
+      final realAsset = uri
+          .replace(queryParameters: const {})
+          .toString()
+          .replaceFirst(RegExp(r'\?$'), '');
       // 业务参数：jsAsset query（component / entry 除外）覆盖调用方 params。
       final props = _mergedProps(uri, widget.params);
 
