@@ -28,7 +28,7 @@ class _CartPageState extends State<CartPage> {
   }
 
   Future<void> _load() async {
-    final data = await MpApi.get('/api/cart');
+    final data = await MpApi.get('assets/api/cart.json');
     if (!mounted) return;
     setState(() {
       _data = data;

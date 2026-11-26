@@ -1,11 +1,11 @@
 /// 模拟接口的数据通道（原生与 JS 共用）。
 ///
-/// JS 侧没有 `HttpClient` / `dart:convert`，所以取数统一经宿主执行：
-/// 真实请求在 `base/api_http.dart`（含 dart:io，**不进入 JS 依赖图**），
-/// 由 `main()` 注入到 [MpApi.fetcher]；本方法返回已解析的 JSON 结构，
-/// 桥用 `jsonEncode` 回填给 JS。
+/// JS 侧没有文件系统 / `rootBundle` / `dart:convert`，所以取数统一经宿主执行：
+/// 真实读取在 `base/api_asset.dart`（`assets/api/**`，含 `rootBundle`，**不进入
+/// JS 依赖图**），由 `main()` 注入到 [MpApi.fetcher]；本方法返回已解析的 JSON
+/// 结构，桥用 `jsonEncode` 回填给 JS。
 ///
-/// 与 [AppNavigator] 同一套路：本文件保持零 `dart:io`，页面可以安全 import。
+/// 与 [AppNavigator] 同一套路：本文件保持零平台依赖，页面可以安全 import。
 library;
 
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';

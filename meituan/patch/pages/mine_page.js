@@ -467,6 +467,7 @@ export class _OrderItem extends StatelessWidget {
   }
   build(context) {
     return new Stack({
+      "alignment": Alignment.center,
       "clipBehavior": Clip.none,
       "children": [
         new Column({
@@ -569,6 +570,7 @@ export class _ServiceItem extends StatelessWidget {
   }
   build(context) {
     return new Stack({
+      "alignment": Alignment.center,
       "clipBehavior": Clip.none,
       "children": [
         new Column({

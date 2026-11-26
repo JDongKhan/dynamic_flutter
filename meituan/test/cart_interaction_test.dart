@@ -5,7 +5,7 @@ import 'package:meituan_app/pages/cart_page.dart';
 
 /// 购物车交互：全选 / 数量加减 / 合计实时更新。
 Future<Object?> _cartFetch(String path) async {
-  if (path != '/api/cart') return null;
+  if (path != 'assets/api/cart.json') return null;
   return {
     'stores': [
       {

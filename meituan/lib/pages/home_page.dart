@@ -4,11 +4,12 @@ import 'package:flutter/material.dart';
 import '../base/api_client.dart';
 import '../base/app_navigator.dart';
 
-/// 首页（主 Tab）：黄色搜索头 + 定位选择 + 15 宫格 + 筛选 + 双列信息流。
+/// 首页（主 Tab）：楼层式布局。
 ///
-/// 数据来自 mock 接口 `/api/home`（宿主代发请求，原生 / JS 共用同一条通道）；
-/// 交互：定位切换、筛选切换（推荐 / 附近 / 销量）、分类宫格跳转。
-/// 标 `@PatchEntry` 后同一份代码会产出 JS 版本（`pages/home_page.js`）。
+/// - 整体滚动用 [CustomScrollView] + sliver 楼层；
+/// - 每个楼层独立接口：地址 / 宫格 / 楼层 / 信息流分别来自 `assets/api/home/*.json`；
+/// - 宫格支持左右翻页（[PageView]，2 页 × 15 项）；
+/// - 收货地址弹层由页面自绘（纯 widget），原生与 JS 版本都可翻译。
 @PatchEntry()
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -18,10 +19,14 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  dynamic _data;
+  dynamic _address;
+  dynamic _cats;
+  dynamic _floors;
+  dynamic _feed;
   bool _failed = false;
-  int _address = 0;
+  int _addressIndex = 0;
   int _filter = 0;
+  bool _sheetOpen = false;
 
   @override
   void initState() {
@@ -30,34 +35,46 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _load() async {
-    final data = await MpApi.get('/api/home');
+    final address = await MpApi.get('assets/api/home/address.json');
+    final cats = await MpApi.get('assets/api/home/cats.json');
+    final floors = await MpApi.get('assets/api/home/floors.json');
+    final feed = await MpApi.get('assets/api/home/feed.json');
     if (!mounted) return;
     setState(() {
-      _data = data;
-      _failed = data == null;
-      _address = 0;
+      _address = address;
+      _cats = cats;
+      _floors = floors;
+      _feed = feed;
+      _failed = address == null || cats == null || floors == null || feed == null;
+      _addressIndex = 0;
       _filter = 0;
     });
   }
 
-  Future<void> _pickAddress() async {
-    final addresses = _data['addresses'];
-    final List<dynamic> labels = [];
-    for (var i = 0; i < addresses.length; i++) {
-      labels.add('${addresses[i]['name']} · ${addresses[i]['detail']}');
-    }
-    final picked = await AppNavigator.showOptionSheet('选择收货地址', labels);
-    if (picked == null || !mounted) return;
+  void _openAddressSheet() {
     setState(() {
-      _address = picked;
+      _sheetOpen = true;
+    });
+  }
+
+  void _closeAddressSheet() {
+    setState(() {
+      _sheetOpen = false;
+    });
+  }
+
+  void _pickAddress(int index) {
+    setState(() {
+      _addressIndex = index;
+      _sheetOpen = false;
     });
   }
 
   /// 按筛选重排信息流：0 推荐（接口顺序）/ 1 附近（距离升序）/ 2 销量（降序）。
-  List<dynamic> _sortedFeed(dynamic feed) {
+  List<dynamic> _sortedFeed(dynamic items) {
     final List<dynamic> out = [];
-    for (var i = 0; i < feed.length; i++) {
-      out.add(feed[i]);
+    for (var i = 0; i < items.length; i++) {
+      out.add(items[i]);
     }
     if (_filter == 1) {
       for (var i = 0; i < out.length; i++) {
@@ -85,7 +102,6 @@ class _HomePageState extends State<HomePage> {
 
   Widget _feedCard(dynamic item) {
     final type = item['type'];
-    if (type == 'elephant') return const _ElephantCard();
     if (type == 'live') return _LiveCard(data: item);
     if (type == 'food') return _FoodCard(data: item);
     return _CutCard(data: item);
@@ -93,7 +109,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    if (_data == null) {
+    if (_address == null || _cats == null || _floors == null || _feed == null) {
       return Scaffold(
         backgroundColor: const Color(0xFFF5F5F5),
         body: Center(
@@ -103,7 +119,7 @@ class _HomePageState extends State<HomePage> {
                   child: const Padding(
                     padding: EdgeInsets.all(16),
                     child: Text(
-                      '接口加载失败，点此重试',
+                      '数据加载失败，点此重试',
                       style: TextStyle(fontSize: 13, color: Color(0xFF888888)),
                     ),
                   ),
@@ -115,8 +131,9 @@ class _HomePageState extends State<HomePage> {
         ),
       );
     }
-    final addresses = _data['addresses'];
-    final feed = _sortedFeed(_data['feed']);
+    final addresses = _address['addresses'];
+    final floors = _floors['floors'];
+    final feed = _sortedFeed(_feed['items']);
     final List<Widget> left = [];
     final List<Widget> right = [];
     for (var i = 0; i < feed.length; i++) {
@@ -129,23 +146,34 @@ class _HomePageState extends State<HomePage> {
     }
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
-      body: Column(
+      body: Stack(
         children: [
-          _HomeHeader(
-            addressName: '${addresses[_address]['name']}',
-            onTapAddress: _pickAddress,
-            cats: _data['cats'],
-          ),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.only(bottom: 10),
-              children: [
-                _HomeFilters(
-                  labels: _data['filters'],
+          CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: _HomeHeader(
+                  addressName: '${addresses[_addressIndex]['name']}',
+                  onTapAddress: _openAddressSheet,
+                  onTapScan: () => AppNavigator.toast('扫一扫即将开放'),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: _CatsPager(
+                  items: _cats['items'],
+                  pageSize: _cats['pageSize'],
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: _HomeFilters(
+                  labels: _feed['filters'],
                   active: _filter,
                   onTap: (i) => setState(() => _filter = i),
                 ),
-                Padding(
+              ),
+              for (var i = 0; i < floors.length; i++)
+                SliverToBoxAdapter(child: _Floor(data: floors[i])),
+              SliverToBoxAdapter(
+                child: Padding(
                   padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,10 +184,17 @@ class _HomePageState extends State<HomePage> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
-              ],
-            ),
+              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 12)),
+            ],
           ),
+          if (_sheetOpen)
+            _AddressSheet(
+              addresses: addresses,
+              selected: _addressIndex,
+              onPick: _pickAddress,
+              onClose: _closeAddressSheet,
+            ),
         ],
       ),
     );
@@ -170,12 +205,12 @@ class _HomeHeader extends StatelessWidget {
   const _HomeHeader({
     required this.addressName,
     required this.onTapAddress,
-    required this.cats,
+    required this.onTapScan,
   });
 
   final String addressName;
   final VoidCallback onTapAddress;
-  final dynamic cats;
+  final VoidCallback onTapScan;
 
   @override
   Widget build(BuildContext context) {
@@ -230,15 +265,9 @@ class _HomeHeader extends StatelessWidget {
                         color: const Color(0x66FFFFFF),
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: const Row(
-                        children: [
-                          Icon(Icons.tune_rounded, size: 13, color: Color(0xFF4A3B00)),
-                          SizedBox(width: 3),
-                          Text(
-                            '路由模式',
-                            style: TextStyle(fontSize: 10.5, color: Color(0xFF4A3B00)),
-                          ),
-                        ],
+                      child: const Text(
+                        '路由模式',
+                        style: TextStyle(fontSize: 10.5, color: Color(0xFF4A3B00)),
                       ),
                     ),
                   ),
@@ -286,36 +315,18 @@ class _HomeHeader extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 6),
-                  const Icon(Icons.qr_code_scanner_rounded, size: 24, color: Color(0xFF222222)),
+                  const SizedBox(width: 10),
+                  InkWell(
+                    onTap: onTapScan,
+                    borderRadius: BorderRadius.circular(8),
+                    child: const Padding(
+                      padding: EdgeInsets.all(2),
+                      child: Icon(Icons.qr_code_scanner_rounded, size: 24, color: Color(0xFF222222)),
+                    ),
+                  ),
                 ],
               ),
             ),
-            _HomeCats(cats: cats),
-            const SizedBox(height: 4),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  width: 12,
-                  height: 3,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF8A7A2E),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                const SizedBox(width: 4),
-                Container(
-                  width: 12,
-                  height: 3,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE3D8A8),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
           ],
         ),
       ),
@@ -323,43 +334,123 @@ class _HomeHeader extends StatelessWidget {
   }
 }
 
-class _HomeCats extends StatelessWidget {
-  const _HomeCats({required this.cats});
+/// 分类宫格：左右翻页，每页 [pageSize] 项（3 行 × 5 列）。
+class _CatsPager extends StatefulWidget {
+  const _CatsPager({required this.items, required this.pageSize});
 
-  final dynamic cats;
+  final dynamic items;
+  final dynamic pageSize;
 
-  /// 宫格底色（与原型一致；数据只驱动文案 / 路由 / 角标）。
-  static const List<int> _bgs = [
-    0xFFFFF3B0, 0xFFFFF6CC, 0xFFE8F1FF, 0xFFFFF1D6, 0xFFFFF0E6,
-    0xFFEAFBF1, 0xFFFFECEC, 0xFFF3E9FF, 0xFFE8F4FF, 0xFFFFEDF3,
-    0xFFFDE9F2, 0xFFE7F2FF, 0xFFFFF6DC, 0xFFEAF8E7, 0xFFE6F7FA,
-  ];
+  @override
+  State<_CatsPager> createState() => _CatsPagerState();
+}
+
+class _CatsPagerState extends State<_CatsPager> {
+  int _page = 0;
+
+  int _pageCount() {
+    final int size = widget.pageSize;
+    final total = widget.items.length;
+    if (size <= 0) return 1;
+    return (total + size - 1) ~/ size;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        for (var r = 0; r < 3; r++)
-          Padding(
-            padding: EdgeInsets.only(bottom: r == 2 ? 0 : 8),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6),
+    final int size = widget.pageSize;
+    final pages = _pageCount();
+    return Container(
+      color: const Color(0xFFF5F5F5),
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Column(
+        children: [
+          SizedBox(
+            height: 258,
+            child: PageView(
+              onPageChanged: (i) => setState(() => _page = i),
+              children: [
+                for (var p = 0; p < pages; p++)
+                  _CatPage(
+                    items: widget.items,
+                    start: p * size,
+                    count: size,
+                  ),
+              ],
+            ),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var p = 0; p < pages; p++)
+                Container(
+                  width: _page == p ? 12 : 6,
+                  height: 4,
+                  margin: const EdgeInsets.symmetric(horizontal: 2),
+                  decoration: BoxDecoration(
+                    color: _page == p ? const Color(0xFF8A7A2E) : const Color(0xFFE3D8A8),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CatPage extends StatelessWidget {
+  const _CatPage({
+    required this.items,
+    required this.start,
+    required this.count,
+  });
+
+  final dynamic items;
+  final int start;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 6, 6, 0),
+      child: Column(
+        children: [
+          for (var r = 0; r < 3; r++)
+            Padding(
+              padding: EdgeInsets.only(bottom: r == 2 ? 0 : 8),
               child: Row(
                 children: [
                   for (var c = 0; c < 5; c++)
                     Expanded(
-                      child: _HomeCat(
-                        data: cats[r * 5 + c],
-                        bg: _bgs[r * 5 + c],
-                      ),
+                      child: _catCell(r * 5 + c),
                     ),
                 ],
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
+
+  Widget _catCell(int offset) {
+    final index = start + offset;
+    if (index >= items.length) {
+      return const SizedBox();
+    }
+    return _HomeCat(data: items[index], bg: _HomeCats.bgs[offset % 15]);
+  }
+}
+
+class _HomeCats {
+  const _HomeCats._();
+
+  /// 宫格底色（按列循环使用，与原型一致）。
+  static const List<int> bgs = [
+    0xFFFFF3B0, 0xFFFFF6CC, 0xFFE8F1FF, 0xFFFFF1D6, 0xFFFFF0E6,
+    0xFFEAFBF1, 0xFFFFECEC, 0xFFF3E9FF, 0xFFE8F4FF, 0xFFFFEDF3,
+    0xFFFDE9F2, 0xFFE7F2FF, 0xFFFFF6DC, 0xFFEAF8E7, 0xFFE6F7FA,
+  ];
 }
 
 class _HomeCat extends StatelessWidget {
@@ -421,6 +512,8 @@ class _HomeCat extends StatelessWidget {
             const SizedBox(height: 5),
             Text(
               '${data['label']}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 11, color: Color(0xFF2A2A2A)),
             ),
           ],
@@ -430,7 +523,99 @@ class _HomeCat extends StatelessWidget {
   }
 }
 
-/// 信息流筛选条：推荐 / 附近 / 销量。
+/// 楼层渲染：type 决定形态，数据来自 floor.json。
+class _Floor extends StatelessWidget {
+  const _Floor({required this.data});
+
+  final dynamic data;
+
+  @override
+  Widget build(BuildContext context) {
+    final type = data['type'];
+    if (type == 'elephant') {
+      return const Padding(
+        padding: EdgeInsets.fromLTRB(8, 8, 8, 0),
+        child: _ElephantCard(),
+      );
+    }
+    if (type == 'live') {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+        child: _WideFloor(
+          title: '${data['title']}',
+          subtitle: '${data['audience']}',
+          tag: '${data['tag']}',
+          image: data['image'],
+        ),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+      child: _WideFloor(
+        title: '${data['title']}',
+        subtitle: '${data['subtitle']}',
+        tag: '活动',
+        image: data['image'],
+      ),
+    );
+  }
+}
+
+class _WideFloor extends StatelessWidget {
+  const _WideFloor({
+    required this.title,
+    required this.subtitle,
+    required this.tag,
+    required this.image,
+  });
+
+  final String title;
+  final String subtitle;
+  final String tag;
+  final dynamic image;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFFFF),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Image.asset(image, width: double.infinity, height: 118, fit: BoxFit.cover),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(9, 7, 9, 10),
+            child: Row(
+              children: [
+                _HomeTag(text: tag),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  ),
+                ),
+                Text(
+                  subtitle,
+                  style: const TextStyle(fontSize: 9.5, color: Color(0xFF999999)),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _HomeFilters extends StatelessWidget {
   const _HomeFilters({
     required this.labels,
@@ -445,7 +630,7 @@ class _HomeFilters extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 4, 8, 2),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 2),
       child: Row(
         children: [
           for (var i = 0; i < labels.length; i++)
@@ -477,6 +662,117 @@ class _HomeFilters extends StatelessWidget {
   }
 }
 
+/// 收货地址弹层：页面自绘（遮罩 + 底部面板），不依赖宿主弹层，因此 JS 版本同样可翻译。
+class _AddressSheet extends StatelessWidget {
+  const _AddressSheet({
+    required this.addresses,
+    required this.selected,
+    required this.onPick,
+    required this.onClose,
+  });
+
+  final dynamic addresses;
+  final int selected;
+  final ValueChanged<int> onPick;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    return Positioned.fill(
+      child: GestureDetector(
+        onTap: onClose,
+        behavior: HitTestBehavior.opaque,
+        child: Container(
+          color: const Color(0x66000000),
+          alignment: Alignment.bottomCenter,
+          child: GestureDetector(
+            onTap: () {},
+            child: Container(
+              width: double.infinity,
+              decoration: const BoxDecoration(
+                color: Color(0xFFFFFFFF),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+              ),
+              child: SafeArea(
+                top: false,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 14, 12, 6),
+                      child: Row(
+                        children: [
+                          const Expanded(
+                            child: Text(
+                              '选择收货地址',
+                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          InkWell(
+                            onTap: onClose,
+                            child: const Icon(
+                              Icons.close_rounded,
+                              size: 18,
+                              color: Color(0xFF999999),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    for (var i = 0; i < addresses.length; i++)
+                      InkWell(
+                        onTap: () => onPick(i),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                          decoration: const BoxDecoration(
+                            border: Border(
+                              top: BorderSide(color: Color(0xFFF2F2F2), width: 0.5),
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      '${addresses[i]['name']}',
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 3),
+                                    Text(
+                                      '${addresses[i]['detail']}',
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        color: Color(0xFF999999),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              if (i == selected)
+                                const Icon(Icons.check_rounded, size: 18, color: Color(0xFFFFB300))
+                              else
+                                const SizedBox(width: 18),
+                            ],
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 8),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _ElephantCard extends StatelessWidget {
   const _ElephantCard();
 
@@ -492,133 +788,39 @@ class _ElephantCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Column(
+      child: Row(
         children: [
-          const Text('🐘', style: TextStyle(fontSize: 48)),
-          const SizedBox(height: 4),
-          const Text(
-            '小象超市',
-            style: TextStyle(
-              fontSize: 22,
-              letterSpacing: 2,
-              fontWeight: FontWeight.w800,
-              color: Color(0xFFFFFFFF),
-            ),
-          ),
-          const SizedBox(height: 3),
-          const Text(
-            '美 团 自 营',
-            style: TextStyle(fontSize: 10, letterSpacing: 4, color: Color(0xE6FFFFFF)),
-          ),
-          const SizedBox(height: 14),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            decoration: const BoxDecoration(
-              color: Color(0xFFFFFFFF),
-              borderRadius: BorderRadius.vertical(top: Radius.circular(8)),
-            ),
-            alignment: Alignment.center,
-            child: const Text(
-              '生鲜零食百货一站购',
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF0B9A58)),
-            ),
-          ),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
-            decoration: const BoxDecoration(
-              color: Color(0xFFFFFFFF),
-              borderRadius: BorderRadius.vertical(bottom: Radius.circular(8)),
-            ),
-            child: const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _MiniTag(text: '小象超市'),
-                SizedBox(width: 4),
-                _MiniTag(text: '最快30分钟'),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _MiniTag extends StatelessWidget {
-  const _MiniTag({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: const Color(0xFFE8F8EF),
-        borderRadius: BorderRadius.circular(7),
-        border: Border.all(color: const Color(0xFFBFEAD3), width: 0.5),
-      ),
-      child: Text(text, style: const TextStyle(fontSize: 9, color: Color(0xFF0B9A58))),
-    );
-  }
-}
-
-class _LiveCard extends StatelessWidget {
-  const _LiveCard({required this.data});
-
-  final dynamic data;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xFFFFFFFF),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(9, 9, 9, 4),
-            child: Row(
-              children: [
-                const Text('美团直播', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
-                const SizedBox(width: 4),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFF2D55),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: const Text('LIVE', style: TextStyle(fontSize: 8, color: Color(0xFFFFFFFF))),
-                ),
-                const Spacer(),
-                Text(
-                  '${data['audience']}',
-                  style: const TextStyle(fontSize: 9.5, color: Color(0xFF999999)),
-                ),
-                const Icon(Icons.chevron_right, size: 13, color: Color(0xFF999999)),
-              ],
-            ),
-          ),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: Image.asset(data['image'], width: double.infinity, height: 128, fit: BoxFit.cover),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(9, 6, 9, 10),
+          const Text('🐘', style: TextStyle(fontSize: 54)),
+          const SizedBox(width: 14),
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _HomeTag(text: '${data['tag']}'),
-                const SizedBox(height: 4),
-                Text(
-                  '${data['title']}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                const Text(
+                  '小象超市',
+                  style: TextStyle(
+                    fontSize: 21,
+                    letterSpacing: 2,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFFFFFFFF),
+                  ),
+                ),
+                const SizedBox(height: 3),
+                const Text(
+                  '美 团 自 营 · 最快30分钟达',
+                  style: TextStyle(fontSize: 10, letterSpacing: 1, color: Color(0xE6FFFFFF)),
+                ),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFFFFF),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Text(
+                    '生鲜零食百货一站购 ›',
+                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF0B9A58)),
+                  ),
                 ),
               ],
             ),
@@ -650,6 +852,70 @@ class _HomeTag extends StatelessWidget {
   }
 }
 
+class _LiveCard extends StatelessWidget {
+  const _LiveCard({required this.data});
+
+  final dynamic data;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFFFF),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(9, 9, 9, 4),
+            child: Row(
+              children: [
+                const Text('美团直播', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                const SizedBox(width: 4),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFF2D55),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: const Text('LIVE', style: TextStyle(fontSize: 8, color: Color(0xFFFFFFFF))),
+                ),
+                const Spacer(),
+                Text(
+                  '${data['audience']}',
+                  style: const TextStyle(fontSize: 9.5, color: Color(0xFF999999)),
+                ),
+              ],
+            ),
+          ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.asset(data['image'], width: double.infinity, height: 128, fit: BoxFit.cover),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(9, 6, 9, 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _HomeTag(text: '${data['tag']}'),
+                const SizedBox(height: 4),
+                Text(
+                  '${data['title']}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _FoodCard extends StatelessWidget {
   const _FoodCard({required this.data});
 
@@ -658,6 +924,7 @@ class _FoodCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
         color: const Color(0xFFFFFFFF),
         borderRadius: BorderRadius.circular(12),
@@ -692,6 +959,8 @@ class _FoodCard extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   '${data['desc']}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 10, color: Color(0xFF999999)),
                 ),
                 const SizedBox(height: 5),
@@ -730,6 +999,7 @@ class _CutCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
         color: const Color(0xFFFFFFFF),
         borderRadius: BorderRadius.circular(12),

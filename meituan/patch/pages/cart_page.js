@@ -19,7 +19,7 @@ export class CartPage extends StatefulWidget {
     this._load();
   }
   async _load() {
-    const data = await MpApi.get("/api/cart");
+    const data = await MpApi.get("assets/api/cart.json");
     if ((!!this.__unmounted)) {
       return;
     }
