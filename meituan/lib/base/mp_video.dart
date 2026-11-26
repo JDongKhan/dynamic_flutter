@@ -35,6 +35,27 @@ class _MpVideoState extends State<MpVideo> {
     _init();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // tab 切走 / 路由被覆盖时 `TickerMode` 会关闭：同步暂停，回来再继续。
+    _syncPlayback();
+  }
+
+  /// 按所在页面的可见性同步播放状态。
+  void _syncPlayback() {
+    final controller = _controller;
+    if (controller == null || !_ready) return;
+    final active = TickerMode.valuesOf(context).enabled;
+    if (active) {
+      if (widget.autoPlay && !controller.value.isPlaying) {
+        controller.play();
+      }
+    } else if (controller.value.isPlaying) {
+      controller.pause();
+    }
+  }
+
   Future<void> _init() async {
     if (widget.url.isEmpty) return;
     final controller = VideoPlayerController.networkUrl(Uri.parse(widget.url));
@@ -43,12 +64,11 @@ class _MpVideoState extends State<MpVideo> {
       await controller.initialize();
       if (!mounted) return;
       await controller.setLooping(widget.loop);
-      if (widget.autoPlay) {
-        await controller.play();
-      }
       setState(() {
         _ready = true;
       });
+      // 初始化完成时页面可能已经不可见（切走 / 被路由覆盖），交给可见性同步。
+      _syncPlayback();
     } catch (e) {
       debugPrint('[MpVideo] 初始化失败 ${widget.url}: $e');
     }

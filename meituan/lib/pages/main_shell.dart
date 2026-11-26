@@ -32,7 +32,8 @@ class MainShell extends StatefulWidget {
   State<MainShell> createState() => _MainShellState();
 }
 
-class _MainShellState extends State<MainShell> {
+class _MainShellState extends State<MainShell>
+    with SingleTickerProviderStateMixin {
   static const List<String> _tabs = [
     MpRoutes.home,
     MpRoutes.video,
@@ -43,12 +44,18 @@ class _MainShellState extends State<MainShell> {
 
   final Map<String, Widget> _cache = {};
   late int _index;
+  late final TabController _tabController;
 
   @override
   void initState() {
     super.initState();
     _index = _tabs.indexOf(widget.initialTab);
     if (_index < 0) _index = 0;
+    _tabController = TabController(
+      length: _tabs.length,
+      vsync: this,
+      initialIndex: _index,
+    );
     _cache[_tabs[_index]] = _buildTab(_tabs[_index]);
     AppNavigator.tabSelectHandler = _select;
     RouteModeService.instance.revision.addListener(_onModeChanged);
@@ -60,6 +67,7 @@ class _MainShellState extends State<MainShell> {
     if (AppNavigator.tabSelectHandler == _select) {
       AppNavigator.tabSelectHandler = null;
     }
+    _tabController.dispose();
     super.dispose();
   }
 
@@ -72,6 +80,9 @@ class _MainShellState extends State<MainShell> {
       }
       _index = i;
     });
+    // `index =` 是立即跳转（`animateTo` 才有滑动动画）；TabBarView 侧禁止手势，
+    // 保持「点击 tab 原位切换」的交互。
+    _tabController.index = i;
   }
 
   void _onModeChanged() {
@@ -112,11 +123,19 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
-      body: IndexedStack(
-        index: _index,
+      body: TabBarView(
+        controller: _tabController,
+        physics: const NeverScrollableScrollPhysics(),
         children: [
           for (var i = 0; i < _tabs.length; i++)
-            _cache[_tabs[i]] ?? const SizedBox.shrink(),
+            // 保活 + TickerMode：切走保留页面状态（JS 页面不重新加载），
+            // 同时让视频等宿主组件暂停（平台播放器不受绘制可见性影响）。
+            _KeepAlive(
+              child: TickerMode(
+                enabled: i == _index,
+                child: _cache[_tabs[i]] ?? const SizedBox.shrink(),
+              ),
+            ),
         ],
       ),
       bottomNavigationBar: MpTabBar(
@@ -124,5 +143,27 @@ class _MainShellState extends State<MainShell> {
         dark: _tabs[_index] == MpRoutes.video,
       ),
     );
+  }
+}
+
+/// TabBarView 内的保活壳：切走的 tab 保持 State（不重建页面 / 不重载 JS）。
+class _KeepAlive extends StatefulWidget {
+  const _KeepAlive({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_KeepAlive> createState() => _KeepAliveState();
+}
+
+class _KeepAliveState extends State<_KeepAlive>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return widget.child;
   }
 }
