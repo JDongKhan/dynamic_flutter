@@ -1,0 +1,14 @@
+meituan/mock/api/route_mode.json
+  h_7886559d21515a 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "01c06e99f9571df55a84e20bf24dd4d47c167fb5",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
