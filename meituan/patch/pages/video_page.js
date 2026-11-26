@@ -5,7 +5,8 @@
 import { MpApi } from '../base/api_client.js';
 import { AppNavigator } from '../base/app_navigator.js';
 import { MpRoutes } from '../base/app_navigator.js';
-import { Alignment, Axis, BorderRadius, BoxDecoration, BoxFit, Center, Color, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, Icons, Image, InkWell, Padding, PageView, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StackFit, StatefulWidget, StatelessWidget, Text, TextOverflow, TextStyle } from '../flutter.js';
+import { MpVideo } from '../base/mp_video.js';
+import { Alignment, Axis, BorderRadius, BoxDecoration, Center, Color, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, Icons, InkWell, Padding, PageView, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StackFit, StatefulWidget, StatelessWidget, Text, TextOverflow, TextStyle } from '../flutter.js';
 
 // 组件 VideoPage
 export class VideoPage extends StatefulWidget {
@@ -201,9 +202,11 @@ export class _VideoItem extends StatelessWidget {
     return new Stack({
       "fit": StackFit.expand,
       "children": [
-        Image.asset({
-          "fit": BoxFit.cover,
-          "name": "" + this.data["cover"]
+        new MpVideo({
+          "url": "" + this.data["url"],
+          "cover": "" + this.data["cover"],
+          "autoPlay": true,
+          "loop": true
         }),
         new Positioned({
           "left": 14,

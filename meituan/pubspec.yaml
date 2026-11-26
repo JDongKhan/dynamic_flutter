@@ -14,6 +14,7 @@ dependencies:
   dynamic_flutter_annotations:
     path: ../packages/dynamic_flutter_annotations
   mobile_scanner: ^7.5.0
+  video_player: ^2.11.1
 
 dev_dependencies:
   flutter_test:

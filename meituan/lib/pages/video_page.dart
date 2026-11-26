@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../base/api_client.dart';
 import '../base/app_navigator.dart';
+import '../base/mp_video.dart';
 
 /// 视频 tab：数据来自 `assets/api/video/feed.json`，竖向 [PageView] 上下滑动。
 /// 每一页的视频由宿主组件 [MpVideo] 播放（自定义组件注册，JS 侧同名类可用）。
@@ -89,7 +90,12 @@ class _VideoItem extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset('${data['cover']}', fit: BoxFit.cover),
+        MpVideo(
+          url: '${data['url']}',
+          cover: '${data['cover']}',
+          autoPlay: true,
+          loop: true,
+        ),
         Positioned(
           left: 14,
           right: 14,

@@ -6,6 +6,7 @@ import 'base/address_sheet_route.dart';
 import 'base/api_client.dart';
 import 'base/api_asset.dart';
 import 'base/app_navigator.dart';
+import 'base/host_widgets.dart';
 import 'base/route_mode_panel.dart';
 import 'base/route_mode_service.dart';
 import 'base/scan_route.dart';
@@ -27,7 +28,11 @@ Future<void> main() async {
   AppNavigator.qrScanner = openScannerRoute;
 
   // UI 能力装配（一次完成通道 / 宿主组件表 / 内建与业务宿主方法）。
-  initJsUi(hostMethods: hostMethods);
+  // UI 能力装配（一次完成通道 / 宿主组件表 / 内建与业务宿主方法）。
+  initJsUi(
+    libraries: const <JsUiLibrary>[MediaLibrary()],
+    hostMethods: hostMethods,
+  );
 
   // AppNavigator（含 JS 侧路由回调）依赖这个 Navigator。
   JsRuntimeManager.navigatorKey = appNavigatorKey;
