@@ -4,7 +4,7 @@
 
 import { MpApi } from '../base/api_client.js';
 import { AppNavigator } from '../base/app_navigator.js';
-import { Alignment, BorderRadius, BoxDecoration, BoxFit, Center, Clip, ClipRRect, Color, Column, Container, CrossAxisAlignment, CustomScrollView, EdgeInsets, Expanded, Flexible, FontWeight, Icon, Icons, Image, InkWell, LinearGradient, MainAxisAlignment, MainAxisSize, Padding, PageView, Positioned, Row, SafeArea, Scaffold, SizedBox, SliverToBoxAdapter, Spacer, Stack, StatefulWidget, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../flutter.js';
+import { Alignment, Border, BorderRadius, BoxDecoration, BoxFit, BoxShadow, Center, Clip, ClipRRect, Color, Column, Container, CrossAxisAlignment, CustomScrollView, EdgeInsets, Expanded, Flexible, FontWeight, Icon, Icons, Image, InkWell, LinearGradient, MainAxisAlignment, MainAxisSize, Offset, Padding, PageView, Positioned, Radius, Row, SafeArea, Scaffold, SizedBox, SliverToBoxAdapter, Spacer, Stack, StatefulWidget, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../flutter.js';
 
 // 模型 _HomeCats
 export class _HomeCats {
@@ -16,7 +16,7 @@ export class _HomeCats {
     return __o;
   }
 }
-_HomeCats.bgs = [0xFFFFF3B0, 0xFFFFF6CC, 0xFFE8F1FF, 0xFFFFF1D6, 0xFFFFF0E6, 0xFFEAFBF1, 0xFFFFECEC, 0xFFF3E9FF, 0xFFE8F4FF, 0xFFFFEDF3, 0xFFFDE9F2, 0xFFE7F2FF, 0xFFFFF6DC, 0xFFEAF8E7, 0xFFE6F7FA];
+_HomeCats.gradients = [[0xFFFFF3B0, 0xFFFFD84D], [0xFFFFF6CC, 0xFFFFE066], [0xFFE8F1FF, 0xFFBBD6FF], [0xFFFFF1D6, 0xFFFFD98A], [0xFFFFF0E6, 0xFFFFD2B3], [0xFFEAFBF1, 0xFFBDEBD1], [0xFFFFECEC, 0xFFFFC3B8], [0xFFF3E9FF, 0xFFD3BDFF], [0xFFE8F4FF, 0xFFAFD8FF], [0xFFFFEDF3, 0xFFFFC2D5], [0xFFFDE9F2, 0xFFF8BBD5], [0xFFE7F2FF, 0xFFB4D3FF], [0xFFFFF6DC, 0xFFFFE08A], [0xFFEAF8E7, 0xFFBCE7B0], [0xFFE6F7FA, 0xFFA9E2EA]];
 
 // 组件 HomePage
 export class HomePage extends StatefulWidget {
@@ -172,12 +172,8 @@ export class HomePage extends StatefulWidget {
             "child": new _HomeHeader({
               "addressName": "" + addresses[this._addressIndex]["name"],
               "onTapAddress": () => { return this._openAddressSheet(); },
-              "onTapScan": () => { return this._scan(); }
-            })
-          }),
-          new SliverToBoxAdapter({
-            "child": new _CatsPager({
-              "items": this._cats["items"],
+              "onTapScan": () => { return this._scan(); },
+              "cats": this._cats["items"],
               "pageSize": this._cats["pageSize"]
             })
           }),
@@ -573,229 +569,58 @@ export class _HomeFilters extends StatelessWidget {
                       })
                     })
                   })
-                })]); } return out; })()
-        ]
-      })
-    });
-  }
-}
-
-// 组件 _CatsPager
-export class _CatsPager extends StatefulWidget {
-  constructor(args) {
-    super(args);
-    this.__applyProps(args);
-    this._page = 0;
-  }
-  __applyProps(args) {
-    this.items = (args && args.items !== undefined) ? args.items : null;
-    this.pageSize = (args && args.pageSize !== undefined) ? args.pageSize : null;
-  }
-  _pageCount() {
-    const size = this.pageSize;
-    const total = this.items.length;
-    if ((size <= 0)) {
-      return 1;
-    }
-    return Math.trunc((((total + size) - 1)) / size);
-  }
-  build(context) {
-    const size = this.pageSize;
-    const pages = this._pageCount();
-    return new Container({
-      "color": (this.__k0 || (this.__k0 = new Color({
-        "value": 0xFFF5F5F5
-      }))),
-      "padding": (this.__k1 || (this.__k1 = EdgeInsets.only({
-        "bottom": 4
-      }))),
-      "child": new Column({
-        "children": [
-          new SizedBox({
-            "height": 258,
-            "child": new PageView({
-              "onPageChanged": (i) => { this.setState(() => {
-                  this._page = i;
-                }); },
-              "children": [
-                ...(() => { var out = []; for (let p = 0; (p < pages); (p++)) { out.push.apply(out, [new _CatPage({
-                        "items": this.items,
-                        "start": (p * this.pageSize),
-                        "count": this.pageSize
-                      })]); } return out; })()
-              ]
-            })
-          }),
-          new Row({
-            "mainAxisAlignment": MainAxisAlignment.center,
-            "children": [
-              ...(() => { var out = []; for (let p = 0; (p < pages); (p++)) { out.push.apply(out, [new Container({
-                      "width": (__nn(this._page) === __nn(p)) ? 12 : 6,
-                      "height": 4,
-                      "margin": (this.__k2 || (this.__k2 = EdgeInsets.symmetric({
-                        "horizontal": 2
-                      }))),
-                      "decoration": new BoxDecoration({
-                        "color": (__nn(this._page) === __nn(p)) ? (this.__k3 || (this.__k3 = new Color({
-                          "value": 0xFF8A7A2E
-                        }))) : (this.__k4 || (this.__k4 = new Color({
-                          "value": 0xFFE3D8A8
-                        }))),
-                        "borderRadius": BorderRadius.circular({
-                          "radius": 2
-                        })
+                })]); } return out; })(),
+          (this.__k7 || (this.__k7 = new Spacer({}))),
+          new InkWell({
+            "onTap": () => AppNavigator.openRouteModePanel(),
+            "borderRadius": BorderRadius.circular({
+              "radius": 12
+            }),
+            "child": new Container({
+              "padding": (this.__k8 || (this.__k8 = EdgeInsets.symmetric({
+                "horizontal": 8,
+                "vertical": 5
+              }))),
+              "decoration": new BoxDecoration({
+                "color": (this.__k4 || (this.__k4 = new Color({
+                  "value": 0xFFFFFFFF
+                }))),
+                "borderRadius": BorderRadius.circular({
+                  "radius": 12
+                }),
+                "border": Border.all({
+                  "color": (this.__k9 || (this.__k9 = new Color({
+                    "value": 0xFFE9E9E9
+                  }))),
+                  "width": 0.6
+                })
+              }),
+              "child": (this.__k10 || (this.__k10 = new Row({
+                "children": [
+                  new Icon({
+                    "size": 12,
+                    "color": new Color({
+                      "value": 0xFF666666
+                    }),
+                    "icon": Icons.tune_rounded
+                  }),
+                  new SizedBox({
+                    "width": 3
+                  }),
+                  new Text({
+                    "style": new TextStyle({
+                      "fontSize": 10,
+                      "color": new Color({
+                        "value": 0xFF666666
                       })
-                    })]); } return out; })()
-            ]
+                    }),
+                    "data": "路由模式"
+                  })
+                ]
+              })))
+            })
           })
         ]
-      })
-    });
-  }
-}
-
-// 组件 _CatPage
-export class _CatPage extends StatelessWidget {
-  constructor(args) {
-    super(args);
-    this.__applyProps(args);
-  }
-  __applyProps(args) {
-    this.items = (args && args.items !== undefined) ? args.items : null;
-    this.start = (args && args.start !== undefined) ? args.start : 0;
-    this.count = (args && args.count !== undefined) ? args.count : 0;
-  }
-  build(context) {
-    return new Padding({
-      "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
-        "bottom": 0,
-        "left": 6,
-        "right": 6,
-        "top": 6
-      }))),
-      "child": new Column({
-        "children": [
-          ...(() => { var out = []; for (let r = 0; (r < 3); (r++)) { out.push.apply(out, [new Padding({
-                  "padding": EdgeInsets.only({
-                    "bottom": (r === 2) ? 0 : 8
-                  }),
-                  "child": new Row({
-                    "children": [
-                      ...(() => { var out = []; for (let c = 0; (c < 5); (c++)) { out.push.apply(out, [new Expanded({
-                              "child": this._catCell(((r * 5) + c))
-                            })]); } return out; })()
-                    ]
-                  })
-                })]); } return out; })()
-        ]
-      })
-    });
-  }
-  _catCell(offset) {
-    const index = (this.start + offset);
-    if ((index >= this.items.length)) {
-      return (this.__k1 || (this.__k1 = new SizedBox({})));
-    }
-    return new _HomeCat({
-      "data": this.items[index],
-      "bg": _HomeCats.bgs[__mod(offset, 15)]
-    });
-  }
-}
-
-// 组件 _HomeCat
-export class _HomeCat extends StatelessWidget {
-  constructor(args) {
-    super(args);
-    this.__applyProps(args);
-  }
-  __applyProps(args) {
-    this.data = (args && args.data !== undefined) ? args.data : null;
-    this.bg = (args && args.bg !== undefined) ? args.bg : 0;
-  }
-  _open() {
-    const route = this.data["route"];
-    if ((route !== "")) {
-      AppNavigator.openPage(route);
-    }
-  }
-  build(context) {
-    const badge = "" + (this.data["badge"] ?? "");
-    return new InkWell({
-      "onTap": () => this._open(),
-      "child": new Padding({
-        "padding": (this.__k0 || (this.__k0 = EdgeInsets.symmetric({
-          "vertical": 4
-        }))),
-        "child": new Column({
-          "children": [
-            new Stack({
-              "clipBehavior": Clip.none,
-              "children": [
-                new Container({
-                  "width": 46,
-                  "height": 46,
-                  "decoration": new BoxDecoration({
-                    "color": new Color({
-                      "value": this.bg
-                    }),
-                    "borderRadius": BorderRadius.circular({
-                      "radius": 14
-                    })
-                  }),
-                  "alignment": Alignment.center,
-                  "child": new Text({
-                    "style": (this.__k1 || (this.__k1 = new TextStyle({
-                      "fontSize": 25
-                    }))),
-                    "data": "" + this.data["emoji"]
-                  })
-                }),
-                ...((badge !== "") ? [new Positioned({
-                    "top": (-7),
-                    "right": (-8),
-                    "child": new Container({
-                      "padding": (this.__k2 || (this.__k2 = EdgeInsets.symmetric({
-                        "horizontal": 3,
-                        "vertical": 1
-                      }))),
-                      "decoration": new BoxDecoration({
-                        "color": (this.__k3 || (this.__k3 = new Color({
-                          "value": 0xFFFF4B2B
-                        }))),
-                        "borderRadius": BorderRadius.circular({
-                          "radius": 4
-                        })
-                      }),
-                      "child": new Text({
-                        "style": (this.__k4 || (this.__k4 = new TextStyle({
-                          "color": new Color({
-                            "value": 0xFFFFFFFF
-                          }),
-                          "fontSize": 8
-                        }))),
-                        "data": badge
-                      })
-                    })
-                  })] : [])
-              ]
-            }),
-            (this.__k5 || (this.__k5 = new SizedBox({
-              "height": 5
-            }))),
-            new Text({
-              "maxLines": 1,
-              "overflow": TextOverflow.ellipsis,
-              "style": (this.__k6 || (this.__k6 = new TextStyle({
-                "color": new Color({
-                  "value": 0xFF2A2A2A
-                }),
-                "fontSize": 11
-              }))),
-              "data": "" + this.data["label"]
-            })
-          ]
-        })
       })
     });
   }
@@ -811,6 +636,8 @@ export class _HomeHeader extends StatelessWidget {
     this.addressName = (args && args.addressName !== undefined) ? args.addressName : '';
     this.onTapAddress = (args && args.onTapAddress !== undefined) ? args.onTapAddress : null;
     this.onTapScan = (args && args.onTapScan !== undefined) ? args.onTapScan : null;
+    this.cats = (args && args.cats !== undefined) ? args.cats : null;
+    this.pageSize = (args && args.pageSize !== undefined) ? args.pageSize : null;
   }
   build(context) {
     return new Container({
@@ -892,42 +719,12 @@ export class _HomeHeader extends StatelessWidget {
                         ]
                       })
                     })
-                  }),
-                  (this.__k7 || (this.__k7 = new Spacer({}))),
-                  new InkWell({
-                    "onTap": () => AppNavigator.openRouteModePanel(),
-                    "borderRadius": BorderRadius.circular({
-                      "radius": 14
-                    }),
-                    "child": new Container({
-                      "padding": (this.__k8 || (this.__k8 = EdgeInsets.symmetric({
-                        "horizontal": 9,
-                        "vertical": 5
-                      }))),
-                      "decoration": new BoxDecoration({
-                        "color": (this.__k9 || (this.__k9 = new Color({
-                          "value": 0x66FFFFFF
-                        }))),
-                        "borderRadius": BorderRadius.circular({
-                          "radius": 14
-                        })
-                      }),
-                      "child": (this.__k10 || (this.__k10 = new Text({
-                        "data": "路由模式",
-                        "style": new TextStyle({
-                          "fontSize": 10.5,
-                          "color": new Color({
-                            "value": 0xFF4A3B00
-                          })
-                        })
-                      })))
-                    })
                   })
                 ]
               })
             }),
             new Padding({
-              "padding": (this.__k11 || (this.__k11 = EdgeInsets.fromLTRB({
+              "padding": (this.__k7 || (this.__k7 = EdgeInsets.fromLTRB({
                 "bottom": 12,
                 "left": 12,
                 "right": 12,
@@ -938,12 +735,12 @@ export class _HomeHeader extends StatelessWidget {
                   new Expanded({
                     "child": new Container({
                       "height": 40,
-                      "padding": (this.__k12 || (this.__k12 = EdgeInsets.only({
+                      "padding": (this.__k8 || (this.__k8 = EdgeInsets.only({
                         "left": 14,
                         "right": 4
                       }))),
                       "decoration": new BoxDecoration({
-                        "color": (this.__k13 || (this.__k13 = new Color({
+                        "color": (this.__k9 || (this.__k9 = new Color({
                           "value": 0xFFFFFFFF
                         }))),
                         "borderRadius": BorderRadius.circular({
@@ -952,7 +749,7 @@ export class _HomeHeader extends StatelessWidget {
                       }),
                       "child": new Row({
                         "children": [
-                          (this.__k14 || (this.__k14 = new Expanded({
+                          (this.__k10 || (this.__k10 = new Expanded({
                             "child": new Text({
                               "style": new TextStyle({
                                 "fontSize": 13.5,
@@ -965,11 +762,11 @@ export class _HomeHeader extends StatelessWidget {
                           }))),
                           new Container({
                             "height": 32,
-                            "padding": (this.__k15 || (this.__k15 = EdgeInsets.symmetric({
+                            "padding": (this.__k11 || (this.__k11 = EdgeInsets.symmetric({
                               "horizontal": 15
                             }))),
                             "decoration": new BoxDecoration({
-                              "color": (this.__k16 || (this.__k16 = new Color({
+                              "color": (this.__k12 || (this.__k12 = new Color({
                                 "value": 0xFFFFD400
                               }))),
                               "borderRadius": BorderRadius.circular({
@@ -977,7 +774,7 @@ export class _HomeHeader extends StatelessWidget {
                               })
                             }),
                             "alignment": Alignment.center,
-                            "child": (this.__k17 || (this.__k17 = new Text({
+                            "child": (this.__k13 || (this.__k13 = new Text({
                               "data": "搜索",
                               "style": new TextStyle({
                                 "fontSize": 12.5,
@@ -992,7 +789,7 @@ export class _HomeHeader extends StatelessWidget {
                       })
                     })
                   }),
-                  (this.__k18 || (this.__k18 = new SizedBox({
+                  (this.__k14 || (this.__k14 = new SizedBox({
                     "width": 10
                   }))),
                   new InkWell({
@@ -1000,7 +797,7 @@ export class _HomeHeader extends StatelessWidget {
                     "borderRadius": BorderRadius.circular({
                       "radius": 8
                     }),
-                    "child": (this.__k19 || (this.__k19 = new Padding({
+                    "child": (this.__k15 || (this.__k15 = new Padding({
                       "child": new Icon({
                         "size": 24,
                         "color": new Color({
@@ -1015,6 +812,257 @@ export class _HomeHeader extends StatelessWidget {
                   })
                 ]
               })
+            }),
+            new _CatsPager({
+              "items": this.cats,
+              "pageSize": this.pageSize
+            })
+          ]
+        })
+      })
+    });
+  }
+}
+
+// 组件 _CatsPager
+export class _CatsPager extends StatefulWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+    this._page = 0;
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : null;
+    this.pageSize = (args && args.pageSize !== undefined) ? args.pageSize : null;
+  }
+  _pageCount() {
+    const size = this.pageSize;
+    const total = this.items.length;
+    if ((size <= 0)) {
+      return 1;
+    }
+    return Math.trunc((((total + size) - 1)) / size);
+  }
+  build(context) {
+    const size = this.pageSize;
+    const pages = this._pageCount();
+    return new Container({
+      "padding": (this.__k0 || (this.__k0 = EdgeInsets.only({
+        "bottom": 4
+      }))),
+      "child": new Column({
+        "children": [
+          new SizedBox({
+            "height": 276,
+            "child": new PageView({
+              "onPageChanged": (i) => { this.setState(() => {
+                  this._page = i;
+                }); },
+              "children": [
+                ...(() => { var out = []; for (let p = 0; (p < pages); (p++)) { out.push.apply(out, [new _CatPage({
+                        "items": this.items,
+                        "start": (p * this.pageSize),
+                        "count": this.pageSize
+                      })]); } return out; })()
+              ]
+            })
+          }),
+          new Row({
+            "mainAxisAlignment": MainAxisAlignment.center,
+            "children": [
+              ...(() => { var out = []; for (let p = 0; (p < pages); (p++)) { out.push.apply(out, [new Container({
+                      "width": 12,
+                      "height": 3,
+                      "margin": (this.__k1 || (this.__k1 = EdgeInsets.symmetric({
+                        "horizontal": 2
+                      }))),
+                      "decoration": new BoxDecoration({
+                        "color": (__nn(this._page) === __nn(p)) ? (this.__k2 || (this.__k2 = new Color({
+                          "value": 0xFF8A7A2E
+                        }))) : (this.__k3 || (this.__k3 = new Color({
+                          "value": 0xFFE3D8A8
+                        }))),
+                        "borderRadius": BorderRadius.circular({
+                          "radius": 2
+                        })
+                      })
+                    })]); } return out; })()
+            ]
+          })
+        ]
+      })
+    });
+  }
+}
+
+// 组件 _CatPage
+export class _CatPage extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : null;
+    this.start = (args && args.start !== undefined) ? args.start : 0;
+    this.count = (args && args.count !== undefined) ? args.count : 0;
+  }
+  build(context) {
+    return new Padding({
+      "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
+        "bottom": 0,
+        "left": 6,
+        "right": 6,
+        "top": 6
+      }))),
+      "child": new Column({
+        "children": [
+          ...(() => { var out = []; for (let r = 0; (r < 3); (r++)) { out.push.apply(out, [new Padding({
+                  "padding": EdgeInsets.only({
+                    "bottom": (r === 2) ? 0 : 14
+                  }),
+                  "child": new Row({
+                    "children": [
+                      ...(() => { var out = []; for (let c = 0; (c < 5); (c++)) { out.push.apply(out, [new Expanded({
+                              "child": this._catCell(((r * 5) + c))
+                            })]); } return out; })()
+                    ]
+                  })
+                })]); } return out; })()
+        ]
+      })
+    });
+  }
+  _catCell(offset) {
+    const index = (this.start + offset);
+    if ((index >= this.items.length)) {
+      return (this.__k1 || (this.__k1 = new SizedBox({})));
+    }
+    return new _HomeCat({
+      "data": this.items[index],
+      "index": __mod(offset, 15)
+    });
+  }
+}
+
+// 组件 _HomeCat
+export class _HomeCat extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.data = (args && args.data !== undefined) ? args.data : null;
+    this.index = (args && args.index !== undefined) ? args.index : 0;
+  }
+  _open() {
+    const route = this.data["route"];
+    if ((route !== "")) {
+      AppNavigator.openPage(route);
+    }
+  }
+  build(context) {
+    const badge = "" + (this.data["badge"] ?? "");
+    return new InkWell({
+      "onTap": () => this._open(),
+      "child": new Padding({
+        "padding": (this.__k0 || (this.__k0 = EdgeInsets.symmetric({
+          "vertical": 4
+        }))),
+        "child": new Column({
+          "children": [
+            new Stack({
+              "clipBehavior": Clip.none,
+              "children": [
+                new Container({
+                  "width": 48,
+                  "height": 48,
+                  "decoration": new BoxDecoration({
+                    "gradient": new LinearGradient({
+                      "begin": Alignment.topLeft,
+                      "end": Alignment.bottomRight,
+                      "colors": [
+                        new Color({
+                          "value": _HomeCats.gradients[this.index][0]
+                        }),
+                        new Color({
+                          "value": _HomeCats.gradients[this.index][1]
+                        })
+                      ]
+                    }),
+                    "borderRadius": BorderRadius.circular({
+                      "radius": 15
+                    }),
+                    "boxShadow": [
+                      new BoxShadow({
+                        "color": new Color({
+                          "value": 0x1A966E00
+                        }),
+                        "blurRadius": 9,
+                        "offset": new Offset({
+                          "dx": 0,
+                          "dy": 3
+                        })
+                      })
+                    ]
+                  }),
+                  "alignment": Alignment.center,
+                  "child": new Text({
+                    "style": (this.__k1 || (this.__k1 = new TextStyle({
+                      "fontSize": 27
+                    }))),
+                    "data": "" + this.data["emoji"]
+                  })
+                }),
+                ...((badge !== "") ? [new Positioned({
+                    "top": (-7),
+                    "right": 2,
+                    "child": new Container({
+                      "padding": (this.__k2 || (this.__k2 = EdgeInsets.symmetric({
+                        "horizontal": 4,
+                        "vertical": 1
+                      }))),
+                      "decoration": (this.__k3 || (this.__k3 = new BoxDecoration({
+                        "borderRadius": BorderRadius.only({
+                          "topLeft": Radius.circular({
+                            "radius": 6
+                          }),
+                          "topRight": Radius.circular({
+                            "radius": 6
+                          }),
+                          "bottomRight": Radius.circular({
+                            "radius": 6
+                          })
+                        }),
+                        "color": new Color({
+                          "value": 0xFFFF4B2B
+                        })
+                      }))),
+                      "child": new Text({
+                        "style": (this.__k4 || (this.__k4 = new TextStyle({
+                          "color": new Color({
+                            "value": 0xFFFFFFFF
+                          }),
+                          "fontSize": 8.5
+                        }))),
+                        "data": badge
+                      })
+                    })
+                  })] : [])
+              ]
+            }),
+            (this.__k5 || (this.__k5 = new SizedBox({
+              "height": 6
+            }))),
+            new Text({
+              "maxLines": 1,
+              "overflow": TextOverflow.ellipsis,
+              "style": (this.__k6 || (this.__k6 = new TextStyle({
+                "color": new Color({
+                  "value": 0xFF2A2A2A
+                }),
+                "fontSize": 11.5
+              }))),
+              "data": "" + this.data["label"]
             })
           ]
         })

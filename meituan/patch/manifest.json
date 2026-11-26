@@ -1,7 +1,7 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.2",
-  "buildTime": "2026-11-26T15:17:08.961775",
+  "buildTime": "2026-11-26T15:31:11.813187",
   "resources": {
     "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
     "runtime.js": "108ce0de2ae61fe3cc4fc704f0a96f4e8388023b8b358f01e7dc7f370aff6a3f",
@@ -13,7 +13,7 @@
     "pages/paotui_page.js": "c61dbefac097254b43d84ca01c3e2e4357a364c70b6f3d636b059f6d3e6fa766",
     "pages/tuangou_page.js": "5ee1c46b5e2ff5ef1b2b1d9c7083c83a92b69954ed3a492efdd761b436010a19",
     "pages/video_page.js": "7308a0bf4c27ef99acb305810b0f729d059895af698ad5500f487a8c781c5397",
-    "pages/home_page.js": "d8650b3142c9e12e5c12831d1abc335b636e24caa4862de601cd726d7621c71a",
+    "pages/home_page.js": "18557009ed1303d62e7cb4b829b68e60b8249c945616143d960e66b2d9ee1271",
     "pages/movie_page.js": "a1af80d3918cdc7599bc51f7aee326329ae3367e6c29813d114a64a839ec499b",
     "pages/flash_page.js": "f0fdcf412404fd494ebe89d45b3dcf0c86415fe6416695fdb5582364df90f083",
     "pages/leisure_page.js": "35af4a9612d825584edb02f08ce2166b21ec59df91f8c5af28846614a9b1e2aa",

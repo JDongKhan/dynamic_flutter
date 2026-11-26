@@ -151,11 +151,7 @@ class _HomePageState extends State<HomePage> {
                   addressName: '${addresses[_addressIndex]['name']}',
                   onTapAddress: () => _openAddressSheet(),
                   onTapScan: () => _scan(),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: _CatsPager(
-                  items: _cats['items'],
+                  cats: _cats['items'],
                   pageSize: _cats['pageSize'],
                 ),
               ),
@@ -193,11 +189,15 @@ class _HomeHeader extends StatelessWidget {
     required this.addressName,
     required this.onTapAddress,
     required this.onTapScan,
+    required this.cats,
+    required this.pageSize,
   });
 
   final String addressName;
   final VoidCallback onTapAddress;
   final VoidCallback onTapScan;
+  final dynamic cats;
+  final dynamic pageSize;
 
   @override
   Widget build(BuildContext context) {
@@ -239,22 +239,6 @@ class _HomeHeader extends StatelessWidget {
                           ),
                           const Icon(Icons.chevron_right, size: 18, color: Color(0xFF333333)),
                         ],
-                      ),
-                    ),
-                  ),
-                  const Spacer(),
-                  InkWell(
-                    onTap: () => AppNavigator.openRouteModePanel(),
-                    borderRadius: BorderRadius.circular(14),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: const Color(0x66FFFFFF),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: const Text(
-                        '路由模式',
-                        style: TextStyle(fontSize: 10.5, color: Color(0xFF4A3B00)),
                       ),
                     ),
                   ),
@@ -314,6 +298,7 @@ class _HomeHeader extends StatelessWidget {
                 ],
               ),
             ),
+            _CatsPager(items: cats, pageSize: pageSize),
           ],
         ),
       ),
@@ -347,12 +332,11 @@ class _CatsPagerState extends State<_CatsPager> {
     final int size = widget.pageSize;
     final pages = _pageCount();
     return Container(
-      color: const Color(0xFFF5F5F5),
       padding: const EdgeInsets.only(bottom: 4),
       child: Column(
         children: [
           SizedBox(
-            height: 258,
+            height: 276,
             child: PageView(
               onPageChanged: (i) => setState(() => _page = i),
               children: [
@@ -370,8 +354,8 @@ class _CatsPagerState extends State<_CatsPager> {
             children: [
               for (var p = 0; p < pages; p++)
                 Container(
-                  width: _page == p ? 12 : 6,
-                  height: 4,
+                  width: 12,
+                  height: 3,
                   margin: const EdgeInsets.symmetric(horizontal: 2),
                   decoration: BoxDecoration(
                     color: _page == p ? const Color(0xFF8A7A2E) : const Color(0xFFE3D8A8),
@@ -405,7 +389,7 @@ class _CatPage extends StatelessWidget {
         children: [
           for (var r = 0; r < 3; r++)
             Padding(
-              padding: EdgeInsets.only(bottom: r == 2 ? 0 : 8),
+              padding: EdgeInsets.only(bottom: r == 2 ? 0 : 14),
               child: Row(
                 children: [
                   for (var c = 0; c < 5; c++)
@@ -425,26 +409,38 @@ class _CatPage extends StatelessWidget {
     if (index >= items.length) {
       return const SizedBox();
     }
-    return _HomeCat(data: items[index], bg: _HomeCats.bgs[offset % 15]);
+    return _HomeCat(data: items[index], index: offset % 15);
   }
 }
 
 class _HomeCats {
   const _HomeCats._();
 
-  /// 宫格底色（按列循环使用，与原型一致）。
-  static const List<int> bgs = [
-    0xFFFFF3B0, 0xFFFFF6CC, 0xFFE8F1FF, 0xFFFFF1D6, 0xFFFFF0E6,
-    0xFFEAFBF1, 0xFFFFECEC, 0xFFF3E9FF, 0xFFE8F4FF, 0xFFFFEDF3,
-    0xFFFDE9F2, 0xFFE7F2FF, 0xFFFFF6DC, 0xFFEAF8E7, 0xFFE6F7FA,
+  /// 宫格图标渐变（与原型 15 组 `linear-gradient(150deg, 浅, 深)` 一致）。
+  static const List<List<int>> gradients = [
+    [0xFFFFF3B0, 0xFFFFD84D],
+    [0xFFFFF6CC, 0xFFFFE066],
+    [0xFFE8F1FF, 0xFFBBD6FF],
+    [0xFFFFF1D6, 0xFFFFD98A],
+    [0xFFFFF0E6, 0xFFFFD2B3],
+    [0xFFEAFBF1, 0xFFBDEBD1],
+    [0xFFFFECEC, 0xFFFFC3B8],
+    [0xFFF3E9FF, 0xFFD3BDFF],
+    [0xFFE8F4FF, 0xFFAFD8FF],
+    [0xFFFFEDF3, 0xFFFFC2D5],
+    [0xFFFDE9F2, 0xFFF8BBD5],
+    [0xFFE7F2FF, 0xFFB4D3FF],
+    [0xFFFFF6DC, 0xFFFFE08A],
+    [0xFFEAF8E7, 0xFFBCE7B0],
+    [0xFFE6F7FA, 0xFFA9E2EA],
   ];
 }
 
 class _HomeCat extends StatelessWidget {
-  const _HomeCat({required this.data, required this.bg});
+  const _HomeCat({required this.data, required this.index});
 
   final dynamic data;
-  final int bg;
+  final int index;
 
   void _open() {
     final route = data['route'];
@@ -466,42 +462,60 @@ class _HomeCat extends StatelessWidget {
               clipBehavior: Clip.none,
               children: [
                 Container(
-                  width: 46,
-                  height: 46,
+                  width: 48,
+                  height: 48,
                   decoration: BoxDecoration(
-                    color: Color(bg),
-                    borderRadius: BorderRadius.circular(14),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color(_HomeCats.gradients[index][0]),
+                        Color(_HomeCats.gradients[index][1]),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(15),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x1A966E00),
+                        blurRadius: 9,
+                        offset: Offset(0, 3),
+                      ),
+                    ],
                   ),
                   alignment: Alignment.center,
                   child: Text(
                     '${data['emoji']}',
-                    style: const TextStyle(fontSize: 25),
+                    style: const TextStyle(fontSize: 27),
                   ),
                 ),
                 if (badge != '')
                   Positioned(
                     top: -7,
-                    right: -8,
+                    right: 2,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFF4B2B),
-                        borderRadius: BorderRadius.circular(4),
+                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFFF4B2B),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(6),
+                          topRight: Radius.circular(6),
+                          bottomRight: Radius.circular(6),
+                        ),
                       ),
                       child: Text(
                         badge,
-                        style: const TextStyle(fontSize: 8, color: Color(0xFFFFFFFF)),
+                        style: const TextStyle(fontSize: 8.5, color: Color(0xFFFFFFFF)),
                       ),
                     ),
                   ),
               ],
             ),
-            const SizedBox(height: 5),
+            const SizedBox(height: 6),
             Text(
               '${data['label']}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 11, color: Color(0xFF2A2A2A)),
+              style: const TextStyle(fontSize: 11.5, color: Color(0xFF2A2A2A)),
             ),
           ],
         ),
@@ -643,6 +657,26 @@ class _HomeFilters extends StatelessWidget {
                 ),
               ),
             ),
+          const Spacer(),
+          InkWell(
+            onTap: () => AppNavigator.openRouteModePanel(),
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFFFFF),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: const Color(0xFFE9E9E9), width: 0.6),
+              ),
+              child: const Row(
+                children: [
+                  Icon(Icons.tune_rounded, size: 12, color: Color(0xFF666666)),
+                  SizedBox(width: 3),
+                  Text('路由模式', style: TextStyle(fontSize: 10, color: Color(0xFF666666))),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
