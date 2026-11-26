@@ -77,7 +77,7 @@ class _WaimaiView extends StatelessWidget {
             right: 0,
             bottom: 0,
             height: 600,
-            child: _sheet(vm),
+            child: Material(color: Colors.transparent, child: _sheet(vm)),
           ),
       ],
     );
@@ -426,6 +426,7 @@ class _WaimaiView extends StatelessWidget {
     final List<Widget> promoChips = [];
     if (promos != null) {
       for (var i = 0; i < promos.length; i++) {
+        final dynamic promo = promos[i];
         promoChips.add(
           Container(
             margin: const EdgeInsets.only(right: 6),
@@ -435,7 +436,7 @@ class _WaimaiView extends StatelessWidget {
               border: Border.all(color: const Color(0xFFFFC7C2), width: 0.6),
             ),
             child: Text(
-              '${promos[i]}',
+              '$promo',
               style: const TextStyle(fontSize: 10, color: Color(0xFFE2371E)),
             ),
           ),
@@ -574,15 +575,15 @@ class _WaimaiView extends StatelessWidget {
     if (cats == null) return out;
     for (var i = 0; i < cats.length; i++) {
       final int index = i;
-      out.add(_catCell(cats[i], index, vm.shopCat, () => vm.selectCat(index)));
+      out.add(_catCell(cats[i], index, vm.shopCat, vm));
     }
     return out;
   }
 
-  Widget _catCell(dynamic cat, int index, int active, VoidCallback onTap) {
+  Widget _catCell(dynamic cat, int index, int active, WaimaiVm vm) {
     final bool on = index == active;
     return InkWell(
-      onTap: onTap,
+      onTap: () => vm.selectCat(index),
       child: Container(
         height: 56,
         color: on ? const Color(0xFFFFFFFF) : const Color(0x00FFFFFF),
@@ -1135,15 +1136,18 @@ class _WaimaiView extends StatelessWidget {
       backgroundColor: MpColors.bg,
       body: Column(
         children: [
-          _subHeader('确认订单', () => vm.goBack()),
+          _subHeader('确认订单', vm),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.only(bottom: 10),
               children: [
                 _modeTabs(vm),
-                _orderInfoCard(vm),
-                _deliveryCard(vm),
-                _onTimeCard(vm),
+                if (vm.deliveryMode == 0)
+                  _orderInfoCard(vm)
+                else
+                  _pickupCard(vm),
+                if (vm.deliveryMode == 0) _deliveryCard(vm),
+                if (vm.deliveryMode == 0) _onTimeCard(vm),
                 _envHint(),
                 _itemsCard(vm),
                 _feeCard(vm),
@@ -1156,7 +1160,7 @@ class _WaimaiView extends StatelessWidget {
     );
   }
 
-  Widget _subHeader(String title, VoidCallback onBack) {
+  Widget _subHeader(String title, WaimaiVm vm) {
     return Container(
       color: const Color(0xFFFFFFFF),
       child: SafeArea(
@@ -1168,7 +1172,7 @@ class _WaimaiView extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: IconButton(
-                  onPressed: onBack,
+                  onPressed: () => vm.goBack(),
                   icon: const Icon(
                     Icons.chevron_left_rounded,
                     size: 28,
@@ -1199,28 +1203,16 @@ class _WaimaiView extends StatelessWidget {
       padding: const EdgeInsets.only(top: 4),
       child: Row(
         children: [
-          Expanded(
-            child: _modeTab(
-              '外卖配送',
-              vm.deliveryMode == 0,
-              () => vm.setDeliveryMode(0),
-            ),
-          ),
-          Expanded(
-            child: _modeTab(
-              '到店自取',
-              vm.deliveryMode == 1,
-              () => vm.setDeliveryMode(1),
-            ),
-          ),
+          Expanded(child: _modeTab('外卖配送', vm.deliveryMode == 0, vm, 0)),
+          Expanded(child: _modeTab('到店自取', vm.deliveryMode == 1, vm, 1)),
         ],
       ),
     );
   }
 
-  Widget _modeTab(String text, bool active, VoidCallback onTap) {
+  Widget _modeTab(String text, bool active, WaimaiVm vm, int mode) {
     return InkWell(
-      onTap: onTap,
+      onTap: () => vm.setDeliveryMode(mode),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Column(
@@ -1243,6 +1235,44 @@ class _WaimaiView extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// 到店自取的门店卡（自取时替换掉收货地址卡）。
+  Widget _pickupCard(WaimaiVm vm) {
+    return MpSection(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.storefront, size: 17, color: Color(0xFFFF6B00)),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  vm.storeName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Text(
+                '距您 ${vm.storeDistance}',
+                style: const TextStyle(fontSize: 11, color: Color(0xFF888888)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            '到店自取 · 免打包费 · 免配送费',
+            style: TextStyle(fontSize: 11.5, color: Color(0xFF888888)),
+          ),
+        ],
       ),
     );
   }
@@ -1619,8 +1649,14 @@ class _WaimaiView extends StatelessWidget {
             const Color(0xFF333333),
             false,
           ),
-          _feeRow('打包费', '¥${vm.packFeeText}', const Color(0xFF333333), false),
-          _deliveryFeeRow(vm),
+          if (vm.deliveryMode == 0)
+            _feeRow(
+              '打包费',
+              '¥${vm.packFeeText}',
+              const Color(0xFF333333),
+              false,
+            ),
+          if (vm.deliveryMode == 0) _deliveryFeeRow(vm),
           _feeRow('美团红包', '-¥${vm.redCutText}', const Color(0xFFFF3B2F), false),
           if (vm.onTime)
             _feeRow(
@@ -1769,7 +1805,7 @@ class _WaimaiView extends StatelessWidget {
       backgroundColor: MpColors.bg,
       body: Column(
         children: [
-          _subHeader('收银台', () => vm.goBack()),
+          _subHeader('收银台', vm),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.only(bottom: 10),
@@ -2025,7 +2061,7 @@ class _WaimaiView extends StatelessWidget {
                         text: '券前 ',
                         style: TextStyle(fontSize: 12),
                       ),
-                      TextSpan(text: '¥${vm.payableText}'),
+                      TextSpan(text: '¥${vm.payBeforeText}'),
                     ],
                   ),
                   style: const TextStyle(
@@ -3119,7 +3155,8 @@ class _DishRow extends StatelessWidget {
     final dynamic tags = data['tags'];
     if (tags != null) {
       for (var i = 0; i < tags.length; i++) {
-        out.add(MpTag(text: '${tags[i]}'));
+        final dynamic tag = tags[i];
+        out.add(MpTag(text: '$tag'));
       }
     }
     return out;
@@ -3181,32 +3218,35 @@ class _DishRow extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          const TextSpan(
-                            text: '¥',
-                            style: TextStyle(fontSize: 10),
-                          ),
-                          TextSpan(text: price),
-                          TextSpan(
-                            text: ' ¥$origin',
-                            style: const TextStyle(
-                              fontSize: 9.5,
-                              fontWeight: FontWeight.w400,
-                              color: Color(0xFF999999),
-                              decoration: TextDecoration.lineThrough,
+                    Expanded(
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            const TextSpan(
+                              text: '¥',
+                              style: TextStyle(fontSize: 10),
                             ),
-                          ),
-                        ],
-                      ),
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFFFF3B2F),
+                            TextSpan(text: price),
+                            TextSpan(
+                              text: ' ¥$origin',
+                              style: const TextStyle(
+                                fontSize: 9.5,
+                                fontWeight: FontWeight.w400,
+                                color: Color(0xFF999999),
+                                decoration: TextDecoration.lineThrough,
+                              ),
+                            ),
+                          ],
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFFFF3B2F),
+                        ),
                       ),
                     ),
-                    const Spacer(),
                     if (button != '')
                       InkWell(
                         onTap: onOpen,

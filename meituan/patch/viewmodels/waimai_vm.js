@@ -412,6 +412,9 @@ export class WaimaiVm extends ChangeNotifier {
     }
     return value;
   }
+  get payBefore() {
+    return (((this.goodsOrigin + this.packFee) + this.deliveryOrigin) + this.onTimeFee);
+  }
   get saved() {
     return (((this.dishCut + this.redCut) + this.payCut) + ((this.freeDelivery ? this.deliveryOrigin : 0)));
   }
@@ -438,6 +441,9 @@ export class WaimaiVm extends ChangeNotifier {
   }
   get savedText() {
     return this.saved.toStringAsFixed(2);
+  }
+  get payBeforeText() {
+    return this.payBefore.toStringAsFixed(2);
   }
   get payCutText() {
     return this.payCut.toStringAsFixed(2);

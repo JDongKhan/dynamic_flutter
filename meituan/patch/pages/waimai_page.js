@@ -9,7 +9,7 @@ import { MpSubNav } from '../widgets/mp_ui.js';
 import { MpThumb } from '../widgets/mp_ui.js';
 import { MpSection } from '../widgets/mp_ui.js';
 import { MpTag } from '../widgets/mp_ui.js';
-import { Align, Alignment, Axis, Border, BorderRadius, BorderSide, BoxConstraints, BoxDecoration, BoxFit, BoxShape, Center, Clip, ClipRRect, Color, Colors, Column, ConstrainedBox, Container, CrossAxisAlignment, DecoratedBox, Divider, EdgeInsets, Expanded, FontWeight, GestureDetector, Icon, IconButton, Icons, Image, InkWell, LinearGradient, ListView, MainAxisAlignment, MainAxisSize, Padding, PageView, Positioned, Radius, Row, SafeArea, Scaffold, SingleChildScrollView, SizedBox, Spacer, Stack, StatefulWidget, StatelessWidget, Text, TextDecoration, TextOverflow, TextSpan, TextStyle, Wrap, double } from '../flutter.js';
+import { Align, Alignment, Axis, Border, BorderRadius, BorderSide, BoxConstraints, BoxDecoration, BoxFit, BoxShape, Center, Clip, ClipRRect, Color, Colors, Column, ConstrainedBox, Container, CrossAxisAlignment, DecoratedBox, Divider, EdgeInsets, Expanded, FontWeight, GestureDetector, Icon, IconButton, Icons, Image, InkWell, LinearGradient, ListView, MainAxisAlignment, MainAxisSize, Material, Padding, PageView, Positioned, Radius, Row, SafeArea, Scaffold, SingleChildScrollView, SizedBox, Spacer, Stack, StatefulWidget, StatelessWidget, Text, TextDecoration, TextOverflow, TextSpan, TextStyle, Wrap, double } from '../flutter.js';
 import { ChangeNotifierProvider } from '../packages/provider.js';
 
 // 模型 _WaimaiCats
@@ -99,7 +99,10 @@ export class _WaimaiView extends StatelessWidget {
             "right": 0,
             "bottom": 0,
             "height": 600,
-            "child": this._sheet(vm)
+            "child": new Material({
+              "color": Colors.transparent,
+              "child": this._sheet(vm)
+            })
           })] : [])
       ]
     });
@@ -541,6 +544,7 @@ export class _WaimaiView extends StatelessWidget {
     const promoChips = [];
     if ((__nn(promos) != null)) {
       for (let i = 0; (i < promos.length); (i++)) {
+        const promo = promos[i];
         promoChips.add(new Container({
           "margin": (this.__k13 || (this.__k13 = EdgeInsets.only({
             "right": 6
@@ -567,7 +571,7 @@ export class _WaimaiView extends StatelessWidget {
               }),
               "fontSize": 10
             }))),
-            "data": ""
+            "data": "" + promo
           })
         }));
       }
@@ -791,13 +795,14 @@ export class _WaimaiView extends StatelessWidget {
     }
     for (let i = 0; (i < cats.length); (i++)) {
       const index = i;
-      out.add(this._catCell(cats[i], index, vm.shopCat, () => { return vm.selectCat(index); }));
+      out.add(this._catCell(cats[i], index, vm.shopCat, vm));
     }
     return out;
   }
-  _catCell(cat, index, active, onTap) {
+  _catCell(cat, index, active, vm) {
     const on = (index === active);
     return new InkWell({
+      "onTap": () => { return vm.selectCat(index); },
       "child": new Container({
         "height": 56,
         "color": on ? (this.__k4 || (this.__k4 = new Color({
@@ -1551,7 +1556,7 @@ export class _WaimaiView extends StatelessWidget {
       "backgroundColor": MpColors.bg,
       "body": new Column({
         "children": [
-          this._subHeader("确认订单", () => { return vm.goBack(); }),
+          this._subHeader("确认订单", vm),
           new Expanded({
             "child": new ListView({
               "padding": (this.__k3 || (this.__k3 = EdgeInsets.only({
@@ -1559,9 +1564,9 @@ export class _WaimaiView extends StatelessWidget {
               }))),
               "children": [
                 this._modeTabs(vm),
-                this._orderInfoCard(vm),
-                this._deliveryCard(vm),
-                this._onTimeCard(vm),
+                ...((vm.deliveryMode === 0) ? [this._orderInfoCard(vm)] : [this._pickupCard(vm)]),
+                ...((vm.deliveryMode === 0) ? [this._deliveryCard(vm)] : []),
+                ...((vm.deliveryMode === 0) ? [this._onTimeCard(vm)] : []),
                 this._envHint(),
                 this._itemsCard(vm),
                 this._feeCard(vm)
@@ -1573,7 +1578,7 @@ export class _WaimaiView extends StatelessWidget {
       })
     });
   }
-  _subHeader(title, onBack) {
+  _subHeader(title, vm) {
     return new Container({
       "color": (this.__k4 || (this.__k4 = new Color({
         "value": 0xFFFFFFFF
@@ -1587,6 +1592,7 @@ export class _WaimaiView extends StatelessWidget {
               new Align({
                 "alignment": Alignment.centerLeft,
                 "child": new IconButton({
+                  "onPressed": () => { return vm.goBack(); },
                   "icon": (this.__k109 || (this.__k109 = new Icon({
                     "color": new Color({
                       "value": 0xFF1A1A1A
@@ -1623,17 +1629,18 @@ export class _WaimaiView extends StatelessWidget {
       "child": new Row({
         "children": [
           new Expanded({
-            "child": this._modeTab("外卖配送", (vm.deliveryMode === 0), () => { return vm.setDeliveryMode(0); })
+            "child": this._modeTab("外卖配送", (vm.deliveryMode === 0), vm, 0)
           }),
           new Expanded({
-            "child": this._modeTab("到店自取", (vm.deliveryMode === 1), () => { return vm.setDeliveryMode(1); })
+            "child": this._modeTab("到店自取", (vm.deliveryMode === 1), vm, 1)
           })
         ]
       })
     });
   }
-  _modeTab(text, active, onTap) {
+  _modeTab(text, active, vm, mode) {
     return new InkWell({
+      "onTap": () => { return vm.setDeliveryMode(mode); },
       "child": new Container({
         "padding": (this.__k111 || (this.__k111 = EdgeInsets.symmetric({
           "vertical": 10
@@ -1669,6 +1676,67 @@ export class _WaimaiView extends StatelessWidget {
       })
     });
   }
+  _pickupCard(vm) {
+    return new MpSection({
+      "padding": (this.__k113 || (this.__k113 = EdgeInsets.fromLTRB({
+        "bottom": 12,
+        "left": 12,
+        "right": 12,
+        "top": 12
+      }))),
+      "child": new Column({
+        "crossAxisAlignment": CrossAxisAlignment.start,
+        "children": [
+          new Row({
+            "children": [
+              (this.__k114 || (this.__k114 = new Icon({
+                "color": new Color({
+                  "value": 0xFFFF6B00
+                }),
+                "icon": Icons.storefront,
+                "size": 17
+              }))),
+              (this.__k92 || (this.__k92 = new SizedBox({
+                "width": 6
+              }))),
+              new Expanded({
+                "child": new Text({
+                  "maxLines": 1,
+                  "overflow": TextOverflow.ellipsis,
+                  "style": (this.__k115 || (this.__k115 = new TextStyle({
+                    "fontSize": 15,
+                    "fontWeight": FontWeight.w700
+                  }))),
+                  "data": vm.storeName
+                })
+              }),
+              new Text({
+                "style": (this.__k116 || (this.__k116 = new TextStyle({
+                  "color": new Color({
+                    "value": 0xFF888888
+                  }),
+                  "fontSize": 11
+                }))),
+                "data": "距您 " + vm.storeDistance
+              })
+            ]
+          }),
+          (this.__k21 || (this.__k21 = new SizedBox({
+            "height": 6
+          }))),
+          (this.__k117 || (this.__k117 = new Text({
+            "data": "到店自取 · 免打包费 · 免配送费",
+            "style": new TextStyle({
+              "fontSize": 11.5,
+              "color": new Color({
+                "value": 0xFF888888
+              })
+            })
+          })))
+        ]
+      })
+    });
+  }
   _orderInfoCard(vm) {
     const placeChips = [];
     for (let i = 0; (i < vm.placeOptions.length); (i++)) {
@@ -1683,7 +1751,7 @@ export class _WaimaiView extends StatelessWidget {
           "margin": (this.__k13 || (this.__k13 = EdgeInsets.only({
             "right": 6
           }))),
-          "padding": (this.__k113 || (this.__k113 = EdgeInsets.symmetric({
+          "padding": (this.__k118 || (this.__k118 = EdgeInsets.symmetric({
             "horizontal": 9,
             "vertical": 4
           }))),
@@ -1707,7 +1775,7 @@ export class _WaimaiView extends StatelessWidget {
             "style": new TextStyle({
               "fontSize": 11,
               "fontWeight": on ? FontWeight.w600 : FontWeight.w400,
-              "color": (this.__k114 || (this.__k114 = new Color({
+              "color": (this.__k119 || (this.__k119 = new Color({
                 "value": 0xFF555555
               })))
             }),
@@ -1717,7 +1785,7 @@ export class _WaimaiView extends StatelessWidget {
       }));
     }
     return new MpSection({
-      "padding": (this.__k115 || (this.__k115 = EdgeInsets.fromLTRB({
+      "padding": (this.__k120 || (this.__k120 = EdgeInsets.fromLTRB({
         "bottom": 8,
         "left": 12,
         "right": 12,
@@ -1730,7 +1798,7 @@ export class _WaimaiView extends StatelessWidget {
             "child": new Row({
               "crossAxisAlignment": CrossAxisAlignment.start,
               "children": [
-                (this.__k116 || (this.__k116 = new Padding({
+                (this.__k121 || (this.__k121 = new Padding({
                   "child": new Icon({
                     "size": 15,
                     "color": new Color({
@@ -1742,7 +1810,7 @@ export class _WaimaiView extends StatelessWidget {
                     "top": 2
                   })
                 }))),
-                (this.__k117 || (this.__k117 = new SizedBox({
+                (this.__k122 || (this.__k122 = new SizedBox({
                   "width": 4
                 }))),
                 new Expanded({
@@ -1752,7 +1820,7 @@ export class _WaimaiView extends StatelessWidget {
                       new Text({
                         "maxLines": 1,
                         "overflow": TextOverflow.ellipsis,
-                        "style": (this.__k118 || (this.__k118 = new TextStyle({
+                        "style": (this.__k123 || (this.__k123 = new TextStyle({
                           "fontSize": 16,
                           "fontWeight": FontWeight.w700
                         }))),
@@ -1762,7 +1830,7 @@ export class _WaimaiView extends StatelessWidget {
                         "height": 3
                       }))),
                       new Text({
-                        "style": (this.__k119 || (this.__k119 = new TextStyle({
+                        "style": (this.__k124 || (this.__k124 = new TextStyle({
                           "color": new Color({
                             "value": 0xFF888888
                           }),
@@ -1773,7 +1841,7 @@ export class _WaimaiView extends StatelessWidget {
                     ]
                   })
                 }),
-                (this.__k120 || (this.__k120 = new Padding({
+                (this.__k125 || (this.__k125 = new Padding({
                   "child": new Icon({
                     "size": 18,
                     "color": new Color({
@@ -1788,12 +1856,12 @@ export class _WaimaiView extends StatelessWidget {
               ]
             })
           }),
-          (this.__k121 || (this.__k121 = new SizedBox({
+          (this.__k126 || (this.__k126 = new SizedBox({
             "height": 12
           }))),
           new Row({
             "children": [
-              (this.__k122 || (this.__k122 = new Text({
+              (this.__k127 || (this.__k127 = new Text({
                 "data": "联系不上放指定地点",
                 "style": new TextStyle({
                   "fontSize": 11.5,
@@ -1821,7 +1889,7 @@ export class _WaimaiView extends StatelessWidget {
           new InkWell({
             "onTap": () => { return vm.chooseCondiment(); },
             "child": new Container({
-              "padding": (this.__k123 || (this.__k123 = EdgeInsets.symmetric({
+              "padding": (this.__k128 || (this.__k128 = EdgeInsets.symmetric({
                 "vertical": 8
               }))),
               "decoration": (this.__k63 || (this.__k63 = new BoxDecoration({
@@ -1836,7 +1904,7 @@ export class _WaimaiView extends StatelessWidget {
               }))),
               "child": new Row({
                 "children": [
-                  (this.__k124 || (this.__k124 = new Text({
+                  (this.__k129 || (this.__k129 = new Text({
                     "data": "餐具",
                     "style": new TextStyle({
                       "fontSize": 12,
@@ -1847,7 +1915,7 @@ export class _WaimaiView extends StatelessWidget {
                   }))),
                   (this.__k9 || (this.__k9 = new Spacer({}))),
                   new Text({
-                    "style": (this.__k125 || (this.__k125 = new TextStyle({
+                    "style": (this.__k130 || (this.__k130 = new TextStyle({
                       "color": new Color({
                         "value": 0xFFFF6B00
                       }),
@@ -1855,7 +1923,7 @@ export class _WaimaiView extends StatelessWidget {
                     }))),
                     "data": vm.condiment
                   }),
-                  (this.__k126 || (this.__k126 = new Icon({
+                  (this.__k131 || (this.__k131 = new Icon({
                     "color": new Color({
                       "value": 0xFFBBBBBB
                     }),
@@ -1872,7 +1940,7 @@ export class _WaimaiView extends StatelessWidget {
   }
   _deliveryCard(vm) {
     return new MpSection({
-      "padding": (this.__k127 || (this.__k127 = EdgeInsets.fromLTRB({
+      "padding": (this.__k132 || (this.__k132 = EdgeInsets.fromLTRB({
         "bottom": 4,
         "left": 12,
         "right": 12,
@@ -1892,24 +1960,24 @@ export class _WaimaiView extends StatelessWidget {
     return new InkWell({
       "onTap": () => { return vm.selectDeliveryOption(index); },
       "child": new Container({
-        "margin": (this.__k128 || (this.__k128 = EdgeInsets.symmetric({
+        "margin": (this.__k133 || (this.__k133 = EdgeInsets.symmetric({
           "vertical": 6
         }))),
-        "padding": (this.__k129 || (this.__k129 = EdgeInsets.symmetric({
+        "padding": (this.__k134 || (this.__k134 = EdgeInsets.symmetric({
           "horizontal": 10,
           "vertical": 9
         }))),
         "decoration": new BoxDecoration({
-          "color": on ? (this.__k130 || (this.__k130 = new Color({
+          "color": on ? (this.__k135 || (this.__k135 = new Color({
             "value": 0xFFFFFDF2
-          }))) : (this.__k131 || (this.__k131 = new Color({
+          }))) : (this.__k136 || (this.__k136 = new Color({
             "value": 0xFFF7F7F7
           }))),
           "borderRadius": BorderRadius.circular({
             "radius": 9
           }),
           "border": Border.all({
-            "color": on ? (this.__k132 || (this.__k132 = new Color({
+            "color": on ? (this.__k137 || (this.__k137 = new Color({
               "value": 0xFFFFD66B
             }))) : (this.__k30 || (this.__k30 = new Color({
               "value": 0x00FFFFFF
@@ -1923,9 +1991,9 @@ export class _WaimaiView extends StatelessWidget {
               "style": new TextStyle({
                 "fontSize": 13,
                 "fontWeight": FontWeight.w700,
-                "color": on ? (this.__k133 || (this.__k133 = new Color({
+                "color": on ? (this.__k138 || (this.__k138 = new Color({
                   "value": 0xFFFF6B00
-                }))) : (this.__k134 || (this.__k134 = new Color({
+                }))) : (this.__k139 || (this.__k139 = new Color({
                   "value": 0xFF333333
                 })))
               }),
@@ -1938,9 +2006,9 @@ export class _WaimaiView extends StatelessWidget {
               "child": new Text({
                 "style": new TextStyle({
                   "fontSize": 11.5,
-                  "color": on ? (this.__k133 || (this.__k133 = new Color({
+                  "color": on ? (this.__k138 || (this.__k138 = new Color({
                     "value": 0xFFFF6B00
-                  }))) : (this.__k135 || (this.__k135 = new Color({
+                  }))) : (this.__k140 || (this.__k140 = new Color({
                     "value": 0xFF666666
                   })))
                 }),
@@ -1948,15 +2016,15 @@ export class _WaimaiView extends StatelessWidget {
               })
             }),
             ...((note !== "") ? [new Container({
-                "margin": (this.__k136 || (this.__k136 = EdgeInsets.only({
+                "margin": (this.__k141 || (this.__k141 = EdgeInsets.only({
                   "left": 4
                 }))),
-                "padding": (this.__k137 || (this.__k137 = EdgeInsets.symmetric({
+                "padding": (this.__k142 || (this.__k142 = EdgeInsets.symmetric({
                   "horizontal": 6,
                   "vertical": 2
                 }))),
                 "decoration": new BoxDecoration({
-                  "color": on ? (this.__k138 || (this.__k138 = new Color({
+                  "color": on ? (this.__k143 || (this.__k143 = new Color({
                     "value": 0xFFFF7A1A
                   }))) : (this.__k30 || (this.__k30 = new Color({
                     "value": 0x00FFFFFF
@@ -1970,7 +2038,7 @@ export class _WaimaiView extends StatelessWidget {
                     "fontSize": 9.5,
                     "color": on ? (this.__k4 || (this.__k4 = new Color({
                       "value": 0xFFFFFFFF
-                    }))) : (this.__k133 || (this.__k133 = new Color({
+                    }))) : (this.__k138 || (this.__k138 = new Color({
                       "value": 0xFFFF6B00
                     })))
                   }),
@@ -1992,7 +2060,7 @@ export class _WaimaiView extends StatelessWidget {
       }))),
       "child": new Row({
         "children": [
-          (this.__k139 || (this.__k139 = new Text({
+          (this.__k144 || (this.__k144 = new Text({
             "data": "准时宝",
             "style": new TextStyle({
               "fontSize": 12.5,
@@ -2002,7 +2070,7 @@ export class _WaimaiView extends StatelessWidget {
           (this.__k92 || (this.__k92 = new SizedBox({
             "width": 6
           }))),
-          (this.__k140 || (this.__k140 = new Expanded({
+          (this.__k145 || (this.__k145 = new Expanded({
             "child": new Text({
               "style": new TextStyle({
                 "fontSize": 10.5,
@@ -2013,7 +2081,7 @@ export class _WaimaiView extends StatelessWidget {
               "data": "超过 20:21 起赔，最高赔 25.76 元"
             })
           }))),
-          (this.__k141 || (this.__k141 = new Text({
+          (this.__k146 || (this.__k146 = new Text({
             "data": "¥0.73",
             "style": new TextStyle({
               "fontSize": 12.5,
@@ -2034,7 +2102,7 @@ export class _WaimaiView extends StatelessWidget {
     });
   }
   _envHint() {
-    return (this.__k142 || (this.__k142 = new Padding({
+    return (this.__k147 || (this.__k147 = new Padding({
       "child": new Row({
         "children": [
           new Text({
@@ -2070,7 +2138,7 @@ export class _WaimaiView extends StatelessWidget {
     for (let i = 0; (i < vm.lines.length); (i++)) {
       const line = vm.lines[i];
       rows.add(new Padding({
-        "padding": (this.__k143 || (this.__k143 = EdgeInsets.only({
+        "padding": (this.__k148 || (this.__k148 = EdgeInsets.only({
           "top": 10
         }))),
         "child": new Row({
@@ -2082,7 +2150,7 @@ export class _WaimaiView extends StatelessWidget {
               "height": 52,
               "radius": 8
             }),
-            (this.__k144 || (this.__k144 = new SizedBox({
+            (this.__k149 || (this.__k149 = new SizedBox({
               "width": 9
             }))),
             new Expanded({
@@ -2092,7 +2160,7 @@ export class _WaimaiView extends StatelessWidget {
                   new Text({
                     "maxLines": 1,
                     "overflow": TextOverflow.ellipsis,
-                    "style": (this.__k145 || (this.__k145 = new TextStyle({
+                    "style": (this.__k150 || (this.__k150 = new TextStyle({
                       "fontSize": 13.5,
                       "fontWeight": FontWeight.w500
                     }))),
@@ -2122,13 +2190,13 @@ export class _WaimaiView extends StatelessWidget {
               "crossAxisAlignment": CrossAxisAlignment.end,
               "children": [
                 new Text({
-                  "style": (this.__k146 || (this.__k146 = new TextStyle({
+                  "style": (this.__k151 || (this.__k151 = new TextStyle({
                     "fontSize": 12.5,
                     "fontWeight": FontWeight.w700
                   }))),
                   "data": "¥" + line.price
                 }),
-                (this.__k147 || (this.__k147 = new SizedBox({
+                (this.__k152 || (this.__k152 = new SizedBox({
                   "height": 2
                 }))),
                 new Text({
@@ -2156,14 +2224,14 @@ export class _WaimaiView extends StatelessWidget {
                 "child": new Text({
                   "maxLines": 1,
                   "overflow": TextOverflow.ellipsis,
-                  "style": (this.__k148 || (this.__k148 = new TextStyle({
+                  "style": (this.__k153 || (this.__k153 = new TextStyle({
                     "fontSize": 13.5,
                     "fontWeight": FontWeight.w700
                   }))),
                   "data": vm.storeName
                 })
               }),
-              (this.__k149 || (this.__k149 = new MpTag({
+              (this.__k154 || (this.__k154 = new MpTag({
                 "bg": new Color({
                   "value": 0xFFFFF6E5
                 }),
@@ -2174,7 +2242,7 @@ export class _WaimaiView extends StatelessWidget {
               })))
             ]
           }),
-          ...(rows.isEmpty ? [(this.__k150 || (this.__k150 = new Padding({
+          ...(rows.isEmpty ? [(this.__k155 || (this.__k155 = new Padding({
               "child": new Text({
                 "style": new TextStyle({
                   "fontSize": 12,
@@ -2196,7 +2264,7 @@ export class _WaimaiView extends StatelessWidget {
   }
   _feeCard(vm) {
     return new MpSection({
-      "padding": (this.__k151 || (this.__k151 = EdgeInsets.fromLTRB({
+      "padding": (this.__k156 || (this.__k156 = EdgeInsets.fromLTRB({
         "bottom": 12,
         "left": 12,
         "right": 12,
@@ -2205,11 +2273,11 @@ export class _WaimaiView extends StatelessWidget {
       "child": new Column({
         "children": [
           this._feeRow("商品原价", "¥" + vm.goodsOriginText, new Color({value: 0xFF333333}), false),
-          this._feeRow("打包费", "¥" + vm.packFeeText, new Color({value: 0xFF333333}), false),
-          this._deliveryFeeRow(vm),
+          ...((vm.deliveryMode === 0) ? [this._feeRow("打包费", "¥" + vm.packFeeText, new Color({value: 0xFF333333}), false)] : []),
+          ...((vm.deliveryMode === 0) ? [this._deliveryFeeRow(vm)] : []),
           this._feeRow("美团红包", "-¥" + vm.redCutText, new Color({value: 0xFFFF3B2F}), false),
           ...(vm.onTime ? [this._feeRow("准时宝", "¥" + vm.onTimeFeeText, new Color({value: 0xFF333333}), false)] : []),
-          (this.__k152 || (this.__k152 = new Divider({
+          (this.__k157 || (this.__k157 = new Divider({
             "color": new Color({
               "value": 0xFFF0F0F0
             }),
@@ -2223,13 +2291,13 @@ export class _WaimaiView extends StatelessWidget {
   }
   _feeRow(label, value, color, bold) {
     return new Padding({
-      "padding": (this.__k153 || (this.__k153 = EdgeInsets.symmetric({
+      "padding": (this.__k158 || (this.__k158 = EdgeInsets.symmetric({
         "vertical": 5
       }))),
       "child": new Row({
         "children": [
           new Text({
-            "style": (this.__k154 || (this.__k154 = new TextStyle({
+            "style": (this.__k159 || (this.__k159 = new TextStyle({
               "color": new Color({
                 "value": 0xFF333333
               }),
@@ -2252,12 +2320,12 @@ export class _WaimaiView extends StatelessWidget {
   }
   _deliveryFeeRow(vm) {
     return new Padding({
-      "padding": (this.__k153 || (this.__k153 = EdgeInsets.symmetric({
+      "padding": (this.__k158 || (this.__k158 = EdgeInsets.symmetric({
         "vertical": 5
       }))),
       "child": new Row({
         "children": [
-          (this.__k155 || (this.__k155 = new Text({
+          (this.__k160 || (this.__k160 = new Text({
             "data": "用户配送费",
             "style": new TextStyle({
               "fontSize": 12.5,
@@ -2272,7 +2340,7 @@ export class _WaimaiView extends StatelessWidget {
                 "right": 6
               }))),
               "child": new Text({
-                "style": (this.__k156 || (this.__k156 = new TextStyle({
+                "style": (this.__k161 || (this.__k161 = new TextStyle({
                   "color": new Color({
                     "value": 0xFF999999
                   }),
@@ -2285,9 +2353,9 @@ export class _WaimaiView extends StatelessWidget {
           new Text({
             "style": new TextStyle({
               "fontSize": 12.5,
-              "color": vm.freeDelivery ? (this.__k157 || (this.__k157 = new Color({
+              "color": vm.freeDelivery ? (this.__k162 || (this.__k162 = new Color({
                 "value": 0xFFFF3B2F
-              }))) : (this.__k134 || (this.__k134 = new Color({
+              }))) : (this.__k139 || (this.__k139 = new Color({
                 "value": 0xFF333333
               })))
             }),
@@ -2302,7 +2370,7 @@ export class _WaimaiView extends StatelessWidget {
       "color": (this.__k4 || (this.__k4 = new Color({
         "value": 0xFFFFFFFF
       }))),
-      "padding": (this.__k158 || (this.__k158 = EdgeInsets.fromLTRB({
+      "padding": (this.__k163 || (this.__k163 = EdgeInsets.fromLTRB({
         "bottom": 8,
         "left": 14,
         "right": 12,
@@ -2316,7 +2384,7 @@ export class _WaimaiView extends StatelessWidget {
               "crossAxisAlignment": CrossAxisAlignment.start,
               "children": [
                 Text.rich({
-                  "style": (this.__k160 || (this.__k160 = new TextStyle({
+                  "style": (this.__k165 || (this.__k165 = new TextStyle({
                     "color": new Color({
                       "value": 0xFFFF3B2F
                     }),
@@ -2325,7 +2393,7 @@ export class _WaimaiView extends StatelessWidget {
                   }))),
                   "textSpan": new TextSpan({
                     "children": [
-                      (this.__k159 || (this.__k159 = new TextSpan({
+                      (this.__k164 || (this.__k164 = new TextSpan({
                         "style": new TextStyle({
                           "fontSize": 12
                         }),
@@ -2355,7 +2423,7 @@ export class _WaimaiView extends StatelessWidget {
                 "radius": 24
               }),
               "child": new Container({
-                "padding": (this.__k161 || (this.__k161 = EdgeInsets.symmetric({
+                "padding": (this.__k166 || (this.__k166 = EdgeInsets.symmetric({
                   "horizontal": 36,
                   "vertical": 12
                 }))),
@@ -2367,7 +2435,7 @@ export class _WaimaiView extends StatelessWidget {
                     "radius": 24
                   })
                 }),
-                "child": (this.__k162 || (this.__k162 = new Text({
+                "child": (this.__k167 || (this.__k167 = new Text({
                   "data": "立即支付",
                   "style": new TextStyle({
                     "fontSize": 15,
@@ -2389,7 +2457,7 @@ export class _WaimaiView extends StatelessWidget {
       "backgroundColor": MpColors.bg,
       "body": new Column({
         "children": [
-          this._subHeader("收银台", () => { return vm.goBack(); }),
+          this._subHeader("收银台", vm),
           new Expanded({
             "child": new ListView({
               "padding": (this.__k3 || (this.__k3 = EdgeInsets.only({
@@ -2428,14 +2496,14 @@ export class _WaimaiView extends StatelessWidget {
     const out = [];
     if ((title !== "")) {
       out.add(new Padding({
-        "padding": (this.__k163 || (this.__k163 = EdgeInsets.only({
+        "padding": (this.__k168 || (this.__k168 = EdgeInsets.only({
           "bottom": 2,
           "top": 2
         }))),
         "child": new Row({
           "children": [
             new Text({
-              "style": (this.__k164 || (this.__k164 = new TextStyle({
+              "style": (this.__k169 || (this.__k169 = new TextStyle({
                 "color": new Color({
                   "value": 0xFF333333
                 }),
@@ -2460,7 +2528,7 @@ export class _WaimaiView extends StatelessWidget {
           }))),
           "child": new Center({
             "child": new Text({
-              "style": (this.__k165 || (this.__k165 = new TextStyle({
+              "style": (this.__k170 || (this.__k170 = new TextStyle({
                 "color": new Color({
                   "value": 0xFF999999
                 }),
@@ -2473,7 +2541,7 @@ export class _WaimaiView extends StatelessWidget {
       }));
     }
     return new MpSection({
-      "padding": (this.__k166 || (this.__k166 = EdgeInsets.fromLTRB({
+      "padding": (this.__k171 || (this.__k171 = EdgeInsets.fromLTRB({
         "bottom": 4,
         "left": 12,
         "right": 12,
@@ -2493,11 +2561,11 @@ export class _WaimaiView extends StatelessWidget {
     return new InkWell({
       "onTap": () => { return vm.selectPay(id); },
       "child": new Container({
-        "padding": (this.__k167 || (this.__k167 = EdgeInsets.symmetric({
+        "padding": (this.__k172 || (this.__k172 = EdgeInsets.symmetric({
           "vertical": 11
         }))),
         "decoration": new BoxDecoration({
-          "border": divider ? (this.__k168 || (this.__k168 = new Border({
+          "border": divider ? (this.__k173 || (this.__k173 = new Border({
             "top": new BorderSide({
               "color": new Color({
                 "value": 0xFFF4F4F4
@@ -2512,7 +2580,7 @@ export class _WaimaiView extends StatelessWidget {
               "width": 22,
               "height": 22,
               "decoration": new BoxDecoration({
-                "color": (this.__k169 || (this.__k169 = new Color({
+                "color": (this.__k174 || (this.__k174 = new Color({
                   "value": 0xFFFFF6D2
                 }))),
                 "borderRadius": BorderRadius.circular({
@@ -2521,13 +2589,13 @@ export class _WaimaiView extends StatelessWidget {
               }),
               "alignment": Alignment.center,
               "child": new Text({
-                "style": (this.__k170 || (this.__k170 = new TextStyle({
+                "style": (this.__k175 || (this.__k175 = new TextStyle({
                   "fontSize": 10
                 }))),
                 "data": tag
               })
             }),
-            (this.__k144 || (this.__k144 = new SizedBox({
+            (this.__k149 || (this.__k149 = new SizedBox({
               "width": 9
             }))),
             new Expanded({
@@ -2535,7 +2603,7 @@ export class _WaimaiView extends StatelessWidget {
                 "crossAxisAlignment": CrossAxisAlignment.start,
                 "children": [
                   new Text({
-                    "style": (this.__k171 || (this.__k171 = new TextStyle({
+                    "style": (this.__k176 || (this.__k176 = new TextStyle({
                       "color": new Color({
                         "value": 0xFF222222
                       }),
@@ -2582,7 +2650,7 @@ export class _WaimaiView extends StatelessWidget {
     });
   }
   _invoiceCard() {
-    return (this.__k172 || (this.__k172 = new MpSection({
+    return (this.__k177 || (this.__k177 = new MpSection({
       "child": new Row({
         "children": [
           new Text({
@@ -2624,11 +2692,11 @@ export class _WaimaiView extends StatelessWidget {
     if ((__nn(rights) != null)) {
       for (let i = 0; (i < rights.length); (i++)) {
         chips.add(new Container({
-          "margin": (this.__k173 || (this.__k173 = EdgeInsets.only({
+          "margin": (this.__k178 || (this.__k178 = EdgeInsets.only({
             "left": 10
           }))),
           "child": new Text({
-            "style": (this.__k174 || (this.__k174 = new TextStyle({
+            "style": (this.__k179 || (this.__k179 = new TextStyle({
               "color": new Color({
                 "value": 0xFF666666
               }),
@@ -2648,7 +2716,7 @@ export class _WaimaiView extends StatelessWidget {
       }))),
       "child": new Row({
         "children": [
-          (this.__k175 || (this.__k175 = new Text({
+          (this.__k180 || (this.__k180 = new Text({
             "data": "可享权益",
             "style": new TextStyle({
               "fontSize": 11.5,
@@ -2668,7 +2736,7 @@ export class _WaimaiView extends StatelessWidget {
   _payHint(vm) {
     const quick = (vm.payId === "quick");
     return new Padding({
-      "padding": (this.__k176 || (this.__k176 = EdgeInsets.fromLTRB({
+      "padding": (this.__k181 || (this.__k181 = EdgeInsets.fromLTRB({
         "bottom": 0,
         "left": 8,
         "right": 8,
@@ -2677,7 +2745,7 @@ export class _WaimaiView extends StatelessWidget {
       "child": new InkWell({
         "onTap": () => { return vm.selectPay("quick"); },
         "child": new Container({
-          "padding": (this.__k129 || (this.__k129 = EdgeInsets.symmetric({
+          "padding": (this.__k134 || (this.__k134 = EdgeInsets.symmetric({
             "horizontal": 10,
             "vertical": 9
           }))),
@@ -2692,19 +2760,19 @@ export class _WaimaiView extends StatelessWidget {
           "child": new Row({
             "children": [
               new Container({
-                "padding": (this.__k177 || (this.__k177 = EdgeInsets.symmetric({
+                "padding": (this.__k182 || (this.__k182 = EdgeInsets.symmetric({
                   "horizontal": 3,
                   "vertical": 1
                 }))),
                 "decoration": new BoxDecoration({
-                  "color": (this.__k138 || (this.__k138 = new Color({
+                  "color": (this.__k143 || (this.__k143 = new Color({
                     "value": 0xFFFF7A1A
                   }))),
                   "borderRadius": BorderRadius.circular({
                     "radius": 3
                   })
                 }),
-                "child": (this.__k178 || (this.__k178 = new Text({
+                "child": (this.__k183 || (this.__k183 = new Text({
                   "data": "省",
                   "style": new TextStyle({
                     "fontSize": 9,
@@ -2715,7 +2783,7 @@ export class _WaimaiView extends StatelessWidget {
               (this.__k92 || (this.__k92 = new SizedBox({
                 "width": 6
               }))),
-              (this.__k179 || (this.__k179 = new Expanded({
+              (this.__k184 || (this.__k184 = new Expanded({
                 "child": new Text({
                   "style": new TextStyle({
                     "fontSize": 11.5,
@@ -2741,7 +2809,7 @@ export class _WaimaiView extends StatelessWidget {
       "color": (this.__k4 || (this.__k4 = new Color({
         "value": 0xFFFFFFFF
       }))),
-      "padding": (this.__k158 || (this.__k158 = EdgeInsets.fromLTRB({
+      "padding": (this.__k163 || (this.__k163 = EdgeInsets.fromLTRB({
         "bottom": 8,
         "left": 14,
         "right": 12,
@@ -2755,7 +2823,7 @@ export class _WaimaiView extends StatelessWidget {
               "crossAxisAlignment": CrossAxisAlignment.start,
               "children": [
                 Text.rich({
-                  "style": (this.__k160 || (this.__k160 = new TextStyle({
+                  "style": (this.__k165 || (this.__k165 = new TextStyle({
                     "color": new Color({
                       "value": 0xFFFF3B2F
                     }),
@@ -2764,14 +2832,14 @@ export class _WaimaiView extends StatelessWidget {
                   }))),
                   "textSpan": new TextSpan({
                     "children": [
-                      (this.__k180 || (this.__k180 = new TextSpan({
+                      (this.__k185 || (this.__k185 = new TextSpan({
                         "style": new TextStyle({
                           "fontSize": 12
                         }),
                         "text": "券前 "
                       }))),
                       new TextSpan({
-                        "text": "¥" + vm.payableText
+                        "text": "¥" + vm.payBeforeText
                       })
                     ]
                   })
@@ -2794,7 +2862,7 @@ export class _WaimaiView extends StatelessWidget {
                 "radius": 24
               }),
               "child": new Container({
-                "padding": (this.__k161 || (this.__k161 = EdgeInsets.symmetric({
+                "padding": (this.__k166 || (this.__k166 = EdgeInsets.symmetric({
                   "horizontal": 36,
                   "vertical": 12
                 }))),
@@ -2806,7 +2874,7 @@ export class _WaimaiView extends StatelessWidget {
                     "radius": 24
                   })
                 }),
-                "child": (this.__k162 || (this.__k162 = new Text({
+                "child": (this.__k167 || (this.__k167 = new Text({
                   "data": "立即支付",
                   "style": new TextStyle({
                     "fontSize": 15,
@@ -2831,20 +2899,20 @@ export class _WaimaiView extends StatelessWidget {
       "body": new SafeArea({
         "child": new Column({
           "children": [
-            (this.__k181 || (this.__k181 = new SizedBox({
+            (this.__k186 || (this.__k186 = new SizedBox({
               "height": 48
             }))),
             new Container({
               "width": 66,
               "height": 66,
-              "decoration": (this.__k182 || (this.__k182 = new BoxDecoration({
+              "decoration": (this.__k187 || (this.__k187 = new BoxDecoration({
                 "color": new Color({
                   "value": 0xFFFFD400
                 }),
                 "shape": BoxShape.circle
               }))),
               "alignment": Alignment.center,
-              "child": (this.__k183 || (this.__k183 = new Icon({
+              "child": (this.__k188 || (this.__k188 = new Icon({
                 "color": new Color({
                   "value": 0xFF1A1A1A
                 }),
@@ -2855,7 +2923,7 @@ export class _WaimaiView extends StatelessWidget {
             (this.__k97 || (this.__k97 = new SizedBox({
               "height": 16
             }))),
-            (this.__k184 || (this.__k184 = new Text({
+            (this.__k189 || (this.__k189 = new Text({
               "data": "支付成功",
               "style": new TextStyle({
                 "fontSize": 22,
@@ -2866,7 +2934,7 @@ export class _WaimaiView extends StatelessWidget {
               "height": 6
             }))),
             new Text({
-              "style": (this.__k185 || (this.__k185 = new TextStyle({
+              "style": (this.__k190 || (this.__k190 = new TextStyle({
                 "color": new Color({
                   "value": 0xFF888888
                 }),
@@ -2874,11 +2942,11 @@ export class _WaimaiView extends StatelessWidget {
               }))),
               "data": "实付 ¥" + vm.paidAmount + "，已减 ¥" + vm.paidSaved
             }),
-            (this.__k186 || (this.__k186 = new SizedBox({
+            (this.__k191 || (this.__k191 = new SizedBox({
               "height": 22
             }))),
             new MpSection({
-              "padding": (this.__k187 || (this.__k187 = EdgeInsets.fromLTRB({
+              "padding": (this.__k192 || (this.__k192 = EdgeInsets.fromLTRB({
                 "bottom": 12,
                 "left": 14,
                 "right": 14,
@@ -2889,7 +2957,7 @@ export class _WaimaiView extends StatelessWidget {
                 "children": [
                   new Row({
                     "children": [
-                      (this.__k188 || (this.__k188 = new Text({
+                      (this.__k193 || (this.__k193 = new Text({
                         "data": "配送信息",
                         "style": new TextStyle({
                           "fontSize": 11.5,
@@ -2900,7 +2968,7 @@ export class _WaimaiView extends StatelessWidget {
                       }))),
                       (this.__k9 || (this.__k9 = new Spacer({}))),
                       new Text({
-                        "style": (this.__k125 || (this.__k125 = new TextStyle({
+                        "style": (this.__k130 || (this.__k130 = new TextStyle({
                           "color": new Color({
                             "value": 0xFFFF6B00
                           }),
@@ -2910,21 +2978,21 @@ export class _WaimaiView extends StatelessWidget {
                       })
                     ]
                   }),
-                  (this.__k189 || (this.__k189 = new SizedBox({
+                  (this.__k194 || (this.__k194 = new SizedBox({
                     "height": 10
                   }))),
                   new Text({
-                    "style": (this.__k190 || (this.__k190 = new TextStyle({
+                    "style": (this.__k195 || (this.__k195 = new TextStyle({
                       "fontSize": 15,
                       "fontWeight": FontWeight.w600
                     }))),
                     "data": vm.addressName
                   }),
-                  (this.__k191 || (this.__k191 = new SizedBox({
+                  (this.__k196 || (this.__k196 = new SizedBox({
                     "height": 4
                   }))),
                   new Text({
-                    "style": (this.__k119 || (this.__k119 = new TextStyle({
+                    "style": (this.__k124 || (this.__k124 = new TextStyle({
                       "color": new Color({
                         "value": 0xFF888888
                       }),
@@ -2932,7 +3000,7 @@ export class _WaimaiView extends StatelessWidget {
                     }))),
                     "data": vm.addressContact + "  " + vm.addressPhone
                   }),
-                  (this.__k192 || (this.__k192 = new Divider({
+                  (this.__k197 || (this.__k197 = new Divider({
                     "color": new Color({
                       "value": 0xFFF0F0F0
                     }),
@@ -2946,7 +3014,7 @@ export class _WaimaiView extends StatelessWidget {
             }),
             (this.__k9 || (this.__k9 = new Spacer({}))),
             new Padding({
-              "padding": (this.__k193 || (this.__k193 = EdgeInsets.fromLTRB({
+              "padding": (this.__k198 || (this.__k198 = EdgeInsets.fromLTRB({
                 "bottom": 16,
                 "left": 16,
                 "right": 16,
@@ -2968,13 +3036,13 @@ export class _WaimaiView extends StatelessWidget {
                             "radius": 22
                           }),
                           "border": Border.all({
-                            "color": (this.__k194 || (this.__k194 = new Color({
+                            "color": (this.__k199 || (this.__k199 = new Color({
                               "value": 0xFFDDDDDD
                             }))),
                             "width": 0.8
                           })
                         }),
-                        "child": (this.__k195 || (this.__k195 = new Text({
+                        "child": (this.__k200 || (this.__k200 = new Text({
                           "data": "查看订单",
                           "style": new TextStyle({
                             "fontSize": 14,
@@ -3006,7 +3074,7 @@ export class _WaimaiView extends StatelessWidget {
                             "radius": 22
                           })
                         }),
-                        "child": (this.__k196 || (this.__k196 = new Text({
+                        "child": (this.__k201 || (this.__k201 = new Text({
                           "data": "返回首页",
                           "style": new TextStyle({
                             "fontSize": 14,
@@ -3029,13 +3097,13 @@ export class _WaimaiView extends StatelessWidget {
   }
   _doneRow(label, value) {
     return new Padding({
-      "padding": (this.__k197 || (this.__k197 = EdgeInsets.only({
+      "padding": (this.__k202 || (this.__k202 = EdgeInsets.only({
         "bottom": 6
       }))),
       "child": new Row({
         "children": [
           new Text({
-            "style": (this.__k119 || (this.__k119 = new TextStyle({
+            "style": (this.__k124 || (this.__k124 = new TextStyle({
               "color": new Color({
                 "value": 0xFF888888
               }),
@@ -3045,7 +3113,7 @@ export class _WaimaiView extends StatelessWidget {
           }),
           (this.__k9 || (this.__k9 = new Spacer({}))),
           new Text({
-            "style": (this.__k198 || (this.__k198 = new TextStyle({
+            "style": (this.__k203 || (this.__k203 = new TextStyle({
               "color": new Color({
                 "value": 0xFF333333
               }),
@@ -3226,8 +3294,9 @@ export class _DishRow extends StatelessWidget {
     const tags = this.data["tags"];
     if ((__nn(tags) != null)) {
       for (let i = 0; (i < tags.length); (i++)) {
+        const tag = tags[i];
         out.add(new MpTag({
-          "text": ""
+          "text": "" + tag
         }));
       }
     }
@@ -3317,52 +3386,55 @@ export class _DishRow extends StatelessWidget {
                 new Row({
                   "crossAxisAlignment": CrossAxisAlignment.end,
                   "children": [
-                    Text.rich({
-                      "style": (this.__k10 || (this.__k10 = new TextStyle({
-                        "color": new Color({
-                          "value": 0xFFFF3B2F
-                        }),
-                        "fontSize": 15,
-                        "fontWeight": FontWeight.w700
-                      }))),
-                      "textSpan": new TextSpan({
-                        "children": [
-                          (this.__k8 || (this.__k8 = new TextSpan({
-                            "style": new TextStyle({
-                              "fontSize": 10
-                            }),
-                            "text": "¥"
-                          }))),
-                          new TextSpan({
-                            "text": price
+                    new Expanded({
+                      "child": Text.rich({
+                        "maxLines": 1,
+                        "overflow": TextOverflow.ellipsis,
+                        "style": (this.__k10 || (this.__k10 = new TextStyle({
+                          "color": new Color({
+                            "value": 0xFFFF3B2F
                           }),
-                          new TextSpan({
-                            "text": " ¥" + origin,
-                            "style": (this.__k9 || (this.__k9 = new TextStyle({
-                              "color": new Color({
-                                "value": 0xFF999999
+                          "fontSize": 15,
+                          "fontWeight": FontWeight.w700
+                        }))),
+                        "textSpan": new TextSpan({
+                          "children": [
+                            (this.__k8 || (this.__k8 = new TextSpan({
+                              "style": new TextStyle({
+                                "fontSize": 10
                               }),
-                              "decoration": TextDecoration.lineThrough,
-                              "fontSize": 9.5,
-                              "fontWeight": FontWeight.w400
-                            })))
-                          })
-                        ]
+                              "text": "¥"
+                            }))),
+                            new TextSpan({
+                              "text": price
+                            }),
+                            new TextSpan({
+                              "text": " ¥" + origin,
+                              "style": (this.__k9 || (this.__k9 = new TextStyle({
+                                "color": new Color({
+                                  "value": 0xFF999999
+                                }),
+                                "decoration": TextDecoration.lineThrough,
+                                "fontSize": 9.5,
+                                "fontWeight": FontWeight.w400
+                              })))
+                            })
+                          ]
+                        })
                       })
                     }),
-                    (this.__k11 || (this.__k11 = new Spacer({}))),
                     ...((button !== "") ? [new InkWell({
                         "onTap": this.onOpen,
                         "borderRadius": BorderRadius.circular({
                           "radius": 13
                         }),
                         "child": new Container({
-                          "padding": (this.__k12 || (this.__k12 = EdgeInsets.symmetric({
+                          "padding": (this.__k11 || (this.__k11 = EdgeInsets.symmetric({
                             "horizontal": 10,
                             "vertical": 5
                           }))),
                           "decoration": new BoxDecoration({
-                            "color": (this.__k13 || (this.__k13 = new Color({
+                            "color": (this.__k12 || (this.__k12 = new Color({
                               "value": 0xFFFFD400
                             }))),
                             "borderRadius": BorderRadius.circular({
@@ -3370,7 +3442,7 @@ export class _DishRow extends StatelessWidget {
                             })
                           }),
                           "child": new Text({
-                            "style": (this.__k14 || (this.__k14 = new TextStyle({
+                            "style": (this.__k13 || (this.__k13 = new TextStyle({
                               "color": new Color({
                                 "value": 0xFF3A2B00
                               }),

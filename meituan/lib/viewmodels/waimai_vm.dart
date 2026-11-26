@@ -492,6 +492,9 @@ class WaimaiVm extends ChangeNotifier {
     return value;
   }
 
+  /// 券前金额：菜品立省 / 红包 / 支付立减 / 免配送都还没减的合计。
+  num get payBefore => goodsOrigin + packFee + deliveryOrigin + onTimeFee;
+
   num get saved =>
       dishCut + redCut + payCut + (freeDelivery ? deliveryOrigin : 0);
 
@@ -510,6 +513,8 @@ class WaimaiVm extends ChangeNotifier {
   String get payableText => payable.toStringAsFixed(2);
 
   String get savedText => saved.toStringAsFixed(2);
+
+  String get payBeforeText => payBefore.toStringAsFixed(2);
 
   String get payCutText => payCut.toStringAsFixed(2);
 
