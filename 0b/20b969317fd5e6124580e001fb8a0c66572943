@@ -1,0 +1,32 @@
+meituan/android/app/src/main/AndroidManifest.xml
+  h_7886559d21515a 2-3
+meituan/lib/base/host_widgets.dart
+  h_7886559d21515a 1-27
+meituan/lib/base/mp_video.dart
+  h_7886559d21515a 1-94
+meituan/lib/main.dart
+  h_7886559d21515a 9,31-35
+meituan/lib/pages/video_page.dart
+  h_7886559d21515a 6,93-98
+meituan/macos/Flutter/GeneratedPluginRegistrant.swift
+  h_7886559d21515a 11,17
+meituan/patch/base/mp_video.js
+  h_7886559d21515a 1-11
+meituan/patch/manifest.json
+  h_7886559d21515a 4,15,22
+meituan/patch/pages/video_page.js
+  h_7886559d21515a 8-9,205-209
+meituan/pubspec.yaml
+  h_7886559d21515a 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "0b20b969317fd5e6124580e001fb8a0c66572943",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
