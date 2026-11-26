@@ -1,29 +1,31 @@
 /// 全部命名路由的唯一路由表（宿主侧，不参与翻译）。
 ///
-/// 路由决策：`MpRouteInfo.hasJs && 服务端 mode == js` → JsUiWidget；
-/// 否则渲染原生页面。页面构造只在这里，页面之间通过 [AppNavigator] 解耦。
+/// - 5 个主 Tab 统一进入主壳 MainShell，底部切换是原位切换（不是路由跳转）；
+/// - 主 Tab 的原生 / JS 版本由 MainShell 按服务端模式决定；
+/// - 8 个场景页是普通命名路由，push 进入、back 返回主壳。
 library;
 
-import 'package:dynamic_flutter/dynamic_flutter.dart';
 import 'package:flutter/material.dart';
 
-import 'app_navigator.dart';
-import 'patch_config.dart';
-import 'route_mode_service.dart';
-import 'route_registry.dart';
-import '../pages/cart_page.dart';
 import '../pages/flash_page.dart';
-import '../pages/home_page.dart';
 import '../pages/leisure_page.dart';
+import '../pages/main_shell.dart';
 import '../pages/market_page.dart';
-import '../pages/message_page.dart';
-import '../pages/mine_page.dart';
 import '../pages/movie_page.dart';
 import '../pages/paotui_page.dart';
 import '../pages/travel_page.dart';
 import '../pages/tuangou_page.dart';
-import '../pages/video_page.dart';
 import '../pages/waimai_page.dart';
+import 'app_navigator.dart';
+import 'route_registry.dart';
+
+const Set<String> _tabRoutes = {
+  MpRoutes.home,
+  MpRoutes.video,
+  MpRoutes.message,
+  MpRoutes.cart,
+  MpRoutes.mine,
+};
 
 Route<dynamic>? appOnGenerateRoute(RouteSettings settings) {
   // MaterialApp 对 initialRoute: '/home' 会先请求 '/'，统一按首页处理。
@@ -39,32 +41,23 @@ Route<dynamic>? appOnGenerateRoute(RouteSettings settings) {
     );
   }
 
-  final bool js =
-      info.hasJs && RouteModeService.instance.modeFor(route) == RouteModeService.modeJs;
-  debugPrint('[route] $route -> ${js ? 'JS' : 'native'}');
+  if (_tabRoutes.contains(route)) {
+    debugPrint('[route] $route -> shell(tab)');
+    return MaterialPageRoute<void>(
+      settings: settings,
+      builder: (_) => MainShell(initialTab: route),
+    );
+  }
+
+  debugPrint('[route] $route -> native');
   return MaterialPageRoute<void>(
     settings: settings,
-    builder: (_) => js
-        ? JsUiWidget(
-            jsAsset: patchUrl(info.component, info.entry),
-            showBuildTime: true,
-          )
-        : _nativePage(route),
+    builder: (_) => _nativePage(route),
   );
 }
 
 Widget _nativePage(String route) {
   switch (route) {
-    case MpRoutes.home:
-      return const HomePage();
-    case MpRoutes.video:
-      return const VideoPage();
-    case MpRoutes.message:
-      return const MessagePage();
-    case MpRoutes.cart:
-      return const CartPage();
-    case MpRoutes.mine:
-      return const MinePage();
     case MpRoutes.waimai:
       return const WaimaiPage();
     case MpRoutes.tuangou:

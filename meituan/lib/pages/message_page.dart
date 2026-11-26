@@ -1,9 +1,6 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 
-import '../base/app_navigator.dart';
-import '../widgets/mp_tab_bar.dart';
-
 /// 消息 tab：快捷卡片 + 消息列表 + 满意度问卷 + 通知引导条。
 @PatchEntry()
 class MessagePage extends StatelessWidget {
@@ -36,7 +33,6 @@ class MessagePage extends StatelessWidget {
               ],
             ),
           ),
-          const MpTabBar(active: MpRoutes.message),
         ],
       ),
     );

@@ -29,7 +29,26 @@ Future<void> main(List<String> args) async {
     exit(1);
   }
 
-  final server = await HttpServer.bind(InternetAddress.anyIPv4, _port);
+  // 启动前先关掉本机残留的同端口旧服务，避免 Address already in use。
+  await _releaseDevPort(_port);
+
+  HttpServer? server;
+  Object? lastError;
+  for (var i = 0; i < 10; i++) {
+    try {
+      server = await HttpServer.bind(InternetAddress.anyIPv4, _port);
+      break;
+    } on SocketException catch (e) {
+      lastError = e;
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+    }
+  }
+  if (server == null) {
+    stderr.writeln('[meituan_server] 端口 $_port 仍被占用：$lastError');
+    stderr.writeln('可手动执行：lsof -ti tcp:$_port | xargs kill -9');
+    exit(2);
+  }
+
   stdout.writeln('[meituan_server] 已启动 http://localhost:$_port/');
   stdout.writeln('[meituan_server] 工程根：$projectRoot');
   stdout.writeln('[meituan_server] patch 根：${router.patchRoot.path}');
@@ -57,4 +76,38 @@ String _detectProjectRoot() {
   if (looksLikeProject(scriptDir)) return scriptDir;
 
   return cwd;
+}
+
+/// 关掉占用端口的旧 meituan 服务（只杀命令行包含 server_main.dart 的进程）。
+Future<void> _releaseDevPort(int port) async {
+  if (!Platform.isMacOS && !Platform.isLinux) return;
+  try {
+    final lsof = Process.runSync('lsof', ['-ti', 'tcp:$port']);
+    final pids = lsof.stdout
+        .toString()
+        .split('\n')
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
+    if (pids.isEmpty) return;
+    var killed = 0;
+    for (final pid in pids) {
+      final ps = Process.runSync('ps', ['-p', pid, '-o', 'command=']);
+      final cmd = ps.stdout.toString().trim();
+      if (!cmd.contains('server_main.dart')) {
+        stderr.writeln('[meituan_server] 端口 $port 被其他进程占用（pid $pid）：$cmd');
+        continue;
+      }
+      final result = Process.runSync('kill', ['-9', pid]);
+      if (result.exitCode == 0) {
+        killed++;
+        stdout.writeln('[meituan_server] 已关闭旧服务进程 $pid');
+      }
+    }
+    if (killed > 0) {
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    }
+  } catch (e) {
+    stderr.writeln('[meituan_server] 尝试释放端口 $port 失败：$e');
+  }
 }

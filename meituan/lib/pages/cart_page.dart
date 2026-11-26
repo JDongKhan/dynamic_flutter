@@ -1,9 +1,6 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 
-import '../base/app_navigator.dart';
-import '../widgets/mp_tab_bar.dart';
-
 /// 购物车 tab：按店铺分组的商品列表 + 底部结算条。
 ///
 /// 数据直接写在 build 的 widget 树里（不使用顶层常量数据对象），
@@ -83,7 +80,6 @@ class CartPage extends StatelessWidget {
             ),
           ),
           const _SettleBar(),
-          const MpTabBar(active: MpRoutes.cart),
         ],
       ),
     );

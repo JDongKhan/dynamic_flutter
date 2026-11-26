@@ -2,8 +2,6 @@
 // 由 dynamic_flutter_generator 从 lib/pages/cart_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
-import { MpRoutes } from '../base/app_navigator.js';
-import { MpTabBar } from '../widgets/mp_tab_bar.js';
 import { Alignment, Border, BorderRadius, BorderSide, BoxDecoration, BoxFit, BoxShape, ClipRRect, Color, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, Icons, Image, ListView, Padding, Row, SafeArea, Scaffold, SizedBox, Spacer, StatelessWidget, Text, TextDecoration, TextOverflow, TextStyle } from '../flutter.js';
 
 // 组件 CartPage
@@ -85,10 +83,7 @@ export class CartPage extends StatelessWidget {
               ]
             })
           }),
-          (this.__k4 || (this.__k4 = new _SettleBar({}))),
-          (this.__k5 || (this.__k5 = new MpTabBar({
-            "active": MpRoutes.cart
-          })))
+          (this.__k4 || (this.__k4 = new _SettleBar({})))
         ]
       })
     });

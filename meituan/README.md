@@ -17,9 +17,15 @@
 cd meituan
 fvm dart run build_runner build --delete-conflicting-outputs
 
-# 2. 启动服务（在仓库根执行，端口 8766）
-cd ..
-fvm dart run meituan/server_main.dart
+# 2. 启动服务（两种位置都可以，端口 8766）
+#    服务会自动识别 meituan 工程根
+cd meituan
+dart server_main.dart
+
+# 或者在仓库根：
+# dart run meituan/server_main.dart
+
+# 重复启动会自动关闭占用 8766 的旧 meituan 服务（只杀 server_main.dart 进程）
 
 # 3. 运行 App（另开终端）
 cd meituan

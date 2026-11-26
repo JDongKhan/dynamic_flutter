@@ -2,9 +2,8 @@
 // 由 dynamic_flutter_generator 从 lib/pages/video_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
-import { MpRoutes } from '../base/app_navigator.js';
 import { AppNavigator } from '../base/app_navigator.js';
-import { MpTabBar } from '../widgets/mp_tab_bar.js';
+import { MpRoutes } from '../base/app_navigator.js';
 import { Align, Alignment, BorderRadius, BoxDecoration, BoxFit, Clip, Color, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, Icons, Image, InkWell, LinearGradient, Padding, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextStyle } from '../flutter.js';
 
 // 组件 VideoPage
@@ -74,19 +73,10 @@ export class VideoPage extends StatelessWidget {
             })
           }))),
           (this.__k3 || (this.__k3 = new Positioned({
-            "bottom": 84,
+            "bottom": 14,
             "child": new _VideoBottom({}),
             "left": 14,
             "right": 14
-          }))),
-          (this.__k4 || (this.__k4 = new Positioned({
-            "bottom": 0,
-            "child": new MpTabBar({
-              "active": MpRoutes.video,
-              "dark": true
-            }),
-            "left": 0,
-            "right": 0
           })))
         ]
       })

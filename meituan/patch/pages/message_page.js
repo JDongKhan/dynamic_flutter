@@ -2,8 +2,6 @@
 // 由 dynamic_flutter_generator 从 lib/pages/message_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
-import { MpRoutes } from '../base/app_navigator.js';
-import { MpTabBar } from '../widgets/mp_tab_bar.js';
 import { Alignment, Border, BorderRadius, BorderSide, BoxDecoration, BoxFit, ClipRRect, Color, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, Icons, Image, LinearGradient, ListView, Padding, Row, SafeArea, Scaffold, SizedBox, Spacer, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../flutter.js';
 
 // 组件 MessagePage
@@ -52,10 +50,7 @@ export class MessagePage extends StatelessWidget {
                 new _NotifyBar({})
               ]
             })
-          }),
-          (this.__k3 || (this.__k3 = new MpTabBar({
-            "active": MpRoutes.message
-          })))
+          })
         ]
       })
     });

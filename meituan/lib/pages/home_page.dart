@@ -2,7 +2,6 @@ import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 
 import '../base/app_navigator.dart';
-import '../widgets/mp_tab_bar.dart';
 
 /// 首页（主 Tab）：黄色搜索头 + 15 宫格 + 双列信息流。
 ///
@@ -28,7 +27,6 @@ class HomePage extends StatelessWidget {
               ],
             ),
           ),
-          const MpTabBar(active: MpRoutes.home),
         ],
       ),
     );

@@ -39,13 +39,19 @@ class AppNavigator {
   /// 对不存在模块的 import。
   static Future<void> Function()? routeModePanelOpener;
 
+  /// 主壳（MainShell）注入的 tab 切换器：底部 tab 是「原位切换」，不是路由跳转。
+  static void Function(String route)? tabSelectHandler;
+
   static NavigatorState? get _navigator =>
       JsRuntimeManager.navigatorKey?.currentState;
 
-  /// 底部 tab 切换：替换当前路由，避免 tab 堆栈越叠越深。
+  /// 底部 tab 切换：先回到主壳根路由（关掉二级页），再原位切换内容。
   @HostInjected()
   static void openTab(String route) {
-    _navigator?.pushReplacementNamed(route);
+    final nav = _navigator;
+    nav?.popUntil((r) => r.isFirst);
+    final handler = tabSelectHandler;
+    if (handler != null) handler(route);
   }
 
   /// 进入二级页面（场景页 / 详情页）。

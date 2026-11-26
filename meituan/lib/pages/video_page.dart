@@ -2,7 +2,6 @@ import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 
 import '../base/app_navigator.dart';
-import '../widgets/mp_tab_bar.dart';
 
 /// 视频 tab：全屏短剧封面 + 顶部频道 + 底部信息条。
 @PatchEntry()
@@ -51,14 +50,8 @@ class VideoPage extends StatelessWidget {
           const Positioned(
             left: 14,
             right: 14,
-            bottom: 84,
+            bottom: 14,
             child: _VideoBottom(),
-          ),
-          const Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: MpTabBar(active: MpRoutes.video, dark: true),
           ),
         ],
       ),

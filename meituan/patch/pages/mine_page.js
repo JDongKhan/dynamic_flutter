@@ -2,8 +2,6 @@
 // 由 dynamic_flutter_generator 从 lib/pages/mine_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
-import { MpRoutes } from '../base/app_navigator.js';
-import { MpTabBar } from '../widgets/mp_tab_bar.js';
 import { Alignment, BorderRadius, BoxDecoration, BoxShape, Clip, Color, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, Icons, LinearGradient, ListView, MainAxisAlignment, Padding, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextStyle } from '../flutter.js';
 
 // 组件 MinePage
@@ -32,10 +30,7 @@ export class MinePage extends StatelessWidget {
                 })
               ]
             })
-          }),
-          (this.__k1 || (this.__k1 = new MpTabBar({
-            "active": MpRoutes.mine
-          })))
+          })
         ]
       })
     });

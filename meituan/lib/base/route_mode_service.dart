@@ -10,6 +10,8 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import 'dev_server.dart';
 
 class RouteModeService {
@@ -19,6 +21,9 @@ class RouteModeService {
 
   static const String modeNative = 'native';
   static const String modeJs = 'js';
+
+  /// 模式变更通知：主壳监听后清空 tab 缓存，按新模式重建。
+  final ValueNotifier<int> revision = ValueNotifier<int>(0);
 
   String _defaultMode = modeNative;
   final Map<String, String> _modes = <String, String>{};
@@ -51,6 +56,7 @@ class RouteModeService {
       _apply(jsonDecode(body));
       error = null;
       loaded = true;
+      revision.value++;
     } catch (e) {
       error = '读取路由模式失败：$e';
       loaded = false;
@@ -76,6 +82,7 @@ class RouteModeService {
       _apply(jsonDecode(body));
       error = null;
       loaded = true;
+      revision.value++;
     } catch (e) {
       error = '保存路由模式失败：$e';
       stderr.writeln('[route-mode] $error');

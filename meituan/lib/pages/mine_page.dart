@@ -1,9 +1,6 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 
-import '../base/app_navigator.dart';
-import '../widgets/mp_tab_bar.dart';
-
 /// 我的 tab：会员金卡 + 服务入口 + 订单 / 钱包 / 工具。
 @PatchEntry()
 class MinePage extends StatelessWidget {
@@ -28,7 +25,6 @@ class MinePage extends StatelessWidget {
               ],
             ),
           ),
-          const MpTabBar(active: MpRoutes.mine),
         ],
       ),
     );

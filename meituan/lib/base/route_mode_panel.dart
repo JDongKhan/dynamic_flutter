@@ -191,8 +191,8 @@ class _RouteModeSheetState extends State<RouteModeSheet> {
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  '切换后返回对应 tab / 重新进入页面即可看到对应版本；'
-                  '底部 tab 当前页再次点击不会重建。',
+                  '切换后主壳会立即按新模式重建对应 tab（无需重新进入页面）；'
+                  '底部 tab 是原位切换，不会产生页面推入动画。',
                   style: TextStyle(fontSize: 10, color: Color(0xFFA6A6A6)),
                 ),
               ],
