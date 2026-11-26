@@ -2,140 +2,39 @@
 // 由 dynamic_flutter_generator 从 lib/pages/cart_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
-import { MpApi } from '../base/api_client.js';
-import { AppNavigator } from '../base/app_navigator.js';
-import { Alignment, Border, BorderRadius, BorderSide, BoxDecoration, BoxFit, BoxShape, Center, ClipRRect, Color, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, Icons, Image, InkWell, ListView, Padding, Row, SafeArea, Scaffold, SizedBox, Spacer, StatefulWidget, StatelessWidget, Text, TextDecoration, TextOverflow, TextStyle } from '../flutter.js';
+import { CartVm } from '../viewmodels/cart_vm.js';
+import { Alignment, Border, BorderRadius, BorderSide, BoxDecoration, BoxFit, BoxShape, Center, ClipRRect, Color, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, Icons, Image, InkWell, ListView, Padding, Row, SafeArea, Scaffold, SizedBox, Spacer, StatelessWidget, Text, TextDecoration, TextOverflow, TextStyle } from '../flutter.js';
+import { ChangeNotifierProvider } from '../packages/provider.js';
 
 // 组件 CartPage
-export class CartPage extends StatefulWidget {
+export class CartPage extends StatelessWidget {
   constructor(args) {
     super(args);
-    this._data = null;
-    this._failed = false;
-    this._chip = 0;
-  }
-  initState() {
-    super.initState();
-    this._load();
-  }
-  async _load() {
-    const data = await MpApi.get("assets/api/cart.json");
-    if ((!!this.__unmounted)) {
-      return;
-    }
-    this.setState(() => {
-      this._data = data;
-      this._failed = (__nn(data) == null);
-      this._chip = 0;
-    });
-  }
-  _lineCount() {
-    let n = 0;
-    const stores = this._data["stores"];
-    for (let i = 0; (i < stores.length); (i++)) {
-      const lines = stores[i]["lines"];
-      for (let j = 0; (j < lines.length); (j++)) {
-        n = (n + 1);
-      }
-    }
-    return n;
-  }
-  _toggleLine(line) {
-    this.setState(() => {
-      line["checked"] = (line["checked"] !== true);
-    });
-  }
-  _toggleStore(store) {
-    this.setState(() => {
-      const lines = store["lines"];
-      let all = true;
-      for (let i = 0; (i < lines.length); (i++)) {
-        if ((lines[i]["checked"] !== true)) {
-          all = false;
-        }
-      }
-      for (let i = 0; (i < lines.length); (i++)) {
-        lines[i]["checked"] = (!all);
-      }
-    });
-  }
-  _changeCount(line, delta) {
-    const next = (line["count"] + delta);
-    if ((next < 1)) {
-      return;
-    }
-    this.setState(() => {
-      line["count"] = next;
-    });
-  }
-  _allChecked() {
-    let all = true;
-    const stores = this._data["stores"];
-    for (let i = 0; (i < stores.length); (i++)) {
-      const lines = stores[i]["lines"];
-      for (let j = 0; (j < lines.length); (j++)) {
-        if ((lines[j]["checked"] !== true)) {
-          all = false;
-        }
-      }
-    }
-    return all;
-  }
-  _toggleAll() {
-    const target = (!this._allChecked());
-    this.setState(() => {
-      const stores = this._data["stores"];
-      for (let i = 0; (i < stores.length); (i++)) {
-        const lines = stores[i]["lines"];
-        for (let j = 0; (j < lines.length); (j++)) {
-          lines[j]["checked"] = target;
-        }
-      }
-    });
-  }
-  _checkedCount() {
-    let n = 0;
-    const stores = this._data["stores"];
-    for (let i = 0; (i < stores.length); (i++)) {
-      const lines = stores[i]["lines"];
-      for (let j = 0; (j < lines.length); (j++)) {
-        if ((lines[j]["checked"] === true)) {
-          n = (n + 1);
-        }
-      }
-    }
-    return n;
-  }
-  _total() {
-    let sum = 0;
-    const stores = this._data["stores"];
-    for (let i = 0; (i < stores.length); (i++)) {
-      const lines = stores[i]["lines"];
-      for (let j = 0; (j < lines.length); (j++)) {
-        if ((lines[j]["checked"] === true)) {
-          sum = (sum + (lines[j]["price"] * lines[j]["count"]));
-        }
-      }
-    }
-    return sum;
-  }
-  _settle() {
-    const n = this._checkedCount();
-    if ((n === 0)) {
-      AppNavigator.toast("请先选择要结算的商品");
-      return;
-    }
-    AppNavigator.toast("已选 " + n + " 件，合计 ¥" + this._total().toStringAsFixed(2));
   }
   build(context) {
-    if ((__nn(this._data) == null)) {
+    return new ChangeNotifierProvider({
+      "create": (_) => { return (() => { const _t = new CartVm(); _t.load(); return _t; })(); },
+      "child": (this.__k0 || (this.__k0 = new _CartView({}))),
+      "typeArguments": {"T": "CartVm"}
+    });
+  }
+}
+
+// 组件 _CartView
+export class _CartView extends StatelessWidget {
+  constructor(args) {
+    super(args);
+  }
+  build(context) {
+    const vm = context.watch({ typeArguments: {"T": "CartVm"} });
+    if ((!vm.ready)) {
       return new Scaffold({
         "backgroundColor": (this.__k0 || (this.__k0 = new Color({
           "value": 0xFFF5F5F5
         }))),
         "body": new Center({
-          "child": this._failed ? new InkWell({
-            "onTap": () => this._load(),
+          "child": vm.failed ? new InkWell({
+            "onTap": () => { return vm.load(); },
             "child": (this.__k1 || (this.__k1 = new Padding({
               "child": new Text({
                 "style": new TextStyle({
@@ -162,7 +61,7 @@ export class CartPage extends StatefulWidget {
         })
       });
     }
-    const stores = this._data["stores"];
+    const stores = vm.stores;
     return new Scaffold({
       "backgroundColor": (this.__k0 || (this.__k0 = new Color({
         "value": 0xFFF5F5F5
@@ -171,14 +70,12 @@ export class CartPage extends StatefulWidget {
         "children": [
           (this.__k3 || (this.__k3 = new _CartHeader({}))),
           new _CartChips({
-            "total": this._lineCount(),
-            "active": this._chip,
-            "onTap": (i) => { this.setState(() => {
-                this._chip = i;
-              }); }
+            "total": vm.lineCount,
+            "active": vm.chip,
+            "onTap": (i) => { return vm.selectChip(i); }
           }),
           new Expanded({
-            "child": (this._chip === 0) ? new ListView({
+            "child": (vm.chip === 0) ? new ListView({
               "padding": (this.__k4 || (this.__k4 = EdgeInsets.only({
                 "bottom": 10,
                 "top": 2
@@ -186,10 +83,10 @@ export class CartPage extends StatefulWidget {
               "children": [
                 ...(() => { var out = []; for (let i = 0; (i < stores.length); (i++)) { out.push.apply(out, [new _StoreShell({
                         "store": stores[i],
-                        "onToggleStore": (__a0) => this._toggleStore(__a0),
-                        "onToggleLine": (__a0) => this._toggleLine(__a0),
-                        "onMinus": (line) => { return this._changeCount(line, (-1)); },
-                        "onPlus": (line) => { return this._changeCount(line, 1); }
+                        "onToggleStore": (store) => { return vm.toggleStore(store); },
+                        "onToggleLine": (line) => { return vm.toggleLine(line); },
+                        "onMinus": (line) => { return vm.changeCount(line, (-1)); },
+                        "onPlus": (line) => { return vm.changeCount(line, 1); }
                       })]); } return out; })()
               ]
             }) : new Center({
@@ -200,16 +97,16 @@ export class CartPage extends StatefulWidget {
                   }),
                   "fontSize": 13
                 }))),
-                "data": (this._chip === 1) ? "暂无收藏商品" : "暂无常购商品"
+                "data": (vm.chip === 1) ? "暂无收藏商品" : "暂无常购商品"
               })
             })
           }),
           new _SettleBar({
-            "total": this._total().toStringAsFixed(2),
-            "count": this._checkedCount(),
-            "allChecked": this._allChecked(),
-            "onToggleAll": () => this._toggleAll(),
-            "onSettle": () => this._settle()
+            "total": vm.totalText,
+            "count": vm.checkedCount,
+            "allChecked": vm.allChecked,
+            "onToggleAll": () => { return vm.toggleAll(); },
+            "onSettle": () => { return vm.settle(); }
           })
         ]
       })

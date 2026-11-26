@@ -1,16 +1,46 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../base/app_navigator.dart';
+import '../viewmodels/movie_vm.dart';
 import '../widgets/mp_ui.dart';
 
 /// 电影演出场景页（同一份代码同时产出原生与 JS 版本）。
+///
+/// **MVVM**：页面数据由 [MovieVm] 提供，页面只是 View。
 @PatchEntry()
 class MoviePage extends StatelessWidget {
   const MoviePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return ChangeNotifierProvider<MovieVm>(
+      create: (_) => MovieVm(),
+      child: const _MovieView(),
+    );
+  }
+}
+
+class _MovieView extends StatelessWidget {
+  const _MovieView();
+
+  /// 页面滚动列表：分类 / 双卡 / 海报 / 待映海报。
+  List<Widget> _children(MovieVm vm) {
+    final List<Widget> out = [];
+    out.add(_MovieCats(items: vm.cats));
+    out.add(_MovieDuo(items: vm.duos));
+    out.add(const _SectionTitle(title: '热门电影演出', more: '查看全部'));
+    out.add(_PosterGrid(posters: vm.posters));
+    out.add(const _SectionTitle(title: '待映电影', more: '即将上映 · 全部124部'));
+    out.add(_WaitingRow(items: vm.waiting));
+    out.add(const SizedBox(height: 8));
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = context.watch<MovieVm>();
     return Scaffold(
       backgroundColor: MpColors.bg,
       body: Column(
@@ -19,22 +49,7 @@ class MoviePage extends StatelessWidget {
           Expanded(
             child: ListView(
               padding: const EdgeInsets.only(bottom: 10),
-              children: const [
-                _MovieCats(),
-                _MovieDuo(),
-                _SectionTitle(title: '热门电影演出', more: '查看全部'),
-                _PosterGrid(
-                  posters: [
-                    _PosterData(image: 'assets/poster1.jpg', tag: 'IMAX 2D', title: '饥饿游戏: 鸣…', rating: '暂无评分'),
-                    _PosterData(image: 'assets/poster2.jpg', tag: '中国巨幕', title: '神探之痕迹', rating: '猫眼评分 9.6'),
-                    _PosterData(image: 'assets/poster3.jpg', tag: 'IMAX 2D', title: '生化危机：终…', rating: '暂无评分'),
-                    _PosterData(image: 'assets/poster4.jpg', tag: 'CINITY', title: '什么夫妇', rating: '猫眼评分 9.1'),
-                  ],
-                ),
-                _SectionTitle(title: '待映电影', more: '即将上映 · 全部124部'),
-                _WaitingRow(),
-                SizedBox(height: 8),
-              ],
+              children: _children(vm),
             ),
           ),
           const MpSubNav(items: ['🎬|首页', '📽️|电影/影院', '🎤|演出', '🙂|我的'], active: 0),
@@ -103,44 +118,54 @@ class _MovieHeader extends StatelessWidget {
 }
 
 class _MovieCats extends StatelessWidget {
-  const _MovieCats();
+  const _MovieCats({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  /// 六个分类入口等宽排列。
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      final Map<String, dynamic> cell129 = items[i];
+      out.add(Expanded(child: _MovieCat(data: cell129)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
     return MpSection(
       margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
-      child: const Row(
-        children: [
-          Expanded(child: _MovieCat(emoji: '🎬', label: '电影/影院', c1: Color(0xFFFFD9A8), c2: Color(0xFFFFB560))),
-          Expanded(child: _MovieCat(emoji: '🎤', label: '演唱会', c1: Color(0xFFFFC2D2), c2: Color(0xFFFF8FAE))),
-          Expanded(child: _MovieCat(emoji: '🎭', label: '演出', c1: Color(0xFFD6C6FF), c2: Color(0xFFB096FF))),
-          Expanded(child: _MovieCat(emoji: '🎙️', label: '喜剧脱口秀', c1: Color(0xFFFFB9C9), c2: Color(0xFFFF7C9C))),
-          Expanded(child: _MovieCat(emoji: '🖼️', label: '休闲展览', c1: Color(0xFFC9C0FF), c2: Color(0xFF8E7DFF))),
-          Expanded(child: _MovieCat(emoji: '🎪', label: '爆款', c1: Color(0xFFFFC8B0), c2: Color(0xFFFF8F66))),
-        ],
-      ),
+      child: Row(children: _cells()),
     );
   }
 }
 
 class _MovieCat extends StatelessWidget {
-  const _MovieCat({required this.emoji, required this.label, required this.c1, required this.c2});
+  const _MovieCat({required this.data});
 
-  final String emoji;
-  final String label;
-  final Color c1;
-  final Color c2;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final dynamic c1Value = data['c1'];
+    final dynamic c2Value = data['c2'];
+    final Color c1 = Color(c1Value);
+    final Color c2 = Color(c2Value);
+    final String emoji = '${data['emoji']}';
+    final String label = '${data['label']}';
     return Column(
       children: [
         Container(
           width: 40,
           height: 40,
           decoration: BoxDecoration(
-            gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [c1, c2]),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [c1, c2],
+            ),
             shape: BoxShape.circle,
           ),
           alignment: Alignment.center,
@@ -154,34 +179,20 @@ class _MovieCat extends StatelessWidget {
 }
 
 class _MovieDuo extends StatelessWidget {
-  const _MovieDuo();
+  const _MovieDuo({required this.items});
+
+  final List<Map<String, dynamic>> items;
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.fromLTRB(8, 8, 8, 0),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: _DuoCard(
-              title: '🎫 抢票播报站',
-              more: '薛之谦杭州',
-              image: 'assets/poster3.jpg',
-              name: '2026 欧阳娜娜「Playli…',
-              tip: '正在热抢 ⚡',
-            ),
-          ),
-          SizedBox(width: 8),
-          Expanded(
-            child: _DuoCard(
-              title: '🛍️ 爆款周边',
-              more: 'MmmGoods',
-              image: 'assets/poster1.jpg',
-              name: '复仇者联盟 5 新品热卖',
-              tip: '官方正版 🎁',
-            ),
-          ),
+          Expanded(child: _DuoCard(data: items[0])),
+          const SizedBox(width: 8),
+          Expanded(child: _DuoCard(data: items[1])),
         ],
       ),
     );
@@ -189,16 +200,17 @@ class _MovieDuo extends StatelessWidget {
 }
 
 class _DuoCard extends StatelessWidget {
-  const _DuoCard({required this.title, required this.more, required this.image, required this.name, required this.tip});
+  const _DuoCard({required this.data});
 
-  final String title;
-  final String more;
-  final String image;
-  final String name;
-  final String tip;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String title = '${data['title']}';
+    final String more = '${data['more']}';
+    final String image = '${data['image']}';
+    final String name = '${data['name']}';
+    final String tip = '${data['tip']}';
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(color: const Color(0xFFFFFFFF), borderRadius: BorderRadius.circular(12)),
@@ -257,19 +269,21 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-class _PosterData {
-  const _PosterData({required this.image, required this.tag, required this.title, required this.rating});
-
-  final String image;
-  final String tag;
-  final String title;
-  final String rating;
-}
-
 class _PosterGrid extends StatelessWidget {
   const _PosterGrid({required this.posters});
 
-  final List<_PosterData> posters;
+  final List<Map<String, dynamic>> posters;
+
+  /// 海报等宽排列，海报之间留 8 的间距。
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < posters.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 8));
+      final Map<String, dynamic> cell281 = posters[i];
+      out.add(Expanded(child: _PosterItem(data: cell281)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -277,12 +291,7 @@ class _PosterGrid extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (var i = 0; i < posters.length; i++) ...[
-            if (i > 0) const SizedBox(width: 8),
-            Expanded(child: _PosterItem(data: posters[i])),
-          ],
-        ],
+        children: _cells(),
       ),
     );
   }
@@ -291,10 +300,14 @@ class _PosterGrid extends StatelessWidget {
 class _PosterItem extends StatelessWidget {
   const _PosterItem({required this.data});
 
-  final _PosterData data;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String image = '${data['image']}';
+    final String tag = '${data['tag']}';
+    final String title = '${data['title']}';
+    final String rating = '${data['rating']}';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -302,23 +315,23 @@ class _PosterItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           child: Stack(
             children: [
-              AspectRatio(aspectRatio: 0.72, child: Image.asset(data.image, fit: BoxFit.cover)),
+              AspectRatio(aspectRatio: 0.72, child: Image.asset(image, fit: BoxFit.cover)),
               Positioned(
                 left: 4,
                 top: 4,
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
                   decoration: BoxDecoration(color: const Color(0xAA000000), borderRadius: BorderRadius.circular(3)),
-                  child: Text(data.tag, style: const TextStyle(fontSize: 7, color: Colors.white)),
+                  child: Text(tag, style: const TextStyle(fontSize: 7, color: Colors.white)),
                 ),
               ),
             ],
           ),
         ),
         const SizedBox(height: 5),
-        Text(data.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600)),
+        Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600)),
         const SizedBox(height: 2),
-        Text(data.rating, maxLines: 1, style: const TextStyle(fontSize: 8.5, color: Color(0xFF999999))),
+        Text(rating, maxLines: 1, style: const TextStyle(fontSize: 8.5, color: Color(0xFF999999))),
         const SizedBox(height: 4),
         Container(
           padding: const EdgeInsets.symmetric(vertical: 3),
@@ -332,35 +345,39 @@ class _PosterItem extends StatelessWidget {
 }
 
 class _WaitingRow extends StatelessWidget {
-  const _WaitingRow();
+  const _WaitingRow({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  /// 待映海报等宽排列，海报之间留 8 的间距。
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 8));
+      final Map<String, dynamic> cell355 = items[i];
+      out.add(Expanded(child: _WaitingPoster(data: cell355)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 10),
-      child: Row(
-        children: [
-          Expanded(child: _WaitingPoster(image: 'assets/poster3.jpg', count: '86.1万想看')),
-          SizedBox(width: 8),
-          Expanded(child: _WaitingPoster(image: 'assets/poster1.jpg', count: '1.2万想看')),
-          SizedBox(width: 8),
-          Expanded(child: _WaitingPoster(image: 'assets/poster4.jpg', count: '3.5万想看')),
-          SizedBox(width: 8),
-          Expanded(child: _WaitingPoster(image: 'assets/poster2.jpg', count: '613想看')),
-        ],
-      ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: Row(children: _cells()),
     );
   }
 }
 
 class _WaitingPoster extends StatelessWidget {
-  const _WaitingPoster({required this.image, required this.count});
+  const _WaitingPoster({required this.data});
 
-  final String image;
-  final String count;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String image = '${data['image']}';
+    final String count = '${data['count']}';
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),
       child: Stack(

@@ -1,16 +1,33 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../base/app_navigator.dart';
+import '../viewmodels/tuangou_vm.dart';
 import '../widgets/mp_ui.dart';
 
 /// 团购场景页（同一份代码同时产出原生与 JS 版本）。
+///
+/// **MVVM**：页面数据由 [TuangouVm] 提供，页面只是 View。
 @PatchEntry()
 class TuangouPage extends StatelessWidget {
   const TuangouPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return ChangeNotifierProvider<TuangouVm>(
+      create: (_) => TuangouVm(),
+      child: const _TuangouView(),
+    );
+  }
+}
+
+class _TuangouView extends StatelessWidget {
+  const _TuangouView();
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = context.watch<TuangouVm>();
     return Scaffold(
       backgroundColor: MpColors.bg,
       body: Column(
@@ -19,44 +36,12 @@ class TuangouPage extends StatelessWidget {
           Expanded(
             child: ListView(
               padding: const EdgeInsets.only(bottom: 10),
-              children: const [
-                _SpecialSection(),
-                _CatSection(),
-                MpChipRow(labels: ['附近', '排序', '1km内', '神券膨胀', '上新推荐', '高']),
-                _DealCard(
-                  image: 'assets/buffet.jpg',
-                  title: '欢乐牧场主题自助料理【江苏六店|单人畅吃】原切牛肉 + 烤生...',
-                  sub: '热卖1万+ | 含推荐菜红虾、烤生蚝',
-                  rating: '4.8分',
-                  shop: '山西路烤肉自助好评第1名',
-                  distance: '5.7km',
-                  price: '71',
-                  discount: '5.6折',
-                  oldPrice: '¥128',
-                ),
-                _DealCard(
-                  image: 'assets/meat_platter.jpg',
-                  title: '邱翠花·自助火锅【惠锅限量】单人牛肉无限续自助火锅',
-                  sub: '热卖1万+ | 含推荐菜雪花上脑、极上脆骨',
-                  rating: '4.4分',
-                  shop: '南京万寿店',
-                  distance: '4.2km',
-                  price: '57.62',
-                  discount: '2.1折',
-                  oldPrice: '¥276',
-                ),
-                _DealCard(
-                  image: 'assets/buffet.jpg',
-                  title: '欢乐牧场主题自助料理【双人畅吃】原切牛肉 + 烤生蚝 + 牛排',
-                  sub: '热卖1万+ | 含推荐菜红虾、烤生蚝',
-                  rating: '4.8分',
-                  shop: '山西路烤肉自助好评第1名',
-                  distance: '5.7km',
-                  price: '149',
-                  discount: '5.9折',
-                  oldPrice: '¥256',
-                ),
-                SizedBox(height: 8),
+              children: [
+                _SpecialSection(items: vm.specials),
+                _CatSection(items: vm.cats),
+                MpChipRow(labels: vm.chips),
+                for (var i = 0; i < vm.deals.length; i++) _DealCard(data: vm.deals[i]),
+                const SizedBox(height: 8),
               ],
             ),
           ),
@@ -150,7 +135,20 @@ class _TgHeader extends StatelessWidget {
 }
 
 class _SpecialSection extends StatelessWidget {
-  const _SpecialSection();
+  const _SpecialSection({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  /// 四个商品等宽排列，商品之间留 8 的间距。
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 8));
+      final Map<String, dynamic> cell147 = items[i];
+      out.add(Expanded(child: _SpecialItem(data: cell147)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -172,15 +170,7 @@ class _SpecialSection extends StatelessWidget {
           const SizedBox(height: 10),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
-              Expanded(child: _SpecialItem(image: 'assets/burger.jpg', shop: '麦当劳', desc: '【升级加薯】随心配1', price: '13', tag: '已抢52%', corner: '特色堡4选1')),
-              SizedBox(width: 8),
-              Expanded(child: _SpecialItem(image: 'assets/burger.jpg', shop: '塔斯汀中国汉堡', desc: '【爆款汉堡】单堡4', price: '7', tag: '5.6折', corner: '特色堡4选1')),
-              SizedBox(width: 8),
-              Expanded(child: _SpecialItem(image: 'assets/lemonade.jpg', shop: '蜜雪冰城', desc: '满杯百香果', price: '6', tag: '8.8折')),
-              SizedBox(width: 8),
-              Expanded(child: _SpecialItem(image: 'assets/meat_platter.jpg', shop: '锅圈食汇火锅', desc: '8选3火锅丸子', price: '9', tag: '6.6折', corner: '送3盒丸子')),
-            ],
+            children: _cells(),
           ),
         ],
       ),
@@ -189,24 +179,21 @@ class _SpecialSection extends StatelessWidget {
 }
 
 class _SpecialItem extends StatelessWidget {
-  const _SpecialItem({
-    required this.image,
-    required this.shop,
-    required this.desc,
-    required this.price,
-    required this.tag,
-    this.corner,
-  });
+  const _SpecialItem({required this.data});
 
-  final String image;
-  final String shop;
-  final String desc;
-  final String price;
-  final String tag;
-  final String? corner;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    // 先取值再渲染：Map 读取只在局部变量初始化位置翻译成 `__idx`，
+    // 直接写在构造实参 / 集合 if / 插值里会保留原始下标（Map 取不到值）。
+    final dynamic corner = data['corner'];
+    final String? cornerText = corner == null ? null : '$corner';
+    final String image = '${data['image']}';
+    final String shop = '${data['shop']}';
+    final String desc = '${data['desc']}';
+    final String price = '${data['price']}';
+    final String tag = '${data['tag']}';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -216,7 +203,7 @@ class _SpecialItem extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
               child: Image.asset(image, width: double.infinity, height: 64, fit: BoxFit.cover),
             ),
-            if (corner != null)
+            if (cornerText != null)
               Positioned(
                 left: 0,
                 right: 0,
@@ -225,7 +212,7 @@ class _SpecialItem extends StatelessWidget {
                   color: const Color(0xCCFF6B00),
                   alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(vertical: 1),
-                  child: Text(corner!, style: const TextStyle(fontSize: 7.5, color: Colors.white)),
+                  child: Text(cornerText, style: const TextStyle(fontSize: 7.5, color: Colors.white)),
                 ),
               ),
           ],
@@ -250,37 +237,41 @@ class _SpecialItem extends StatelessWidget {
 }
 
 class _CatSection extends StatelessWidget {
-  const _CatSection();
+  const _CatSection({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  /// 分类项等宽排列。
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      final Map<String, dynamic> cell247 = items[i];
+      out.add(Expanded(child: _TgCat(data: cell247)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
     return MpSection(
       margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
-      child: const Row(
-        children: [
-          Expanded(child: _TgCat(emoji: '🔥', label: '推荐', c1: Color(0xFFFFE9C9), c2: Color(0xFFFFD08A))),
-          Expanded(child: _TgCat(emoji: '🍽️', label: '美食', c1: Color(0xFFFFE6D5), c2: Color(0xFFFFC39E))),
-          Expanded(child: _TgCat(emoji: '🎡', label: '休闲玩乐', c1: Color(0xFFF3E9FF), c2: Color(0xFFD6C2FF))),
-          Expanded(child: _TgCat(emoji: '💇', label: '丽人美发', c1: Color(0xFFFFE4F0), c2: Color(0xFFFFBFD9))),
-          Expanded(child: _TgCat(emoji: '💆', label: '按摩足疗', c1: Color(0xFFFFE9F6), c2: Color(0xFFFFC0E2))),
-          Expanded(child: _TgCat(emoji: '🧋', label: '奶茶咖啡', c1: Color(0xFFE8F5E6), c2: Color(0xFFC3E8BE))),
-        ],
-      ),
+      child: Row(children: _cells()),
     );
   }
 }
 
 class _TgCat extends StatelessWidget {
-  const _TgCat({required this.emoji, required this.label, required this.c1, required this.c2});
+  const _TgCat({required this.data});
 
-  final String emoji;
-  final String label;
-  final Color c1;
-  final Color c2;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final Color c1 = Color(data['c1']);
+    final Color c2 = Color(data['c2']);
+    final String emoji = '${data['emoji']}';
+    final String label = '${data['label']}';
     return Column(
       children: [
         Container(
@@ -301,30 +292,21 @@ class _TgCat extends StatelessWidget {
 }
 
 class _DealCard extends StatelessWidget {
-  const _DealCard({
-    required this.image,
-    required this.title,
-    required this.sub,
-    required this.rating,
-    required this.shop,
-    required this.distance,
-    required this.price,
-    required this.discount,
-    required this.oldPrice,
-  });
+  const _DealCard({required this.data});
 
-  final String image;
-  final String title;
-  final String sub;
-  final String rating;
-  final String shop;
-  final String distance;
-  final String price;
-  final String discount;
-  final String oldPrice;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String image = '${data['image']}';
+    final String title = '${data['title']}';
+    final String sub = '${data['sub']}';
+    final String rating = '${data['rating']}';
+    final String shop = '${data['shop']}';
+    final String distance = '${data['distance']}';
+    final String price = '${data['price']}';
+    final String discount = '${data['discount']}';
+    final String oldPrice = '${data['oldPrice']}';
     return Container(
       margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       padding: const EdgeInsets.all(10),

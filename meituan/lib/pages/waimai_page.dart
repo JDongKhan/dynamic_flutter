@@ -1,15 +1,32 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../viewmodels/waimai_vm.dart';
 import '../widgets/mp_ui.dart';
 
 /// 外卖场景页（同一份代码同时产出原生与 JS 版本）。
+///
+/// **MVVM**：页面数据由 [WaimaiVm] 提供，页面只是 View。
 @PatchEntry()
 class WaimaiPage extends StatelessWidget {
   const WaimaiPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return ChangeNotifierProvider<WaimaiVm>(
+      create: (_) => WaimaiVm(),
+      child: const _WaimaiView(),
+    );
+  }
+}
+
+class _WaimaiView extends StatelessWidget {
+  const _WaimaiView();
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = context.watch<WaimaiVm>();
     return Scaffold(
       backgroundColor: MpColors.bg,
       body: Column(
@@ -18,16 +35,16 @@ class WaimaiPage extends StatelessWidget {
           Expanded(
             child: ListView(
               padding: const EdgeInsets.only(bottom: 10),
-              children: const [
-                _CatRow(),
-                _DualCards(),
-                _NearbyTitle(),
-                _MerchantCard(),
-                _CoffeeBanner(),
+              children: [
+                _CatRow(items: vm.cats),
+                _DualCards(items: vm.cards),
+                const _NearbyTitle(),
+                const _MerchantCard(),
+                const _CoffeeBanner(),
               ],
             ),
           ),
-          const MpSubNav(items: ['🥡|外卖', '🎟️|神券', '📋|订单', '🙂|我的'], active: 0),
+          MpSubNav(items: vm.subNav, active: 0),
         ],
       ),
     );
@@ -172,30 +189,20 @@ class _ChatFab extends StatelessWidget {
   }
 }
 
-class _CatData {
-  const _CatData(this.emoji, this.label, this.c1, this.c2);
-
-  final String emoji;
-  final String label;
-  final Color c1;
-  final Color c2;
-}
-
-const List<_CatData> _catItems = [
-  _CatData('🍜', '美食', Color(0xFFFFE9C9), Color(0xFFFFD08A)),
-  _CatData('🧋', '甜点饮品', Color(0xFFFFE4EF), Color(0xFFFFC0D8)),
-  _CatData('🏪', '超市便利', Color(0xFFE6F2FF), Color(0xFFBBD8FF)),
-  _CatData('🍎', '蔬菜水果', Color(0xFFE6F8E7), Color(0xFFB7E8BA)),
-  _CatData('💊', '看病买药', Color(0xFFFFF4D6), Color(0xFFFFDD8A)),
-  _CatData('🍚', '晚餐', Color(0xFFEEE7FF), Color(0xFFCFC3FF)),
-  _CatData('🍱', '拼好饭', Color(0xFFFFEFE3), Color(0xFFFFC9A8)),
-  _CatData('🪙', '天天津贴', Color(0xFFFFE7E5), Color(0xFFFFBDB8)),
-  _CatData('🏃', '跑腿', Color(0xFFFFECF4), Color(0xFFFFC2DA)),
-  _CatData('💐', '浪漫鲜花', Color(0xFFFFE8F3), Color(0xFFFFC0DC)),
-];
-
 class _CatRow extends StatelessWidget {
-  const _CatRow();
+  const _CatRow({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  /// 十项分两排，每排 5 个等宽排列。
+  Row _row(int start, int end) {
+    final List<Widget> out = [];
+    for (var i = start; i < end; i++) {
+      final Map<String, dynamic> cell201 = items[i];
+      out.add(Expanded(child: _CatCell(data: cell201)));
+    }
+    return Row(children: out);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -204,9 +211,9 @@ class _CatRow extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(4, 10, 4, 6),
       child: Column(
         children: [
-          Row(children: [for (var i = 0; i < 5; i++) Expanded(child: _CatCell(data: _catItems[i]))]),
+          _row(0, 5),
           const SizedBox(height: 10),
-          Row(children: [for (var i = 5; i < 10; i++) Expanded(child: _CatCell(data: _catItems[i]))]),
+          _row(5, 10),
           const SizedBox(height: 6),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -225,10 +232,14 @@ class _CatRow extends StatelessWidget {
 class _CatCell extends StatelessWidget {
   const _CatCell({required this.data});
 
-  final _CatData data;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final Color c1 = Color(data['c1']);
+    final Color c2 = Color(data['c2']);
+    final String emoji = '${data['emoji']}';
+    final String label = '${data['label']}';
     return Column(
       children: [
         Container(
@@ -238,51 +249,35 @@ class _CatCell extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [data.c1, data.c2],
+              colors: [c1, c2],
             ),
             borderRadius: BorderRadius.circular(14),
           ),
           alignment: Alignment.center,
-          child: Text(data.emoji, style: const TextStyle(fontSize: 24)),
+          child: Text(emoji, style: const TextStyle(fontSize: 24)),
         ),
         const SizedBox(height: 5),
-        Text(data.label, maxLines: 1, style: const TextStyle(fontSize: 10.5, color: Color(0xFF333333))),
+        Text(label, maxLines: 1, style: const TextStyle(fontSize: 10.5, color: Color(0xFF333333))),
       ],
     );
   }
 }
 
 class _DualCards extends StatelessWidget {
-  const _DualCards();
+  const _DualCards({required this.items});
+
+  final List<Map<String, dynamic>> items;
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.fromLTRB(8, 8, 8, 0),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: _GCard(
-              title: '晚餐一口价',
-              sub: '0元起送',
-              items: [
-                _GItem(image: 'assets/latte.jpg', free: true, name: '瑞幸咖啡', desc: '茉莉花香拿铁', price: '12.9', note: '到手价'),
-                _GItem(image: 'assets/skewers.jpg', free: true, name: '阿杜烧烤-龙', desc: '招牌神串串桶-单', price: '26.9', note: '到手价'),
-              ],
-            ),
-          ),
-          SizedBox(width: 8),
-          Expanded(
-            child: _GCard(
-              title: '神券手',
-              sub: '品质精选省心价',
-              items: [
-                _GItem(image: 'assets/skewers.jpg', name: '蒙卡尔烧烤店', desc: '5串羊肉串+5', price: '25', note: '低至5.8折'),
-                _GItem(image: 'assets/skewers.jpg', name: '徐人徐味', desc: '5串现烤肉筋+', price: '19.9', note: '买贵必赔'),
-              ],
-            ),
-          ),
+          Expanded(child: _GCard(data: items[0])),
+          const SizedBox(width: 8),
+          Expanded(child: _GCard(data: items[1])),
         ],
       ),
     );
@@ -290,14 +285,15 @@ class _DualCards extends StatelessWidget {
 }
 
 class _GCard extends StatelessWidget {
-  const _GCard({required this.title, required this.sub, required this.items});
+  const _GCard({required this.data});
 
-  final String title;
-  final String sub;
-  final List<_GItem> items;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final List<Map<String, dynamic>> rows = data['items'];
+    final String title = '${data['title']}';
+    final String sub = '${data['sub']}';
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(color: const Color(0xFFFFFFFF), borderRadius: BorderRadius.circular(12)),
@@ -319,7 +315,7 @@ class _GCard extends StatelessWidget {
               ),
             ],
           ),
-          for (final item in items) item,
+          for (var i = 0; i < rows.length; i++) _GItem(data: rows[i]),
         ],
       ),
     );
@@ -327,24 +323,18 @@ class _GCard extends StatelessWidget {
 }
 
 class _GItem extends StatelessWidget {
-  const _GItem({
-    required this.image,
-    required this.name,
-    required this.desc,
-    required this.price,
-    required this.note,
-    this.free = false,
-  });
+  const _GItem({required this.data});
 
-  final String image;
-  final String name;
-  final String desc;
-  final String price;
-  final String note;
-  final bool free;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final bool free = data['free'] == true;
+    final String image = '${data['image']}';
+    final String name = '${data['name']}';
+    final String desc = '${data['desc']}';
+    final String price = '${data['price']}';
+    final String note = '${data['note']}';
     return Padding(
       padding: const EdgeInsets.only(top: 7),
       child: Row(

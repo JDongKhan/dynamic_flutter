@@ -2,6 +2,10 @@
 
 ## 未发布
 
+**修复：getter 被当成方法 tear-off（无协议变更）。**
+
+- `FieldScope.methodRef` 对 **getter** 也返回 `this.x`，导致「把 getter 作为实参传出去」时被包成 `(...args) => this.x(...args)`（值变成函数、读取结果丢失）。现在 getter 一律返回 null，值位置按手册第 06 章「getter 只读值」输出 `this.x`；实例方法 / static 方法行为不变。
+
 **新增语法 / 能力（只做加法，无破坏性协议变更）：`?expr` null-aware 集合元素、常量里的同文件私有模型类、`ClipPath` / `CustomClipper`。**
 
 - `?expr`（null-aware element）→ `...((expr) != null ? [expr] : [])`：`element2js.dart` 的 `_nullAwareAsArray`，widget children 与普通列表共用同一形态；此前会报 `不支持的 collection element` 并整块丢弃。

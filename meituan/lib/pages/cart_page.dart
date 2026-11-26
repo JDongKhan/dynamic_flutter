@@ -1,150 +1,38 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../base/api_client.dart';
-import '../base/app_navigator.dart';
+import '../viewmodels/cart_vm.dart';
 
 /// 购物车 tab：按店铺分组的商品列表 + 勾选 / 加减 / 合计 / 结算。
 ///
-/// 数据来自 mock 接口 `/api/cart`（宿主代发请求，原生 / JS 共用同一条通道）；
-/// 勾选、全选、数量增减都在页面内实时计算，结算走宿主轻提示。
+/// **MVVM**：状态与计算都在 [CartVm]，页面只是 View（`context.watch` 订阅）。
 @PatchEntry()
-class CartPage extends StatefulWidget {
+class CartPage extends StatelessWidget {
   const CartPage({super.key});
 
   @override
-  State<CartPage> createState() => _CartPageState();
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider<CartVm>(
+      create: (_) => CartVm()..load(),
+      child: const _CartView(),
+    );
+  }
 }
 
-class _CartPageState extends State<CartPage> {
-  dynamic _data;
-  bool _failed = false;
-  int _chip = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    final data = await MpApi.get('assets/api/cart.json');
-    if (!mounted) return;
-    setState(() {
-      _data = data;
-      _failed = data == null;
-      _chip = 0;
-    });
-  }
-
-  int _lineCount() {
-    int n = 0;
-    final stores = _data['stores'];
-    for (var i = 0; i < stores.length; i++) {
-      final lines = stores[i]['lines'];
-      for (var j = 0; j < lines.length; j++) {
-        n = n + 1;
-      }
-    }
-    return n;
-  }
-
-  void _toggleLine(dynamic line) {
-    setState(() {
-      line['checked'] = line['checked'] != true;
-    });
-  }
-
-  void _toggleStore(dynamic store) {
-    setState(() {
-      final lines = store['lines'];
-      bool all = true;
-      for (var i = 0; i < lines.length; i++) {
-        if (lines[i]['checked'] != true) all = false;
-      }
-      for (var i = 0; i < lines.length; i++) {
-        lines[i]['checked'] = !all;
-      }
-    });
-  }
-
-  void _changeCount(dynamic line, int delta) {
-    final next = line['count'] + delta;
-    if (next < 1) return;
-    setState(() {
-      line['count'] = next;
-    });
-  }
-
-  bool _allChecked() {
-    bool all = true;
-    final stores = _data['stores'];
-    for (var i = 0; i < stores.length; i++) {
-      final lines = stores[i]['lines'];
-      for (var j = 0; j < lines.length; j++) {
-        if (lines[j]['checked'] != true) all = false;
-      }
-    }
-    return all;
-  }
-
-  void _toggleAll() {
-    final bool target = !_allChecked();
-    setState(() {
-      final stores = _data['stores'];
-      for (var i = 0; i < stores.length; i++) {
-        final lines = stores[i]['lines'];
-        for (var j = 0; j < lines.length; j++) {
-          lines[j]['checked'] = target;
-        }
-      }
-    });
-  }
-
-  int _checkedCount() {
-    int n = 0;
-    final stores = _data['stores'];
-    for (var i = 0; i < stores.length; i++) {
-      final lines = stores[i]['lines'];
-      for (var j = 0; j < lines.length; j++) {
-        if (lines[j]['checked'] == true) n = n + 1;
-      }
-    }
-    return n;
-  }
-
-  double _total() {
-    double sum = 0;
-    final stores = _data['stores'];
-    for (var i = 0; i < stores.length; i++) {
-      final lines = stores[i]['lines'];
-      for (var j = 0; j < lines.length; j++) {
-        if (lines[j]['checked'] == true) {
-          sum = sum + lines[j]['price'] * lines[j]['count'];
-        }
-      }
-    }
-    return sum;
-  }
-
-  void _settle() {
-    final n = _checkedCount();
-    if (n == 0) {
-      AppNavigator.toast('请先选择要结算的商品');
-      return;
-    }
-    AppNavigator.toast('已选 $n 件，合计 ¥${_total().toStringAsFixed(2)}');
-  }
+class _CartView extends StatelessWidget {
+  const _CartView();
 
   @override
   Widget build(BuildContext context) {
-    if (_data == null) {
+    final vm = context.watch<CartVm>();
+    if (!vm.ready) {
       return Scaffold(
         backgroundColor: const Color(0xFFF5F5F5),
         body: Center(
-          child: _failed
+          child: vm.failed
               ? InkWell(
-                  onTap: _load,
+                  onTap: () => vm.load(),
                   child: const Padding(
                     padding: EdgeInsets.all(16),
                     child: Text(
@@ -160,45 +48,45 @@ class _CartPageState extends State<CartPage> {
         ),
       );
     }
-    final stores = _data['stores'];
+    final stores = vm.stores;
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
       body: Column(
         children: [
           const _CartHeader(),
           _CartChips(
-            total: _lineCount(),
-            active: _chip,
-            onTap: (i) => setState(() => _chip = i),
+            total: vm.lineCount,
+            active: vm.chip,
+            onTap: (i) => vm.selectChip(i),
           ),
           Expanded(
-            child: _chip == 0
+            child: vm.chip == 0
                 ? ListView(
                     padding: const EdgeInsets.only(top: 2, bottom: 10),
                     children: [
                       for (var i = 0; i < stores.length; i++)
                         _StoreShell(
                           store: stores[i],
-                          onToggleStore: _toggleStore,
-                          onToggleLine: _toggleLine,
-                          onMinus: (line) => _changeCount(line, -1),
-                          onPlus: (line) => _changeCount(line, 1),
+                          onToggleStore: (store) => vm.toggleStore(store),
+                          onToggleLine: (line) => vm.toggleLine(line),
+                          onMinus: (line) => vm.changeCount(line, -1),
+                          onPlus: (line) => vm.changeCount(line, 1),
                         ),
                     ],
                   )
                 : Center(
                     child: Text(
-                      _chip == 1 ? '暂无收藏商品' : '暂无常购商品',
+                      vm.chip == 1 ? '暂无收藏商品' : '暂无常购商品',
                       style: const TextStyle(fontSize: 13, color: Color(0xFF999999)),
                     ),
                   ),
           ),
           _SettleBar(
-            total: _total().toStringAsFixed(2),
-            count: _checkedCount(),
-            allChecked: _allChecked(),
-            onToggleAll: _toggleAll,
-            onSettle: _settle,
+            total: vm.totalText,
+            count: vm.checkedCount,
+            allChecked: vm.allChecked,
+            onToggleAll: () => vm.toggleAll(),
+            onSettle: () => vm.settle(),
           ),
         ],
       ),

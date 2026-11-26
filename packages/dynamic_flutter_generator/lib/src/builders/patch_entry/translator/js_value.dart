@@ -651,9 +651,12 @@ class FieldScope {
 
   /// 方法引用 `m` → JS 成员引用（实例方法 `this.m`、static 方法 `ClassName.m`）；
   /// 两侧都不命中返回 null。
+  ///
+  /// getter 不算方法：值位置必须读值（`this.x`），不能被调用点包成
+  /// `(...args) => this.x(...args)`（手册第 06 章「getter 只读值」）。
   String? methodRef(String name) {
     if (staticMethods.contains(name) && className != null) return '$className.$name';
-    if (methods.contains(name)) return 'this.$name';
+    if (methods.contains(name) && !getterNames.contains(name)) return 'this.$name';
     return null;
   }
 

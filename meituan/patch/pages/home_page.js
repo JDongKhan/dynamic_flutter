@@ -2,9 +2,10 @@
 // 由 dynamic_flutter_generator 从 lib/pages/home_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
-import { MpApi } from '../base/api_client.js';
+import { HomeVm } from '../viewmodels/home_vm.js';
 import { AppNavigator } from '../base/app_navigator.js';
 import { Alignment, Border, BorderRadius, BoxDecoration, BoxFit, BoxShadow, Center, Clip, ClipRRect, Color, Column, Container, CrossAxisAlignment, CustomScrollView, EdgeInsets, Expanded, Flexible, FontWeight, Icon, Icons, Image, InkWell, LinearGradient, MainAxisAlignment, MainAxisSize, Offset, Padding, PageView, Positioned, Radius, Row, SafeArea, Scaffold, SizedBox, SliverToBoxAdapter, Spacer, Stack, StatefulWidget, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../flutter.js';
+import { ChangeNotifierProvider } from '../packages/provider.js';
 
 // 模型 _HomeCats
 export class _HomeCats {
@@ -19,84 +20,23 @@ export class _HomeCats {
 _HomeCats.gradients = [[0xFFFFF3B0, 0xFFFFD84D], [0xFFFFF6CC, 0xFFFFE066], [0xFFE8F1FF, 0xFFBBD6FF], [0xFFFFF1D6, 0xFFFFD98A], [0xFFFFF0E6, 0xFFFFD2B3], [0xFFEAFBF1, 0xFFBDEBD1], [0xFFFFECEC, 0xFFFFC3B8], [0xFFF3E9FF, 0xFFD3BDFF], [0xFFE8F4FF, 0xFFAFD8FF], [0xFFFFEDF3, 0xFFFFC2D5], [0xFFFDE9F2, 0xFFF8BBD5], [0xFFE7F2FF, 0xFFB4D3FF], [0xFFFFF6DC, 0xFFFFE08A], [0xFFEAF8E7, 0xFFBCE7B0], [0xFFE6F7FA, 0xFFA9E2EA]];
 
 // 组件 HomePage
-export class HomePage extends StatefulWidget {
+export class HomePage extends StatelessWidget {
   constructor(args) {
     super(args);
-    this._address = null;
-    this._cats = null;
-    this._floors = null;
-    this._feed = null;
-    this._failed = false;
-    this._addressIndex = 0;
-    this._filter = 0;
   }
-  initState() {
-    super.initState();
-    this._load();
-  }
-  async _load() {
-    const address = await MpApi.get("assets/api/home/address.json");
-    const cats = await MpApi.get("assets/api/home/cats.json");
-    const floors = await MpApi.get("assets/api/home/floors.json");
-    const feed = await MpApi.get("assets/api/home/feed.json");
-    if ((!!this.__unmounted)) {
-      return;
-    }
-    this.setState(() => {
-      this._address = address;
-      this._cats = cats;
-      this._floors = floors;
-      this._feed = feed;
-      this._failed = ((((__nn(address) == null) || (__nn(cats) == null)) || (__nn(floors) == null)) || (__nn(feed) == null));
-      this._addressIndex = 0;
-      this._filter = 0;
+  build(context) {
+    return new ChangeNotifierProvider({
+      "create": (_) => { return (() => { const _t = new HomeVm(); _t.load(); return _t; })(); },
+      "child": (this.__k0 || (this.__k0 = new _HomeView({}))),
+      "typeArguments": {"T": "HomeVm"}
     });
   }
-  async _scan() {
-    const code = await AppNavigator.scanQrCode();
-    if (((__nn(code) == null) || (!!this.__unmounted))) {
-      return;
-    }
-    await AppNavigator.toast("扫码结果：" + code);
-  }
-  async _openAddressSheet() {
-    const picked = await AppNavigator.openAddressSheet(this._address["addresses"], this._addressIndex);
-    if (((__nn(picked) == null) || (!!this.__unmounted))) {
-      return;
-    }
-    this.setState(() => {
-      this._addressIndex = picked;
-    });
-  }
-  _sortedFeed(items) {
-    const out = [];
-    for (let i = 0; (i < items.length); (i++)) {
-      out.add(items[i]);
-    }
-    if ((this._filter === 1)) {
-      for (let i = 0; (i < out.length); (i++)) {
-        for (let j = (i + 1); (j < out.length); (j++)) {
-          if ((out[j]["distanceKm"] < out[i]["distanceKm"])) {
-            const tmp = out[i];
-            out[i] = out[j];
-            out[j] = tmp;
-          }
-        }
-      }
-    } else {
-      if ((this._filter === 2)) {
-        for (let i = 0; (i < out.length); (i++)) {
-          for (let j = (i + 1); (j < out.length); (j++)) {
-            if ((out[j]["sales"] > out[i]["sales"])) {
-              const tmp = out[i];
-              out[i] = out[j];
-              out[j] = tmp;
-            }
-          }
-        }
-      }
-    }
-    return out;
+}
+
+// 组件 _HomeView
+export class _HomeView extends StatelessWidget {
+  constructor(args) {
+    super(args);
   }
   _feedCard(item) {
     const type = item["type"];
@@ -115,14 +55,15 @@ export class HomePage extends StatefulWidget {
     });
   }
   build(context) {
-    if (((((__nn(this._address) == null) || (__nn(this._cats) == null)) || (__nn(this._floors) == null)) || (__nn(this._feed) == null))) {
+    const vm = context.watch({ typeArguments: {"T": "HomeVm"} });
+    if ((!vm.ready)) {
       return new Scaffold({
         "backgroundColor": (this.__k0 || (this.__k0 = new Color({
           "value": 0xFFF5F5F5
         }))),
         "body": new Center({
-          "child": this._failed ? new InkWell({
-            "onTap": () => this._load(),
+          "child": vm.failed ? new InkWell({
+            "onTap": () => { return vm.load(); },
             "child": (this.__k1 || (this.__k1 = new Padding({
               "child": new Text({
                 "style": new TextStyle({
@@ -149,9 +90,8 @@ export class HomePage extends StatefulWidget {
         })
       });
     }
-    const addresses = this._address["addresses"];
-    const floors = this._floors["floors"];
-    const feed = this._sortedFeed(this._feed["items"]);
+    const floors = vm.floorItems;
+    const feed = vm.feedItems;
     const left = [];
     const right = [];
     for (let i = 0; (i < feed.length); (i++)) {
@@ -170,20 +110,18 @@ export class HomePage extends StatefulWidget {
         "slivers": [
           new SliverToBoxAdapter({
             "child": new _HomeHeader({
-              "addressName": "" + addresses[this._addressIndex]["name"],
-              "onTapAddress": () => { return this._openAddressSheet(); },
-              "onTapScan": () => { return this._scan(); },
-              "cats": this._cats["items"],
-              "pageSize": this._cats["pageSize"]
+              "addressName": vm.addressName,
+              "onTapAddress": () => { return vm.openAddressSheet(); },
+              "onTapScan": () => { return vm.scan(); },
+              "cats": vm.catItems,
+              "pageSize": vm.catPageSize
             })
           }),
           new SliverToBoxAdapter({
             "child": new _HomeFilters({
-              "labels": this._feed["filters"],
-              "active": this._filter,
-              "onTap": (i) => { this.setState(() => {
-                  this._filter = i;
-                }); }
+              "labels": vm.filterLabels,
+              "active": vm.filter,
+              "onTap": (i) => { return vm.selectFilter(i); }
             })
           }),
           ...(() => { var out = []; for (let i = 0; (i < floors.length); (i++)) { out.push.apply(out, [new SliverToBoxAdapter({

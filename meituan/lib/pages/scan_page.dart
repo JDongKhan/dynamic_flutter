@@ -1,38 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:provider/provider.dart';
+
+import '../viewmodels/scan_vm.dart';
 
 /// 原生扫码页（**不参与翻译**）：识别到条码后把内容回传给打开它的路由。
-class ScanPage extends StatefulWidget {
+///
+/// **MVVM**：控制器与识别状态在 [ScanVm]，页面只是 View。
+class ScanPage extends StatelessWidget {
   const ScanPage({super.key});
 
   @override
-  State<ScanPage> createState() => _ScanPageState();
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider<ScanVm>(
+      create: (_) => ScanVm(),
+      child: const _ScanView(),
+    );
+  }
 }
 
-class _ScanPageState extends State<ScanPage> {
-  final MobileScannerController _controller = MobileScannerController();
-  bool _handled = false;
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  void _onDetect(BarcodeCapture capture) {
-    if (_handled) return;
-    for (final barcode in capture.barcodes) {
-      final value = barcode.rawValue;
-      if (value != null && value.isNotEmpty) {
-        _handled = true;
-        Navigator.of(context).pop(value);
-        return;
-      }
-    }
-  }
+class _ScanView extends StatelessWidget {
+  const _ScanView();
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<ScanVm>();
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
@@ -41,8 +33,12 @@ class _ScanPageState extends State<ScanPage> {
         foregroundColor: Colors.white,
       ),
       body: MobileScanner(
-        controller: _controller,
-        onDetect: _onDetect,
+        controller: vm.controller,
+        onDetect: (capture) {
+          final value = vm.onDetect(capture);
+          if (value == null) return;
+          Navigator.of(context).pop(value);
+        },
       ),
     );
   }

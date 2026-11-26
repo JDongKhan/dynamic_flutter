@@ -2,10 +2,12 @@
 // 由 dynamic_flutter_generator 从 lib/pages/paotui_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
+import { PaotuiVm } from '../viewmodels/paotui_vm.js';
 import { MpColors } from '../widgets/mp_ui.js';
 import { AppNavigator } from '../base/app_navigator.js';
 import { MpSubNav } from '../widgets/mp_ui.js';
 import { Alignment, Border, BorderRadius, BoxDecoration, Clip, Color, Colors, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, IconButton, Icons, LinearGradient, ListView, Padding, Positioned, Radius, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextSpan, TextStyle } from '../flutter.js';
+import { ChangeNotifierProvider } from '../packages/provider.js';
 
 // 组件 PaotuiPage
 export class PaotuiPage extends StatelessWidget {
@@ -13,28 +15,56 @@ export class PaotuiPage extends StatelessWidget {
     super(args);
   }
   build(context) {
+    return new ChangeNotifierProvider({
+      "create": (_) => { return new PaotuiVm(); },
+      "child": (this.__k0 || (this.__k0 = new _PaotuiView({}))),
+      "typeArguments": {"T": "PaotuiVm"}
+    });
+  }
+}
+
+// 组件 _PaotuiView
+export class _PaotuiView extends StatelessWidget {
+  constructor(args) {
+    super(args);
+  }
+  _children(vm) {
+    const out = [];
+    out.add((this.__k0 || (this.__k0 = new _PinkCoupon({}))));
+    out.add(new _OrderForm({
+      "items": vm.cars,
+      "from": vm.addrFrom,
+      "to": vm.addrTo
+    }));
+    out.add(new _ServiceRow({
+      "items": vm.services
+    }));
+    out.add(new _PromoPair({
+      "items": vm.promos
+    }));
+    out.add((this.__k1 || (this.__k1 = new SizedBox({
+      "height": 10
+    }))));
+    return out;
+  }
+  build(context) {
+    const vm = context.watch({ typeArguments: {"T": "PaotuiVm"} });
     return new Scaffold({
       "backgroundColor": MpColors.bg,
       "body": new Column({
         "children": [
-          (this.__k0 || (this.__k0 = new _PtHeader({}))),
+          new _PtHeader({
+            "items": vm.pills
+          }),
           new Expanded({
             "child": new ListView({
-              "padding": (this.__k1 || (this.__k1 = EdgeInsets.only({
+              "padding": (this.__k2 || (this.__k2 = EdgeInsets.only({
                 "bottom": 10
               }))),
-              "children": [
-                new _PinkCoupon({}),
-                new _OrderForm({}),
-                new _ServiceRow({}),
-                new _PromoPair({}),
-                new SizedBox({
-                  "height": 10
-                })
-              ]
+              "children": this._children(vm)
             })
           }),
-          (this.__k2 || (this.__k2 = new MpSubNav({
+          (this.__k3 || (this.__k3 = new MpSubNav({
             "active": 0,
             "items": [
               "🏃|跑腿",
@@ -48,116 +78,336 @@ export class PaotuiPage extends StatelessWidget {
   }
 }
 
+// 组件 _PtHeader
+export class _PtHeader extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
+  }
+  _cells() {
+    const out = [];
+    for (let i = 0; (i < this.items.length); (i++)) {
+      if ((i > 0)) {
+        out.add((this.__k0 || (this.__k0 = new SizedBox({
+          "width": 8
+        }))));
+      }
+      const cell70 = this.items[i];
+      out.add(new _PtPill({
+        "data": cell70
+      }));
+    }
+    return out;
+  }
+  build(context) {
+    return new Container({
+      "decoration": (this.__k1 || (this.__k1 = new BoxDecoration({
+        "gradient": new LinearGradient({
+          "begin": Alignment.topCenter,
+          "end": Alignment.bottomCenter,
+          "colors": [
+            new Color({
+              "value": 0xFFFFE96B
+            }),
+            new Color({
+              "value": 0xFFFFDE45
+            }),
+            new Color({
+              "value": 0xFFFFF6D6
+            })
+          ],
+          "stops": [
+            0.0,
+            0.7,
+            1.0
+          ]
+        })
+      }))),
+      "child": new SafeArea({
+        "bottom": false,
+        "child": new Column({
+          "children": [
+            new Padding({
+              "padding": (this.__k2 || (this.__k2 = EdgeInsets.fromLTRB({
+                "bottom": 0,
+                "left": 8,
+                "right": 14,
+                "top": 4
+              }))),
+              "child": new Row({
+                "children": [
+                  new IconButton({
+                    "onPressed": () => AppNavigator.back(),
+                    "icon": (this.__k3 || (this.__k3 = new Icon({
+                      "color": new Color({
+                        "value": 0xFF111111
+                      }),
+                      "icon": Icons.chevron_left_rounded,
+                      "size": 28
+                    })))
+                  }),
+                  (this.__k4 || (this.__k4 = new Text({
+                    "data": "跑腿",
+                    "style": new TextStyle({
+                      "fontSize": 18,
+                      "fontWeight": FontWeight.w700
+                    })
+                  }))),
+                  (this.__k5 || (this.__k5 = new SizedBox({
+                    "width": 4
+                  }))),
+                  (this.__k6 || (this.__k6 = new Text({
+                    "data": "南京市",
+                    "style": new TextStyle({
+                      "fontSize": 11.5,
+                      "color": new Color({
+                        "value": 0xFF4A3700
+                      })
+                    })
+                  }))),
+                  (this.__k7 || (this.__k7 = new Icon({
+                    "color": new Color({
+                      "value": 0xFF4A3700
+                    }),
+                    "icon": Icons.chevron_right,
+                    "size": 14
+                  }))),
+                  (this.__k8 || (this.__k8 = new Spacer({}))),
+                  (this.__k9 || (this.__k9 = new Text({
+                    "data": "🎧",
+                    "style": new TextStyle({
+                      "fontSize": 18
+                    })
+                  })))
+                ]
+              })
+            }),
+            new Padding({
+              "padding": (this.__k10 || (this.__k10 = EdgeInsets.fromLTRB({
+                "bottom": 0,
+                "left": 14,
+                "right": 14,
+                "top": 4
+              }))),
+              "child": new Row({
+                "children": this._cells()
+              })
+            }),
+            new Padding({
+              "padding": (this.__k11 || (this.__k11 = EdgeInsets.fromLTRB({
+                "bottom": 14,
+                "left": 20,
+                "right": 16,
+                "top": 14
+              }))),
+              "child": new Row({
+                "children": [
+                  new Expanded({
+                    "child": Text.rich({
+                      "style": (this.__k13 || (this.__k13 = new TextStyle({
+                        "fontSize": 23,
+                        "fontWeight": FontWeight.w800,
+                        "height": 1.35
+                      }))),
+                      "textSpan": (this.__k12 || (this.__k12 = new TextSpan({
+                        "children": [
+                          new TextSpan({
+                            "text": "“随叫随到\n",
+                            "style": new TextStyle({
+                              "color": new Color({
+                                "value": 0xFF2B2200
+                              })
+                            })
+                          }),
+                          new TextSpan({
+                            "text": "省时省心”",
+                            "style": new TextStyle({
+                              "color": new Color({
+                                "value": 0xFFE2371E
+                              })
+                            })
+                          })
+                        ]
+                      })))
+                    })
+                  }),
+                  (this.__k14 || (this.__k14 = new Text({
+                    "data": "🛵",
+                    "style": new TextStyle({
+                      "fontSize": 54
+                    })
+                  })))
+                ]
+              })
+            })
+          ]
+        })
+      })
+    });
+  }
+}
+
+// 组件 _PtPill
+export class _PtPill extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
+  }
+  build(context) {
+    const active = (__idx(this.data, "active") === true);
+    const badge = __nn(__idx(this.data, "badge"));
+    const label = "" + __nn(__idx(this.data, "label"));
+    return new Container({
+      "padding": (this.__k0 || (this.__k0 = EdgeInsets.symmetric({
+        "horizontal": 11,
+        "vertical": 7
+      }))),
+      "decoration": new BoxDecoration({
+        "color": active ? (this.__k1 || (this.__k1 = new Color({
+          "value": 0xFFFFFFFF
+        }))) : (this.__k2 || (this.__k2 = new Color({
+          "value": 0x33FFFFFF
+        }))),
+        "borderRadius": BorderRadius.circular({
+          "radius": 18
+        }),
+        "border": Border.all({
+          "color": active ? (this.__k1 || (this.__k1 = new Color({
+            "value": 0xFFFFFFFF
+          }))) : (this.__k3 || (this.__k3 = new Color({
+            "value": 0x66FFFFFF
+          }))),
+          "width": 0.6
+        })
+      }),
+      "child": new Row({
+        "children": [
+          new Text({
+            "style": new TextStyle({
+              "fontSize": 12.5,
+              "fontWeight": active ? FontWeight.w700 : FontWeight.w500,
+              "color": (this.__k4 || (this.__k4 = new Color({
+                "value": 0xFF3A2D00
+              })))
+            }),
+            "data": label
+          }),
+          ...((__nn(badge) != null) ? [new Container({
+              "margin": (this.__k5 || (this.__k5 = EdgeInsets.only({
+                "left": 4
+              }))),
+              "padding": (this.__k6 || (this.__k6 = EdgeInsets.symmetric({
+                "horizontal": 3,
+                "vertical": 1
+              }))),
+              "decoration": new BoxDecoration({
+                "color": (this.__k7 || (this.__k7 = new Color({
+                  "value": 0xFFFF4B2B
+                }))),
+                "borderRadius": BorderRadius.circular({
+                  "radius": 4
+                })
+              }),
+              "child": new Text({
+                "style": (this.__k8 || (this.__k8 = new TextStyle({
+                  "color": Colors.white,
+                  "fontSize": 7.5
+                }))),
+                "data": badge
+              })
+            })] : [])
+        ]
+      })
+    });
+  }
+}
+
 // 组件 _PromoPair
 export class _PromoPair extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
+  }
+  _card(data) {
+    const bgValue = __nn(__idx(data, "bg"));
+    const bg = new Color({value: bgValue});
+    const title = "" + __nn(__idx(data, "title"));
+    const titleColor = __nn(__idx(data, "titleColor"));
+    const desc = "" + __nn(__idx(data, "desc"));
+    const descColorValue = __nn(__idx(data, "descColor"));
+    const descColor = new Color({value: descColorValue});
+    return new DecoratedBox({
+      "decoration": new BoxDecoration({
+        "color": bg,
+        "borderRadius": (this.__k0 || (this.__k0 = BorderRadius.all({
+          "radius": Radius.circular({
+            "radius": 12
+          })
+        })))
+      }),
+      "child": new Padding({
+        "padding": (this.__k1 || (this.__k1 = EdgeInsets.all({
+          "value": 12
+        }))),
+        "child": new Column({
+          "crossAxisAlignment": CrossAxisAlignment.start,
+          "children": [
+            new Text({
+              "style": new TextStyle({
+                "fontSize": 13,
+                "fontWeight": FontWeight.w700,
+                "color": (__nn(titleColor) == null) ? null : new Color({
+                  "value": titleColor
+                })
+              }),
+              "data": title
+            }),
+            (this.__k2 || (this.__k2 = new SizedBox({
+              "height": 3
+            }))),
+            new Text({
+              "style": new TextStyle({
+                "fontSize": 10,
+                "color": descColor
+              }),
+              "data": desc
+            })
+          ]
+        })
+      })
+    });
   }
   build(context) {
-    return (this.__k0 || (this.__k0 = new Padding({
+    return new Padding({
+      "padding": (this.__k3 || (this.__k3 = EdgeInsets.fromLTRB({
+        "bottom": 0,
+        "left": 12,
+        "right": 12,
+        "top": 10
+      }))),
       "child": new Row({
         "children": [
           new Expanded({
-            "child": new DecoratedBox({
-              "decoration": new BoxDecoration({
-                "color": new Color({
-                  "value": 0xFFFFFFFF
-                }),
-                "borderRadius": BorderRadius.all({
-                  "radius": Radius.circular({
-                    "radius": 12
-                  })
-                })
-              }),
-              "child": new Padding({
-                "padding": EdgeInsets.all({
-                  "value": 12
-                }),
-                "child": new Column({
-                  "crossAxisAlignment": CrossAxisAlignment.start,
-                  "children": [
-                    new Text({
-                      "style": new TextStyle({
-                        "fontSize": 13,
-                        "fontWeight": FontWeight.w700
-                      }),
-                      "data": "美团跑腿"
-                    }),
-                    new SizedBox({
-                      "height": 3
-                    }),
-                    new Text({
-                      "style": new TextStyle({
-                        "fontSize": 10,
-                        "color": new Color({
-                          "value": 0xFFFF6B00
-                        })
-                      }),
-                      "data": "神券大抢购"
-                    })
-                  ]
-                })
-              })
-            })
+            "child": this._card(this.items[0])
           }),
-          new SizedBox({
+          (this.__k4 || (this.__k4 = new SizedBox({
             "width": 8
-          }),
+          }))),
           new Expanded({
-            "child": new DecoratedBox({
-              "decoration": new BoxDecoration({
-                "color": new Color({
-                  "value": 0xFFFFF6D6
-                }),
-                "borderRadius": BorderRadius.all({
-                  "radius": Radius.circular({
-                    "radius": 12
-                  })
-                })
-              }),
-              "child": new Padding({
-                "padding": EdgeInsets.all({
-                  "value": 12
-                }),
-                "child": new Column({
-                  "crossAxisAlignment": CrossAxisAlignment.start,
-                  "children": [
-                    new Text({
-                      "style": new TextStyle({
-                        "fontSize": 13,
-                        "fontWeight": FontWeight.w700,
-                        "color": new Color({
-                          "value": 0xFF7A5B00
-                        })
-                      }),
-                      "data": "充值赠"
-                    }),
-                    new SizedBox({
-                      "height": 3
-                    }),
-                    new Text({
-                      "style": new TextStyle({
-                        "fontSize": 10,
-                        "color": new Color({
-                          "value": 0xFFB08200
-                        })
-                      }),
-                      "data": "1个红包可用"
-                    })
-                  ]
-                })
-              })
-            })
+            "child": this._card(this.items[1])
           })
         ]
-      }),
-      "padding": EdgeInsets.fromLTRB({
-        "left": 12,
-        "top": 10,
-        "right": 12,
-        "bottom": 0
       })
-    })));
+    });
   }
 }
 
@@ -165,6 +415,22 @@ export class _PromoPair extends StatelessWidget {
 export class _ServiceRow extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
+  }
+  _cells() {
+    const out = [];
+    for (let i = 0; (i < this.items.length); (i++)) {
+      const cell357 = this.items[i];
+      out.add(new Expanded({
+        "child": new _Service({
+          "data": cell357
+        })
+      }));
+    }
+    return out;
   }
   build(context) {
     return new Container({
@@ -185,41 +451,9 @@ export class _ServiceRow extends StatelessWidget {
           "radius": 12
         })
       }),
-      "child": (this.__k3 || (this.__k3 = new Row({
-        "children": [
-          new Expanded({
-            "child": new _Service({
-              "icon": "🎫",
-              "label": "帮我办事",
-              "badge": "新升级"
-            })
-          }),
-          new Expanded({
-            "child": new _Service({
-              "icon": "🍽️",
-              "label": "餐厅取号"
-            })
-          }),
-          new Expanded({
-            "child": new _Service({
-              "icon": "🧺",
-              "label": "点餐帮取"
-            })
-          }),
-          new Expanded({
-            "child": new _Service({
-              "icon": "📦",
-              "label": "帮取快递"
-            })
-          }),
-          new Expanded({
-            "child": new _Service({
-              "icon": "💬",
-              "label": "更多服务"
-            })
-          })
-        ]
-      })))
+      "child": new Row({
+        "children": this._cells()
+      })
     });
   }
 }
@@ -231,11 +465,12 @@ export class _Service extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.icon = (args && args.icon !== undefined) ? args.icon : '';
-    this.label = (args && args.label !== undefined) ? args.label : '';
-    this.badge = (args && args.badge !== undefined) ? args.badge : null;
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const badge = __nn(__idx(this.data, "badge"));
+    const icon = "" + __nn(__idx(this.data, "icon"));
+    const label = "" + __nn(__idx(this.data, "label"));
     return new Column({
       "children": [
         new Stack({
@@ -245,9 +480,9 @@ export class _Service extends StatelessWidget {
               "style": (this.__k0 || (this.__k0 = new TextStyle({
                 "fontSize": 22
               }))),
-              "data": this.icon
+              "data": icon
             }),
-            ...((__nn(this.badge) != null) ? [new Positioned({
+            ...((__nn(badge) != null) ? [new Positioned({
                 "top": (-6),
                 "right": (-12),
                 "child": new Container({
@@ -268,7 +503,7 @@ export class _Service extends StatelessWidget {
                       "color": Colors.white,
                       "fontSize": 7
                     }))),
-                    "data": this.badge
+                    "data": badge
                   })
                 })
               })] : [])
@@ -285,7 +520,7 @@ export class _Service extends StatelessWidget {
             }),
             "fontSize": 10
           }))),
-          "data": this.label
+          "data": label
         })
       ]
     });
@@ -296,6 +531,12 @@ export class _Service extends StatelessWidget {
 export class _OrderForm extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
+    this.from = (args && args.from !== undefined) ? args.from : new Map();
+    this.to = (args && args.to !== undefined) ? args.to : new Map();
   }
   build(context) {
     return new Container({
@@ -361,14 +602,13 @@ export class _OrderForm extends StatelessWidget {
               }))),
               (this.__k7 || (this.__k7 = new Spacer({}))),
               new _CarPill({
-                "text": "两轮车",
-                "active": true
+                "data": this.items[0]
               }),
               (this.__k8 || (this.__k8 = new SizedBox({
                 "width": 4
               }))),
               new _CarPill({
-                "text": "汽车"
+                "data": this.items[1]
               })
             ]
           }),
@@ -387,18 +627,15 @@ export class _OrderForm extends StatelessWidget {
           (this.__k11 || (this.__k11 = new SizedBox({
             "height": 10
           }))),
-          (this.__k12 || (this.__k12 = new Row({
+          new Row({
             "children": [
               new _AddrBadge({
-                "text": "取",
-                "color": new Color({
-                  "value": 0xFFFF8A00
-                })
+                "data": this.from
               }),
-              new SizedBox({
+              (this.__k12 || (this.__k12 = new SizedBox({
                 "width": 8
-              }),
-              new Expanded({
+              }))),
+              (this.__k13 || (this.__k13 = new Expanded({
                 "child": new Column({
                   "crossAxisAlignment": CrossAxisAlignment.start,
                   "children": [
@@ -420,28 +657,25 @@ export class _OrderForm extends StatelessWidget {
                     })
                   ]
                 })
-              }),
-              new Icon({
-                "size": 16,
+              }))),
+              (this.__k14 || (this.__k14 = new Icon({
                 "color": new Color({
                   "value": 0xFFBBBBBB
                 }),
-                "icon": Icons.chevron_left
-              })
+                "icon": Icons.chevron_left,
+                "size": 16
+              })))
             ]
-          }))),
+          }),
           (this.__k11 || (this.__k11 = new SizedBox({
             "height": 10
           }))),
           new Row({
             "children": [
-              (this.__k13 || (this.__k13 = new _AddrBadge({
-                "color": new Color({
-                  "value": 0xFF00B96B
-                }),
-                "text": "收"
-              }))),
-              (this.__k14 || (this.__k14 = new SizedBox({
+              new _AddrBadge({
+                "data": this.to
+              }),
+              (this.__k12 || (this.__k12 = new SizedBox({
                 "width": 8
               }))),
               new Expanded({
@@ -461,23 +695,23 @@ export class _OrderForm extends StatelessWidget {
                       "radius": 10
                     })
                   }),
-                  "child": (this.__k17 || (this.__k17 = new Row({
+                  "child": new Row({
                     "children": [
-                      new Text({
+                      (this.__k17 || (this.__k17 = new Text({
+                        "data": "送到哪里？",
                         "style": new TextStyle({
                           "fontSize": 13,
                           "color": new Color({
                             "value": 0xFFBBBBBB
                           })
-                        }),
-                        "data": "送到哪里？"
-                      }),
-                      new Spacer({}),
+                        })
+                      }))),
+                      (this.__k7 || (this.__k7 = new Spacer({}))),
                       new _CarPill({
-                        "text": "地址簿"
+                        "data": this.items[2]
                       })
                     ]
-                  })))
+                  })
                 })
               })
             ]
@@ -583,16 +817,18 @@ export class _AddrBadge extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.text = (args && args.text !== undefined) ? args.text : '';
-    this.color = (args && args.color !== undefined) ? args.color : null;
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const color = __nn(__idx(this.data, "color"));
+    const badgeColor = new Color({value: color});
+    const text = "" + __nn(__idx(this.data, "text"));
     return new Container({
       "width": 20,
       "height": 20,
       "alignment": Alignment.center,
       "decoration": new BoxDecoration({
-        "color": this.color,
+        "color": badgeColor,
         "borderRadius": BorderRadius.circular({
           "radius": 5
         })
@@ -603,7 +839,7 @@ export class _AddrBadge extends StatelessWidget {
           "fontSize": 10.5,
           "fontWeight": FontWeight.w700
         }))),
-        "data": this.text
+        "data": text
       })
     });
   }
@@ -616,17 +852,18 @@ export class _CarPill extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.text = (args && args.text !== undefined) ? args.text : '';
-    this.active = (args && args.active !== undefined) ? args.active : false;
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const active = (__idx(this.data, "active") === true);
+    const text = "" + __nn(__idx(this.data, "text"));
     return new Container({
       "padding": (this.__k0 || (this.__k0 = EdgeInsets.symmetric({
         "horizontal": 8,
         "vertical": 2
       }))),
       "decoration": new BoxDecoration({
-        "color": this.active ? (this.__k1 || (this.__k1 = new Color({
+        "color": active ? (this.__k1 || (this.__k1 = new Color({
           "value": 0xFFFFF6D6
         }))) : (this.__k2 || (this.__k2 = new Color({
           "value": 0xFFFFFFFF
@@ -648,7 +885,7 @@ export class _CarPill extends StatelessWidget {
           }),
           "fontSize": 9.5
         }))),
-        "data": this.text
+        "data": text
       })
     });
   }
@@ -731,254 +968,6 @@ export class _PinkCoupon extends StatelessWidget {
               })
             })))
           })
-        ]
-      })
-    });
-  }
-}
-
-// 组件 _PtHeader
-export class _PtHeader extends StatelessWidget {
-  constructor(args) {
-    super(args);
-  }
-  build(context) {
-    return new Container({
-      "decoration": (this.__k0 || (this.__k0 = new BoxDecoration({
-        "gradient": new LinearGradient({
-          "begin": Alignment.topCenter,
-          "end": Alignment.bottomCenter,
-          "colors": [
-            new Color({
-              "value": 0xFFFFE96B
-            }),
-            new Color({
-              "value": 0xFFFFDE45
-            }),
-            new Color({
-              "value": 0xFFFFF6D6
-            })
-          ],
-          "stops": [
-            0.0,
-            0.7,
-            1.0
-          ]
-        })
-      }))),
-      "child": new SafeArea({
-        "bottom": false,
-        "child": new Column({
-          "children": [
-            new Padding({
-              "padding": (this.__k1 || (this.__k1 = EdgeInsets.fromLTRB({
-                "bottom": 0,
-                "left": 8,
-                "right": 14,
-                "top": 4
-              }))),
-              "child": new Row({
-                "children": [
-                  new IconButton({
-                    "onPressed": () => AppNavigator.back(),
-                    "icon": (this.__k2 || (this.__k2 = new Icon({
-                      "color": new Color({
-                        "value": 0xFF111111
-                      }),
-                      "icon": Icons.chevron_left_rounded,
-                      "size": 28
-                    })))
-                  }),
-                  (this.__k3 || (this.__k3 = new Text({
-                    "data": "跑腿",
-                    "style": new TextStyle({
-                      "fontSize": 18,
-                      "fontWeight": FontWeight.w700
-                    })
-                  }))),
-                  (this.__k4 || (this.__k4 = new SizedBox({
-                    "width": 4
-                  }))),
-                  (this.__k5 || (this.__k5 = new Text({
-                    "data": "南京市",
-                    "style": new TextStyle({
-                      "fontSize": 11.5,
-                      "color": new Color({
-                        "value": 0xFF4A3700
-                      })
-                    })
-                  }))),
-                  (this.__k6 || (this.__k6 = new Icon({
-                    "color": new Color({
-                      "value": 0xFF4A3700
-                    }),
-                    "icon": Icons.chevron_right,
-                    "size": 14
-                  }))),
-                  (this.__k7 || (this.__k7 = new Spacer({}))),
-                  (this.__k8 || (this.__k8 = new Text({
-                    "data": "🎧",
-                    "style": new TextStyle({
-                      "fontSize": 18
-                    })
-                  })))
-                ]
-              })
-            }),
-            (this.__k9 || (this.__k9 = new Padding({
-              "child": new Row({
-                "children": [
-                  new _PtPill({
-                    "label": "🧺 帮取送",
-                    "active": true
-                  }),
-                  new SizedBox({
-                    "width": 8
-                  }),
-                  new _PtPill({
-                    "label": "🛍️ 帮我买"
-                  }),
-                  new SizedBox({
-                    "width": 8
-                  }),
-                  new _PtPill({
-                    "label": "🙋 帮个忙",
-                    "badge": "帮搬运"
-                  })
-                ]
-              }),
-              "padding": EdgeInsets.fromLTRB({
-                "left": 14,
-                "top": 4,
-                "right": 14,
-                "bottom": 0
-              })
-            }))),
-            new Padding({
-              "padding": (this.__k10 || (this.__k10 = EdgeInsets.fromLTRB({
-                "bottom": 14,
-                "left": 20,
-                "right": 16,
-                "top": 14
-              }))),
-              "child": new Row({
-                "children": [
-                  new Expanded({
-                    "child": Text.rich({
-                      "style": (this.__k12 || (this.__k12 = new TextStyle({
-                        "fontSize": 23,
-                        "fontWeight": FontWeight.w800,
-                        "height": 1.35
-                      }))),
-                      "textSpan": (this.__k11 || (this.__k11 = new TextSpan({
-                        "children": [
-                          new TextSpan({
-                            "text": "“随叫随到\n",
-                            "style": new TextStyle({
-                              "color": new Color({
-                                "value": 0xFF2B2200
-                              })
-                            })
-                          }),
-                          new TextSpan({
-                            "text": "省时省心”",
-                            "style": new TextStyle({
-                              "color": new Color({
-                                "value": 0xFFE2371E
-                              })
-                            })
-                          })
-                        ]
-                      })))
-                    })
-                  }),
-                  (this.__k13 || (this.__k13 = new Text({
-                    "data": "🛵",
-                    "style": new TextStyle({
-                      "fontSize": 54
-                    })
-                  })))
-                ]
-              })
-            })
-          ]
-        })
-      })
-    });
-  }
-}
-
-// 组件 _PtPill
-export class _PtPill extends StatelessWidget {
-  constructor(args) {
-    super(args);
-    this.__applyProps(args);
-  }
-  __applyProps(args) {
-    this.label = (args && args.label !== undefined) ? args.label : '';
-    this.active = (args && args.active !== undefined) ? args.active : false;
-    this.badge = (args && args.badge !== undefined) ? args.badge : null;
-  }
-  build(context) {
-    return new Container({
-      "padding": (this.__k0 || (this.__k0 = EdgeInsets.symmetric({
-        "horizontal": 11,
-        "vertical": 7
-      }))),
-      "decoration": new BoxDecoration({
-        "color": this.active ? (this.__k1 || (this.__k1 = new Color({
-          "value": 0xFFFFFFFF
-        }))) : (this.__k2 || (this.__k2 = new Color({
-          "value": 0x33FFFFFF
-        }))),
-        "borderRadius": BorderRadius.circular({
-          "radius": 18
-        }),
-        "border": Border.all({
-          "color": this.active ? (this.__k1 || (this.__k1 = new Color({
-            "value": 0xFFFFFFFF
-          }))) : (this.__k3 || (this.__k3 = new Color({
-            "value": 0x66FFFFFF
-          }))),
-          "width": 0.6
-        })
-      }),
-      "child": new Row({
-        "children": [
-          new Text({
-            "style": new TextStyle({
-              "fontSize": 12.5,
-              "fontWeight": this.active ? FontWeight.w700 : FontWeight.w500,
-              "color": (this.__k4 || (this.__k4 = new Color({
-                "value": 0xFF3A2D00
-              })))
-            }),
-            "data": this.label
-          }),
-          ...((__nn(this.badge) != null) ? [new Container({
-              "margin": (this.__k5 || (this.__k5 = EdgeInsets.only({
-                "left": 4
-              }))),
-              "padding": (this.__k6 || (this.__k6 = EdgeInsets.symmetric({
-                "horizontal": 3,
-                "vertical": 1
-              }))),
-              "decoration": new BoxDecoration({
-                "color": (this.__k7 || (this.__k7 = new Color({
-                  "value": 0xFFFF4B2B
-                }))),
-                "borderRadius": BorderRadius.circular({
-                  "radius": 4
-                })
-              }),
-              "child": new Text({
-                "style": (this.__k8 || (this.__k8 = new TextStyle({
-                  "color": Colors.white,
-                  "fontSize": 7.5
-                }))),
-                "data": this.badge
-              })
-            })] : [])
         ]
       })
     });

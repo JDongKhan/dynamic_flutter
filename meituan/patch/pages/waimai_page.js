@@ -2,25 +2,14 @@
 // 由 dynamic_flutter_generator 从 lib/pages/waimai_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
+import { WaimaiVm } from '../viewmodels/waimai_vm.js';
 import { MpColors } from '../widgets/mp_ui.js';
 import { MpSubNav } from '../widgets/mp_ui.js';
 import { MpTag } from '../widgets/mp_ui.js';
 import { MpThumb } from '../widgets/mp_ui.js';
 import { MpSubHeader } from '../widgets/mp_ui.js';
 import { Alignment, Border, BorderRadius, BoxDecoration, BoxFit, BoxShape, Center, Clip, Color, Colors, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, Icons, Image, LinearGradient, ListView, MainAxisAlignment, MainAxisSize, Padding, Positioned, Radius, Row, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextOverflow, TextSpan, TextStyle, Wrap, double } from '../flutter.js';
-
-// 模型 _CatData
-export class _CatData {
-  constructor(args) {
-    this.__applyProps(args);
-  }
-  __applyProps(args) {
-    this.emoji = (args && args.emoji !== undefined) ? args.emoji : '';
-    this.label = (args && args.label !== undefined) ? args.label : '';
-    this.c1 = (args && args.c1 !== undefined) ? args.c1 : null;
-    this.c2 = (args && args.c2 !== undefined) ? args.c2 : null;
-  }
-}
+import { ChangeNotifierProvider } from '../packages/provider.js';
 
 // 组件 WaimaiPage
 export class WaimaiPage extends StatelessWidget {
@@ -28,6 +17,21 @@ export class WaimaiPage extends StatelessWidget {
     super(args);
   }
   build(context) {
+    return new ChangeNotifierProvider({
+      "create": (_) => { return new WaimaiVm(); },
+      "child": (this.__k0 || (this.__k0 = new _WaimaiView({}))),
+      "typeArguments": {"T": "WaimaiVm"}
+    });
+  }
+}
+
+// 组件 _WaimaiView
+export class _WaimaiView extends StatelessWidget {
+  constructor(args) {
+    super(args);
+  }
+  build(context) {
+    const vm = context.watch({ typeArguments: {"T": "WaimaiVm"} });
     return new Scaffold({
       "backgroundColor": MpColors.bg,
       "body": new Column({
@@ -39,23 +43,22 @@ export class WaimaiPage extends StatelessWidget {
                 "bottom": 10
               }))),
               "children": [
-                new _CatRow({}),
-                new _DualCards({}),
-                new _NearbyTitle({}),
-                new _MerchantCard({}),
-                new _CoffeeBanner({})
+                new _CatRow({
+                  "items": vm.cats
+                }),
+                new _DualCards({
+                  "items": vm.cards
+                }),
+                (this.__k2 || (this.__k2 = new _NearbyTitle({}))),
+                (this.__k3 || (this.__k3 = new _MerchantCard({}))),
+                (this.__k4 || (this.__k4 = new _CoffeeBanner({})))
               ]
             })
           }),
-          (this.__k2 || (this.__k2 = new MpSubNav({
-            "active": 0,
-            "items": [
-              "🥡|外卖",
-              "🎟️|神券",
-              "📋|订单",
-              "🙂|我的"
-            ]
-          })))
+          new MpSubNav({
+            "items": vm.subNav,
+            "active": 0
+          })
         ]
       })
     });
@@ -421,70 +424,103 @@ export class _NearbyTitle extends StatelessWidget {
 export class _DualCards extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
   }
   build(context) {
-    return (this.__k0 || (this.__k0 = new Padding({
+    return new Padding({
+      "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
+        "bottom": 0,
+        "left": 8,
+        "right": 8,
+        "top": 8
+      }))),
       "child": new Row({
         "crossAxisAlignment": CrossAxisAlignment.start,
         "children": [
           new Expanded({
             "child": new _GCard({
-              "title": "晚餐一口价",
-              "sub": "0元起送",
-              "items": [
-                new _GItem({
-                  "image": "assets/latte.jpg",
-                  "free": true,
-                  "name": "瑞幸咖啡",
-                  "desc": "茉莉花香拿铁",
-                  "price": "12.9",
-                  "note": "到手价"
-                }),
-                new _GItem({
-                  "image": "assets/skewers.jpg",
-                  "free": true,
-                  "name": "阿杜烧烤-龙",
-                  "desc": "招牌神串串桶-单",
-                  "price": "26.9",
-                  "note": "到手价"
-                })
-              ]
+              "data": this.items[0]
             })
           }),
-          new SizedBox({
+          (this.__k1 || (this.__k1 = new SizedBox({
             "width": 8
-          }),
+          }))),
           new Expanded({
             "child": new _GCard({
-              "title": "神券手",
-              "sub": "品质精选省心价",
-              "items": [
-                new _GItem({
-                  "image": "assets/skewers.jpg",
-                  "name": "蒙卡尔烧烤店",
-                  "desc": "5串羊肉串+5",
-                  "price": "25",
-                  "note": "低至5.8折"
-                }),
-                new _GItem({
-                  "image": "assets/skewers.jpg",
-                  "name": "徐人徐味",
-                  "desc": "5串现烤肉筋+",
-                  "price": "19.9",
-                  "note": "买贵必赔"
-                })
-              ]
+              "data": this.items[1]
             })
           })
         ]
-      }),
-      "padding": EdgeInsets.fromLTRB({
-        "left": 8,
-        "top": 8,
-        "right": 8,
-        "bottom": 0
       })
-    })));
+    });
+  }
+}
+
+// 组件 _GCard
+export class _GCard extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
+  }
+  build(context) {
+    const rows = __nn(__idx(this.data, "items"));
+    const title = "" + __nn(__idx(this.data, "title"));
+    const sub = "" + __nn(__idx(this.data, "sub"));
+    return new Container({
+      "padding": (this.__k0 || (this.__k0 = EdgeInsets.all({
+        "value": 10
+      }))),
+      "decoration": new BoxDecoration({
+        "color": (this.__k1 || (this.__k1 = new Color({
+          "value": 0xFFFFFFFF
+        }))),
+        "borderRadius": BorderRadius.circular({
+          "radius": 12
+        })
+      }),
+      "child": new Column({
+        "crossAxisAlignment": CrossAxisAlignment.start,
+        "children": [
+          new Row({
+            "crossAxisAlignment": CrossAxisAlignment.end,
+            "children": [
+              new Text({
+                "style": (this.__k2 || (this.__k2 = new TextStyle({
+                  "fontSize": 14.5,
+                  "fontWeight": FontWeight.w700
+                }))),
+                "data": title
+              }),
+              (this.__k3 || (this.__k3 = new SizedBox({
+                "width": 4
+              }))),
+              new Expanded({
+                "child": new Text({
+                  "maxLines": 1,
+                  "overflow": TextOverflow.ellipsis,
+                  "style": (this.__k4 || (this.__k4 = new TextStyle({
+                    "color": new Color({
+                      "value": 0xFFFF6B00
+                    }),
+                    "fontSize": 9
+                  }))),
+                  "data": sub
+                })
+              })
+            ]
+          }),
+          ...(() => { var out = []; for (let i = 0; (i < rows.length); (i++)) { out.push.apply(out, [new _GItem({
+                  "data": rows[i]
+                })]); } return out; })()
+        ]
+      })
+    });
   }
 }
 
@@ -495,14 +531,15 @@ export class _GItem extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.image = (args && args.image !== undefined) ? args.image : '';
-    this.name = (args && args.name !== undefined) ? args.name : '';
-    this.desc = (args && args.desc !== undefined) ? args.desc : '';
-    this.price = (args && args.price !== undefined) ? args.price : '';
-    this.note = (args && args.note !== undefined) ? args.note : '';
-    this.free = (args && args.free !== undefined) ? args.free : false;
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const free = (__idx(this.data, "free") === true);
+    const image = "" + __nn(__idx(this.data, "image"));
+    const name = "" + __nn(__idx(this.data, "name"));
+    const desc = "" + __nn(__idx(this.data, "desc"));
+    const price = "" + __nn(__idx(this.data, "price"));
+    const note = "" + __nn(__idx(this.data, "note"));
     return new Padding({
       "padding": (this.__k0 || (this.__k0 = EdgeInsets.only({
         "top": 7
@@ -511,7 +548,7 @@ export class _GItem extends StatelessWidget {
         "crossAxisAlignment": CrossAxisAlignment.start,
         "children": [
           new MpThumb({
-            "image": this.image,
+            "image": image,
             "width": 52,
             "height": 52,
             "radius": 7
@@ -525,7 +562,7 @@ export class _GItem extends StatelessWidget {
               "children": [
                 new Row({
                   "children": [
-                    ...(this.free ? [new Container({
+                    ...(free ? [new Container({
                         "margin": (this.__k2 || (this.__k2 = EdgeInsets.only({
                           "right": 3
                         }))),
@@ -557,7 +594,7 @@ export class _GItem extends StatelessWidget {
                           "fontSize": 11.5,
                           "fontWeight": FontWeight.w500
                         }))),
-                        "data": this.name
+                        "data": name
                       })
                     })
                   ]
@@ -574,7 +611,7 @@ export class _GItem extends StatelessWidget {
                     }),
                     "fontSize": 10
                   }))),
-                  "data": this.desc
+                  "data": desc
                 }),
                 (this.__k7 || (this.__k7 = new SizedBox({
                   "height": 2
@@ -596,10 +633,10 @@ export class _GItem extends StatelessWidget {
                         })))
                       }),
                       new TextSpan({
-                        "text": this.price
+                        "text": price
                       }),
                       new TextSpan({
-                        "text": " " + this.note,
+                        "text": " " + note,
                         "style": (this.__k10 || (this.__k10 = new TextStyle({
                           "color": new Color({
                             "value": 0xFF999999
@@ -620,72 +657,28 @@ export class _GItem extends StatelessWidget {
   }
 }
 
-// 组件 _GCard
-export class _GCard extends StatelessWidget {
+// 组件 _CatRow
+export class _CatRow extends StatelessWidget {
   constructor(args) {
     super(args);
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.title = (args && args.title !== undefined) ? args.title : '';
-    this.sub = (args && args.sub !== undefined) ? args.sub : '';
     this.items = (args && args.items !== undefined) ? args.items : [];
   }
-  build(context) {
-    return new Container({
-      "padding": (this.__k0 || (this.__k0 = EdgeInsets.all({
-        "value": 10
-      }))),
-      "decoration": new BoxDecoration({
-        "color": (this.__k1 || (this.__k1 = new Color({
-          "value": 0xFFFFFFFF
-        }))),
-        "borderRadius": BorderRadius.circular({
-          "radius": 12
+  _row(start, end) {
+    const out = [];
+    for (let i = start; (i < end); (i++)) {
+      const cell201 = this.items[i];
+      out.add(new Expanded({
+        "child": new _CatCell({
+          "data": cell201
         })
-      }),
-      "child": new Column({
-        "crossAxisAlignment": CrossAxisAlignment.start,
-        "children": [
-          new Row({
-            "crossAxisAlignment": CrossAxisAlignment.end,
-            "children": [
-              new Text({
-                "style": (this.__k2 || (this.__k2 = new TextStyle({
-                  "fontSize": 14.5,
-                  "fontWeight": FontWeight.w700
-                }))),
-                "data": this.title
-              }),
-              (this.__k3 || (this.__k3 = new SizedBox({
-                "width": 4
-              }))),
-              new Expanded({
-                "child": new Text({
-                  "maxLines": 1,
-                  "overflow": TextOverflow.ellipsis,
-                  "style": (this.__k4 || (this.__k4 = new TextStyle({
-                    "color": new Color({
-                      "value": 0xFFFF6B00
-                    }),
-                    "fontSize": 9
-                  }))),
-                  "data": this.sub
-                })
-              })
-            ]
-          }),
-          ...(() => { var out = []; for (let item of this.items) { out.push.apply(out, [item]); } return out; })()
-        ]
-      })
+      }));
+    }
+    return new Row({
+      "children": out
     });
-  }
-}
-
-// 组件 _CatRow
-export class _CatRow extends StatelessWidget {
-  constructor(args) {
-    super(args);
   }
   build(context) {
     return new Container({
@@ -700,27 +693,11 @@ export class _CatRow extends StatelessWidget {
       }))),
       "child": new Column({
         "children": [
-          new Row({
-            "children": [
-              ...(() => { var out = []; for (let i = 0; (i < 5); (i++)) { out.push.apply(out, [new Expanded({
-                      "child": new _CatCell({
-                        "data": _catItems[i]
-                      })
-                    })]); } return out; })()
-            ]
-          }),
+          this._row(0, 5),
           (this.__k2 || (this.__k2 = new SizedBox({
             "height": 10
           }))),
-          new Row({
-            "children": [
-              ...(() => { var out = []; for (let i = 5; (i < 10); (i++)) { out.push.apply(out, [new Expanded({
-                      "child": new _CatCell({
-                        "data": _catItems[i]
-                      })
-                    })]); } return out; })()
-            ]
-          }),
+          this._row(5, 10),
           (this.__k3 || (this.__k3 = new SizedBox({
             "height": 6
           }))),
@@ -769,9 +746,13 @@ export class _CatCell extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.data = (args && args.data !== undefined) ? args.data : null;
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const c1 = new Color({value: __nn(__idx(this.data, "c1"))});
+    const c2 = new Color({value: __nn(__idx(this.data, "c2"))});
+    const emoji = "" + __nn(__idx(this.data, "emoji"));
+    const label = "" + __nn(__idx(this.data, "label"));
     return new Column({
       "children": [
         new Container({
@@ -782,8 +763,8 @@ export class _CatCell extends StatelessWidget {
               "begin": Alignment.topLeft,
               "end": Alignment.bottomRight,
               "colors": [
-                this.data.c1,
-                this.data.c2
+                c1,
+                c2
               ]
             }),
             "borderRadius": BorderRadius.circular({
@@ -795,7 +776,7 @@ export class _CatCell extends StatelessWidget {
             "style": (this.__k0 || (this.__k0 = new TextStyle({
               "fontSize": 24
             }))),
-            "data": this.data.emoji
+            "data": emoji
           })
         }),
         (this.__k1 || (this.__k1 = new SizedBox({
@@ -809,7 +790,7 @@ export class _CatCell extends StatelessWidget {
             }),
             "fontSize": 10.5
           }))),
-          "data": this.data.label
+          "data": label
         })
       ]
     });
@@ -1074,6 +1055,4 @@ export class _HeadTabs extends StatelessWidget {
     });
   }
 }
-
-const _catItems = [new _CatData({emoji: "🍜", label: "美食", c1: new Color({value: 0xFFFFE9C9}), c2: new Color({value: 0xFFFFD08A})}), new _CatData({emoji: "🧋", label: "甜点饮品", c1: new Color({value: 0xFFFFE4EF}), c2: new Color({value: 0xFFFFC0D8})}), new _CatData({emoji: "🏪", label: "超市便利", c1: new Color({value: 0xFFE6F2FF}), c2: new Color({value: 0xFFBBD8FF})}), new _CatData({emoji: "🍎", label: "蔬菜水果", c1: new Color({value: 0xFFE6F8E7}), c2: new Color({value: 0xFFB7E8BA})}), new _CatData({emoji: "💊", label: "看病买药", c1: new Color({value: 0xFFFFF4D6}), c2: new Color({value: 0xFFFFDD8A})}), new _CatData({emoji: "🍚", label: "晚餐", c1: new Color({value: 0xFFEEE7FF}), c2: new Color({value: 0xFFCFC3FF})}), new _CatData({emoji: "🍱", label: "拼好饭", c1: new Color({value: 0xFFFFEFE3}), c2: new Color({value: 0xFFFFC9A8})}), new _CatData({emoji: "🪙", label: "天天津贴", c1: new Color({value: 0xFFFFE7E5}), c2: new Color({value: 0xFFFFBDB8})}), new _CatData({emoji: "🏃", label: "跑腿", c1: new Color({value: 0xFFFFECF4}), c2: new Color({value: 0xFFFFC2DA})}), new _CatData({emoji: "💐", label: "浪漫鲜花", c1: new Color({value: 0xFFFFE8F3}), c2: new Color({value: 0xFFFFC0DC})})];
 

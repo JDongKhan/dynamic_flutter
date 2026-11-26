@@ -1,28 +1,39 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../base/app_navigator.dart';
+import '../viewmodels/travel_vm.dart';
 import '../widgets/mp_ui.dart';
 
 /// 酒店旅行场景页（同一份代码同时产出原生与 JS 版本）：4 个分段面板。
+///
+/// **MVVM**：页面数据由 [TravelVm] 提供，页面只是 View。
 @PatchEntry()
-class TravelPage extends StatefulWidget {
+class TravelPage extends StatelessWidget {
   const TravelPage({super.key});
 
   @override
-  State<TravelPage> createState() => _TravelPageState();
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider<TravelVm>(
+      create: (_) => TravelVm(),
+      child: const _TravelView(),
+    );
+  }
 }
 
-class _TravelPageState extends State<TravelPage> {
-  int _tab = 0;
+class _TravelView extends StatelessWidget {
+  const _TravelView();
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<TravelVm>();
+    final tab = vm.tab;
     return Scaffold(
       backgroundColor: MpColors.bg,
       body: Column(
         children: [
-          _TravelHeader(tab: _tab, onTap: (i) => setState(() => _tab = i)),
+          _TravelHeader(tab: tab, onTap: (i) => vm.selectTab(i)),
           Expanded(
             child: Container(
               color: MpColors.bg,
@@ -42,11 +53,28 @@ class _TravelPageState extends State<TravelPage> {
                     child: ListView(
                       padding: const EdgeInsets.only(bottom: 10),
                       children: [
-                        switch (_tab) {
-                          0 => const _HotelPanel(),
-                          1 => const _FlightPanel(),
-                          2 => const _ScenicPanel(),
-                          _ => const _TourPanel(),
+                        switch (tab) {
+                          0 => _HotelPanel(
+                              segs: vm.hotelSegs,
+                              tiles: vm.hotelTiles,
+                              images: vm.hotelImages,
+                            ),
+                          1 => _FlightPanel(
+                              segs: vm.flightSegs,
+                              modes: vm.flightModes,
+                              prices: vm.flightPrices,
+                            ),
+                          2 => _ScenicPanel(
+                              deals: vm.scenicDeals,
+                              ranks: vm.scenicRanks,
+                              images: vm.scenicImages,
+                            ),
+                          _ => _TourPanel(
+                              tiles: vm.tourTiles,
+                              nearby: vm.tourNearby,
+                              routes: vm.tourRoutes,
+                              images: vm.tourImages,
+                            ),
                         },
                         const SizedBox(height: 8),
                       ],
@@ -395,16 +423,22 @@ class _ColCard extends StatelessWidget {
 }
 
 class _MiniItem extends StatelessWidget {
-  const _MiniItem({required this.image, required this.title, this.sub, this.price, this.corner});
+  const _MiniItem({required this.data});
 
-  final String image;
-  final String title;
-  final String? sub;
-  final String? price;
-  final String? corner;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    // 先取值再渲染：Map 读取只在局部变量初始化位置翻译成 `__idx`，
+    // 直接写在构造实参 / 集合 if / 插值里会保留原始下标（Map 取不到值）。
+    final String image = '${data['image']}';
+    final dynamic corner = data['corner'];
+    final String? cornerText = corner == null ? null : '$corner';
+    final String title = '${data['title']}';
+    final dynamic sub = data['sub'];
+    final String? subText = sub == null ? null : '$sub';
+    final dynamic price = data['price'];
+    final String? priceText = price == null ? null : '$price';
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -413,7 +447,7 @@ class _MiniItem extends StatelessWidget {
           Stack(
             children: [
               MpThumb(image: image, width: 48, height: 48, radius: 7),
-              if (corner != null)
+              if (cornerText != null)
                 Positioned(
                   left: 0,
                   bottom: 0,
@@ -423,7 +457,10 @@ class _MiniItem extends StatelessWidget {
                       color: Color(0x99000000),
                       borderRadius: BorderRadius.only(bottomLeft: Radius.circular(7)),
                     ),
-                    child: Text(corner!, style: const TextStyle(fontSize: 7.5, color: Colors.white)),
+                    child: Text(
+                      cornerText,
+                      style: const TextStyle(fontSize: 7.5, color: Colors.white),
+                    ),
                   ),
                 ),
             ],
@@ -433,15 +470,23 @@ class _MiniItem extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w500, height: 1.25)),
-                if (sub != null)
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w500, height: 1.25),
+                ),
+                if (subText != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
-                    child: Text(sub!, style: const TextStyle(fontSize: 8.5, color: Color(0xFFB08200))),
+                    child: Text(
+                      subText,
+                      style: const TextStyle(fontSize: 8.5, color: Color(0xFFB08200)),
+                    ),
                   ),
-                if (price != null)
+                if (priceText != null)
                   Text.rich(
-                    TextSpan(children: [const TextSpan(text: '¥', style: TextStyle(fontSize: 8.5)), TextSpan(text: price), const TextSpan(text: '起', style: TextStyle(fontSize: 8))]),
+                    TextSpan(children: [const TextSpan(text: '¥', style: TextStyle(fontSize: 8.5)), TextSpan(text: priceText), const TextSpan(text: '起', style: TextStyle(fontSize: 8))]),
                     style: const TextStyle(fontSize: 12.5, color: Color(0xFFFF3B2F), fontWeight: FontWeight.w700),
                   ),
               ],
@@ -453,52 +498,84 @@ class _MiniItem extends StatelessWidget {
   }
 }
 
-class _ImageCards extends StatelessWidget {
-  const _ImageCards({required this.images, required this.caps});
+/// 一列 `_MiniItem`（卡片内的纵向列表）。
+class _MiniItemList extends StatelessWidget {
+  const _MiniItemList({required this.items});
 
-  final List<String> images;
-  final List<String> caps;
+  final List<Map<String, dynamic>> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        for (var i = 0; i < items.length; i++) _MiniItem(data: items[i]),
+      ],
+    );
+  }
+}
+
+class _ImageCards extends StatelessWidget {
+  const _ImageCards({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  /// 等宽图卡，卡片之间留 8 的间距。
+  List<Widget> _cards() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 8));
+      final Map<String, dynamic> cell527 = items[i];
+      out.add(Expanded(child: _ImageCard(data: cell527)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
       child: Row(
+        children: _cards(),
+      ),
+    );
+  }
+}
+
+class _ImageCard extends StatelessWidget {
+  const _ImageCard({required this.data});
+
+  final Map<String, dynamic> data;
+
+  @override
+  Widget build(BuildContext context) {
+    final String image = '${data['image']}';
+    final String cap = '${data['cap']}';
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Stack(
         children: [
-          for (var i = 0; i < images.length; i++) ...[
-            if (i > 0) const SizedBox(width: 8),
-            Expanded(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Stack(
-                  children: [
-                    Image.asset(images[i], width: double.infinity, height: 100, fit: BoxFit.cover),
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      child: Container(
-                        padding: const EdgeInsets.fromLTRB(8, 14, 8, 6),
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [Color(0x00000000), Color(0xB3000000)],
-                          ),
-                        ),
-                        child: Text(
-                          caps[i],
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 9.5, color: Colors.white),
-                        ),
-                      ),
-                    ),
-                  ],
+          Image.asset(image, width: double.infinity, height: 100, fit: BoxFit.cover),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(8, 14, 8, 6),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x00000000), Color(0xB3000000)],
                 ),
               ),
+              child: Text(
+                cap,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 9.5, color: Colors.white),
+              ),
             ),
-          ],
+          ),
         ],
       ),
     );
@@ -545,13 +622,17 @@ class _WideBanner extends StatelessWidget {
 }
 
 class _HotelPanel extends StatelessWidget {
-  const _HotelPanel();
+  const _HotelPanel({required this.segs, required this.tiles, required this.images});
+
+  final List<String> segs;
+  final List<Map<String, dynamic>> tiles;
+  final List<Map<String, dynamic>> images;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const _Seg(labels: ['国内', '民宿', '钟点房']),
+        _Seg(labels: segs),
         _FormCard(
           child: Column(
             children: [
@@ -608,33 +689,23 @@ class _HotelPanel extends StatelessWidget {
           ),
         ),
         const _Btn(label: '找酒店'),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(12, 10, 12, 0),
-          child: Row(
-            children: [
-              Expanded(child: _MiniTile(icon: '🏷️', title: '特价酒店', sub: '好酒店 真便宜')),
-              SizedBox(width: 8),
-              Expanded(child: _MiniTile(icon: '🎟️', title: '酒店团购', sub: '全国通兑百元起')),
-              SizedBox(width: 8),
-              Expanded(child: _MiniTile(icon: '🧭', title: '旅行攻略', sub: '美团官方精选')),
-            ],
-          ),
-        ),
-        const _ImageCards(images: ['assets/hotel_room.jpg', 'assets/guesthouse.jpg'], caps: ['🏨 酒店 · 仓桥直街', '🏠 民宿 · 鲁迅故居']),
+        _MiniTileRow(items: tiles),
+        _ImageCards(items: images),
       ],
     );
   }
 }
 
 class _MiniTile extends StatelessWidget {
-  const _MiniTile({required this.icon, required this.title, required this.sub});
+  const _MiniTile({required this.data});
 
-  final String icon;
-  final String title;
-  final String sub;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String icon = '${data['icon']}';
+    final String title = '${data['title']}';
+    final String sub = '${data['sub']}';
     return Container(
       padding: const EdgeInsets.all(9),
       decoration: BoxDecoration(color: const Color(0xFFFFFFFF), borderRadius: BorderRadius.circular(10)),
@@ -646,27 +717,66 @@ class _MiniTile extends StatelessWidget {
               Text(icon, style: const TextStyle(fontSize: 13)),
               const SizedBox(width: 3),
               Flexible(
-                child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                ),
               ),
             ],
           ),
           const SizedBox(height: 3),
-          Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 9, color: Color(0xFF999999))),
+          Text(
+            sub,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 9, color: Color(0xFF999999)),
+          ),
         ],
       ),
     );
   }
 }
 
+/// 一排等宽的 `_MiniTile`，块之间留 8 的间距。
+class _MiniTileRow extends StatelessWidget {
+  const _MiniTileRow({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 8));
+      final Map<String, dynamic> cell751 = items[i];
+      out.add(Expanded(child: _MiniTile(data: cell751)));
+    }
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+      child: Row(children: _cells()),
+    );
+  }
+}
+
 class _FlightPanel extends StatelessWidget {
-  const _FlightPanel();
+  const _FlightPanel({required this.segs, required this.modes, required this.prices});
+
+  final List<String> segs;
+  final List<String> modes;
+  final List<Map<String, dynamic>> prices;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const _Seg(labels: ['机票', '火车票', '汽车票']),
-        const _Seg(labels: ['单程', '往返']),
+        _Seg(labels: segs),
+        _Seg(labels: modes),
         _FormCard(
           child: Column(
             children: [
@@ -715,14 +825,13 @@ class _FlightPanel extends StatelessWidget {
           padding: EdgeInsets.only(top: 10),
           child: Text('单单返现金 · 出差返百元', style: TextStyle(fontSize: 10, color: Color(0xFF2F7BFF))),
         ),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(12, 10, 12, 0),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
           child: _ColCard(
             title: '特价机票 ✈️',
             child: Column(
               children: [
-                _PriceRow(label: '南京 → 大连', price: '150'),
-                _PriceRow(label: '南京 → 揭阳', price: '184'),
+                for (var i = 0; i < prices.length; i++) _PriceRow(data: prices[i]),
               ],
             ),
           ),
@@ -734,13 +843,14 @@ class _FlightPanel extends StatelessWidget {
 }
 
 class _PriceRow extends StatelessWidget {
-  const _PriceRow({required this.label, required this.price});
+  const _PriceRow({required this.data});
 
-  final String label;
-  final String price;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String label = '${data['label']}';
+    final String price = '${data['price']}';
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
@@ -757,7 +867,11 @@ class _PriceRow extends StatelessWidget {
 }
 
 class _ScenicPanel extends StatelessWidget {
-  const _ScenicPanel();
+  const _ScenicPanel({required this.deals, required this.ranks, required this.images});
+
+  final List<Map<String, dynamic>> deals;
+  final List<Map<String, dynamic>> ranks;
+  final List<Map<String, dynamic>> images;
 
   @override
   Widget build(BuildContext context) {
@@ -765,45 +879,45 @@ class _ScenicPanel extends StatelessWidget {
       children: [
         _FormCard(child: const _CitySearch(city: '南京', hint: '热门景点')),
         const _Btn(label: '找景点'),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(12, 10, 12, 0),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: _ColCard(
                   title: '天天特价 🔥',
-                  child: Column(
-                    children: [
-                      _MiniItem(image: 'assets/lake.jpg', title: '南京欢乐谷【秋假专享】', price: '97'),
-                      _MiniItem(image: 'assets/museum.jpg', title: '大报恩寺遗址景区', price: '163'),
-                    ],
-                  ),
+                  child: _MiniItemList(items: deals),
                 ),
               ),
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               Expanded(
                 child: _ColCard(
                   title: '游玩榜单 🏆',
-                  child: Column(
-                    children: [
-                      _MiniItem(image: 'assets/lake.jpg', title: '南京欢乐谷大摆锤', sub: '必玩乐园 TOP1'),
-                      _MiniItem(image: 'assets/guesthouse.jpg', title: '红山森林动物园', sub: '周末遛娃 TOP1'),
-                    ],
-                  ),
+                  child: _MiniItemList(items: ranks),
                 ),
               ),
             ],
           ),
         ),
-        const _ImageCards(images: ['assets/lake.jpg', 'assets/museum.jpg'], caps: ['金秋出发看世界', '科举博物馆 · ¥49起']),
+        _ImageCards(items: images),
       ],
     );
   }
 }
 
 class _TourPanel extends StatelessWidget {
-  const _TourPanel();
+  const _TourPanel({
+    required this.tiles,
+    required this.nearby,
+    required this.routes,
+    required this.images,
+  });
+
+  final List<Map<String, dynamic>> tiles;
+  final List<Map<String, dynamic>> nearby;
+  final List<Map<String, dynamic>> routes;
+  final List<Map<String, dynamic>> images;
 
   @override
   Widget build(BuildContext context) {
@@ -811,52 +925,29 @@ class _TourPanel extends StatelessWidget {
       children: [
         _FormCard(child: const _CitySearch(city: '南京', hint: '杭州', prefix: '出发')),
         const _Btn(label: '找套餐'),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(12, 10, 12, 0),
-          child: Row(
-            children: [
-              Expanded(child: _MiniTile(icon: '👥', title: '跟团游', sub: '小团更省心')),
-              SizedBox(width: 8),
-              Expanded(child: _MiniTile(icon: '🚌', title: '一日游', sub: '周边说走就走')),
-              SizedBox(width: 8),
-              Expanded(child: _MiniTile(icon: '🚗', title: '租车自驾', sub: '自由安排')),
-              SizedBox(width: 8),
-              Expanded(child: _MiniTile(icon: '🎫', title: '亲子', sub: '乐园套餐')),
-            ],
-          ),
-        ),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(12, 10, 12, 0),
+        _MiniTileRow(items: tiles),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: _ColCard(
                   title: '周边游 🚗',
-                  child: Column(
-                    children: [
-                      _MiniItem(image: 'assets/lake.jpg', title: '太湖龙之梦大马戏套餐', sub: '2天1晚', price: '693', corner: '杭州'),
-                      _MiniItem(image: 'assets/museum.jpg', title: '游园林拙政园·寒山寺', sub: '11.26 周四', price: '63', corner: '苏州'),
-                    ],
-                  ),
+                  child: _MiniItemList(items: nearby),
                 ),
               ),
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               Expanded(
                 child: _ColCard(
                   title: '热门路线 🗺️',
-                  child: Column(
-                    children: [
-                      _MiniItem(image: 'assets/poster1.jpg', title: '故宫博物院·逛胡同听京剧', sub: '5天4晚', price: '1035', corner: '北京'),
-                      _MiniItem(image: 'assets/lake.jpg', title: '奔赴帕米尔·邂逅白沙湖', sub: '3天2晚', price: '1001', corner: '喀什'),
-                    ],
-                  ),
+                  child: _MiniItemList(items: routes),
                 ),
               ),
             ],
           ),
         ),
-        const _ImageCards(images: ['assets/lake.jpg', 'assets/poster2.jpg'], caps: ['小团游 · 美团好品', '经典大团 · 故宫深度游']),
+        _ImageCards(items: images),
       ],
     );
   }

@@ -1,31 +1,53 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../base/app_navigator.dart';
+import '../viewmodels/paotui_vm.dart';
 import '../widgets/mp_ui.dart';
 
 /// 跑腿场景页（同一份代码同时产出原生与 JS 版本）。
+///
+/// **MVVM**：页面数据由 [PaotuiVm] 提供，页面只是 View。
 @PatchEntry()
 class PaotuiPage extends StatelessWidget {
   const PaotuiPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return ChangeNotifierProvider<PaotuiVm>(
+      create: (_) => PaotuiVm(),
+      child: const _PaotuiView(),
+    );
+  }
+}
+
+class _PaotuiView extends StatelessWidget {
+  const _PaotuiView();
+
+  /// 页面滚动列表：优惠条 / 下单卡 / 服务入口 / 推广卡。
+  List<Widget> _children(PaotuiVm vm) {
+    final List<Widget> out = [];
+    out.add(const _PinkCoupon());
+    out.add(_OrderForm(items: vm.cars, from: vm.addrFrom, to: vm.addrTo));
+    out.add(_ServiceRow(items: vm.services));
+    out.add(_PromoPair(items: vm.promos));
+    out.add(const SizedBox(height: 10));
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = context.watch<PaotuiVm>();
     return Scaffold(
       backgroundColor: MpColors.bg,
       body: Column(
         children: [
-          const _PtHeader(),
+          _PtHeader(items: vm.pills),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.only(bottom: 10),
-              children: const [
-                _PinkCoupon(),
-                _OrderForm(),
-                _ServiceRow(),
-                _PromoPair(),
-                SizedBox(height: 10),
-              ],
+              children: _children(vm),
             ),
           ),
           const MpSubNav(items: ['🏃|跑腿', '📋|订单', '🙂|我的'], active: 0),
@@ -36,7 +58,20 @@ class PaotuiPage extends StatelessWidget {
 }
 
 class _PtHeader extends StatelessWidget {
-  const _PtHeader();
+  const _PtHeader({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  /// 服务胶囊依次排列，胶囊之间留 8 的间距。
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 8));
+      final Map<String, dynamic> cell70 = items[i];
+      out.add(_PtPill(data: cell70));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,17 +105,9 @@ class _PtHeader extends StatelessWidget {
                 ],
               ),
             ),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(14, 4, 14, 0),
-              child: Row(
-                children: [
-                  _PtPill(label: '🧺 帮取送', active: true),
-                  SizedBox(width: 8),
-                  _PtPill(label: '🛍️ 帮我买'),
-                  SizedBox(width: 8),
-                  _PtPill(label: '🙋 帮个忙', badge: '帮搬运'),
-                ],
-              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 4, 14, 0),
+              child: Row(children: _cells()),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 14, 16, 14),
@@ -109,14 +136,15 @@ class _PtHeader extends StatelessWidget {
 }
 
 class _PtPill extends StatelessWidget {
-  const _PtPill({required this.label, this.active = false, this.badge});
+  const _PtPill({required this.data});
 
-  final String label;
-  final bool active;
-  final String? badge;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final bool active = data['active'] == true;
+    final String? badge = data['badge'];
+    final String label = '${data['label']}';
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
       decoration: BoxDecoration(
@@ -135,7 +163,7 @@ class _PtPill extends StatelessWidget {
               margin: const EdgeInsets.only(left: 4),
               padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
               decoration: BoxDecoration(color: const Color(0xFFFF4B2B), borderRadius: BorderRadius.circular(4)),
-              child: Text(badge!, style: const TextStyle(fontSize: 7.5, color: Colors.white)),
+              child: Text(badge, style: const TextStyle(fontSize: 7.5, color: Colors.white)),
             ),
         ],
       ),
@@ -174,7 +202,12 @@ class _PinkCoupon extends StatelessWidget {
 }
 
 class _OrderForm extends StatelessWidget {
-  const _OrderForm();
+  const _OrderForm({required this.items, required this.from, required this.to});
+
+  /// 车型 / 地址簿胶囊：0 两轮车 / 1 汽车 / 2 地址簿。
+  final List<Map<String, dynamic>> items;
+  final Map<String, dynamic> from;
+  final Map<String, dynamic> to;
 
   @override
   Widget build(BuildContext context) {
@@ -196,19 +229,19 @@ class _OrderForm extends StatelessWidget {
               const Text('  ·  ', style: TextStyle(fontSize: 12, color: Color(0xFFBBBBBB))),
               const Text('1对1急送', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
               const Spacer(),
-              _CarPill(text: '两轮车', active: true),
+              _CarPill(data: items[0]),
               const SizedBox(width: 4),
-              _CarPill(text: '汽车'),
+              _CarPill(data: items[1]),
             ],
           ),
           const SizedBox(height: 7),
           const Text('附近有242位骑手，预计1分钟内接单', style: TextStyle(fontSize: 10, color: Color(0xFF999999))),
           const SizedBox(height: 10),
-          const Row(
+          Row(
             children: [
-              _AddrBadge(text: '取', color: Color(0xFFFF8A00)),
-              SizedBox(width: 8),
-              Expanded(
+              _AddrBadge(data: from),
+              const SizedBox(width: 8),
+              const Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -217,13 +250,13 @@ class _OrderForm extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.chevron_left, size: 16, color: Color(0xFFBBBBBB)),
+              const Icon(Icons.chevron_left, size: 16, color: Color(0xFFBBBBBB)),
             ],
           ),
           const SizedBox(height: 10),
           Row(
             children: [
-              const _AddrBadge(text: '收', color: Color(0xFF00B96B)),
+              _AddrBadge(data: to),
               const SizedBox(width: 8),
               Expanded(
                 child: Container(
@@ -232,11 +265,11 @@ class _OrderForm extends StatelessWidget {
                     border: Border.all(color: const Color(0xFFEFEFEF), width: 0.8),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: [
-                      Text('送到哪里？', style: TextStyle(fontSize: 13, color: Color(0xFFBBBBBB))),
-                      Spacer(),
-                      _CarPill(text: '地址簿'),
+                      const Text('送到哪里？', style: TextStyle(fontSize: 13, color: Color(0xFFBBBBBB))),
+                      const Spacer(),
+                      _CarPill(data: items[2]),
                     ],
                   ),
                 ),
@@ -273,13 +306,14 @@ class _OrderForm extends StatelessWidget {
 }
 
 class _CarPill extends StatelessWidget {
-  const _CarPill({required this.text, this.active = false});
+  const _CarPill({required this.data});
 
-  final String text;
-  final bool active;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final bool active = data['active'] == true;
+    final String text = '${data['text']}';
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
@@ -293,25 +327,39 @@ class _CarPill extends StatelessWidget {
 }
 
 class _AddrBadge extends StatelessWidget {
-  const _AddrBadge({required this.text, required this.color});
+  const _AddrBadge({required this.data});
 
-  final String text;
-  final Color color;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final dynamic color = data['color'];
+    final Color badgeColor = Color(color);
+    final String text = '${data['text']}';
     return Container(
       width: 20,
       height: 20,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(5)),
+      decoration: BoxDecoration(color: badgeColor, borderRadius: BorderRadius.circular(5)),
       child: Text(text, style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: Colors.white)),
     );
   }
 }
 
 class _ServiceRow extends StatelessWidget {
-  const _ServiceRow();
+  const _ServiceRow({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  /// 五个服务入口等宽排列。
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      final Map<String, dynamic> cell357 = items[i];
+      out.add(Expanded(child: _Service(data: cell357)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -319,28 +367,21 @@ class _ServiceRow extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(12, 10, 12, 0),
       padding: const EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(color: const Color(0xFFFFFFFF), borderRadius: BorderRadius.circular(12)),
-      child: const Row(
-        children: [
-          Expanded(child: _Service(icon: '🎫', label: '帮我办事', badge: '新升级')),
-          Expanded(child: _Service(icon: '🍽️', label: '餐厅取号')),
-          Expanded(child: _Service(icon: '🧺', label: '点餐帮取')),
-          Expanded(child: _Service(icon: '📦', label: '帮取快递')),
-          Expanded(child: _Service(icon: '💬', label: '更多服务')),
-        ],
-      ),
+      child: Row(children: _cells()),
     );
   }
 }
 
 class _Service extends StatelessWidget {
-  const _Service({required this.icon, required this.label, this.badge});
+  const _Service({required this.data});
 
-  final String icon;
-  final String label;
-  final String? badge;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String? badge = data['badge'];
+    final String icon = '${data['icon']}';
+    final String label = '${data['label']}';
     return Column(
       children: [
         Stack(
@@ -354,7 +395,7 @@ class _Service extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
                   decoration: BoxDecoration(color: const Color(0xFFFF4B2B), borderRadius: BorderRadius.circular(4)),
-                  child: Text(badge!, style: const TextStyle(fontSize: 7, color: Colors.white)),
+                  child: Text(badge, style: const TextStyle(fontSize: 7, color: Colors.white)),
                 ),
               ),
           ],
@@ -367,47 +408,51 @@ class _Service extends StatelessWidget {
 }
 
 class _PromoPair extends StatelessWidget {
-  const _PromoPair();
+  const _PromoPair({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  /// 单张推广卡（第一张白底，第二张米黄底）。
+  Widget _card(Map<String, dynamic> data) {
+    final dynamic bgValue = data['bg'];
+    final Color bg = Color(bgValue);
+    final String title = '${data['title']}';
+    final dynamic titleColor = data['titleColor'];
+    final String desc = '${data['desc']}';
+    final dynamic descColorValue = data['descColor'];
+    final Color descColor = Color(descColorValue);
+    return DecoratedBox(
+      decoration: BoxDecoration(color: bg, borderRadius: const BorderRadius.all(Radius.circular(12))),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: titleColor == null ? null : Color(titleColor),
+              ),
+            ),
+            const SizedBox(height: 3),
+            Text(desc, style: TextStyle(fontSize: 10, color: descColor)),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.fromLTRB(12, 10, 12, 0),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
       child: Row(
         children: [
-          Expanded(
-            child: DecoratedBox(
-              decoration: BoxDecoration(color: Color(0xFFFFFFFF), borderRadius: BorderRadius.all(Radius.circular(12))),
-              child: Padding(
-                padding: EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('美团跑腿', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
-                    SizedBox(height: 3),
-                    Text('神券大抢购', style: TextStyle(fontSize: 10, color: Color(0xFFFF6B00))),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          SizedBox(width: 8),
-          Expanded(
-            child: DecoratedBox(
-              decoration: BoxDecoration(color: Color(0xFFFFF6D6), borderRadius: BorderRadius.all(Radius.circular(12))),
-              child: Padding(
-                padding: EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('充值赠', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF7A5B00))),
-                    SizedBox(height: 3),
-                    Text('1个红包可用', style: TextStyle(fontSize: 10, color: Color(0xFFB08200))),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          Expanded(child: _card(items[0])),
+          const SizedBox(width: 8),
+          Expanded(child: _card(items[1])),
         ],
       ),
     );

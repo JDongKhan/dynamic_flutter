@@ -10,7 +10,7 @@ export class HomeFloor {
   }
   __applyProps(args) {
     this.type = (args && args.type !== undefined) ? args.type : '';
-    this.vm = (args && args.vm !== undefined) ? args.vm : 0;
+    this.vm = (args && args.vm !== undefined) ? args.vm : null;
   }
 }
 

@@ -1,102 +1,34 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../base/api_client.dart';
 import '../base/app_navigator.dart';
+import '../viewmodels/home_vm.dart';
 
 /// 首页（主 Tab）：楼层式布局。
+///
+/// **MVVM**：页面只是 View，数据与交互都在 [HomeVm]（`ChangeNotifierProvider`
+/// 注入），由 `context.watch` 订阅；这里不再持有任何业务状态。
 ///
 /// - 整体滚动用 [CustomScrollView] + sliver 楼层；
 /// - 每个楼层独立接口：地址 / 宫格 / 楼层 / 信息流分别来自 `assets/api/home/*.json`；
 /// - 宫格支持左右翻页（[PageView]，2 页 × 15 项）；
-/// - 收货地址弹层由页面自绘（纯 widget），原生与 JS 版本都可翻译。
+/// - 收货地址弹层是独立的 JS 页面（路由打开），原生与 JS 版本共用。
 @PatchEntry()
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider<HomeVm>(
+      create: (_) => HomeVm()..load(),
+      child: const _HomeView(),
+    );
+  }
 }
 
-class _HomePageState extends State<HomePage> {
-  dynamic _address;
-  dynamic _cats;
-  dynamic _floors;
-  dynamic _feed;
-  bool _failed = false;
-  int _addressIndex = 0;
-  int _filter = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    final address = await MpApi.get('assets/api/home/address.json');
-    final cats = await MpApi.get('assets/api/home/cats.json');
-    final floors = await MpApi.get('assets/api/home/floors.json');
-    final feed = await MpApi.get('assets/api/home/feed.json');
-    if (!mounted) return;
-    setState(() {
-      _address = address;
-      _cats = cats;
-      _floors = floors;
-      _feed = feed;
-      _failed = address == null || cats == null || floors == null || feed == null;
-      _addressIndex = 0;
-      _filter = 0;
-    });
-  }
-
-  Future<void> _scan() async {
-    final code = await AppNavigator.scanQrCode();
-    if (code == null || !mounted) return;
-    await AppNavigator.toast('扫码结果：$code');
-  }
-
-  /// 地址弹层用路由打开，内容是一个独立的 JS 页面（`AddressSheet`）。
-  Future<void> _openAddressSheet() async {
-    final picked = await AppNavigator.openAddressSheet(
-      _address['addresses'],
-      _addressIndex,
-    );
-    if (picked == null || !mounted) return;
-    setState(() {
-      _addressIndex = picked;
-    });
-  }
-
-  /// 按筛选重排信息流：0 推荐（接口顺序）/ 1 附近（距离升序）/ 2 销量（降序）。
-  List<dynamic> _sortedFeed(dynamic items) {
-    final List<dynamic> out = [];
-    for (var i = 0; i < items.length; i++) {
-      out.add(items[i]);
-    }
-    if (_filter == 1) {
-      for (var i = 0; i < out.length; i++) {
-        for (var j = i + 1; j < out.length; j++) {
-          if (out[j]['distanceKm'] < out[i]['distanceKm']) {
-            final tmp = out[i];
-            out[i] = out[j];
-            out[j] = tmp;
-          }
-        }
-      }
-    } else if (_filter == 2) {
-      for (var i = 0; i < out.length; i++) {
-        for (var j = i + 1; j < out.length; j++) {
-          if (out[j]['sales'] > out[i]['sales']) {
-            final tmp = out[i];
-            out[i] = out[j];
-            out[j] = tmp;
-          }
-        }
-      }
-    }
-    return out;
-  }
+class _HomeView extends StatelessWidget {
+  const _HomeView();
 
   Widget _feedCard(dynamic item) {
     final type = item['type'];
@@ -107,13 +39,14 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    if (_address == null || _cats == null || _floors == null || _feed == null) {
+    final vm = context.watch<HomeVm>();
+    if (!vm.ready) {
       return Scaffold(
         backgroundColor: const Color(0xFFF5F5F5),
         body: Center(
-          child: _failed
+          child: vm.failed
               ? InkWell(
-                  onTap: _load,
+                  onTap: () => vm.load(),
                   child: const Padding(
                     padding: EdgeInsets.all(16),
                     child: Text(
@@ -129,9 +62,8 @@ class _HomePageState extends State<HomePage> {
         ),
       );
     }
-    final addresses = _address['addresses'];
-    final floors = _floors['floors'];
-    final feed = _sortedFeed(_feed['items']);
+    final floors = vm.floorItems;
+    final feed = vm.feedItems;
     final List<Widget> left = [];
     final List<Widget> right = [];
     for (var i = 0; i < feed.length; i++) {
@@ -148,18 +80,18 @@ class _HomePageState extends State<HomePage> {
         slivers: [
               SliverToBoxAdapter(
                 child: _HomeHeader(
-                  addressName: '${addresses[_addressIndex]['name']}',
-                  onTapAddress: () => _openAddressSheet(),
-                  onTapScan: () => _scan(),
-                  cats: _cats['items'],
-                  pageSize: _cats['pageSize'],
+                  addressName: vm.addressName,
+                  onTapAddress: () => vm.openAddressSheet(),
+                  onTapScan: () => vm.scan(),
+                  cats: vm.catItems,
+                  pageSize: vm.catPageSize,
                 ),
               ),
               SliverToBoxAdapter(
                 child: _HomeFilters(
-                  labels: _feed['filters'],
-                  active: _filter,
-                  onTap: (i) => setState(() => _filter = i),
+                  labels: vm.filterLabels,
+                  active: vm.filter,
+                  onTap: (i) => vm.selectFilter(i),
                 ),
               ),
               for (var i = 0; i < floors.length; i++)

@@ -2,8 +2,10 @@
 // 由 dynamic_flutter_generator 从 lib/pages/address_sheet.dart 自动生成
 // 重新生成：dart run build_runner build
 
+import { AddressSheetVm } from '../viewmodels/address_sheet_vm.js';
 import { AppNavigator } from '../base/app_navigator.js';
 import { Border, BorderRadius, BorderSide, BoxDecoration, Color, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, Icons, InkWell, MainAxisSize, Padding, Radius, Row, SafeArea, SizedBox, StatelessWidget, Text, TextStyle } from '../flutter.js';
+import { ChangeNotifierProvider } from '../packages/provider.js';
 
 // 组件 AddressSheet
 export class AddressSheet extends StatelessWidget {
@@ -16,6 +18,22 @@ export class AddressSheet extends StatelessWidget {
     this.selected = (args && args.selected !== undefined) ? args.selected : 0;
   }
   build(context) {
+    return new ChangeNotifierProvider({
+      "create": (_) => { return new AddressSheetVm({addresses: this.addresses, selected: this.selected}); },
+      "child": (this.__k0 || (this.__k0 = new _AddressSheetView({}))),
+      "typeArguments": {"T": "AddressSheetVm"}
+    });
+  }
+}
+
+// 组件 _AddressSheetView
+export class _AddressSheetView extends StatelessWidget {
+  constructor(args) {
+    super(args);
+  }
+  build(context) {
+    const vm = context.watch({ typeArguments: {"T": "AddressSheetVm"} });
+    const addresses = vm.addresses;
     return new Container({
       "decoration": (this.__k0 || (this.__k0 = new BoxDecoration({
         "borderRadius": BorderRadius.vertical({
@@ -63,8 +81,8 @@ export class AddressSheet extends StatelessWidget {
                 ]
               })
             }),
-            ...(() => { var out = []; for (let i = 0; (i < this.addresses.length); (i++)) { out.push.apply(out, [new InkWell({
-                    "onTap": () => AppNavigator.closeAddressSheet(i),
+            ...(() => { var out = []; for (let i = 0; (i < addresses.length); (i++)) { out.push.apply(out, [new InkWell({
+                    "onTap": () => { return vm.pick(i); },
                     "child": new Container({
                       "padding": (this.__k4 || (this.__k4 = EdgeInsets.symmetric({
                         "horizontal": 16,
@@ -91,7 +109,7 @@ export class AddressSheet extends StatelessWidget {
                                     "fontSize": 13,
                                     "fontWeight": FontWeight.w600
                                   }))),
-                                  "data": "" + this.addresses[i]["name"]
+                                  "data": "" + addresses[i]["name"]
                                 }),
                                 (this.__k7 || (this.__k7 = new SizedBox({
                                   "height": 3
@@ -103,12 +121,12 @@ export class AddressSheet extends StatelessWidget {
                                     }),
                                     "fontSize": 11
                                   }))),
-                                  "data": "" + this.addresses[i]["detail"]
+                                  "data": "" + addresses[i]["detail"]
                                 })
                               ]
                             })
                           }),
-                          ...((__nn(i) === __nn(this.selected)) ? [(this.__k9 || (this.__k9 = new Icon({
+                          ...((i === vm.selectedIndex) ? [(this.__k9 || (this.__k9 = new Icon({
                               "color": new Color({
                                 "value": 0xFFFFB300
                               }),

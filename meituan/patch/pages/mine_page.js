@@ -2,7 +2,9 @@
 // 由 dynamic_flutter_generator 从 lib/pages/mine_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
+import { MineVm } from '../viewmodels/mine_vm.js';
 import { Alignment, BorderRadius, BoxDecoration, BoxShape, Clip, Color, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, Icons, LinearGradient, ListView, MainAxisAlignment, Padding, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextStyle } from '../flutter.js';
+import { ChangeNotifierProvider } from '../packages/provider.js';
 
 // 组件 MinePage
 export class MinePage extends StatelessWidget {
@@ -10,6 +12,21 @@ export class MinePage extends StatelessWidget {
     super(args);
   }
   build(context) {
+    return new ChangeNotifierProvider({
+      "create": (_) => { return new MineVm(); },
+      "child": (this.__k0 || (this.__k0 = new _MineView({}))),
+      "typeArguments": {"T": "MineVm"}
+    });
+  }
+}
+
+// 组件 _MineView
+export class _MineView extends StatelessWidget {
+  constructor(args) {
+    super(args);
+  }
+  build(context) {
+    const vm = context.watch({ typeArguments: {"T": "MineVm"} });
     return new Scaffold({
       "backgroundColor": (this.__k0 || (this.__k0 = new Color({
         "value": 0xFFF5F5F5
@@ -20,14 +37,27 @@ export class MinePage extends StatelessWidget {
             "child": new ListView({
               "padding": EdgeInsets.zero,
               "children": [
-                new _MineHeader({}),
-                new _ServiceRow({}),
-                new _OrdersPanel({}),
-                new _WalletPanel({}),
-                new _ToolsPanel({}),
-                new SizedBox({
+                new _MineHeader({
+                  "actions": vm.headerActions,
+                  "tiles": vm.goldTiles,
+                  "cells": vm.goldCells
+                }),
+                new _ServiceRow({
+                  "items": vm.serviceItems
+                }),
+                new _OrdersPanel({
+                  "items": vm.orderItems
+                }),
+                new _WalletPanel({
+                  "left": vm.walletLeft,
+                  "right": vm.walletRight
+                }),
+                new _ToolsPanel({
+                  "items": vm.tools
+                }),
+                (this.__k1 || (this.__k1 = new SizedBox({
                   "height": 12
-                })
+                })))
               ]
             })
           })
@@ -41,6 +71,22 @@ export class MinePage extends StatelessWidget {
 export class _ToolsPanel extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
+  }
+  _cells(start) {
+    const out = [];
+    for (let i = start; (i < (start + 4)); (i++)) {
+      const cell594 = this.items[i];
+      out.add(new Expanded({
+        "child": new _ToolItem({
+          "data": cell594
+        })
+      }));
+    }
+    return out;
   }
   build(context) {
     return new Container({
@@ -56,69 +102,19 @@ export class _ToolsPanel extends StatelessWidget {
         "right": 8,
         "top": 16
       }))),
-      "child": (this.__k3 || (this.__k3 = new Column({
+      "child": new Column({
         "children": [
           new Row({
-            "children": [
-              new Expanded({
-                "child": new _ToolItem({
-                  "emoji": "🧾",
-                  "label": "开发票"
-                })
-              }),
-              new Expanded({
-                "child": new _ToolItem({
-                  "emoji": "👥",
-                  "label": "小美评审团"
-                })
-              }),
-              new Expanded({
-                "child": new _ToolItem({
-                  "emoji": "🤝",
-                  "label": "我的公益"
-                })
-              }),
-              new Expanded({
-                "child": new _ToolItem({
-                  "emoji": "🍱",
-                  "label": "员工餐补"
-                })
-              })
-            ]
+            "children": this._cells(0)
           }),
-          new SizedBox({
+          (this.__k3 || (this.__k3 = new SizedBox({
             "height": 18
-          }),
+          }))),
           new Row({
-            "children": [
-              new Expanded({
-                "child": new _ToolItem({
-                  "emoji": "🏷️",
-                  "label": "入驻美团"
-                })
-              }),
-              new Expanded({
-                "child": new _ToolItem({
-                  "emoji": "🏪",
-                  "label": "我的店铺"
-                })
-              }),
-              new Expanded({
-                "child": new _ToolItem({
-                  "emoji": "➕",
-                  "label": "添加商户"
-                })
-              }),
-              new Expanded({
-                "child": new _ToolItem({
-                  "emoji": "▦",
-                  "label": "更多工具"
-                })
-              })
-            ]
+            "children": this._cells(4)
           })
         ]
-      })))
+      })
     });
   }
 }
@@ -130,17 +126,18 @@ export class _ToolItem extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.emoji = (args && args.emoji !== undefined) ? args.emoji : '';
-    this.label = (args && args.label !== undefined) ? args.label : '';
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const emoji = "" + __nn(__idx(this.data, "emoji"));
+    const label = "" + __nn(__idx(this.data, "label"));
     return new Column({
       "children": [
         new Text({
           "style": (this.__k0 || (this.__k0 = new TextStyle({
             "fontSize": 22
           }))),
-          "data": this.emoji
+          "data": emoji
         }),
         (this.__k1 || (this.__k1 = new SizedBox({
           "height": 6
@@ -152,7 +149,7 @@ export class _ToolItem extends StatelessWidget {
             }),
             "fontSize": 11
           }))),
-          "data": this.label
+          "data": label
         })
       ]
     });
@@ -163,8 +160,25 @@ export class _ToolItem extends StatelessWidget {
 export class _WalletPanel extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.left = (args && args.left !== undefined) ? args.left : new Map();
+    this.right = (args && args.right !== undefined) ? args.right : new Map();
   }
   build(context) {
+    const leftTitle = "" + __nn(__idx(this.left, "title"));
+    const leftAmount = "" + __nn(__idx(this.left, "amount"));
+    const leftUnit = "" + __nn(__idx(this.left, "unit"));
+    const leftDesc = "" + __nn(__idx(this.left, "desc"));
+    const leftDescRaw = __nn(__idx(this.left, "descColor"));
+    const leftDescColor = new Color({value: leftDescRaw});
+    const rightTitle = "" + __nn(__idx(this.right, "title"));
+    const rightAmount = "" + __nn(__idx(this.right, "amount"));
+    const rightUnit = "" + __nn(__idx(this.right, "unit"));
+    const rightDesc = "" + __nn(__idx(this.right, "desc"));
+    const rightDescRaw = __nn(__idx(this.right, "descColor"));
+    const rightDescColor = new Color({value: rightDescRaw});
     return new Container({
       "margin": (this.__k0 || (this.__k0 = EdgeInsets.only({
         "top": 8
@@ -180,7 +194,7 @@ export class _WalletPanel extends StatelessWidget {
       }))),
       "child": new Column({
         "children": [
-          new Row({
+          (this.__k3 || (this.__k3 = new Row({
             "children": [
               new Text({
                 "style": new TextStyle({
@@ -207,8 +221,8 @@ export class _WalletPanel extends StatelessWidget {
                 "icon": Icons.chevron_right
               })
             ]
-          }),
-          (this.__k3 || (this.__k3 = new SizedBox({
+          }))),
+          (this.__k4 || (this.__k4 = new SizedBox({
             "height": 12
           }))),
           new Row({
@@ -221,106 +235,102 @@ export class _WalletPanel extends StatelessWidget {
                     new Row({
                       "children": [
                         new Text({
-                          "style": new TextStyle({
+                          "style": (this.__k5 || (this.__k5 = new TextStyle({
                             "fontSize": 12.5
-                          }),
-                          "data": "美团 借钱"
+                          }))),
+                          "data": leftTitle
                         }),
-                        new SizedBox({
+                        (this.__k6 || (this.__k6 = new SizedBox({
                           "width": 4
-                        }),
-                        new _RecommendTag({})
+                        }))),
+                        (this.__k7 || (this.__k7 = new _RecommendTag({})))
                       ]
                     }),
-                    (this.__k4 || (this.__k4 = new SizedBox({
+                    (this.__k8 || (this.__k8 = new SizedBox({
                       "height": 7
                     }))),
                     new Row({
                       "crossAxisAlignment": CrossAxisAlignment.end,
                       "children": [
                         new Text({
-                          "style": new TextStyle({
+                          "style": (this.__k9 || (this.__k9 = new TextStyle({
                             "fontSize": 22,
                             "fontWeight": FontWeight.w700
-                          }),
-                          "data": "8,600"
+                          }))),
+                          "data": leftAmount
                         }),
                         new Text({
-                          "style": new TextStyle({
+                          "style": (this.__k10 || (this.__k10 = new TextStyle({
                             "fontSize": 11
-                          }),
-                          "data": "元"
+                          }))),
+                          "data": leftUnit
                         })
                       ]
                     }),
-                    (this.__k5 || (this.__k5 = new SizedBox({
+                    (this.__k11 || (this.__k11 = new SizedBox({
                       "height": 4
                     }))),
-                    (this.__k6 || (this.__k6 = new Text({
-                      "data": "点击领：14天免息券",
+                    new Text({
                       "style": new TextStyle({
                         "fontSize": 9.5,
-                        "color": new Color({
-                          "value": 0xFFFF6B00
-                        })
-                      })
-                    })))
+                        "color": leftDescColor
+                      }),
+                      "data": leftDesc
+                    })
                   ]
                 })
               }),
               new Container({
                 "width": 0.5,
                 "height": 58,
-                "color": (this.__k7 || (this.__k7 = new Color({
+                "color": (this.__k12 || (this.__k12 = new Color({
                   "value": 0xFFF0F0F0
                 })))
               }),
               new Expanded({
                 "child": new Padding({
-                  "padding": (this.__k8 || (this.__k8 = EdgeInsets.only({
+                  "padding": (this.__k13 || (this.__k13 = EdgeInsets.only({
                     "left": 14
                   }))),
                   "child": new Column({
                     "crossAxisAlignment": CrossAxisAlignment.start,
                     "children": [
                       new Text({
-                        "style": new TextStyle({
+                        "style": (this.__k5 || (this.__k5 = new TextStyle({
                           "fontSize": 12.5
-                        }),
-                        "data": "美团月付"
+                        }))),
+                        "data": rightTitle
                       }),
-                      new SizedBox({
+                      (this.__k8 || (this.__k8 = new SizedBox({
                         "height": 7
-                      }),
+                      }))),
                       new Row({
                         "crossAxisAlignment": CrossAxisAlignment.end,
                         "children": [
                           new Text({
-                            "style": new TextStyle({
+                            "style": (this.__k9 || (this.__k9 = new TextStyle({
                               "fontSize": 22,
                               "fontWeight": FontWeight.w700
-                            }),
-                            "data": "3"
+                            }))),
+                            "data": rightAmount
                           }),
                           new Text({
-                            "style": new TextStyle({
+                            "style": (this.__k10 || (this.__k10 = new TextStyle({
                               "fontSize": 11
-                            }),
-                            "data": "张"
+                            }))),
+                            "data": rightUnit
                           })
                         ]
                       }),
-                      new SizedBox({
+                      (this.__k11 || (this.__k11 = new SizedBox({
                         "height": 4
-                      }),
+                      }))),
                       new Text({
                         "style": new TextStyle({
                           "fontSize": 9.5,
-                          "color": new Color({
-                            "value": 0xFF999999
-                          })
+                          "color": rightDescColor
                         }),
-                        "data": "现金券待领"
+                        "data": rightDesc
                       })
                     ]
                   })
@@ -370,6 +380,22 @@ export class _RecommendTag extends StatelessWidget {
 export class _OrdersPanel extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
+  }
+  _cells() {
+    const out = [];
+    for (let i = 0; (i < this.items.length); (i++)) {
+      const cell396 = this.items[i];
+      out.add(new Expanded({
+        "child": new _OrderItem({
+          "data": cell396
+        })
+      }));
+    }
+    return out;
   }
   build(context) {
     return new Container({
@@ -388,7 +414,7 @@ export class _OrdersPanel extends StatelessWidget {
       "child": new Column({
         "crossAxisAlignment": CrossAxisAlignment.start,
         "children": [
-          new Row({
+          (this.__k3 || (this.__k3 = new Row({
             "children": [
               new Text({
                 "style": new TextStyle({
@@ -415,38 +441,12 @@ export class _OrdersPanel extends StatelessWidget {
                 "icon": Icons.chevron_right
               })
             ]
-          }),
-          (this.__k3 || (this.__k3 = new SizedBox({
+          }))),
+          (this.__k4 || (this.__k4 = new SizedBox({
             "height": 12
           }))),
           new Row({
-            "children": [
-              new Expanded({
-                "child": new _OrderItem({
-                  "emoji": "📋",
-                  "label": "全部订单"
-                })
-              }),
-              new Expanded({
-                "child": new _OrderItem({
-                  "emoji": "🕐",
-                  "label": "待收货/使用"
-                })
-              }),
-              new Expanded({
-                "child": new _OrderItem({
-                  "emoji": "💬",
-                  "label": "待评价",
-                  "dot": true
-                })
-              }),
-              new Expanded({
-                "child": new _OrderItem({
-                  "emoji": "💴",
-                  "label": "退款售后"
-                })
-              })
-            ]
+            "children": this._cells()
           })
         ]
       })
@@ -461,11 +461,12 @@ export class _OrderItem extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.emoji = (args && args.emoji !== undefined) ? args.emoji : '';
-    this.label = (args && args.label !== undefined) ? args.label : '';
-    this.dot = (args && args.dot !== undefined) ? args.dot : false;
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const dot = (__idx(this.data, "dot") === true);
+    const emoji = "" + __nn(__idx(this.data, "emoji"));
+    const label = "" + __nn(__idx(this.data, "label"));
     return new Stack({
       "alignment": Alignment.center,
       "clipBehavior": Clip.none,
@@ -476,7 +477,7 @@ export class _OrderItem extends StatelessWidget {
               "style": (this.__k0 || (this.__k0 = new TextStyle({
                 "fontSize": 22
               }))),
-              "data": this.emoji
+              "data": emoji
             }),
             (this.__k1 || (this.__k1 = new SizedBox({
               "height": 6
@@ -488,11 +489,11 @@ export class _OrderItem extends StatelessWidget {
                 }),
                 "fontSize": 11
               }))),
-              "data": this.label
+              "data": label
             })
           ]
         }),
-        ...(this.dot ? [new Positioned({
+        ...(dot ? [new Positioned({
             "top": (-2),
             "right": 26,
             "child": new Container({
@@ -515,6 +516,22 @@ export class _OrderItem extends StatelessWidget {
 export class _ServiceRow extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
+  }
+  _cells() {
+    const out = [];
+    for (let i = 0; (i < this.items.length); (i++)) {
+      const cell333 = this.items[i];
+      out.add(new Expanded({
+        "child": new _ServiceItem({
+          "data": cell333
+        })
+      }));
+    }
+    return out;
   }
   build(context) {
     return new Container({
@@ -524,35 +541,9 @@ export class _ServiceRow extends StatelessWidget {
       "padding": (this.__k1 || (this.__k1 = EdgeInsets.symmetric({
         "vertical": 14
       }))),
-      "child": (this.__k2 || (this.__k2 = new Row({
-        "children": [
-          new Expanded({
-            "child": new _ServiceItem({
-              "emoji": "⭐",
-              "label": "收藏"
-            })
-          }),
-          new Expanded({
-            "child": new _ServiceItem({
-              "emoji": "🕘",
-              "label": "浏览记录"
-            })
-          }),
-          new Expanded({
-            "child": new _ServiceItem({
-              "emoji": "🎫",
-              "label": "红包卡券"
-            })
-          }),
-          new Expanded({
-            "child": new _ServiceItem({
-              "emoji": "🪙",
-              "label": "美团币",
-              "badge": "25"
-            })
-          })
-        ]
-      })))
+      "child": new Row({
+        "children": this._cells()
+      })
     });
   }
 }
@@ -564,11 +555,13 @@ export class _ServiceItem extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.emoji = (args && args.emoji !== undefined) ? args.emoji : '';
-    this.label = (args && args.label !== undefined) ? args.label : '';
-    this.badge = (args && args.badge !== undefined) ? args.badge : null;
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const emoji = "" + __nn(__idx(this.data, "emoji"));
+    const label = "" + __nn(__idx(this.data, "label"));
+    const badge = __nn(__idx(this.data, "badge"));
+    const badgeText = ((__nn(badge) == null) ? "" : "" + badge);
     return new Stack({
       "alignment": Alignment.center,
       "clipBehavior": Clip.none,
@@ -579,7 +572,7 @@ export class _ServiceItem extends StatelessWidget {
               "style": (this.__k0 || (this.__k0 = new TextStyle({
                 "fontSize": 22
               }))),
-              "data": this.emoji
+              "data": emoji
             }),
             (this.__k1 || (this.__k1 = new SizedBox({
               "height": 5
@@ -591,11 +584,11 @@ export class _ServiceItem extends StatelessWidget {
                 }),
                 "fontSize": 11
               }))),
-              "data": this.label
+              "data": label
             })
           ]
         }),
-        ...((__nn(this.badge) != null) ? [new Positioned({
+        ...((__nn(badge) != null) ? [new Positioned({
             "top": (-3),
             "right": 26,
             "child": new Container({
@@ -617,7 +610,7 @@ export class _ServiceItem extends StatelessWidget {
                   }),
                   "fontSize": 8
                 }))),
-                "data": this.badge
+                "data": badgeText
               })
             })
           })] : [])
@@ -630,10 +623,116 @@ export class _ServiceItem extends StatelessWidget {
 export class _MineHeader extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.actions = (args && args.actions !== undefined) ? args.actions : [];
+    this.tiles = (args && args.tiles !== undefined) ? args.tiles : [];
+    this.cells = (args && args.cells !== undefined) ? args.cells : [];
+  }
+  _titleRow() {
+    const out = [];
+    out.add(new Container({
+      "width": 54,
+      "height": 54,
+      "decoration": (this.__k0 || (this.__k0 = new BoxDecoration({
+        "color": new Color({
+          "value": 0xFFFFFFFF
+        }),
+        "shape": BoxShape.circle
+      }))),
+      "alignment": Alignment.center,
+      "child": (this.__k1 || (this.__k1 = new Text({
+        "data": "🐨",
+        "style": new TextStyle({
+          "fontSize": 30
+        })
+      })))
+    }));
+    out.add((this.__k2 || (this.__k2 = new SizedBox({
+      "width": 10
+    }))));
+    out.add((this.__k3 || (this.__k3 = new Text({
+      "data": "MNM7745825...",
+      "style": new TextStyle({
+        "fontSize": 17,
+        "fontWeight": FontWeight.w700,
+        "letterSpacing": 0.3
+      })
+    }))));
+    out.add((this.__k4 || (this.__k4 = new Spacer({}))));
+    for (let i = 0; (i < this.actions.length); (i++)) {
+      if ((i > 0)) {
+        out.add((this.__k5 || (this.__k5 = new SizedBox({
+          "width": 8
+        }))));
+      }
+      const cell88 = this.actions[i];
+      out.add(new _GlassAction({
+        "data": cell88
+      }));
+    }
+    return out;
+  }
+  _tiles() {
+    const out = [];
+    for (let i = 0; (i < this.tiles.length); (i++)) {
+      if ((i > 0)) {
+        out.add((this.__k6 || (this.__k6 = new SizedBox({
+          "width": 6
+        }))));
+      }
+      const cell98 = this.tiles[i];
+      out.add(new Expanded({
+        "child": new _GoldTile({
+          "data": cell98
+        })
+      }));
+    }
+    return out;
+  }
+  _cells() {
+    const out = [];
+    for (let i = 0; (i < this.cells.length); (i++)) {
+      if ((i > 0)) {
+        out.add((this.__k7 || (this.__k7 = new SizedBox({
+          "child": new DecoratedBox({
+            "decoration": new BoxDecoration({
+              "color": new Color({
+                "value": 0xFFF2EBDA
+              })
+            })
+          }),
+          "height": 34,
+          "width": 1
+        }))));
+      }
+      const cell116 = this.cells[i];
+      out.add(new Expanded({
+        "child": new _GoldCell({
+          "data": cell116
+        })
+      }));
+    }
+    out.add((this.__k7 || (this.__k7 = new SizedBox({
+      "child": new DecoratedBox({
+        "decoration": new BoxDecoration({
+          "color": new Color({
+            "value": 0xFFF2EBDA
+          })
+        })
+      }),
+      "height": 34,
+      "width": 1
+    }))));
+    out.add((this.__k8 || (this.__k8 = new Expanded({
+      "child": new _GoldCta({})
+    }))));
+    return out;
   }
   build(context) {
     return new Container({
-      "decoration": (this.__k0 || (this.__k0 = new BoxDecoration({
+      "decoration": (this.__k9 || (this.__k9 = new BoxDecoration({
         "gradient": new LinearGradient({
           "begin": Alignment.topCenter,
           "end": Alignment.bottomCenter,
@@ -658,7 +757,7 @@ export class _MineHeader extends StatelessWidget {
       "child": new SafeArea({
         "bottom": false,
         "child": new Padding({
-          "padding": (this.__k1 || (this.__k1 = EdgeInsets.fromLTRB({
+          "padding": (this.__k10 || (this.__k10 = EdgeInsets.fromLTRB({
             "bottom": 4,
             "left": 14,
             "right": 14,
@@ -667,66 +766,25 @@ export class _MineHeader extends StatelessWidget {
           "child": new Column({
             "children": [
               new Row({
-                "children": [
-                  new Container({
-                    "width": 54,
-                    "height": 54,
-                    "decoration": (this.__k2 || (this.__k2 = new BoxDecoration({
-                      "color": new Color({
-                        "value": 0xFFFFFFFF
-                      }),
-                      "shape": BoxShape.circle
-                    }))),
-                    "alignment": Alignment.center,
-                    "child": (this.__k3 || (this.__k3 = new Text({
-                      "data": "🐨",
-                      "style": new TextStyle({
-                        "fontSize": 30
-                      })
-                    })))
-                  }),
-                  (this.__k4 || (this.__k4 = new SizedBox({
-                    "width": 10
-                  }))),
-                  (this.__k5 || (this.__k5 = new Text({
-                    "data": "MNM7745825...",
-                    "style": new TextStyle({
-                      "fontSize": 17,
-                      "fontWeight": FontWeight.w700,
-                      "letterSpacing": 0.3
-                    })
-                  }))),
-                  (this.__k6 || (this.__k6 = new Spacer({}))),
-                  (this.__k7 || (this.__k7 = new _GlassAction({
-                    "icon": "🎧",
-                    "label": "客服"
-                  }))),
-                  (this.__k8 || (this.__k8 = new SizedBox({
-                    "width": 8
-                  }))),
-                  (this.__k9 || (this.__k9 = new _GlassAction({
-                    "icon": "⚙️",
-                    "label": "设置"
-                  })))
-                ]
+                "children": this._titleRow()
               }),
-              (this.__k10 || (this.__k10 = new SizedBox({
+              (this.__k11 || (this.__k11 = new SizedBox({
                 "height": 12
               }))),
               new Container({
-                "padding": (this.__k11 || (this.__k11 = EdgeInsets.symmetric({
+                "padding": (this.__k12 || (this.__k12 = EdgeInsets.symmetric({
                   "horizontal": 12,
                   "vertical": 9
                 }))),
                 "decoration": new BoxDecoration({
-                  "color": (this.__k12 || (this.__k12 = new Color({
+                  "color": (this.__k13 || (this.__k13 = new Color({
                     "value": 0xEBFFFFFF
                   }))),
                   "borderRadius": BorderRadius.circular({
                     "radius": 11
                   })
                 }),
-                "child": new Row({
+                "child": (this.__k14 || (this.__k14 = new Row({
                   "children": [
                     new Text({
                       "style": new TextStyle({
@@ -753,17 +811,17 @@ export class _MineHeader extends StatelessWidget {
                       "data": "查看11项权益"
                     })
                   ]
-                })
+                })))
               }),
-              (this.__k13 || (this.__k13 = new SizedBox({
+              (this.__k15 || (this.__k15 = new SizedBox({
                 "height": 8
               }))),
               new Container({
-                "padding": (this.__k14 || (this.__k14 = EdgeInsets.all({
+                "padding": (this.__k16 || (this.__k16 = EdgeInsets.all({
                   "value": 10
                 }))),
                 "decoration": new BoxDecoration({
-                  "gradient": (this.__k15 || (this.__k15 = new LinearGradient({
+                  "gradient": (this.__k17 || (this.__k17 = new LinearGradient({
                     "begin": Alignment.topLeft,
                     "colors": [
                       new Color({
@@ -783,11 +841,11 @@ export class _MineHeader extends StatelessWidget {
                   })
                 }),
                 "child": new Container({
-                  "padding": (this.__k16 || (this.__k16 = EdgeInsets.all({
+                  "padding": (this.__k18 || (this.__k18 = EdgeInsets.all({
                     "value": 12
                   }))),
                   "decoration": new BoxDecoration({
-                    "gradient": (this.__k17 || (this.__k17 = new LinearGradient({
+                    "gradient": (this.__k19 || (this.__k19 = new LinearGradient({
                       "begin": Alignment.topLeft,
                       "colors": [
                         new Color({
@@ -809,7 +867,7 @@ export class _MineHeader extends StatelessWidget {
                   "child": new Column({
                     "crossAxisAlignment": CrossAxisAlignment.start,
                     "children": [
-                      new Row({
+                      (this.__k20 || (this.__k20 = new Row({
                         "children": [
                           new Text({
                             "style": new TextStyle({
@@ -834,11 +892,11 @@ export class _MineHeader extends StatelessWidget {
                             "data": "★★★★★"
                           })
                         ]
-                      }),
-                      (this.__k18 || (this.__k18 = new SizedBox({
+                      }))),
+                      (this.__k21 || (this.__k21 = new SizedBox({
                         "height": 3
                       }))),
-                      (this.__k19 || (this.__k19 = new Text({
+                      (this.__k22 || (this.__k22 = new Text({
                         "data": "成长值 2090 / 5000",
                         "style": new TextStyle({
                           "fontSize": 10.5,
@@ -847,47 +905,22 @@ export class _MineHeader extends StatelessWidget {
                           })
                         })
                       }))),
-                      (this.__k20 || (this.__k20 = new SizedBox({
+                      (this.__k23 || (this.__k23 = new SizedBox({
                         "height": 10
                       }))),
                       new Row({
-                        "children": [
-                          new Expanded({
-                            "child": new _GoldTile({
-                              "emoji": "🎁",
-                              "label": "惊喜多选1"
-                            })
-                          }),
-                          new SizedBox({
-                            "width": 6
-                          }),
-                          new Expanded({
-                            "child": new _GoldTile({
-                              "emoji": "💰",
-                              "label": "会员神券包"
-                            })
-                          }),
-                          new SizedBox({
-                            "width": 6
-                          }),
-                          new Expanded({
-                            "child": new _GoldTile({
-                              "emoji": "🕒",
-                              "label": "延迟退房"
-                            })
-                          })
-                        ]
+                        "children": this._tiles()
                       }),
-                      (this.__k13 || (this.__k13 = new SizedBox({
+                      (this.__k15 || (this.__k15 = new SizedBox({
                         "height": 8
                       }))),
                       new Container({
-                        "padding": (this.__k21 || (this.__k21 = EdgeInsets.symmetric({
+                        "padding": (this.__k24 || (this.__k24 = EdgeInsets.symmetric({
                           "horizontal": 2,
                           "vertical": 9
                         }))),
                         "decoration": new BoxDecoration({
-                          "color": (this.__k22 || (this.__k22 = new Color({
+                          "color": (this.__k25 || (this.__k25 = new Color({
                             "value": 0xFFFFFFFF
                           }))),
                           "borderRadius": BorderRadius.circular({
@@ -895,62 +928,7 @@ export class _MineHeader extends StatelessWidget {
                           })
                         }),
                         "child": new Row({
-                          "children": [
-                            new Expanded({
-                              "child": new _GoldCell({
-                                "price": "12",
-                                "label": "外卖大额神券"
-                              })
-                            }),
-                            new SizedBox({
-                              "width": 1,
-                              "height": 34,
-                              "child": new DecoratedBox({
-                                "decoration": new BoxDecoration({
-                                  "color": new Color({
-                                    "value": 0xFFF2EBDA
-                                  })
-                                })
-                              })
-                            }),
-                            new Expanded({
-                              "child": new _GoldCell({
-                                "price": "12",
-                                "label": "堂食膨胀神券"
-                              })
-                            }),
-                            new SizedBox({
-                              "width": 1,
-                              "height": 34,
-                              "child": new DecoratedBox({
-                                "decoration": new BoxDecoration({
-                                  "color": new Color({
-                                    "value": 0xFFF2EBDA
-                                  })
-                                })
-                              })
-                            }),
-                            new Expanded({
-                              "child": new _GoldCell({
-                                "price": "9",
-                                "label": "堂食神券"
-                              })
-                            }),
-                            new SizedBox({
-                              "width": 1,
-                              "height": 34,
-                              "child": new DecoratedBox({
-                                "decoration": new BoxDecoration({
-                                  "color": new Color({
-                                    "value": 0xFFF2EBDA
-                                  })
-                                })
-                              })
-                            }),
-                            new Expanded({
-                              "child": new _GoldCta({})
-                            })
-                          ]
+                          "children": this._cells()
                         })
                       })
                     ]
@@ -1022,10 +1000,11 @@ export class _GoldCell extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.price = (args && args.price !== undefined) ? args.price : '';
-    this.label = (args && args.label !== undefined) ? args.label : '';
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const price = "" + __nn(__idx(this.data, "price"));
+    const label = "" + __nn(__idx(this.data, "label"));
     return new Column({
       "children": [
         new Row({
@@ -1050,7 +1029,7 @@ export class _GoldCell extends StatelessWidget {
                 "fontSize": 16,
                 "fontWeight": FontWeight.w700
               }))),
-              "data": this.price
+              "data": price
             })
           ]
         }),
@@ -1064,7 +1043,7 @@ export class _GoldCell extends StatelessWidget {
             }),
             "fontSize": 8.5
           }))),
-          "data": this.label
+          "data": label
         })
       ]
     });
@@ -1078,10 +1057,11 @@ export class _GoldTile extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.emoji = (args && args.emoji !== undefined) ? args.emoji : '';
-    this.label = (args && args.label !== undefined) ? args.label : '';
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const emoji = "" + __nn(__idx(this.data, "emoji"));
+    const label = "" + __nn(__idx(this.data, "label"));
     return new Container({
       "padding": (this.__k0 || (this.__k0 = EdgeInsets.symmetric({
         "horizontal": 4,
@@ -1101,7 +1081,7 @@ export class _GoldTile extends StatelessWidget {
             "style": (this.__k2 || (this.__k2 = new TextStyle({
               "fontSize": 18
             }))),
-            "data": this.emoji
+            "data": emoji
           }),
           (this.__k3 || (this.__k3 = new SizedBox({
             "height": 3
@@ -1114,7 +1094,7 @@ export class _GoldTile extends StatelessWidget {
               "fontSize": 9.5,
               "fontWeight": FontWeight.w600
             }))),
-            "data": this.label
+            "data": label
           })
         ]
       })
@@ -1129,10 +1109,11 @@ export class _GlassAction extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.icon = (args && args.icon !== undefined) ? args.icon : '';
-    this.label = (args && args.label !== undefined) ? args.label : '';
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const icon = "" + __nn(__idx(this.data, "icon"));
+    const label = "" + __nn(__idx(this.data, "label"));
     return new Container({
       "width": 36,
       "height": 36,
@@ -1150,7 +1131,7 @@ export class _GlassAction extends StatelessWidget {
               "fontSize": 12,
               "height": 1
             }))),
-            "data": this.icon
+            "data": icon
           }),
           (this.__k2 || (this.__k2 = new SizedBox({
             "height": 1
@@ -1163,7 +1144,7 @@ export class _GlassAction extends StatelessWidget {
               "fontSize": 8,
               "height": 1
             }))),
-            "data": this.label
+            "data": label
           })
         ]
       })

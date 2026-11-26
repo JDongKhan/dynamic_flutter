@@ -2,11 +2,13 @@
 // 由 dynamic_flutter_generator 从 lib/pages/travel_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
+import { TravelVm } from '../viewmodels/travel_vm.js';
 import { MpColors } from '../widgets/mp_ui.js';
 import { AppNavigator } from '../base/app_navigator.js';
 import { MpSubNav } from '../widgets/mp_ui.js';
 import { MpThumb } from '../widgets/mp_ui.js';
-import { Alignment, Axis, BorderRadius, BoxDecoration, BoxFit, Clip, ClipPath, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, CustomClipper, Divider, EdgeInsets, Expanded, Flexible, FontWeight, Icon, IconButton, Icons, Image, InkWell, LinearGradient, ListView, MainAxisAlignment, MainAxisSize, Offset, Padding, Path, PathOperation, Positioned, Radius, Rect, Row, SafeArea, Scaffold, SingleChildScrollView, SizedBox, Spacer, Stack, StatefulWidget, StatelessWidget, Text, TextOverflow, TextSpan, TextStyle, double } from '../flutter.js';
+import { Alignment, Axis, BorderRadius, BoxDecoration, BoxFit, Clip, ClipPath, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, CustomClipper, Divider, EdgeInsets, Expanded, Flexible, FontWeight, Icon, IconButton, Icons, Image, InkWell, LinearGradient, ListView, MainAxisAlignment, MainAxisSize, Offset, Padding, Path, PathOperation, Positioned, Radius, Rect, Row, SafeArea, Scaffold, SingleChildScrollView, SizedBox, Spacer, Stack, StatelessWidget, Text, TextOverflow, TextSpan, TextStyle, double } from '../flutter.js';
+import { ChangeNotifierProvider } from '../packages/provider.js';
 
 // 模型 _EarClipper
 export class _EarClipper extends CustomClipper {
@@ -28,21 +30,34 @@ export class _EarClipper extends CustomClipper {
 }
 
 // 组件 TravelPage
-export class TravelPage extends StatefulWidget {
+export class TravelPage extends StatelessWidget {
   constructor(args) {
     super(args);
-    this._tab = 0;
   }
   build(context) {
+    return new ChangeNotifierProvider({
+      "create": (_) => { return new TravelVm(); },
+      "child": (this.__k0 || (this.__k0 = new _TravelView({}))),
+      "typeArguments": {"T": "TravelVm"}
+    });
+  }
+}
+
+// 组件 _TravelView
+export class _TravelView extends StatelessWidget {
+  constructor(args) {
+    super(args);
+  }
+  build(context) {
+    const vm = context.watch({ typeArguments: {"T": "TravelVm"} });
+    const tab = vm.tab;
     return new Scaffold({
       "backgroundColor": MpColors.bg,
       "body": new Column({
         "children": [
           new _TravelHeader({
-            "tab": this._tab,
-            "onTap": (i) => { this.setState(() => {
-                this._tab = i;
-              }); }
+            "tab": tab,
+            "onTap": (i) => { return vm.selectTab(i); }
           }),
           new Expanded({
             "child": new Container({
@@ -68,13 +83,30 @@ export class TravelPage extends StatefulWidget {
                         "bottom": 10
                       }))),
                       "children": [
-                        (() => { switch (this._tab) {
-                            case 0: return (this.__k2 || (this.__k2 = new _HotelPanel({})));
-                            case 1: return (this.__k3 || (this.__k3 = new _FlightPanel({})));
-                            case 2: return (this.__k4 || (this.__k4 = new _ScenicPanel({})));
-                            default: return (this.__k5 || (this.__k5 = new _TourPanel({})));
+                        (() => { switch (tab) {
+                            case 0: return new _HotelPanel({
+                              "segs": vm.hotelSegs,
+                              "tiles": vm.hotelTiles,
+                              "images": vm.hotelImages
+                            });
+                            case 1: return new _FlightPanel({
+                              "segs": vm.flightSegs,
+                              "modes": vm.flightModes,
+                              "prices": vm.flightPrices
+                            });
+                            case 2: return new _ScenicPanel({
+                              "deals": vm.scenicDeals,
+                              "ranks": vm.scenicRanks,
+                              "images": vm.scenicImages
+                            });
+                            default: return new _TourPanel({
+                              "tiles": vm.tourTiles,
+                              "nearby": vm.tourNearby,
+                              "routes": vm.tourRoutes,
+                              "images": vm.tourImages
+                            });
                           } })(),
-                        (this.__k6 || (this.__k6 = new SizedBox({
+                        (this.__k2 || (this.__k2 = new SizedBox({
                           "height": 8
                         })))
                       ]
@@ -84,7 +116,7 @@ export class TravelPage extends StatefulWidget {
               })
             })
           }),
-          (this.__k7 || (this.__k7 = new MpSubNav({
+          (this.__k3 || (this.__k3 = new MpSubNav({
             "active": 0,
             "items": [
               "🏨|酒店旅行",
@@ -249,6 +281,13 @@ export class _TabEar extends StatelessWidget {
 export class _TourPanel extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.tiles = (args && args.tiles !== undefined) ? args.tiles : [];
+    this.nearby = (args && args.nearby !== undefined) ? args.nearby : [];
+    this.routes = (args && args.routes !== undefined) ? args.routes : [];
+    this.images = (args && args.images !== undefined) ? args.images : [];
   }
   build(context) {
     return new Column({
@@ -263,127 +302,44 @@ export class _TourPanel extends StatelessWidget {
         (this.__k1 || (this.__k1 = new _Btn({
           "label": "找套餐"
         }))),
-        (this.__k2 || (this.__k2 = new Padding({
-          "child": new Row({
-            "children": [
-              new Expanded({
-                "child": new _MiniTile({
-                  "icon": "👥",
-                  "title": "跟团游",
-                  "sub": "小团更省心"
-                })
-              }),
-              new SizedBox({
-                "width": 8
-              }),
-              new Expanded({
-                "child": new _MiniTile({
-                  "icon": "🚌",
-                  "title": "一日游",
-                  "sub": "周边说走就走"
-                })
-              }),
-              new SizedBox({
-                "width": 8
-              }),
-              new Expanded({
-                "child": new _MiniTile({
-                  "icon": "🚗",
-                  "title": "租车自驾",
-                  "sub": "自由安排"
-                })
-              }),
-              new SizedBox({
-                "width": 8
-              }),
-              new Expanded({
-                "child": new _MiniTile({
-                  "icon": "🎫",
-                  "title": "亲子",
-                  "sub": "乐园套餐"
-                })
-              })
-            ]
-          }),
-          "padding": EdgeInsets.fromLTRB({
+        new _MiniTileRow({
+          "items": this.tiles
+        }),
+        new Padding({
+          "padding": (this.__k2 || (this.__k2 = EdgeInsets.fromLTRB({
+            "bottom": 0,
             "left": 12,
-            "top": 10,
             "right": 12,
-            "bottom": 0
-          })
-        }))),
-        (this.__k3 || (this.__k3 = new Padding({
+            "top": 10
+          }))),
           "child": new Row({
             "crossAxisAlignment": CrossAxisAlignment.start,
             "children": [
               new Expanded({
                 "child": new _ColCard({
                   "title": "周边游 🚗",
-                  "child": new Column({
-                    "children": [
-                      new _MiniItem({
-                        "image": "assets/lake.jpg",
-                        "title": "太湖龙之梦大马戏套餐",
-                        "sub": "2天1晚",
-                        "price": "693",
-                        "corner": "杭州"
-                      }),
-                      new _MiniItem({
-                        "image": "assets/museum.jpg",
-                        "title": "游园林拙政园·寒山寺",
-                        "sub": "11.26 周四",
-                        "price": "63",
-                        "corner": "苏州"
-                      })
-                    ]
+                  "child": new _MiniItemList({
+                    "items": this.nearby
                   })
                 })
               }),
-              new SizedBox({
+              (this.__k3 || (this.__k3 = new SizedBox({
                 "width": 8
-              }),
+              }))),
               new Expanded({
                 "child": new _ColCard({
                   "title": "热门路线 🗺️",
-                  "child": new Column({
-                    "children": [
-                      new _MiniItem({
-                        "image": "assets/poster1.jpg",
-                        "title": "故宫博物院·逛胡同听京剧",
-                        "sub": "5天4晚",
-                        "price": "1035",
-                        "corner": "北京"
-                      }),
-                      new _MiniItem({
-                        "image": "assets/lake.jpg",
-                        "title": "奔赴帕米尔·邂逅白沙湖",
-                        "sub": "3天2晚",
-                        "price": "1001",
-                        "corner": "喀什"
-                      })
-                    ]
+                  "child": new _MiniItemList({
+                    "items": this.routes
                   })
                 })
               })
             ]
-          }),
-          "padding": EdgeInsets.fromLTRB({
-            "left": 12,
-            "top": 10,
-            "right": 12,
-            "bottom": 0
           })
-        }))),
-        (this.__k4 || (this.__k4 = new _ImageCards({
-          "caps": [
-            "小团游 · 美团好品",
-            "经典大团 · 故宫深度游"
-          ],
-          "images": [
-            "assets/lake.jpg",
-            "assets/poster2.jpg"
-          ]
-        })))
+        }),
+        new _ImageCards({
+          "items": this.images
+        })
       ]
     });
   }
@@ -396,76 +352,122 @@ export class _ImageCards extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.images = (args && args.images !== undefined) ? args.images : [];
-    this.caps = (args && args.caps !== undefined) ? args.caps : [];
+    this.items = (args && args.items !== undefined) ? args.items : [];
+  }
+  _cards() {
+    const out = [];
+    for (let i = 0; (i < this.items.length); (i++)) {
+      if ((i > 0)) {
+        out.add((this.__k0 || (this.__k0 = new SizedBox({
+          "width": 8
+        }))));
+      }
+      const cell527 = this.items[i];
+      out.add(new Expanded({
+        "child": new _ImageCard({
+          "data": cell527
+        })
+      }));
+    }
+    return out;
   }
   build(context) {
     return new Padding({
-      "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
+      "padding": (this.__k1 || (this.__k1 = EdgeInsets.fromLTRB({
         "bottom": 0,
         "left": 12,
         "right": 12,
         "top": 10
       }))),
       "child": new Row({
+        "children": this._cards()
+      })
+    });
+  }
+}
+
+// 组件 _ImageCard
+export class _ImageCard extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
+  }
+  build(context) {
+    const image = "" + __nn(__idx(this.data, "image"));
+    const cap = "" + __nn(__idx(this.data, "cap"));
+    return new ClipRRect({
+      "borderRadius": BorderRadius.circular({
+        "radius": 10
+      }),
+      "child": new Stack({
         "children": [
-          ...(() => { var out = []; for (let i = 0; (i < this.images.length); (i++)) { out.push.apply(out, [...((i > 0) ? [(this.__k1 || (this.__k1 = new SizedBox({
-                    "width": 8
-                  })))] : []), new Expanded({
-                  "child": new ClipRRect({
-                    "borderRadius": BorderRadius.circular({
-                      "radius": 10
+          Image.asset({
+            "width": double.infinity,
+            "height": 100,
+            "fit": BoxFit.cover,
+            "name": image
+          }),
+          new Positioned({
+            "left": 0,
+            "right": 0,
+            "bottom": 0,
+            "child": new Container({
+              "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
+                "bottom": 6,
+                "left": 8,
+                "right": 8,
+                "top": 14
+              }))),
+              "decoration": (this.__k1 || (this.__k1 = new BoxDecoration({
+                "gradient": new LinearGradient({
+                  "begin": Alignment.topCenter,
+                  "end": Alignment.bottomCenter,
+                  "colors": [
+                    new Color({
+                      "value": 0x00000000
                     }),
-                    "child": new Stack({
-                      "children": [
-                        Image.asset({
-                          "width": double.infinity,
-                          "height": 100,
-                          "fit": BoxFit.cover,
-                          "name": this.images[i]
-                        }),
-                        new Positioned({
-                          "left": 0,
-                          "right": 0,
-                          "bottom": 0,
-                          "child": new Container({
-                            "padding": (this.__k2 || (this.__k2 = EdgeInsets.fromLTRB({
-                              "bottom": 6,
-                              "left": 8,
-                              "right": 8,
-                              "top": 14
-                            }))),
-                            "decoration": (this.__k3 || (this.__k3 = new BoxDecoration({
-                              "gradient": new LinearGradient({
-                                "begin": Alignment.topCenter,
-                                "end": Alignment.bottomCenter,
-                                "colors": [
-                                  new Color({
-                                    "value": 0x00000000
-                                  }),
-                                  new Color({
-                                    "value": 0xB3000000
-                                  })
-                                ]
-                              })
-                            }))),
-                            "child": new Text({
-                              "maxLines": 1,
-                              "overflow": TextOverflow.ellipsis,
-                              "style": (this.__k4 || (this.__k4 = new TextStyle({
-                                "color": Colors.white,
-                                "fontSize": 9.5
-                              }))),
-                              "data": this.caps[i]
-                            })
-                          })
-                        })
-                      ]
+                    new Color({
+                      "value": 0xB3000000
                     })
-                  })
-                })]); } return out; })()
+                  ]
+                })
+              }))),
+              "child": new Text({
+                "maxLines": 1,
+                "overflow": TextOverflow.ellipsis,
+                "style": (this.__k2 || (this.__k2 = new TextStyle({
+                  "color": Colors.white,
+                  "fontSize": 9.5
+                }))),
+                "data": cap
+              })
+            })
+          })
         ]
       })
+    });
+  }
+}
+
+// 组件 _MiniItemList
+export class _MiniItemList extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
+  }
+  build(context) {
+    return new Column({
+      "children": [
+        ...(() => { var out = []; for (let i = 0; (i < this.items.length); (i++)) { out.push.apply(out, [new _MiniItem({
+                "data": this.items[i]
+              })]); } return out; })()
+      ]
     });
   }
 }
@@ -477,13 +479,17 @@ export class _MiniItem extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.image = (args && args.image !== undefined) ? args.image : '';
-    this.title = (args && args.title !== undefined) ? args.title : '';
-    this.sub = (args && args.sub !== undefined) ? args.sub : null;
-    this.price = (args && args.price !== undefined) ? args.price : null;
-    this.corner = (args && args.corner !== undefined) ? args.corner : null;
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const image = "" + __nn(__idx(this.data, "image"));
+    const corner = __nn(__idx(this.data, "corner"));
+    const cornerText = ((__nn(corner) == null) ? null : "" + corner);
+    const title = "" + __nn(__idx(this.data, "title"));
+    const sub = __nn(__idx(this.data, "sub"));
+    const subText = ((__nn(sub) == null) ? null : "" + sub);
+    const price = __nn(__idx(this.data, "price"));
+    const priceText = ((__nn(price) == null) ? null : "" + price);
     return new Padding({
       "padding": (this.__k0 || (this.__k0 = EdgeInsets.symmetric({
         "vertical": 4
@@ -494,12 +500,12 @@ export class _MiniItem extends StatelessWidget {
           new Stack({
             "children": [
               new MpThumb({
-                "image": this.image,
+                "image": image,
                 "width": 48,
                 "height": 48,
                 "radius": 7
               }),
-              ...((__nn(this.corner) != null) ? [new Positioned({
+              ...((__nn(cornerText) != null) ? [new Positioned({
                   "left": 0,
                   "bottom": 0,
                   "child": new Container({
@@ -522,7 +528,7 @@ export class _MiniItem extends StatelessWidget {
                         "color": Colors.white,
                         "fontSize": 7.5
                       }))),
-                      "data": this.corner
+                      "data": cornerText
                     })
                   })
                 })] : [])
@@ -543,9 +549,9 @@ export class _MiniItem extends StatelessWidget {
                     "fontWeight": FontWeight.w500,
                     "height": 1.25
                   }))),
-                  "data": this.title
+                  "data": title
                 }),
-                ...((__nn(this.sub) != null) ? [new Padding({
+                ...((__nn(subText) != null) ? [new Padding({
                     "padding": (this.__k6 || (this.__k6 = EdgeInsets.only({
                       "top": 2
                     }))),
@@ -556,10 +562,10 @@ export class _MiniItem extends StatelessWidget {
                         }),
                         "fontSize": 8.5
                       }))),
-                      "data": this.sub
+                      "data": subText
                     })
                   })] : []),
-                ...((__nn(this.price) != null) ? [Text.rich({
+                ...((__nn(priceText) != null) ? [Text.rich({
                     "style": (this.__k10 || (this.__k10 = new TextStyle({
                       "color": new Color({
                         "value": 0xFFFF3B2F
@@ -576,7 +582,7 @@ export class _MiniItem extends StatelessWidget {
                           "text": "¥"
                         }))),
                         new TextSpan({
-                          "text": this.price
+                          "text": priceText
                         }),
                         (this.__k9 || (this.__k9 = new TextSpan({
                           "style": new TextStyle({
@@ -653,6 +659,47 @@ export class _ColCard extends StatelessWidget {
   }
 }
 
+// 组件 _MiniTileRow
+export class _MiniTileRow extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
+  }
+  _cells() {
+    const out = [];
+    for (let i = 0; (i < this.items.length); (i++)) {
+      if ((i > 0)) {
+        out.add((this.__k0 || (this.__k0 = new SizedBox({
+          "width": 8
+        }))));
+      }
+      const cell751 = this.items[i];
+      out.add(new Expanded({
+        "child": new _MiniTile({
+          "data": cell751
+        })
+      }));
+    }
+    return out;
+  }
+  build(context) {
+    return new Padding({
+      "padding": (this.__k1 || (this.__k1 = EdgeInsets.fromLTRB({
+        "bottom": 0,
+        "left": 12,
+        "right": 12,
+        "top": 10
+      }))),
+      "child": new Row({
+        "children": this._cells()
+      })
+    });
+  }
+}
+
 // 组件 _MiniTile
 export class _MiniTile extends StatelessWidget {
   constructor(args) {
@@ -660,11 +707,12 @@ export class _MiniTile extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.icon = (args && args.icon !== undefined) ? args.icon : '';
-    this.title = (args && args.title !== undefined) ? args.title : '';
-    this.sub = (args && args.sub !== undefined) ? args.sub : '';
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const icon = "" + __nn(__idx(this.data, "icon"));
+    const title = "" + __nn(__idx(this.data, "title"));
+    const sub = "" + __nn(__idx(this.data, "sub"));
     return new Container({
       "padding": (this.__k0 || (this.__k0 = EdgeInsets.all({
         "value": 9
@@ -686,7 +734,7 @@ export class _MiniTile extends StatelessWidget {
                 "style": (this.__k2 || (this.__k2 = new TextStyle({
                   "fontSize": 13
                 }))),
-                "data": this.icon
+                "data": icon
               }),
               (this.__k3 || (this.__k3 = new SizedBox({
                 "width": 3
@@ -699,7 +747,7 @@ export class _MiniTile extends StatelessWidget {
                     "fontSize": 12,
                     "fontWeight": FontWeight.w600
                   }))),
-                  "data": this.title
+                  "data": title
                 })
               })
             ]
@@ -716,7 +764,7 @@ export class _MiniTile extends StatelessWidget {
               }),
               "fontSize": 9
             }))),
-            "data": this.sub
+            "data": sub
           })
         ]
       })
@@ -879,6 +927,12 @@ export class _FormCard extends StatelessWidget {
 export class _ScenicPanel extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.deals = (args && args.deals !== undefined) ? args.deals : [];
+    this.ranks = (args && args.ranks !== undefined) ? args.ranks : [];
+    this.images = (args && args.images !== undefined) ? args.images : [];
   }
   build(context) {
     return new Column({
@@ -892,70 +946,41 @@ export class _ScenicPanel extends StatelessWidget {
         (this.__k1 || (this.__k1 = new _Btn({
           "label": "找景点"
         }))),
-        (this.__k2 || (this.__k2 = new Padding({
+        new Padding({
+          "padding": (this.__k2 || (this.__k2 = EdgeInsets.fromLTRB({
+            "bottom": 0,
+            "left": 12,
+            "right": 12,
+            "top": 10
+          }))),
           "child": new Row({
             "crossAxisAlignment": CrossAxisAlignment.start,
             "children": [
               new Expanded({
                 "child": new _ColCard({
                   "title": "天天特价 🔥",
-                  "child": new Column({
-                    "children": [
-                      new _MiniItem({
-                        "image": "assets/lake.jpg",
-                        "title": "南京欢乐谷【秋假专享】",
-                        "price": "97"
-                      }),
-                      new _MiniItem({
-                        "image": "assets/museum.jpg",
-                        "title": "大报恩寺遗址景区",
-                        "price": "163"
-                      })
-                    ]
+                  "child": new _MiniItemList({
+                    "items": this.deals
                   })
                 })
               }),
-              new SizedBox({
+              (this.__k3 || (this.__k3 = new SizedBox({
                 "width": 8
-              }),
+              }))),
               new Expanded({
                 "child": new _ColCard({
                   "title": "游玩榜单 🏆",
-                  "child": new Column({
-                    "children": [
-                      new _MiniItem({
-                        "image": "assets/lake.jpg",
-                        "title": "南京欢乐谷大摆锤",
-                        "sub": "必玩乐园 TOP1"
-                      }),
-                      new _MiniItem({
-                        "image": "assets/guesthouse.jpg",
-                        "title": "红山森林动物园",
-                        "sub": "周末遛娃 TOP1"
-                      })
-                    ]
+                  "child": new _MiniItemList({
+                    "items": this.ranks
                   })
                 })
               })
             ]
-          }),
-          "padding": EdgeInsets.fromLTRB({
-            "left": 12,
-            "top": 10,
-            "right": 12,
-            "bottom": 0
           })
-        }))),
-        (this.__k3 || (this.__k3 = new _ImageCards({
-          "caps": [
-            "金秋出发看世界",
-            "科举博物馆 · ¥49起"
-          ],
-          "images": [
-            "assets/lake.jpg",
-            "assets/museum.jpg"
-          ]
-        })))
+        }),
+        new _ImageCards({
+          "items": this.images
+        })
       ]
     });
   }
@@ -965,27 +990,26 @@ export class _ScenicPanel extends StatelessWidget {
 export class _FlightPanel extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.segs = (args && args.segs !== undefined) ? args.segs : [];
+    this.modes = (args && args.modes !== undefined) ? args.modes : [];
+    this.prices = (args && args.prices !== undefined) ? args.prices : [];
   }
   build(context) {
     return new Column({
       "children": [
-        (this.__k0 || (this.__k0 = new _Seg({
-          "labels": [
-            "机票",
-            "火车票",
-            "汽车票"
-          ]
-        }))),
-        (this.__k1 || (this.__k1 = new _Seg({
-          "labels": [
-            "单程",
-            "往返"
-          ]
-        }))),
+        new _Seg({
+          "labels": this.segs
+        }),
+        new _Seg({
+          "labels": this.modes
+        }),
         new _FormCard({
           "child": new Column({
             "children": [
-              (this.__k2 || (this.__k2 = new Row({
+              (this.__k0 || (this.__k0 = new Row({
                 "children": [
                   new Text({
                     "style": new TextStyle({
@@ -1023,19 +1047,19 @@ export class _FlightPanel extends StatelessWidget {
                   })
                 ]
               }))),
-              (this.__k3 || (this.__k3 = new SizedBox({
+              (this.__k1 || (this.__k1 = new SizedBox({
                 "height": 8
               }))),
-              (this.__k4 || (this.__k4 = new Divider({
+              (this.__k2 || (this.__k2 = new Divider({
                 "color": new Color({
                   "value": 0xFFF2F2F2
                 }),
                 "height": 1
               }))),
-              (this.__k3 || (this.__k3 = new SizedBox({
+              (this.__k1 || (this.__k1 = new SizedBox({
                 "height": 8
               }))),
-              (this.__k5 || (this.__k5 = new Row({
+              (this.__k3 || (this.__k3 = new Row({
                 "children": [
                   new Text({
                     "style": new TextStyle({
@@ -1066,25 +1090,25 @@ export class _FlightPanel extends StatelessWidget {
                   })
                 ]
               }))),
-              (this.__k3 || (this.__k3 = new SizedBox({
+              (this.__k1 || (this.__k1 = new SizedBox({
                 "height": 8
               }))),
               new Row({
                 "children": [
                   new Container({
-                    "padding": (this.__k6 || (this.__k6 = EdgeInsets.symmetric({
+                    "padding": (this.__k4 || (this.__k4 = EdgeInsets.symmetric({
                       "horizontal": 9,
                       "vertical": 4
                     }))),
                     "decoration": new BoxDecoration({
-                      "color": (this.__k7 || (this.__k7 = new Color({
+                      "color": (this.__k5 || (this.__k5 = new Color({
                         "value": 0xFFF4F6FF
                       }))),
                       "borderRadius": BorderRadius.circular({
                         "radius": 6
                       })
                     }),
-                    "child": (this.__k8 || (this.__k8 = new Text({
+                    "child": (this.__k6 || (this.__k6 = new Text({
                       "data": "经济舱",
                       "style": new TextStyle({
                         "fontSize": 10.5,
@@ -1094,10 +1118,10 @@ export class _FlightPanel extends StatelessWidget {
                       })
                     })))
                   }),
-                  (this.__k9 || (this.__k9 = new SizedBox({
+                  (this.__k7 || (this.__k7 = new SizedBox({
                     "width": 8
                   }))),
-                  (this.__k10 || (this.__k10 = new Text({
+                  (this.__k8 || (this.__k8 = new Text({
                     "data": "公务/头等舱",
                     "style": new TextStyle({
                       "fontSize": 10.5,
@@ -1106,8 +1130,8 @@ export class _FlightPanel extends StatelessWidget {
                       })
                     })
                   }))),
-                  (this.__k11 || (this.__k11 = new Spacer({}))),
-                  (this.__k12 || (this.__k12 = new Icon({
+                  (this.__k9 || (this.__k9 = new Spacer({}))),
+                  (this.__k10 || (this.__k10 = new Icon({
                     "color": new Color({
                       "value": 0xFF777777
                     }),
@@ -1119,10 +1143,10 @@ export class _FlightPanel extends StatelessWidget {
             ]
           })
         }),
-        (this.__k13 || (this.__k13 = new _Btn({
+        (this.__k11 || (this.__k11 = new _Btn({
           "label": "找机票"
         }))),
-        (this.__k14 || (this.__k14 = new Padding({
+        (this.__k12 || (this.__k12 = new Padding({
           "child": new Text({
             "style": new TextStyle({
               "fontSize": 10,
@@ -1136,30 +1160,25 @@ export class _FlightPanel extends StatelessWidget {
             "top": 10
           })
         }))),
-        (this.__k15 || (this.__k15 = new Padding({
+        new Padding({
+          "padding": (this.__k13 || (this.__k13 = EdgeInsets.fromLTRB({
+            "bottom": 0,
+            "left": 12,
+            "right": 12,
+            "top": 10
+          }))),
           "child": new _ColCard({
             "title": "特价机票 ✈️",
             "child": new Column({
               "children": [
-                new _PriceRow({
-                  "label": "南京 → 大连",
-                  "price": "150"
-                }),
-                new _PriceRow({
-                  "label": "南京 → 揭阳",
-                  "price": "184"
-                })
+                ...(() => { var out = []; for (let i = 0; (i < this.prices.length); (i++)) { out.push.apply(out, [new _PriceRow({
+                        "data": this.prices[i]
+                      })]); } return out; })()
               ]
             })
-          }),
-          "padding": EdgeInsets.fromLTRB({
-            "left": 12,
-            "top": 10,
-            "right": 12,
-            "bottom": 0
           })
-        }))),
-        (this.__k16 || (this.__k16 = new _WideBanner({
+        }),
+        (this.__k14 || (this.__k14 = new _WideBanner({
           "image": "assets/lake.jpg",
           "sub": "演出门票 + 机票一站式预订",
           "title": "观演专享 领出行好礼"
@@ -1251,10 +1270,11 @@ export class _PriceRow extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.label = (args && args.label !== undefined) ? args.label : '';
-    this.price = (args && args.price !== undefined) ? args.price : '';
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const label = "" + __nn(__idx(this.data, "label"));
+    const price = "" + __nn(__idx(this.data, "price"));
     return new Padding({
       "padding": (this.__k0 || (this.__k0 = EdgeInsets.symmetric({
         "vertical": 5
@@ -1266,7 +1286,7 @@ export class _PriceRow extends StatelessWidget {
               "style": (this.__k1 || (this.__k1 = new TextStyle({
                 "fontSize": 11
               }))),
-              "data": this.label
+              "data": label
             })
           }),
           Text.rich({
@@ -1283,7 +1303,7 @@ export class _PriceRow extends StatelessWidget {
                   "text": "¥"
                 }))),
                 new TextSpan({
-                  "text": this.price
+                  "text": price
                 }),
                 (this.__k3 || (this.__k3 = new TextSpan({
                   "style": new TextStyle({
@@ -1370,34 +1390,36 @@ export class _Seg extends StatelessWidget {
 export class _HotelPanel extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.segs = (args && args.segs !== undefined) ? args.segs : [];
+    this.tiles = (args && args.tiles !== undefined) ? args.tiles : [];
+    this.images = (args && args.images !== undefined) ? args.images : [];
   }
   build(context) {
     return new Column({
       "children": [
-        (this.__k0 || (this.__k0 = new _Seg({
-          "labels": [
-            "国内",
-            "民宿",
-            "钟点房"
-          ]
-        }))),
+        new _Seg({
+          "labels": this.segs
+        }),
         new _FormCard({
           "child": new Column({
             "children": [
-              (this.__k1 || (this.__k1 = new _CitySearch({
+              (this.__k0 || (this.__k0 = new _CitySearch({
                 "city": "绍兴",
                 "hint": "位置/品牌/酒店"
               }))),
-              (this.__k2 || (this.__k2 = new SizedBox({
+              (this.__k1 || (this.__k1 = new SizedBox({
                 "height": 8
               }))),
               new Container({
-                "padding": (this.__k3 || (this.__k3 = EdgeInsets.symmetric({
+                "padding": (this.__k2 || (this.__k2 = EdgeInsets.symmetric({
                   "horizontal": 9,
                   "vertical": 7
                 }))),
                 "decoration": new BoxDecoration({
-                  "color": (this.__k4 || (this.__k4 = new Color({
+                  "color": (this.__k3 || (this.__k3 = new Color({
                     "value": 0xFFFFF9E6
                   }))),
                   "borderRadius": BorderRadius.circular({
@@ -1406,7 +1428,7 @@ export class _HotelPanel extends StatelessWidget {
                 }),
                 "child": new Row({
                   "children": [
-                    (this.__k5 || (this.__k5 = new Expanded({
+                    (this.__k4 || (this.__k4 = new Expanded({
                       "child": new Text({
                         "maxLines": 1,
                         "overflow": TextOverflow.ellipsis,
@@ -1420,7 +1442,7 @@ export class _HotelPanel extends StatelessWidget {
                       })
                     }))),
                     new Container({
-                      "padding": (this.__k6 || (this.__k6 = EdgeInsets.symmetric({
+                      "padding": (this.__k5 || (this.__k5 = EdgeInsets.symmetric({
                         "horizontal": 8,
                         "vertical": 2
                       }))),
@@ -1430,7 +1452,7 @@ export class _HotelPanel extends StatelessWidget {
                           "radius": 10
                         })
                       }),
-                      "child": (this.__k7 || (this.__k7 = new Text({
+                      "child": (this.__k6 || (this.__k6 = new Text({
                         "data": "立即切换",
                         "style": new TextStyle({
                           "fontSize": 10,
@@ -1441,10 +1463,10 @@ export class _HotelPanel extends StatelessWidget {
                         })
                       })))
                     }),
-                    (this.__k8 || (this.__k8 = new SizedBox({
+                    (this.__k7 || (this.__k7 = new SizedBox({
                       "width": 5
                     }))),
-                    (this.__k9 || (this.__k9 = new Text({
+                    (this.__k8 || (this.__k8 = new Text({
                       "data": "✕",
                       "style": new TextStyle({
                         "fontSize": 10,
@@ -1456,10 +1478,10 @@ export class _HotelPanel extends StatelessWidget {
                   ]
                 })
               }),
-              (this.__k2 || (this.__k2 = new SizedBox({
+              (this.__k1 || (this.__k1 = new SizedBox({
                 "height": 8
               }))),
-              (this.__k10 || (this.__k10 = new Row({
+              (this.__k9 || (this.__k9 = new Row({
                 "children": [
                   new Text({
                     "style": new TextStyle({
@@ -1523,10 +1545,10 @@ export class _HotelPanel extends StatelessWidget {
                   })
                 ]
               }))),
-              (this.__k11 || (this.__k11 = new SizedBox({
+              (this.__k10 || (this.__k10 = new SizedBox({
                 "height": 4
               }))),
-              (this.__k12 || (this.__k12 = new Row({
+              (this.__k11 || (this.__k11 = new Row({
                 "children": [
                   new Text({
                     "style": new TextStyle({
@@ -1550,58 +1572,15 @@ export class _HotelPanel extends StatelessWidget {
             ]
           })
         }),
-        (this.__k13 || (this.__k13 = new _Btn({
+        (this.__k12 || (this.__k12 = new _Btn({
           "label": "找酒店"
         }))),
-        (this.__k14 || (this.__k14 = new Padding({
-          "child": new Row({
-            "children": [
-              new Expanded({
-                "child": new _MiniTile({
-                  "icon": "🏷️",
-                  "title": "特价酒店",
-                  "sub": "好酒店 真便宜"
-                })
-              }),
-              new SizedBox({
-                "width": 8
-              }),
-              new Expanded({
-                "child": new _MiniTile({
-                  "icon": "🎟️",
-                  "title": "酒店团购",
-                  "sub": "全国通兑百元起"
-                })
-              }),
-              new SizedBox({
-                "width": 8
-              }),
-              new Expanded({
-                "child": new _MiniTile({
-                  "icon": "🧭",
-                  "title": "旅行攻略",
-                  "sub": "美团官方精选"
-                })
-              })
-            ]
-          }),
-          "padding": EdgeInsets.fromLTRB({
-            "left": 12,
-            "top": 10,
-            "right": 12,
-            "bottom": 0
-          })
-        }))),
-        (this.__k15 || (this.__k15 = new _ImageCards({
-          "caps": [
-            "🏨 酒店 · 仓桥直街",
-            "🏠 民宿 · 鲁迅故居"
-          ],
-          "images": [
-            "assets/hotel_room.jpg",
-            "assets/guesthouse.jpg"
-          ]
-        })))
+        new _MiniTileRow({
+          "items": this.tiles
+        }),
+        new _ImageCards({
+          "items": this.images
+        })
       ]
     });
   }

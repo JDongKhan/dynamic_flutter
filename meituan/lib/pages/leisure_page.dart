@@ -1,33 +1,55 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../base/app_navigator.dart';
+import '../viewmodels/leisure_vm.dart';
 import '../widgets/mp_ui.dart';
 
 /// 休闲玩乐场景页（同一份代码同时产出原生与 JS 版本）。
+///
+/// **MVVM**：页面数据由 [LeisureVm] 提供，页面只是 View。
 @PatchEntry()
 class LeisurePage extends StatelessWidget {
   const LeisurePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return ChangeNotifierProvider<LeisureVm>(
+      create: (_) => LeisureVm(),
+      child: const _LeisureView(),
+    );
+  }
+}
+
+class _LeisureView extends StatelessWidget {
+  const _LeisureView();
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = context.watch<LeisureVm>();
     return Scaffold(
       backgroundColor: MpColors.bg,
       body: Stack(
         children: [
           Column(
             children: [
-              const _LeisureHeader(),
+              _LeisureHeader(data: vm.header),
               Expanded(
                 child: ListView(
                   padding: EdgeInsets.zero,
-                  children: const [
-                    _LeisureSheet(),
-                    SizedBox(height: 10),
+                  children: [
+                    _LeisureSheet(
+                      cats: vm.cats,
+                      filters: vm.filters,
+                      sorts: vm.sorts,
+                      stores: vm.stores,
+                    ),
+                    const SizedBox(height: 10),
                   ],
                 ),
               ),
-              const MpSubNav(items: ['🎡|休闲玩乐', '🎟️|优惠', '✦|小团', '📍|附近活动', '📋|订单'], active: 0),
+              MpSubNav(items: vm.navItems, active: vm.navActive),
             ],
           ),
           const Positioned(right: 12, bottom: 96, child: _FloatRank()),
@@ -38,10 +60,18 @@ class LeisurePage extends StatelessWidget {
 }
 
 class _LeisureHeader extends StatelessWidget {
-  const _LeisureHeader();
+  const _LeisureHeader({required this.data});
+
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String title = '${data['title']}';
+    final String location = '${data['location']}';
+    final String hintIcon = '${data['hintIcon']}';
+    final String hint = '${data['hint']}';
+    final String search = '${data['search']}';
+    final String image = '${data['image']}';
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -62,9 +92,9 @@ class _LeisureHeader extends StatelessWidget {
                     onPressed: () => AppNavigator.back(),
                     icon: const Icon(Icons.chevron_left_rounded, size: 28, color: Colors.white),
                   ),
-                  const Text('休闲玩乐', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
+                  Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Colors.white)),
                   const SizedBox(width: 6),
-                  const Text('📍 跃新园小区', style: TextStyle(fontSize: 10, color: Color(0xBFFFFFFF))),
+                  Text(location, style: const TextStyle(fontSize: 10, color: Color(0xBFFFFFFF))),
                   const Spacer(),
                   const Icon(Icons.more_horiz, size: 20, color: Color(0xBFFFFFFF)),
                 ],
@@ -79,11 +109,11 @@ class _LeisureHeader extends StatelessWidget {
                       height: 38,
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(19)),
-                      child: const Row(
+                      child: Row(
                         children: [
-                          Text('🔥', style: TextStyle(fontSize: 13)),
-                          SizedBox(width: 6),
-                          Text('密室主题榜全新发布', style: TextStyle(fontSize: 12.5, color: Color(0xFF666666))),
+                          Text(hintIcon, style: const TextStyle(fontSize: 13)),
+                          const SizedBox(width: 6),
+                          Text(hint, style: const TextStyle(fontSize: 12.5, color: Color(0xFF666666))),
                         ],
                       ),
                     ),
@@ -94,7 +124,7 @@ class _LeisureHeader extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(color: MpColors.yellow, borderRadius: BorderRadius.circular(17)),
-                    child: const Text('搜索', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF3A2D00))),
+                    child: Text(search, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF3A2D00))),
                   ),
                 ],
               ),
@@ -103,7 +133,7 @@ class _LeisureHeader extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
               child: ClipRRect(
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-                child: Image.asset('assets/escape.jpg', width: double.infinity, height: 94, fit: BoxFit.cover),
+                child: Image.asset(image, width: double.infinity, height: 94, fit: BoxFit.cover),
               ),
             ),
           ],
@@ -114,7 +144,69 @@ class _LeisureHeader extends StatelessWidget {
 }
 
 class _LeisureSheet extends StatelessWidget {
-  const _LeisureSheet();
+  const _LeisureSheet({required this.cats, required this.filters, required this.sorts, required this.stores});
+
+  final List<Map<String, dynamic>> cats;
+  final List<Map<String, dynamic>> filters;
+  final List<Map<String, dynamic>> sorts;
+  final List<Map<String, dynamic>> stores;
+
+  List<Widget> _chips() {
+    final List<Widget> out = [];
+    for (var i = 0; i < filters.length; i++) {
+      final Map<String, dynamic> cell157 = filters[i];
+      out.add(_FilterChip(data: cell157));
+    }
+    return out;
+  }
+
+  List<Widget> _sortItems() {
+    final List<Widget> out = [];
+    for (var i = 0; i < sorts.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 14));
+      final Map<String, dynamic> cell166 = sorts[i];
+      out.add(_SortText(data: cell166));
+    }
+    return out;
+  }
+
+  /// 白色面板内的全部纵向内容：分类宫格 / 指示点 / 筛选条 / 排序行 / 商家卡片。
+  List<Widget> _sections() {
+    final List<Widget> out = [];
+    out.add(_CatGrid(items: cats));
+    out.add(
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(width: 14, height: 3, decoration: BoxDecoration(color: const Color(0xFFFF6B2C), borderRadius: BorderRadius.circular(2))),
+          const SizedBox(width: 4),
+          Container(width: 14, height: 3, decoration: BoxDecoration(color: const Color(0xFFEDEDED), borderRadius: BorderRadius.circular(2))),
+        ],
+      ),
+    );
+    out.add(const SizedBox(height: 8));
+    out.add(
+      SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Row(children: _chips()),
+      ),
+    );
+    out.add(const SizedBox(height: 8));
+    out.add(
+      SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Row(children: _sortItems()),
+      ),
+    );
+    out.add(const SizedBox(height: 6));
+    for (var i = 0; i < stores.length; i++) {
+      final Map<String, dynamic> cell203 = stores[i];
+      out.add(_StoreCard(data: cell203));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -124,102 +216,24 @@ class _LeisureSheet extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(14)),
       ),
       padding: const EdgeInsets.only(top: 8),
-      child: Column(
-        children: [
-          const _CatGrid(),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(width: 14, height: 3, decoration: BoxDecoration(color: const Color(0xFFFF6B2C), borderRadius: BorderRadius.circular(2))),
-              const SizedBox(width: 4),
-              Container(width: 14, height: 3, decoration: BoxDecoration(color: const Color(0xFFEDEDED), borderRadius: BorderRadius.circular(2))),
-            ],
-          ),
-          const SizedBox(height: 8),
-          const SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: 12),
-            child: Row(
-              children: [
-                _FilterChip(text: '全部', active: true),
-                _FilterChip(text: '推拿养生'),
-                _FilterChip(text: 'SPA'),
-                _FilterChip(text: '休闲足浴'),
-              ],
-            ),
-          ),
-          const SizedBox(height: 8),
-          const SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: 12),
-            child: Row(
-              children: [
-                Text('附近', style: TextStyle(fontSize: 11.5, color: Color(0xFF555555))),
-                SizedBox(width: 14),
-                Text('智能排序', style: TextStyle(fontSize: 11.5, color: Color(0xFF555555))),
-                SizedBox(width: 14),
-                Text('筛选', style: TextStyle(fontSize: 11.5, color: Color(0xFF555555))),
-                SizedBox(width: 14),
-                Text('🕐 1小时内可订', style: TextStyle(fontSize: 11.5, color: Color(0xFFFF6B2C))),
-                SizedBox(width: 14),
-                Text('神券', style: TextStyle(fontSize: 11.5, color: Color(0xFFFF6B2C))),
-              ],
-            ),
-          ),
-          const SizedBox(height: 6),
-          const _StoreCard(
-            image: 'assets/spa.jpg',
-            name: '洛尘轩轻奢SPA养生',
-            rating: '3.4分',
-            sold: '400+人消费',
-            tags: ['精油SPA', '珠江路沿线'],
-            distance: '直线 5.2km',
-            price1: '215',
-            discount1: '6.6折',
-            old1: '¥329',
-            desc1: '【手艺绽放】镇店团队',
-            price2: '194',
-            discount2: '4.9折',
-            old2: '¥399',
-            desc2: '【即刻预约】过程很放松',
-          ),
-          const _StoreCard(
-            image: 'assets/spa.jpg',
-            name: '凯康盲人推拿',
-            rating: '暂无星级',
-            sold: '3人消费',
-            tags: ['推拿养生', '鼓楼区'],
-            distance: '直线 4.2km',
-            price1: '14.9',
-            discount1: '2.8折',
-            old1: '¥53.6',
-            desc1: '除湿拔罐 15 分钟',
-            price2: '23.8',
-            discount2: '4.2折',
-            old2: '¥58',
-            desc2: '全身任选刮痧 | 祛湿刮痧',
-          ),
-        ],
-      ),
+      child: Column(children: _sections()),
     );
   }
 }
 
 class _CatGrid extends StatelessWidget {
-  const _CatGrid();
+  const _CatGrid({required this.items});
 
-  static const _cats = [
-    ('👍', '推荐'),
-    ('💆', '按摩足疗'),
-    ('🛁', '洗浴汗蒸'),
-    ('🎤', 'KTV'),
-    ('💻', '网吧电竞'),
-    ('🎬', '私人影院'),
-    ('🎱', '台球馆'),
-    ('🃏', '棋牌室'),
-    ('🧩', '组局活动'),
-    ('🎭', '演出赛事'),
-  ];
+  final List<Map<String, dynamic>> items;
+
+  List<Widget> _rowCells(int start) {
+    final List<Widget> out = [];
+    for (var i = start; i < start + 5; i++) {
+      final Map<String, dynamic> cell229 = items[i];
+      out.add(Expanded(child: _LCat(data: cell229)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -227,9 +241,9 @@ class _CatGrid extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
       child: Column(
         children: [
-          Row(children: [for (var i = 0; i < 5; i++) Expanded(child: _LCat(emoji: _cats[i].$1, label: _cats[i].$2))]),
+          Row(children: _rowCells(0)),
           const SizedBox(height: 12),
-          Row(children: [for (var i = 5; i < 10; i++) Expanded(child: _LCat(emoji: _cats[i].$1, label: _cats[i].$2))]),
+          Row(children: _rowCells(5)),
         ],
       ),
     );
@@ -237,13 +251,14 @@ class _CatGrid extends StatelessWidget {
 }
 
 class _LCat extends StatelessWidget {
-  const _LCat({required this.emoji, required this.label});
+  const _LCat({required this.data});
 
-  final String emoji;
-  final String label;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String emoji = '${data['emoji']}';
+    final String label = '${data['label']}';
     return Column(
       children: [
         Text(emoji, style: const TextStyle(fontSize: 24)),
@@ -255,13 +270,14 @@ class _LCat extends StatelessWidget {
 }
 
 class _FilterChip extends StatelessWidget {
-  const _FilterChip({required this.text, this.active = false});
+  const _FilterChip({required this.data});
 
-  final String text;
-  final bool active;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final bool active = data['active'] == true;
+    final String text = '${data['text']}';
     return Container(
       margin: const EdgeInsets.only(right: 8),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -277,41 +293,96 @@ class _FilterChip extends StatelessWidget {
   }
 }
 
-class _StoreCard extends StatelessWidget {
-  const _StoreCard({
-    required this.image,
-    required this.name,
-    required this.rating,
-    required this.sold,
-    required this.tags,
-    required this.distance,
-    required this.price1,
-    required this.discount1,
-    required this.old1,
-    required this.desc1,
-    required this.price2,
-    required this.discount2,
-    required this.old2,
-    required this.desc2,
-  });
+class _SortText extends StatelessWidget {
+  const _SortText({required this.data});
 
-  final String image;
-  final String name;
-  final String rating;
-  final String sold;
-  final List<String> tags;
-  final String distance;
-  final String price1;
-  final String discount1;
-  final String old1;
-  final String desc1;
-  final String price2;
-  final String discount2;
-  final String old2;
-  final String desc2;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String text = '${data['text']}';
+    final dynamic colorRaw = data['color'];
+    final Color color = Color(colorRaw);
+    return Text(
+      text,
+      style: TextStyle(fontSize: 11.5, color: color),
+    );
+  }
+}
+
+class _StoreCard extends StatelessWidget {
+  const _StoreCard({required this.data});
+
+  final Map<String, dynamic> data;
+
+  List<Widget> _tags() {
+    final List<Widget> out = [];
+    final List<String> tags = data['tags'];
+    for (var i = 0; i < tags.length; i++) {
+      final String tag = tags[i];
+      out.add(
+        Container(
+          margin: const EdgeInsets.only(right: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+          decoration: BoxDecoration(color: const Color(0xFFF5F5F5), borderRadius: BorderRadius.circular(3)),
+          child: Text(tag, style: const TextStyle(fontSize: 8.5, color: Color(0xFF777777))),
+        ),
+      );
+    }
+    return out;
+  }
+
+  List<Widget> _deals() {
+    final List<Widget> out = [];
+    final List<Map<String, dynamic>> deals = data['deals'];
+    for (var i = 0; i < deals.length; i++) {
+      final Map<String, dynamic> cell334 = deals[i];
+      out.add(_DealLine(data: cell334));
+    }
+    return out;
+  }
+
+  /// 右侧文案区：店名 / 评分 / 标签 / 团购套餐。
+  List<Widget> _info() {
+    final List<Widget> out = [];
+    final String name = '${data['name']}';
+    final String distance = '${data['distance']}';
+    final String rating = '${data['rating']}';
+    final String sold = '${data['sold']}';
+    out.add(
+      Row(
+        children: [
+          Expanded(
+            child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
+          ),
+          Text(distance, style: const TextStyle(fontSize: 9, color: Color(0xFF999999))),
+        ],
+      ),
+    );
+    out.add(const SizedBox(height: 3));
+    out.add(
+      Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(text: rating, style: const TextStyle(color: Color(0xFFFF7A00), fontWeight: FontWeight.w600)),
+            TextSpan(text: '  $sold', style: const TextStyle(color: Color(0xFF999999))),
+          ],
+        ),
+        style: const TextStyle(fontSize: 9.5),
+      ),
+    );
+    out.add(const SizedBox(height: 5));
+    out.add(Row(children: _tags()));
+    final List<Widget> deals = _deals();
+    for (var i = 0; i < deals.length; i++) {
+      out.add(deals[i]);
+    }
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final String image = '${data['image']}';
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 5, 12, 6),
       padding: const EdgeInsets.all(10),
@@ -328,40 +399,7 @@ class _StoreCard extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700)),
-                    ),
-                    Text(distance, style: const TextStyle(fontSize: 9, color: Color(0xFF999999))),
-                  ],
-                ),
-                const SizedBox(height: 3),
-                Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(text: rating, style: const TextStyle(color: Color(0xFFFF7A00), fontWeight: FontWeight.w600)),
-                      TextSpan(text: '  $sold', style: const TextStyle(color: Color(0xFF999999))),
-                    ],
-                  ),
-                  style: const TextStyle(fontSize: 9.5),
-                ),
-                const SizedBox(height: 5),
-                Row(
-                  children: [
-                    for (final tag in tags)
-                      Container(
-                        margin: const EdgeInsets.only(right: 4),
-                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                        decoration: BoxDecoration(color: const Color(0xFFF5F5F5), borderRadius: BorderRadius.circular(3)),
-                        child: Text(tag, style: const TextStyle(fontSize: 8.5, color: Color(0xFF777777))),
-                      ),
-                  ],
-                ),
-                _DealLine(price: price1, discount: discount1, oldPrice: old1, desc: desc1),
-                _DealLine(price: price2, discount: discount2, oldPrice: old2, desc: desc2),
-              ],
+              children: _info(),
             ),
           ),
         ],
@@ -371,15 +409,16 @@ class _StoreCard extends StatelessWidget {
 }
 
 class _DealLine extends StatelessWidget {
-  const _DealLine({required this.price, required this.discount, required this.oldPrice, required this.desc});
+  const _DealLine({required this.data});
 
-  final String price;
-  final String discount;
-  final String oldPrice;
-  final String desc;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String price = '${data['price']}';
+    final String discount = '${data['discount']}';
+    final String old = '${data['old']}';
+    final String desc = '${data['desc']}';
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Row(
@@ -397,7 +436,7 @@ class _DealLine extends StatelessWidget {
           const SizedBox(width: 4),
           Text(discount, style: const TextStyle(fontSize: 9, color: Color(0xFFA6A6A6), decoration: TextDecoration.lineThrough)),
           const SizedBox(width: 3),
-          Text(oldPrice, style: const TextStyle(fontSize: 9, color: Color(0xFFA6A6A6), decoration: TextDecoration.lineThrough)),
+          Text(old, style: const TextStyle(fontSize: 9, color: Color(0xFFA6A6A6), decoration: TextDecoration.lineThrough)),
           const SizedBox(width: 4),
           Flexible(
             child: Container(

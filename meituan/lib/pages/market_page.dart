@@ -1,34 +1,51 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../base/app_navigator.dart';
+import '../viewmodels/market_vm.dart';
 import '../widgets/mp_ui.dart';
 
 /// 小象超市场景页（同一份代码同时产出原生与 JS 版本）。
+///
+/// **MVVM**：页面数据由 [MarketVm] 提供，页面只是 View。
 @PatchEntry()
 class MarketPage extends StatelessWidget {
   const MarketPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return ChangeNotifierProvider<MarketVm>(
+      create: (_) => MarketVm(),
+      child: const _MarketView(),
+    );
+  }
+}
+
+class _MarketView extends StatelessWidget {
+  const _MarketView();
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = context.watch<MarketVm>();
     return Scaffold(
       backgroundColor: MpColors.bg,
       body: Column(
         children: [
-          const _MarketHeader(),
+          _MarketHeader(data: vm.header),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.only(bottom: 10),
-              children: const [
-                _MemberCard(),
-                _MarketCats(),
-                _CherryBanner(),
-                _MarketCols(),
-                SizedBox(height: 8),
+              children: [
+                _MemberCard(data: vm.member, tiles: vm.memberTiles),
+                _MarketCats(items: vm.cats),
+                _CherryBanner(data: vm.banner),
+                _MarketCols(columns: vm.columns, coupon: vm.coupon),
+                const SizedBox(height: 8),
               ],
             ),
           ),
-          const MpSubNav(items: ['👍|推荐', '▦|分类', '🛡️|不回本包退', '🛒|购物车', '🙂|我的'], active: 0),
+          MpSubNav(items: vm.navItems, active: vm.navActive),
         ],
       ),
     );
@@ -36,10 +53,16 @@ class MarketPage extends StatelessWidget {
 }
 
 class _MarketHeader extends StatelessWidget {
-  const _MarketHeader();
+  const _MarketHeader({required this.data});
+
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String title = '${data['title']}';
+    final String location = '${data['location']}';
+    final String hint = '${data['hint']}';
+    final String search = '${data['search']}';
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -61,9 +84,9 @@ class _MarketHeader extends StatelessWidget {
                     onPressed: () => AppNavigator.back(),
                     icon: const Icon(Icons.chevron_left_rounded, size: 28, color: Color(0xFF222222)),
                   ),
-                  const Text('小象超市', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+                  Text(title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
                   const SizedBox(width: 4),
-                  const Text('📍 跃新园小区-4栋', style: TextStyle(fontSize: 11, color: Color(0xFF555555))),
+                  Text(location, style: const TextStyle(fontSize: 11, color: Color(0xFF555555))),
                   const Icon(Icons.chevron_right, size: 14, color: Color(0xFF666666)),
                   const Spacer(),
                   const Icon(Icons.more_horiz, size: 18, color: Color(0xFF555555)),
@@ -79,16 +102,16 @@ class _MarketHeader extends StatelessWidget {
                       height: 38,
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(19)),
-                      child: const Row(
+                      child: Row(
                         children: [
-                          Icon(Icons.qr_code_scanner_rounded, size: 16, color: Color(0xFF555555)),
-                          SizedBox(width: 6),
+                          const Icon(Icons.qr_code_scanner_rounded, size: 16, color: Color(0xFF555555)),
+                          const SizedBox(width: 6),
                           Expanded(
                             child: Text(
-                              '车厘子礼盒139.9元',
+                              hint,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 12.5, color: Color(0xFFB0B0B0)),
+                              style: const TextStyle(fontSize: 12.5, color: Color(0xFFB0B0B0)),
                             ),
                           ),
                         ],
@@ -101,7 +124,7 @@ class _MarketHeader extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(color: MpColors.yellow, borderRadius: BorderRadius.circular(17)),
-                    child: const Text('搜索', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF3A2D00))),
+                    child: Text(search, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF3A2D00))),
                   ),
                 ],
               ),
@@ -114,10 +137,26 @@ class _MarketHeader extends StatelessWidget {
 }
 
 class _MemberCard extends StatelessWidget {
-  const _MemberCard();
+  const _MemberCard({required this.data, required this.tiles});
+
+  final Map<String, dynamic> data;
+  final List<Map<String, dynamic>> tiles;
+
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < tiles.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 6));
+      final Map<String, dynamic> cell149 = tiles[i];
+      out.add(Expanded(child: _MemberTile(data: cell149)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final String title = '${data['title']}';
+    final String cta = '${data['cta']}';
+    final String sub = '${data['sub']}';
     return Container(
       margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       padding: const EdgeInsets.all(12),
@@ -138,34 +177,24 @@ class _MemberCard extends StatelessWidget {
                 child: const Text('V', style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700, color: Color(0xFFFFE6A8))),
               ),
               const SizedBox(width: 6),
-              const Text('小象会员专享权益', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF6B4A00))),
+              Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Color(0xFF6B4A00))),
               const Spacer(),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                 decoration: BoxDecoration(color: const Color(0xFF6B4A00), borderRadius: BorderRadius.circular(14)),
-                child: const Text('去开卡', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: Color(0xFFFFE6A8))),
+                child: Text(cta, style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: Color(0xFFFFE6A8))),
               ),
             ],
           ),
-          const Align(
+          Align(
             alignment: Alignment.centerLeft,
             child: Padding(
-              padding: EdgeInsets.only(top: 4),
-              child: Text('预计年省1025元，不回本包退', style: TextStyle(fontSize: 10, color: Color(0xFFA07C2E))),
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(sub, style: const TextStyle(fontSize: 10, color: Color(0xFFA07C2E))),
             ),
           ),
           const SizedBox(height: 10),
-          const Row(
-            children: [
-              Expanded(child: _MemberTile(emoji: '🏷️', label: '会员折上折')),
-              SizedBox(width: 6),
-              Expanded(child: _MemberTile(emoji: '🚚', label: '周周免运费')),
-              SizedBox(width: 6),
-              Expanded(child: _MemberTile(emoji: '🛡️', label: '不回本包退')),
-              SizedBox(width: 6),
-              Expanded(child: _MemberTile(emoji: '🎧', label: '专属客服')),
-            ],
-          ),
+          Row(children: _cells()),
         ],
       ),
     );
@@ -173,13 +202,14 @@ class _MemberCard extends StatelessWidget {
 }
 
 class _MemberTile extends StatelessWidget {
-  const _MemberTile({required this.emoji, required this.label});
+  const _MemberTile({required this.data});
 
-  final String emoji;
-  final String label;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String emoji = '${data['emoji']}';
+    final String label = '${data['label']}';
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(color: const Color(0xFFFFFFFF), borderRadius: BorderRadius.circular(9)),
@@ -195,65 +225,52 @@ class _MemberTile extends StatelessWidget {
 }
 
 class _MarketCats extends StatelessWidget {
-  const _MarketCats();
+  const _MarketCats({required this.items});
 
-  static const _cats = [
-    ('🍒', '水果鲜花'),
-    ('🥦', '蔬菜豆制品'),
-    ('🥩', '肉禽蛋'),
-    ('🐟', '海鲜水产'),
-    ('🥛', '乳品烘焙'),
-    ('🍱', '熟食快手菜'),
-    ('🥟', '冻品面点'),
-    ('🍺', '酒水饮料'),
-    ('🍪', '休闲零食'),
-    ('🍚', '粮油调味'),
-    ('🍲', '火锅到家'),
-    ('🐘', '小象独家'),
-    ('🧴', '日用清洁'),
-    ('💄', '个护美妆'),
-    ('🥗', '轻食沙拉'),
-  ];
+  final List<Map<String, dynamic>> items;
+
+  /// 每行 5 个分类。
+  List<Widget> _rowCells(int row) {
+    final List<Widget> out = [];
+    for (var i = 0; i < 5; i++) {
+      final Map<String, dynamic> cell235 = items[row * 5 + i];
+      out.add(Expanded(child: _MCat(data: cell235)));
+    }
+    return out;
+  }
+
+  /// 3 行分类，行间留 12 的间距。
+  List<Widget> _rows() {
+    final List<Widget> out = [];
+    for (var row = 0; row < 3; row++) {
+      if (row > 0) out.add(const SizedBox(height: 12));
+      final List<Widget> cells = _rowCells(row);
+      out.add(Row(children: cells));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
     return MpSection(
       margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
-      child: Column(
-        children: [
-          for (var row = 0; row < 3; row++) ...[
-            if (row > 0) const SizedBox(height: 12),
-            Row(
-              children: [
-                for (var i = 0; i < 5; i++)
-                  Expanded(
-                    child: _MCat(
-                      emoji: _cats[row * 5 + i].$1,
-                      label: _cats[row * 5 + i].$2,
-                      color: _catColors[(row * 5 + i) % _catColors.length],
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        ],
-      ),
+      child: Column(children: _rows()),
     );
   }
-
-  static const _catColors = [Color(0xFFFFF4E6), Color(0xFFEFF8E9), Color(0xFFEAF4FF), Color(0xFFFFEFEF)];
 }
 
 class _MCat extends StatelessWidget {
-  const _MCat({required this.emoji, required this.label, required this.color});
+  const _MCat({required this.data});
 
-  final String emoji;
-  final String label;
-  final Color color;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final dynamic colorRaw = data['color'];
+    final Color color = Color(colorRaw);
+    final String emoji = '${data['emoji']}';
+    final String label = '${data['label']}';
     return Column(
       children: [
         Container(
@@ -271,24 +288,28 @@ class _MCat extends StatelessWidget {
 }
 
 class _CherryBanner extends StatelessWidget {
-  const _CherryBanner();
+  const _CherryBanner({required this.data});
+
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String image = '${data['image']}';
+    final String label = '${data['label']}';
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: Stack(
           children: [
-            Image.asset('assets/cherries.jpg', width: double.infinity, height: 116, fit: BoxFit.cover),
+            Image.asset(image, width: double.infinity, height: 116, fit: BoxFit.cover),
             Positioned(
               right: 8,
               bottom: 8,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(color: const Color(0xE6FFFFFF), borderRadius: BorderRadius.circular(10)),
-                child: const Text('GO ›', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFFC0392B))),
+                child: Text(label, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFFC0392B))),
               ),
             ),
           ],
@@ -299,67 +320,45 @@ class _CherryBanner extends StatelessWidget {
 }
 
 class _MarketCols extends StatelessWidget {
-  const _MarketCols();
+  const _MarketCols({required this.columns, required this.coupon});
+
+  final List<Map<String, dynamic>> columns;
+  final Map<String, dynamic> coupon;
+
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < columns.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 8));
+      final Map<String, dynamic> cell329 = columns[i];
+      out.add(Expanded(child: _MarketCol(data: cell329)));
+    }
+    out.add(const SizedBox(width: 8));
+    out.add(Expanded(child: _CouponCol(data: coupon)));
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.fromLTRB(8, 8, 8, 0),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: _MarketCol(
-              title: '🌙 夜场秒杀',
-              sub: '每晚6点 准时开抢',
-              images: ['assets/tomato_mix.jpg', 'assets/veg.jpg'],
-            ),
-          ),
-          SizedBox(width: 8),
-          Expanded(
-            child: _MarketCol(
-              title: '✅ 严选好物',
-              sub: '品质保障 · 假一赔十',
-              images: ['assets/latte.jpg', 'assets/tomato_plain.jpg'],
-            ),
-          ),
-          SizedBox(width: 8),
-          Expanded(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFFFF5D6), Color(0xFFFFE9A8)]),
-                borderRadius: BorderRadius.all(Radius.circular(12)),
-              ),
-              child: Padding(
-                padding: EdgeInsets.all(9),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('🎫 领券', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
-                    SizedBox(height: 4),
-                    Text('福利中心 · 每天领', style: TextStyle(fontSize: 9, color: Color(0xFF999999))),
-                    SizedBox(height: 6),
-                    Text('🧧', style: TextStyle(fontSize: 26)),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
+        children: _cells(),
       ),
     );
   }
 }
 
 class _MarketCol extends StatelessWidget {
-  const _MarketCol({required this.title, required this.sub, required this.images});
+  const _MarketCol({required this.data});
 
-  final String title;
-  final String sub;
-  final List<String> images;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final List<String> images = data['images'];
+    final String title = '${data['title']}';
+    final String sub = '${data['sub']}';
     return Container(
       padding: const EdgeInsets.all(9),
       decoration: BoxDecoration(color: const Color(0xFFFFFFFF), borderRadius: BorderRadius.circular(12)),
@@ -372,12 +371,44 @@ class _MarketCol extends StatelessWidget {
           const SizedBox(height: 8),
           Row(
             children: [
-              _MarketThumb(image: images.first),
+              _MarketThumb(image: images[0]),
               const SizedBox(width: 5),
-              _MarketThumb(image: images.last),
+              _MarketThumb(image: images[images.length - 1]),
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _CouponCol extends StatelessWidget {
+  const _CouponCol({required this.data});
+
+  final Map<String, dynamic> data;
+
+  @override
+  Widget build(BuildContext context) {
+    final String title = '${data['title']}';
+    final String sub = '${data['sub']}';
+    final String emoji = '${data['emoji']}';
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFFFF5D6), Color(0xFFFFE9A8)]),
+        borderRadius: BorderRadius.all(Radius.circular(12)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(9),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 4),
+            Text(sub, style: const TextStyle(fontSize: 9, color: Color(0xFF999999))),
+            const SizedBox(height: 6),
+            Text(emoji, style: const TextStyle(fontSize: 26)),
+          ],
+        ),
       ),
     );
   }

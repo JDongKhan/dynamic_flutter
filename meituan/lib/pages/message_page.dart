@@ -1,13 +1,31 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../viewmodels/message_vm.dart';
 
 /// 消息 tab：快捷卡片 + 消息列表 + 满意度问卷 + 通知引导条。
+///
+/// **MVVM**：页面数据由 [MessageVm] 提供，页面只是 View。
 @PatchEntry()
 class MessagePage extends StatelessWidget {
   const MessagePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return ChangeNotifierProvider<MessageVm>(
+      create: (_) => MessageVm(),
+      child: const _MessageView(),
+    );
+  }
+}
+
+class _MessageView extends StatelessWidget {
+  const _MessageView();
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = context.watch<MessageVm>();
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
       body: Column(
@@ -16,20 +34,20 @@ class MessagePage extends StatelessWidget {
           Expanded(
             child: ListView(
               padding: const EdgeInsets.only(bottom: 10),
-              children: const [
-                _MessageQuick(),
-                Padding(
+              children: [
+                _MessageQuick(items: vm.quickCards),
+                const Padding(
                   padding: EdgeInsets.fromLTRB(16, 14, 16, 6),
                   child: Text(
                     '2周前的消息',
                     style: TextStyle(fontSize: 12, color: Color(0xFF8A8A8A)),
                   ),
                 ),
-                _MessageList(),
-                _SurveyCard(),
-                _MessageList2(),
-                SizedBox(height: 8),
-                _NotifyBar(),
+                _MessageList(rows: vm.recent),
+                _SurveyCard(items: vm.scale),
+                _MessageList2(rows: vm.earlier),
+                const SizedBox(height: 8),
+                const _NotifyBar(),
               ],
             ),
           ),
@@ -85,52 +103,25 @@ class _HeaderAction extends StatelessWidget {
 }
 
 class _MessageQuick extends StatelessWidget {
-  const _MessageQuick();
+  const _MessageQuick({required this.items});
+
+  final List<Map<String, dynamic>> items;
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.fromLTRB(8, 8, 8, 0),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       child: Column(
         children: [
           Row(
             children: [
-              Expanded(
-                child: _QuickCard(
-                  title: '订单动态',
-                  color: Color(0xFF2F7BFF),
-                  bg1: Color(0xFFEEF4FF),
-                  bg2: Color(0xFFE3EDFF),
-                  icon: '⚡',
-                  name: '美团闪购',
-                  desc: '商品已送达',
-                ),
-              ),
-              SizedBox(width: 8),
-              Expanded(
-                child: _QuickCard(
-                  title: '服务提醒',
-                  color: Color(0xFFFF4D6D),
-                  bg1: Color(0xFFFFF0F3),
-                  bg2: Color(0xFFFFE7EC),
-                  icon: '💳',
-                  name: '美团钱包',
-                  desc: '您月付11月账单…',
-                ),
-              ),
+              Expanded(child: _QuickCard(data: items[0])),
+              const SizedBox(width: 8),
+              Expanded(child: _QuickCard(data: items[1])),
             ],
           ),
-          SizedBox(height: 8),
-          _QuickCard(
-            title: '粉丝福利',
-            color: Color(0xFFE09A00),
-            bg1: Color(0xFFFFF8E3),
-            bg2: Color(0xFFFFF2CC),
-            icon: '🎁',
-            name: '曼玲粥（墨香路…',
-            desc: '您收到一张满35…',
-            wide: true,
-          ),
+          const SizedBox(height: 8),
+          _QuickCard(data: items[2]),
         ],
       ),
     );
@@ -138,28 +129,20 @@ class _MessageQuick extends StatelessWidget {
 }
 
 class _QuickCard extends StatelessWidget {
-  const _QuickCard({
-    required this.title,
-    required this.color,
-    required this.bg1,
-    required this.bg2,
-    required this.icon,
-    required this.name,
-    required this.desc,
-    this.wide = false,
-  });
+  const _QuickCard({required this.data});
 
-  final String title;
-  final Color color;
-  final Color bg1;
-  final Color bg2;
-  final String icon;
-  final String name;
-  final String desc;
-  final bool wide;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final Color color = Color(data['color']);
+    final Color bg1 = Color(data['bg1']);
+    final Color bg2 = Color(data['bg2']);
+    final bool wide = data['wide'] == true;
+    final String title = '${data['title']}';
+    final String icon = '${data['icon']}';
+    final String name = '${data['name']}';
+    final String desc = '${data['desc']}';
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -175,7 +158,10 @@ class _QuickCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: color)),
+              Text(
+                title,
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: color),
+              ),
               const SizedBox(width: 2),
               Icon(Icons.chevron_right, size: 14, color: color),
             ],
@@ -222,26 +208,17 @@ class _QuickCard extends StatelessWidget {
 }
 
 class _MessageList extends StatelessWidget {
-  const _MessageList();
+  const _MessageList({required this.rows});
+
+  final List<Map<String, dynamic>> rows;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       color: const Color(0xFFFFFFFF),
       child: Column(
-        children: const [
-          _MessageRow(
-            image: 'assets/food_table.jpg',
-            title: '李真彪盆盆水煮鱼(月苑店)',
-            desc: '[优惠券] 您收到一张满25减2的李真彪…',
-            date: '26/11/10',
-          ),
-          _MessageRow(
-            image: 'assets/buffet.jpg',
-            title: '锅圈食汇火锅烧烤超市(板仓…',
-            desc: '[邀您点评] 订单已送达，来评价一下吧～',
-            date: '26/11/08',
-          ),
+        children: [
+          for (var i = 0; i < rows.length; i++) _MessageRow(data: rows[i]),
         ],
       ),
     );
@@ -249,7 +226,9 @@ class _MessageList extends StatelessWidget {
 }
 
 class _MessageList2 extends StatelessWidget {
-  const _MessageList2();
+  const _MessageList2({required this.rows});
+
+  final List<Map<String, dynamic>> rows;
 
   @override
   Widget build(BuildContext context) {
@@ -257,29 +236,8 @@ class _MessageList2 extends StatelessWidget {
       margin: const EdgeInsets.only(top: 8),
       color: const Color(0xFFFFFFFF),
       child: Column(
-        children: const [
-          _MessageRow(
-            emoji: '💬',
-            avatarBg: Color(0xFFDDF7E3),
-            title: '已结束聊天',
-            desc: '您的订单已送达，如有配送问题，可先联…',
-            date: '26/11/08',
-          ),
-          _MessageRow(
-            emoji: '🏪',
-            avatarBg: Color(0xFFFFE2CE),
-            title: '美团官方补贴店',
-            desc: '[请您核对订单信息]',
-            date: '26/10/08',
-            orange: true,
-          ),
-          _MessageRow(
-            emoji: '🛒',
-            avatarBg: Color(0xFFE3F3E6),
-            title: '邻里生活万人药房旗舰店(快…',
-            desc: '[请您核对订单信息]',
-            date: '26/10/02',
-          ),
+        children: [
+          for (var i = 0; i < rows.length; i++) _MessageRow(data: rows[i]),
         ],
       ),
     );
@@ -287,26 +245,24 @@ class _MessageList2 extends StatelessWidget {
 }
 
 class _MessageRow extends StatelessWidget {
-  const _MessageRow({
-    this.image,
-    this.emoji,
-    this.avatarBg,
-    required this.title,
-    required this.desc,
-    required this.date,
-    this.orange = false,
-  });
+  const _MessageRow({required this.data});
 
-  final String? image;
-  final String? emoji;
-  final Color? avatarBg;
-  final String title;
-  final String desc;
-  final String date;
-  final bool orange;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    // 先取值再渲染：Map 读取只在局部变量初始化位置翻译成 `__idx`，
+    // 直接写在构造实参 / 集合 if / 插值里会保留原始下标（Map 取不到值）。
+    final bool orange = data['orange'] == true;
+    final dynamic avatar = data['avatarBg'];
+    final Color avatarBg = avatar == null ? const Color(0xFFF0F0F0) : Color(avatar);
+    final dynamic image = data['image'];
+    final String imageName = image == null ? '' : '$image';
+    final dynamic emoji = data['emoji'];
+    final String emojiText = '${emoji ?? '💬'}';
+    final String title = '${data['title']}';
+    final String desc = '${data['desc']}';
+    final String date = '${data['date']}';
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       decoration: const BoxDecoration(
@@ -314,21 +270,24 @@ class _MessageRow extends StatelessWidget {
       ),
       child: Row(
         children: [
-          if (image != null)
+          if (imageName != '')
             ClipRRect(
               borderRadius: BorderRadius.circular(9),
-              child: Image.asset(image!, width: 46, height: 46, fit: BoxFit.cover),
+              child: Image.asset(imageName, width: 46, height: 46, fit: BoxFit.cover),
             )
           else
             Container(
               width: 46,
               height: 46,
               decoration: BoxDecoration(
-                color: avatarBg ?? const Color(0xFFF0F0F0),
+                color: avatarBg,
                 borderRadius: BorderRadius.circular(9),
               ),
               alignment: Alignment.center,
-              child: Text(emoji ?? '💬', style: const TextStyle(fontSize: 20)),
+              child: Text(
+                emojiText,
+                style: const TextStyle(fontSize: 20),
+              ),
             ),
           const SizedBox(width: 10),
           Expanded(
@@ -358,7 +317,10 @@ class _MessageRow extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(date, style: const TextStyle(fontSize: 9.5, color: Color(0xFFB5B5B5))),
+              Text(
+                date,
+                style: const TextStyle(fontSize: 9.5, color: Color(0xFFB5B5B5)),
+              ),
               const SizedBox(height: 8),
               Container(
                 width: 6,
@@ -377,7 +339,20 @@ class _MessageRow extends StatelessWidget {
 }
 
 class _SurveyCard extends StatelessWidget {
-  const _SurveyCard();
+  const _SurveyCard({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  /// 五个档位等宽排列，档位之间留 6 的间距。
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 6));
+      final Map<String, dynamic> cell351 = items[i];
+      out.add(Expanded(child: _ScaleItem(data: cell351)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -393,19 +368,7 @@ class _SurveyCard extends StatelessWidget {
             style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 10),
-          Row(
-            children: const [
-              Expanded(child: _ScaleItem(score: '1', label: '非常困难')),
-              SizedBox(width: 6),
-              Expanded(child: _ScaleItem(score: '2', label: '比较困难')),
-              SizedBox(width: 6),
-              Expanded(child: _ScaleItem(score: '3', label: '一般')),
-              SizedBox(width: 6),
-              Expanded(child: _ScaleItem(score: '4', label: '比较容易')),
-              SizedBox(width: 6),
-              Expanded(child: _ScaleItem(score: '5', label: '非常容易')),
-            ],
-          ),
+          Row(children: _cells()),
         ],
       ),
     );
@@ -413,13 +376,14 @@ class _SurveyCard extends StatelessWidget {
 }
 
 class _ScaleItem extends StatelessWidget {
-  const _ScaleItem({required this.score, required this.label});
+  const _ScaleItem({required this.data});
 
-  final String score;
-  final String label;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String score = '${data['score']}';
+    final String label = '${data['label']}';
     return Column(
       children: [
         Container(

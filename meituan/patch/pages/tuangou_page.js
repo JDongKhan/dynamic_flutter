@@ -2,12 +2,14 @@
 // 由 dynamic_flutter_generator 从 lib/pages/tuangou_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
+import { TuangouVm } from '../viewmodels/tuangou_vm.js';
 import { MpColors } from '../widgets/mp_ui.js';
 import { AppNavigator } from '../base/app_navigator.js';
 import { MpChipRow } from '../widgets/mp_ui.js';
 import { MpThumb } from '../widgets/mp_ui.js';
 import { MpSection } from '../widgets/mp_ui.js';
 import { Alignment, BorderRadius, BoxDecoration, BoxFit, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, IconButton, Icons, Image, LinearGradient, ListView, MainAxisSize, Padding, Positioned, Radius, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextDecoration, TextOverflow, TextSpan, TextStyle, double } from '../flutter.js';
+import { ChangeNotifierProvider } from '../packages/provider.js';
 
 // 组件 TuangouPage
 export class TuangouPage extends StatelessWidget {
@@ -15,6 +17,21 @@ export class TuangouPage extends StatelessWidget {
     super(args);
   }
   build(context) {
+    return new ChangeNotifierProvider({
+      "create": (_) => { return new TuangouVm(); },
+      "child": (this.__k0 || (this.__k0 = new _TuangouView({}))),
+      "typeArguments": {"T": "TuangouVm"}
+    });
+  }
+}
+
+// 组件 _TuangouView
+export class _TuangouView extends StatelessWidget {
+  constructor(args) {
+    super(args);
+  }
+  build(context) {
+    const vm = context.watch({ typeArguments: {"T": "TuangouVm"} });
     return new Scaffold({
       "backgroundColor": MpColors.bg,
       "body": new Column({
@@ -26,54 +43,21 @@ export class TuangouPage extends StatelessWidget {
                 "bottom": 10
               }))),
               "children": [
-                new _SpecialSection({}),
-                new _CatSection({}),
+                new _SpecialSection({
+                  "items": vm.specials
+                }),
+                new _CatSection({
+                  "items": vm.cats
+                }),
                 new MpChipRow({
-                  "labels": [
-                    "附近",
-                    "排序",
-                    "1km内",
-                    "神券膨胀",
-                    "上新推荐",
-                    "高"
-                  ]
+                  "labels": vm.chips
                 }),
-                new _DealCard({
-                  "image": "assets/buffet.jpg",
-                  "title": "欢乐牧场主题自助料理【江苏六店|单人畅吃】原切牛肉 + 烤生...",
-                  "sub": "热卖1万+ | 含推荐菜红虾、烤生蚝",
-                  "rating": "4.8分",
-                  "shop": "山西路烤肉自助好评第1名",
-                  "distance": "5.7km",
-                  "price": "71",
-                  "discount": "5.6折",
-                  "oldPrice": "¥128"
-                }),
-                new _DealCard({
-                  "image": "assets/meat_platter.jpg",
-                  "title": "邱翠花·自助火锅【惠锅限量】单人牛肉无限续自助火锅",
-                  "sub": "热卖1万+ | 含推荐菜雪花上脑、极上脆骨",
-                  "rating": "4.4分",
-                  "shop": "南京万寿店",
-                  "distance": "4.2km",
-                  "price": "57.62",
-                  "discount": "2.1折",
-                  "oldPrice": "¥276"
-                }),
-                new _DealCard({
-                  "image": "assets/buffet.jpg",
-                  "title": "欢乐牧场主题自助料理【双人畅吃】原切牛肉 + 烤生蚝 + 牛排",
-                  "sub": "热卖1万+ | 含推荐菜红虾、烤生蚝",
-                  "rating": "4.8分",
-                  "shop": "山西路烤肉自助好评第1名",
-                  "distance": "5.7km",
-                  "price": "149",
-                  "discount": "5.9折",
-                  "oldPrice": "¥256"
-                }),
-                new SizedBox({
+                ...(() => { var out = []; for (let i = 0; (i < vm.deals.length); (i++)) { out.push.apply(out, [new _DealCard({
+                        "data": vm.deals[i]
+                      })]); } return out; })(),
+                (this.__k2 || (this.__k2 = new SizedBox({
                   "height": 8
-                })
+                })))
               ]
             })
           })
@@ -90,17 +74,18 @@ export class _DealCard extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.image = (args && args.image !== undefined) ? args.image : '';
-    this.title = (args && args.title !== undefined) ? args.title : '';
-    this.sub = (args && args.sub !== undefined) ? args.sub : '';
-    this.rating = (args && args.rating !== undefined) ? args.rating : '';
-    this.shop = (args && args.shop !== undefined) ? args.shop : '';
-    this.distance = (args && args.distance !== undefined) ? args.distance : '';
-    this.price = (args && args.price !== undefined) ? args.price : '';
-    this.discount = (args && args.discount !== undefined) ? args.discount : '';
-    this.oldPrice = (args && args.oldPrice !== undefined) ? args.oldPrice : '';
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const image = "" + __nn(__idx(this.data, "image"));
+    const title = "" + __nn(__idx(this.data, "title"));
+    const sub = "" + __nn(__idx(this.data, "sub"));
+    const rating = "" + __nn(__idx(this.data, "rating"));
+    const shop = "" + __nn(__idx(this.data, "shop"));
+    const distance = "" + __nn(__idx(this.data, "distance"));
+    const price = "" + __nn(__idx(this.data, "price"));
+    const discount = "" + __nn(__idx(this.data, "discount"));
+    const oldPrice = "" + __nn(__idx(this.data, "oldPrice"));
     return new Container({
       "margin": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
         "bottom": 0,
@@ -125,7 +110,7 @@ export class _DealCard extends StatelessWidget {
           new Stack({
             "children": [
               new MpThumb({
-                "image": this.image,
+                "image": image,
                 "width": 100,
                 "height": 100,
                 "radius": 9
@@ -174,7 +159,7 @@ export class _DealCard extends StatelessWidget {
                     "fontWeight": FontWeight.w600,
                     "height": 1.3
                   }))),
-                  "data": this.title
+                  "data": title
                 }),
                 (this.__k8 || (this.__k8 = new SizedBox({
                   "height": 4
@@ -188,7 +173,7 @@ export class _DealCard extends StatelessWidget {
                     }),
                     "fontSize": 10
                   }))),
-                  "data": this.sub
+                  "data": sub
                 }),
                 (this.__k10 || (this.__k10 = new SizedBox({
                   "height": 5
@@ -203,7 +188,7 @@ export class _DealCard extends StatelessWidget {
                         "fontSize": 9.5,
                         "fontWeight": FontWeight.w600
                       }))),
-                      "data": this.rating
+                      "data": rating
                     }),
                     (this.__k12 || (this.__k12 = new SizedBox({
                       "width": 6
@@ -218,7 +203,7 @@ export class _DealCard extends StatelessWidget {
                           }),
                           "fontSize": 9.5
                         }))),
-                        "data": this.shop
+                        "data": shop
                       })
                     }),
                     new Text({
@@ -228,7 +213,7 @@ export class _DealCard extends StatelessWidget {
                         }),
                         "fontSize": 9.5
                       }))),
-                      "data": this.distance
+                      "data": distance
                     })
                   ]
                 }),
@@ -255,7 +240,7 @@ export class _DealCard extends StatelessWidget {
                             "text": "¥"
                           }))),
                           new TextSpan({
-                            "text": this.price
+                            "text": price
                           })
                         ]
                       })
@@ -270,7 +255,7 @@ export class _DealCard extends StatelessWidget {
                         }),
                         "fontSize": 9
                       }))),
-                      "data": this.discount
+                      "data": discount
                     }),
                     (this.__k17 || (this.__k17 = new SizedBox({
                       "width": 5
@@ -283,7 +268,7 @@ export class _DealCard extends StatelessWidget {
                         "decoration": TextDecoration.lineThrough,
                         "fontSize": 9.5
                       }))),
-                      "data": this.oldPrice
+                      "data": oldPrice
                     }),
                     (this.__k19 || (this.__k19 = new Spacer({}))),
                     new Container({
@@ -330,6 +315,22 @@ export class _DealCard extends StatelessWidget {
 export class _CatSection extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
+  }
+  _cells() {
+    const out = [];
+    for (let i = 0; (i < this.items.length); (i++)) {
+      const cell247 = this.items[i];
+      out.add(new Expanded({
+        "child": new _TgCat({
+          "data": cell247
+        })
+      }));
+    }
+    return out;
   }
   build(context) {
     return new MpSection({
@@ -343,82 +344,9 @@ export class _CatSection extends StatelessWidget {
         "horizontal": 6,
         "vertical": 12
       }))),
-      "child": (this.__k2 || (this.__k2 = new Row({
-        "children": [
-          new Expanded({
-            "child": new _TgCat({
-              "emoji": "🔥",
-              "label": "推荐",
-              "c1": new Color({
-                "value": 0xFFFFE9C9
-              }),
-              "c2": new Color({
-                "value": 0xFFFFD08A
-              })
-            })
-          }),
-          new Expanded({
-            "child": new _TgCat({
-              "emoji": "🍽️",
-              "label": "美食",
-              "c1": new Color({
-                "value": 0xFFFFE6D5
-              }),
-              "c2": new Color({
-                "value": 0xFFFFC39E
-              })
-            })
-          }),
-          new Expanded({
-            "child": new _TgCat({
-              "emoji": "🎡",
-              "label": "休闲玩乐",
-              "c1": new Color({
-                "value": 0xFFF3E9FF
-              }),
-              "c2": new Color({
-                "value": 0xFFD6C2FF
-              })
-            })
-          }),
-          new Expanded({
-            "child": new _TgCat({
-              "emoji": "💇",
-              "label": "丽人美发",
-              "c1": new Color({
-                "value": 0xFFFFE4F0
-              }),
-              "c2": new Color({
-                "value": 0xFFFFBFD9
-              })
-            })
-          }),
-          new Expanded({
-            "child": new _TgCat({
-              "emoji": "💆",
-              "label": "按摩足疗",
-              "c1": new Color({
-                "value": 0xFFFFE9F6
-              }),
-              "c2": new Color({
-                "value": 0xFFFFC0E2
-              })
-            })
-          }),
-          new Expanded({
-            "child": new _TgCat({
-              "emoji": "🧋",
-              "label": "奶茶咖啡",
-              "c1": new Color({
-                "value": 0xFFE8F5E6
-              }),
-              "c2": new Color({
-                "value": 0xFFC3E8BE
-              })
-            })
-          })
-        ]
-      })))
+      "child": new Row({
+        "children": this._cells()
+      })
     });
   }
 }
@@ -430,12 +358,13 @@ export class _TgCat extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.emoji = (args && args.emoji !== undefined) ? args.emoji : '';
-    this.label = (args && args.label !== undefined) ? args.label : '';
-    this.c1 = (args && args.c1 !== undefined) ? args.c1 : null;
-    this.c2 = (args && args.c2 !== undefined) ? args.c2 : null;
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const c1 = new Color({value: __nn(__idx(this.data, "c1"))});
+    const c2 = new Color({value: __nn(__idx(this.data, "c2"))});
+    const emoji = "" + __nn(__idx(this.data, "emoji"));
+    const label = "" + __nn(__idx(this.data, "label"));
     return new Column({
       "children": [
         new Container({
@@ -446,8 +375,8 @@ export class _TgCat extends StatelessWidget {
               "begin": Alignment.topLeft,
               "end": Alignment.bottomRight,
               "colors": [
-                this.c1,
-                this.c2
+                c1,
+                c2
               ]
             }),
             "borderRadius": BorderRadius.circular({
@@ -459,7 +388,7 @@ export class _TgCat extends StatelessWidget {
             "style": (this.__k0 || (this.__k0 = new TextStyle({
               "fontSize": 20
             }))),
-            "data": this.emoji
+            "data": emoji
           })
         }),
         (this.__k1 || (this.__k1 = new SizedBox({
@@ -473,7 +402,7 @@ export class _TgCat extends StatelessWidget {
             }),
             "fontSize": 9
           }))),
-          "data": this.label
+          "data": label
         })
       ]
     });
@@ -484,10 +413,31 @@ export class _TgCat extends StatelessWidget {
 export class _SpecialSection extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
+  }
+  _cells() {
+    const out = [];
+    for (let i = 0; (i < this.items.length); (i++)) {
+      if ((i > 0)) {
+        out.add((this.__k0 || (this.__k0 = new SizedBox({
+          "width": 8
+        }))));
+      }
+      const cell147 = this.items[i];
+      out.add(new Expanded({
+        "child": new _SpecialItem({
+          "data": cell147
+        })
+      }));
+    }
+    return out;
   }
   build(context) {
     return new MpSection({
-      "margin": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
+      "margin": (this.__k1 || (this.__k1 = EdgeInsets.fromLTRB({
         "bottom": 0,
         "left": 8,
         "right": 8,
@@ -496,7 +446,7 @@ export class _SpecialSection extends StatelessWidget {
       "child": new Column({
         "crossAxisAlignment": CrossAxisAlignment.start,
         "children": [
-          (this.__k1 || (this.__k1 = new Row({
+          (this.__k2 || (this.__k2 = new Row({
             "children": [
               new Text({
                 "style": new TextStyle({
@@ -536,61 +486,12 @@ export class _SpecialSection extends StatelessWidget {
               })
             ]
           }))),
-          (this.__k2 || (this.__k2 = new SizedBox({
+          (this.__k3 || (this.__k3 = new SizedBox({
             "height": 10
           }))),
           new Row({
             "crossAxisAlignment": CrossAxisAlignment.start,
-            "children": [
-              new Expanded({
-                "child": new _SpecialItem({
-                  "image": "assets/burger.jpg",
-                  "shop": "麦当劳",
-                  "desc": "【升级加薯】随心配1",
-                  "price": "13",
-                  "tag": "已抢52%",
-                  "corner": "特色堡4选1"
-                })
-              }),
-              new SizedBox({
-                "width": 8
-              }),
-              new Expanded({
-                "child": new _SpecialItem({
-                  "image": "assets/burger.jpg",
-                  "shop": "塔斯汀中国汉堡",
-                  "desc": "【爆款汉堡】单堡4",
-                  "price": "7",
-                  "tag": "5.6折",
-                  "corner": "特色堡4选1"
-                })
-              }),
-              new SizedBox({
-                "width": 8
-              }),
-              new Expanded({
-                "child": new _SpecialItem({
-                  "image": "assets/lemonade.jpg",
-                  "shop": "蜜雪冰城",
-                  "desc": "满杯百香果",
-                  "price": "6",
-                  "tag": "8.8折"
-                })
-              }),
-              new SizedBox({
-                "width": 8
-              }),
-              new Expanded({
-                "child": new _SpecialItem({
-                  "image": "assets/meat_platter.jpg",
-                  "shop": "锅圈食汇火锅",
-                  "desc": "8选3火锅丸子",
-                  "price": "9",
-                  "tag": "6.6折",
-                  "corner": "送3盒丸子"
-                })
-              })
-            ]
+            "children": this._cells()
           })
         ]
       })
@@ -605,14 +506,16 @@ export class _SpecialItem extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.image = (args && args.image !== undefined) ? args.image : '';
-    this.shop = (args && args.shop !== undefined) ? args.shop : '';
-    this.desc = (args && args.desc !== undefined) ? args.desc : '';
-    this.price = (args && args.price !== undefined) ? args.price : '';
-    this.tag = (args && args.tag !== undefined) ? args.tag : '';
-    this.corner = (args && args.corner !== undefined) ? args.corner : null;
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const corner = __nn(__idx(this.data, "corner"));
+    const cornerText = ((__nn(corner) == null) ? null : "" + corner);
+    const image = "" + __nn(__idx(this.data, "image"));
+    const shop = "" + __nn(__idx(this.data, "shop"));
+    const desc = "" + __nn(__idx(this.data, "desc"));
+    const price = "" + __nn(__idx(this.data, "price"));
+    const tag = "" + __nn(__idx(this.data, "tag"));
     return new Column({
       "crossAxisAlignment": CrossAxisAlignment.start,
       "children": [
@@ -626,10 +529,10 @@ export class _SpecialItem extends StatelessWidget {
                 "width": double.infinity,
                 "height": 64,
                 "fit": BoxFit.cover,
-                "name": this.image
+                "name": image
               })
             }),
-            ...((__nn(this.corner) != null) ? [new Positioned({
+            ...((__nn(cornerText) != null) ? [new Positioned({
                 "left": 0,
                 "right": 0,
                 "bottom": 0,
@@ -646,7 +549,7 @@ export class _SpecialItem extends StatelessWidget {
                       "color": Colors.white,
                       "fontSize": 7.5
                     }))),
-                    "data": this.corner
+                    "data": cornerText
                   })
                 })
               })] : [])
@@ -662,7 +565,7 @@ export class _SpecialItem extends StatelessWidget {
             "fontSize": 11,
             "fontWeight": FontWeight.w600
           }))),
-          "data": this.shop
+          "data": shop
         }),
         new Text({
           "maxLines": 1,
@@ -673,7 +576,7 @@ export class _SpecialItem extends StatelessWidget {
             }),
             "fontSize": 9.5
           }))),
-          "data": this.desc
+          "data": desc
         }),
         (this.__k6 || (this.__k6 = new SizedBox({
           "height": 2
@@ -695,7 +598,7 @@ export class _SpecialItem extends StatelessWidget {
                 "text": "¥"
               }))),
               new TextSpan({
-                "text": this.price
+                "text": price
               })
             ]
           })
@@ -723,7 +626,7 @@ export class _SpecialItem extends StatelessWidget {
               }),
               "fontSize": 8.5
             }))),
-            "data": this.tag
+            "data": tag
           })
         })
       ]

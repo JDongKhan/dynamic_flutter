@@ -2,7 +2,9 @@
 // 由 dynamic_flutter_generator 从 lib/pages/message_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
+import { MessageVm } from '../viewmodels/message_vm.js';
 import { Alignment, Border, BorderRadius, BorderSide, BoxDecoration, BoxFit, ClipRRect, Color, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, Icons, Image, LinearGradient, ListView, Padding, Row, SafeArea, Scaffold, SizedBox, Spacer, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../flutter.js';
+import { ChangeNotifierProvider } from '../packages/provider.js';
 
 // 组件 MessagePage
 export class MessagePage extends StatelessWidget {
@@ -10,6 +12,21 @@ export class MessagePage extends StatelessWidget {
     super(args);
   }
   build(context) {
+    return new ChangeNotifierProvider({
+      "create": (_) => { return new MessageVm(); },
+      "child": (this.__k0 || (this.__k0 = new _MessageView({}))),
+      "typeArguments": {"T": "MessageVm"}
+    });
+  }
+}
+
+// 组件 _MessageView
+export class _MessageView extends StatelessWidget {
+  constructor(args) {
+    super(args);
+  }
+  build(context) {
+    const vm = context.watch({ typeArguments: {"T": "MessageVm"} });
     return new Scaffold({
       "backgroundColor": (this.__k0 || (this.__k0 = new Color({
         "value": 0xFFF5F5F5
@@ -23,14 +40,10 @@ export class MessagePage extends StatelessWidget {
                 "bottom": 10
               }))),
               "children": [
-                new _MessageQuick({}),
-                new Padding({
-                  "padding": EdgeInsets.fromLTRB({
-                    "left": 16,
-                    "top": 14,
-                    "right": 16,
-                    "bottom": 6
-                  }),
+                new _MessageQuick({
+                  "items": vm.quickCards
+                }),
+                (this.__k3 || (this.__k3 = new Padding({
                   "child": new Text({
                     "style": new TextStyle({
                       "fontSize": 12,
@@ -39,15 +52,27 @@ export class MessagePage extends StatelessWidget {
                       })
                     }),
                     "data": "2周前的消息"
+                  }),
+                  "padding": EdgeInsets.fromLTRB({
+                    "left": 16,
+                    "top": 14,
+                    "right": 16,
+                    "bottom": 6
                   })
+                }))),
+                new _MessageList({
+                  "rows": vm.recent
                 }),
-                new _MessageList({}),
-                new _SurveyCard({}),
-                new _MessageList2({}),
-                new SizedBox({
+                new _SurveyCard({
+                  "items": vm.scale
+                }),
+                new _MessageList2({
+                  "rows": vm.earlier
+                }),
+                (this.__k4 || (this.__k4 = new SizedBox({
                   "height": 8
-                }),
-                new _NotifyBar({})
+                }))),
+                (this.__k5 || (this.__k5 = new _NotifyBar({})))
               ]
             })
           })
@@ -143,6 +168,10 @@ export class _NotifyBar extends StatelessWidget {
 export class _MessageList2 extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.rows = (args && args.rows !== undefined) ? args.rows : [];
   }
   build(context) {
     return new Container({
@@ -154,34 +183,9 @@ export class _MessageList2 extends StatelessWidget {
       }))),
       "child": new Column({
         "children": [
-          new _MessageRow({
-            "emoji": "💬",
-            "avatarBg": new Color({
-              "value": 0xFFDDF7E3
-            }),
-            "title": "已结束聊天",
-            "desc": "您的订单已送达，如有配送问题，可先联…",
-            "date": "26/11/08"
-          }),
-          new _MessageRow({
-            "emoji": "🏪",
-            "avatarBg": new Color({
-              "value": 0xFFFFE2CE
-            }),
-            "title": "美团官方补贴店",
-            "desc": "[请您核对订单信息]",
-            "date": "26/10/08",
-            "orange": true
-          }),
-          new _MessageRow({
-            "emoji": "🛒",
-            "avatarBg": new Color({
-              "value": 0xFFE3F3E6
-            }),
-            "title": "邻里生活万人药房旗舰店(快…",
-            "desc": "[请您核对订单信息]",
-            "date": "26/10/02"
-          })
+          ...(() => { var out = []; for (let i = 0; (i < this.rows.length); (i++)) { out.push.apply(out, [new _MessageRow({
+                  "data": this.rows[i]
+                })]); } return out; })()
         ]
       })
     });
@@ -195,15 +199,19 @@ export class _MessageRow extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.image = (args && args.image !== undefined) ? args.image : null;
-    this.emoji = (args && args.emoji !== undefined) ? args.emoji : null;
-    this.avatarBg = (args && args.avatarBg !== undefined) ? args.avatarBg : null;
-    this.title = (args && args.title !== undefined) ? args.title : '';
-    this.desc = (args && args.desc !== undefined) ? args.desc : '';
-    this.date = (args && args.date !== undefined) ? args.date : '';
-    this.orange = (args && args.orange !== undefined) ? args.orange : false;
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const orange = (__idx(this.data, "orange") === true);
+    const avatar = __nn(__idx(this.data, "avatarBg"));
+    const avatarBg = ((__nn(avatar) == null) ? new Color({value: 0xFFF0F0F0}) : new Color({value: avatar}));
+    const image = __nn(__idx(this.data, "image"));
+    const imageName = ((__nn(image) == null) ? "" : "" + image);
+    const emoji = __nn(__idx(this.data, "emoji"));
+    const emojiText = "" + (emoji ?? "💬");
+    const title = "" + __nn(__idx(this.data, "title"));
+    const desc = "" + __nn(__idx(this.data, "desc"));
+    const date = "" + __nn(__idx(this.data, "date"));
     return new Container({
       "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
         "bottom": 12,
@@ -223,7 +231,7 @@ export class _MessageRow extends StatelessWidget {
       }))),
       "child": new Row({
         "children": [
-          ...((__nn(this.image) != null) ? [new ClipRRect({
+          ...((imageName !== "") ? [new ClipRRect({
               "borderRadius": BorderRadius.circular({
                 "radius": 9
               }),
@@ -231,13 +239,13 @@ export class _MessageRow extends StatelessWidget {
                 "width": 46,
                 "height": 46,
                 "fit": BoxFit.cover,
-                "name": this.image
+                "name": imageName
               })
             })] : [new Container({
               "width": 46,
               "height": 46,
               "decoration": new BoxDecoration({
-                "color": (this.avatarBg ?? new Color({value: 0xFFF0F0F0})),
+                "color": avatarBg,
                 "borderRadius": BorderRadius.circular({
                   "radius": 9
                 })
@@ -247,7 +255,7 @@ export class _MessageRow extends StatelessWidget {
                 "style": (this.__k2 || (this.__k2 = new TextStyle({
                   "fontSize": 20
                 }))),
-                "data": (this.emoji ?? "💬")
+                "data": emojiText
               })
             })]),
           (this.__k3 || (this.__k3 = new SizedBox({
@@ -264,7 +272,7 @@ export class _MessageRow extends StatelessWidget {
                     "fontSize": 14,
                     "fontWeight": FontWeight.w600
                   }))),
-                  "data": this.title
+                  "data": title
                 }),
                 (this.__k5 || (this.__k5 = new SizedBox({
                   "height": 4
@@ -274,13 +282,13 @@ export class _MessageRow extends StatelessWidget {
                   "overflow": TextOverflow.ellipsis,
                   "style": new TextStyle({
                     "fontSize": 12,
-                    "color": this.orange ? (this.__k6 || (this.__k6 = new Color({
+                    "color": orange ? (this.__k6 || (this.__k6 = new Color({
                       "value": 0xFFFF6B00
                     }))) : (this.__k7 || (this.__k7 = new Color({
                       "value": 0xFF999999
                     })))
                   }),
-                  "data": this.desc
+                  "data": desc
                 })
               ]
             })
@@ -298,7 +306,7 @@ export class _MessageRow extends StatelessWidget {
                   }),
                   "fontSize": 9.5
                 }))),
-                "data": this.date
+                "data": date
               }),
               (this.__k10 || (this.__k10 = new SizedBox({
                 "height": 8
@@ -327,76 +335,54 @@ export class _MessageRow extends StatelessWidget {
 export class _SurveyCard extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
+  }
+  _cells() {
+    const out = [];
+    for (let i = 0; (i < this.items.length); (i++)) {
+      if ((i > 0)) {
+        out.add((this.__k0 || (this.__k0 = new SizedBox({
+          "width": 6
+        }))));
+      }
+      const cell351 = this.items[i];
+      out.add(new Expanded({
+        "child": new _ScaleItem({
+          "data": cell351
+        })
+      }));
+    }
+    return out;
   }
   build(context) {
     return new Container({
-      "margin": (this.__k0 || (this.__k0 = EdgeInsets.only({
+      "margin": (this.__k1 || (this.__k1 = EdgeInsets.only({
         "top": 8
       }))),
-      "color": (this.__k1 || (this.__k1 = new Color({
+      "color": (this.__k2 || (this.__k2 = new Color({
         "value": 0xFFFFFFFF
       }))),
-      "padding": (this.__k2 || (this.__k2 = EdgeInsets.all({
+      "padding": (this.__k3 || (this.__k3 = EdgeInsets.all({
         "value": 14
       }))),
       "child": new Column({
         "crossAxisAlignment": CrossAxisAlignment.start,
         "children": [
-          (this.__k3 || (this.__k3 = new Text({
+          (this.__k4 || (this.__k4 = new Text({
             "data": "您觉得在本页面查找消息容易吗？",
             "style": new TextStyle({
               "fontSize": 13.5,
               "fontWeight": FontWeight.w600
             })
           }))),
-          (this.__k4 || (this.__k4 = new SizedBox({
+          (this.__k5 || (this.__k5 = new SizedBox({
             "height": 10
           }))),
           new Row({
-            "children": [
-              new Expanded({
-                "child": new _ScaleItem({
-                  "score": "1",
-                  "label": "非常困难"
-                })
-              }),
-              new SizedBox({
-                "width": 6
-              }),
-              new Expanded({
-                "child": new _ScaleItem({
-                  "score": "2",
-                  "label": "比较困难"
-                })
-              }),
-              new SizedBox({
-                "width": 6
-              }),
-              new Expanded({
-                "child": new _ScaleItem({
-                  "score": "3",
-                  "label": "一般"
-                })
-              }),
-              new SizedBox({
-                "width": 6
-              }),
-              new Expanded({
-                "child": new _ScaleItem({
-                  "score": "4",
-                  "label": "比较容易"
-                })
-              }),
-              new SizedBox({
-                "width": 6
-              }),
-              new Expanded({
-                "child": new _ScaleItem({
-                  "score": "5",
-                  "label": "非常容易"
-                })
-              })
-            ]
+            "children": this._cells()
           })
         ]
       })
@@ -411,10 +397,11 @@ export class _ScaleItem extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.score = (args && args.score !== undefined) ? args.score : '';
-    this.label = (args && args.label !== undefined) ? args.label : '';
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const score = "" + __nn(__idx(this.data, "score"));
+    const label = "" + __nn(__idx(this.data, "label"));
     return new Column({
       "children": [
         new Container({
@@ -435,7 +422,7 @@ export class _ScaleItem extends StatelessWidget {
             "style": (this.__k2 || (this.__k2 = new TextStyle({
               "fontSize": 13
             }))),
-            "data": this.score
+            "data": score
           })
         }),
         (this.__k3 || (this.__k3 = new SizedBox({
@@ -448,7 +435,7 @@ export class _ScaleItem extends StatelessWidget {
             }),
             "fontSize": 8.5
           }))),
-          "data": this.label
+          "data": label
         })
       ]
     });
@@ -459,6 +446,10 @@ export class _ScaleItem extends StatelessWidget {
 export class _MessageList extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.rows = (args && args.rows !== undefined) ? args.rows : [];
   }
   build(context) {
     return new Container({
@@ -467,18 +458,9 @@ export class _MessageList extends StatelessWidget {
       }))),
       "child": new Column({
         "children": [
-          new _MessageRow({
-            "image": "assets/food_table.jpg",
-            "title": "李真彪盆盆水煮鱼(月苑店)",
-            "desc": "[优惠券] 您收到一张满25减2的李真彪…",
-            "date": "26/11/10"
-          }),
-          new _MessageRow({
-            "image": "assets/buffet.jpg",
-            "title": "锅圈食汇火锅烧烤超市(板仓…",
-            "desc": "[邀您点评] 订单已送达，来评价一下吧～",
-            "date": "26/11/08"
-          })
+          ...(() => { var out = []; for (let i = 0; (i < this.rows.length); (i++)) { out.push.apply(out, [new _MessageRow({
+                  "data": this.rows[i]
+                })]); } return out; })()
         ]
       })
     });
@@ -489,80 +471,47 @@ export class _MessageList extends StatelessWidget {
 export class _MessageQuick extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.items = (args && args.items !== undefined) ? args.items : [];
   }
   build(context) {
-    return (this.__k0 || (this.__k0 = new Padding({
+    return new Padding({
+      "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
+        "bottom": 0,
+        "left": 8,
+        "right": 8,
+        "top": 8
+      }))),
       "child": new Column({
         "children": [
           new Row({
             "children": [
               new Expanded({
                 "child": new _QuickCard({
-                  "title": "订单动态",
-                  "color": new Color({
-                    "value": 0xFF2F7BFF
-                  }),
-                  "bg1": new Color({
-                    "value": 0xFFEEF4FF
-                  }),
-                  "bg2": new Color({
-                    "value": 0xFFE3EDFF
-                  }),
-                  "icon": "⚡",
-                  "name": "美团闪购",
-                  "desc": "商品已送达"
+                  "data": this.items[0]
                 })
               }),
-              new SizedBox({
+              (this.__k1 || (this.__k1 = new SizedBox({
                 "width": 8
-              }),
+              }))),
               new Expanded({
                 "child": new _QuickCard({
-                  "title": "服务提醒",
-                  "color": new Color({
-                    "value": 0xFFFF4D6D
-                  }),
-                  "bg1": new Color({
-                    "value": 0xFFFFF0F3
-                  }),
-                  "bg2": new Color({
-                    "value": 0xFFFFE7EC
-                  }),
-                  "icon": "💳",
-                  "name": "美团钱包",
-                  "desc": "您月付11月账单…"
+                  "data": this.items[1]
                 })
               })
             ]
           }),
-          new SizedBox({
+          (this.__k2 || (this.__k2 = new SizedBox({
             "height": 8
-          }),
+          }))),
           new _QuickCard({
-            "title": "粉丝福利",
-            "color": new Color({
-              "value": 0xFFE09A00
-            }),
-            "bg1": new Color({
-              "value": 0xFFFFF8E3
-            }),
-            "bg2": new Color({
-              "value": 0xFFFFF2CC
-            }),
-            "icon": "🎁",
-            "name": "曼玲粥（墨香路…",
-            "desc": "您收到一张满35…",
-            "wide": true
+            "data": this.items[2]
           })
         ]
-      }),
-      "padding": EdgeInsets.fromLTRB({
-        "left": 8,
-        "top": 8,
-        "right": 8,
-        "bottom": 0
       })
-    })));
+    });
   }
 }
 
@@ -573,16 +522,17 @@ export class _QuickCard extends StatelessWidget {
     this.__applyProps(args);
   }
   __applyProps(args) {
-    this.title = (args && args.title !== undefined) ? args.title : '';
-    this.color = (args && args.color !== undefined) ? args.color : null;
-    this.bg1 = (args && args.bg1 !== undefined) ? args.bg1 : null;
-    this.bg2 = (args && args.bg2 !== undefined) ? args.bg2 : null;
-    this.icon = (args && args.icon !== undefined) ? args.icon : '';
-    this.name = (args && args.name !== undefined) ? args.name : '';
-    this.desc = (args && args.desc !== undefined) ? args.desc : '';
-    this.wide = (args && args.wide !== undefined) ? args.wide : false;
+    this.data = (args && args.data !== undefined) ? args.data : new Map();
   }
   build(context) {
+    const color = new Color({value: __nn(__idx(this.data, "color"))});
+    const bg1 = new Color({value: __nn(__idx(this.data, "bg1"))});
+    const bg2 = new Color({value: __nn(__idx(this.data, "bg2"))});
+    const wide = (__idx(this.data, "wide") === true);
+    const title = "" + __nn(__idx(this.data, "title"));
+    const icon = "" + __nn(__idx(this.data, "icon"));
+    const name = "" + __nn(__idx(this.data, "name"));
+    const desc = "" + __nn(__idx(this.data, "desc"));
     return new Container({
       "padding": (this.__k0 || (this.__k0 = EdgeInsets.all({
         "value": 10
@@ -592,8 +542,8 @@ export class _QuickCard extends StatelessWidget {
           "begin": Alignment.topLeft,
           "end": Alignment.bottomRight,
           "colors": [
-            this.bg1,
-            this.bg2
+            bg1,
+            bg2
           ]
         }),
         "borderRadius": BorderRadius.circular({
@@ -609,22 +559,22 @@ export class _QuickCard extends StatelessWidget {
                 "style": new TextStyle({
                   "fontSize": 13,
                   "fontWeight": FontWeight.w700,
-                  "color": this.color
+                  "color": color
                 }),
-                "data": this.title
+                "data": title
               }),
               (this.__k1 || (this.__k1 = new SizedBox({
                 "width": 2
               }))),
               new Icon({
                 "size": 14,
-                "color": this.color,
+                "color": color,
                 "icon": Icons.chevron_right
               })
             ]
           }),
           new SizedBox({
-            "height": this.wide ? 6 : 8
+            "height": wide ? 6 : 8
           }),
           new Row({
             "children": [
@@ -644,7 +594,7 @@ export class _QuickCard extends StatelessWidget {
                   "style": (this.__k3 || (this.__k3 = new TextStyle({
                     "fontSize": 18
                   }))),
-                  "data": this.icon
+                  "data": icon
                 })
               }),
               (this.__k4 || (this.__k4 = new SizedBox({
@@ -661,7 +611,7 @@ export class _QuickCard extends StatelessWidget {
                         "fontSize": 12,
                         "fontWeight": FontWeight.w600
                       }))),
-                      "data": this.name
+                      "data": name
                     }),
                     new Text({
                       "maxLines": 1,
@@ -672,7 +622,7 @@ export class _QuickCard extends StatelessWidget {
                         }),
                         "fontSize": 10
                       }))),
-                      "data": this.desc
+                      "data": desc
                     })
                   ]
                 })

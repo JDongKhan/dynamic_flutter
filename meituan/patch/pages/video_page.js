@@ -2,44 +2,42 @@
 // 由 dynamic_flutter_generator 从 lib/pages/video_page.dart 自动生成
 // 重新生成：dart run build_runner build
 
-import { MpApi } from '../base/api_client.js';
+import { VideoVm } from '../viewmodels/video_vm.js';
 import { AppNavigator } from '../base/app_navigator.js';
 import { MpRoutes } from '../base/app_navigator.js';
 import { MpVideo } from '../base/mp_video.js';
-import { Alignment, Axis, BorderRadius, BoxDecoration, Center, Color, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, Icons, InkWell, Padding, PageView, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StackFit, StatefulWidget, StatelessWidget, Text, TextOverflow, TextStyle } from '../flutter.js';
+import { Alignment, Axis, BorderRadius, BoxDecoration, Center, Color, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, Icons, InkWell, Padding, PageView, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StackFit, StatelessWidget, Text, TextOverflow, TextStyle } from '../flutter.js';
+import { ChangeNotifierProvider } from '../packages/provider.js';
 
 // 组件 VideoPage
-export class VideoPage extends StatefulWidget {
+export class VideoPage extends StatelessWidget {
   constructor(args) {
     super(args);
-    this._data = null;
-    this._failed = false;
-    this._tab = 0;
-  }
-  initState() {
-    super.initState();
-    this._load();
-  }
-  async _load() {
-    const data = await MpApi.get("assets/api/video/feed.json");
-    if ((!!this.__unmounted)) {
-      return;
-    }
-    this.setState(() => {
-      this._data = data;
-      this._failed = (__nn(data) == null);
-      this._tab = ((__nn(data) == null) ? 0 : data["activeTab"]);
-    });
   }
   build(context) {
-    if ((__nn(this._data) == null)) {
+    return new ChangeNotifierProvider({
+      "create": (_) => { return (() => { const _t = new VideoVm(); _t.load(); return _t; })(); },
+      "child": (this.__k0 || (this.__k0 = new _VideoView({}))),
+      "typeArguments": {"T": "VideoVm"}
+    });
+  }
+}
+
+// 组件 _VideoView
+export class _VideoView extends StatelessWidget {
+  constructor(args) {
+    super(args);
+  }
+  build(context) {
+    const vm = context.watch({ typeArguments: {"T": "VideoVm"} });
+    if ((!vm.ready)) {
       return new Scaffold({
         "backgroundColor": (this.__k0 || (this.__k0 = new Color({
           "value": 0xFF000000
         }))),
         "body": new Center({
-          "child": this._failed ? new InkWell({
-            "onTap": () => this._load(),
+          "child": vm.failed ? new InkWell({
+            "onTap": () => { return vm.load(); },
             "child": (this.__k1 || (this.__k1 = new Padding({
               "child": new Text({
                 "style": new TextStyle({
@@ -66,7 +64,7 @@ export class VideoPage extends StatefulWidget {
         })
       });
     }
-    const items = this._data["items"];
+    const items = vm.items;
     return new Scaffold({
       "backgroundColor": (this.__k0 || (this.__k0 = new Color({
         "value": 0xFF000000
@@ -82,11 +80,9 @@ export class VideoPage extends StatefulWidget {
             ]
           }),
           new _VideoTop({
-            "tabs": this._data["tabs"],
-            "active": this._tab,
-            "onTap": (i) => { this.setState(() => {
-                this._tab = i;
-              }); }
+            "tabs": vm.tabs,
+            "active": vm.tab,
+            "onTap": (i) => { return vm.selectTab(i); }
           })
         ]
       })

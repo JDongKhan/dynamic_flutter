@@ -89,19 +89,6 @@ export class _ModeLabel extends StatelessWidget {
   }
 }
 
-// 组件 _CountLabel
-export class _CountLabel extends StatelessWidget {
-  constructor(args) {
-    super(args);
-  }
-  build(context) {
-    const scope = _DemoScope.of(context);
-    return new Text({
-      "data": "count = " + scope.count
-    });
-  }
-}
-
 // 组件 _DemoScope
 export class _DemoScope extends InheritedWidget {
   constructor(args) {
@@ -121,6 +108,19 @@ export class _DemoScope extends InheritedWidget {
   }
   updateShouldNotify(oldWidget) {
     return ((this.count !== oldWidget.count) || (this.mode !== oldWidget.mode));
+  }
+}
+
+// 组件 _CountLabel
+export class _CountLabel extends StatelessWidget {
+  constructor(args) {
+    super(args);
+  }
+  build(context) {
+    const scope = _DemoScope.of(context);
+    return new Text({
+      "data": "count = " + scope.count
+    });
   }
 }
 

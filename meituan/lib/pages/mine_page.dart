@@ -1,13 +1,31 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../viewmodels/mine_vm.dart';
 
 /// 我的 tab：会员金卡 + 服务入口 + 订单 / 钱包 / 工具。
+///
+/// **MVVM**：页面数据由 [MineVm] 提供，页面只是 View。
 @PatchEntry()
 class MinePage extends StatelessWidget {
   const MinePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return ChangeNotifierProvider<MineVm>(
+      create: (_) => MineVm(),
+      child: const _MineView(),
+    );
+  }
+}
+
+class _MineView extends StatelessWidget {
+  const _MineView();
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = context.watch<MineVm>();
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
       body: Column(
@@ -15,13 +33,17 @@ class MinePage extends StatelessWidget {
           Expanded(
             child: ListView(
               padding: EdgeInsets.zero,
-              children: const [
-                _MineHeader(),
-                _ServiceRow(),
-                _OrdersPanel(),
-                _WalletPanel(),
-                _ToolsPanel(),
-                SizedBox(height: 12),
+              children: [
+                _MineHeader(
+                  actions: vm.headerActions,
+                  tiles: vm.goldTiles,
+                  cells: vm.goldCells,
+                ),
+                _ServiceRow(items: vm.serviceItems),
+                _OrdersPanel(items: vm.orderItems),
+                _WalletPanel(left: vm.walletLeft, right: vm.walletRight),
+                _ToolsPanel(items: vm.tools),
+                const SizedBox(height: 12),
               ],
             ),
           ),
@@ -32,7 +54,80 @@ class MinePage extends StatelessWidget {
 }
 
 class _MineHeader extends StatelessWidget {
-  const _MineHeader();
+  const _MineHeader({required this.actions, required this.tiles, required this.cells});
+
+  final List<Map<String, dynamic>> actions;
+  final List<Map<String, dynamic>> tiles;
+  final List<Map<String, dynamic>> cells;
+
+  /// 头像 + 昵称 + 客服 / 设置按钮（按钮之间留 8 的间距）。
+  List<Widget> _titleRow() {
+    final List<Widget> out = [];
+    out.add(
+      Container(
+        width: 54,
+        height: 54,
+        decoration: const BoxDecoration(
+          color: Color(0xFFFFFFFF),
+          shape: BoxShape.circle,
+        ),
+        alignment: Alignment.center,
+        child: const Text('🐨', style: TextStyle(fontSize: 30)),
+      ),
+    );
+    out.add(const SizedBox(width: 10));
+    out.add(
+      const Text(
+        'MNM7745825...',
+        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, letterSpacing: 0.3),
+      ),
+    );
+    out.add(const Spacer());
+    for (var i = 0; i < actions.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 8));
+      final Map<String, dynamic> cell88 = actions[i];
+      out.add(_GlassAction(data: cell88));
+    }
+    return out;
+  }
+
+  /// 三个权益入口等宽排列，之间留 6 的间距。
+  List<Widget> _tiles() {
+    final List<Widget> out = [];
+    for (var i = 0; i < tiles.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 6));
+      final Map<String, dynamic> cell98 = tiles[i];
+      out.add(Expanded(child: _GoldTile(data: cell98)));
+    }
+    return out;
+  }
+
+  /// 三张神券 + 一键领取，之间用 1 宽的竖线分隔。
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < cells.length; i++) {
+      if (i > 0) {
+        out.add(
+          const SizedBox(
+            width: 1,
+            height: 34,
+            child: DecoratedBox(decoration: BoxDecoration(color: Color(0xFFF2EBDA))),
+          ),
+        );
+      }
+      final Map<String, dynamic> cell116 = cells[i];
+      out.add(Expanded(child: _GoldCell(data: cell116)));
+    }
+    out.add(
+      const SizedBox(
+        width: 1,
+        height: 34,
+        child: DecoratedBox(decoration: BoxDecoration(color: Color(0xFFF2EBDA))),
+      ),
+    );
+    out.add(const Expanded(child: _GoldCta()));
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,29 +146,7 @@ class _MineHeader extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(14, 8, 14, 4),
           child: Column(
             children: [
-              Row(
-                children: [
-                  Container(
-                    width: 54,
-                    height: 54,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFFFFFFF),
-                      shape: BoxShape.circle,
-                    ),
-                    alignment: Alignment.center,
-                    child: const Text('🐨', style: TextStyle(fontSize: 30)),
-                  ),
-                  const SizedBox(width: 10),
-                  const Text(
-                    'MNM7745825...',
-                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, letterSpacing: 0.3),
-                  ),
-                  const Spacer(),
-                  const _GlassAction(icon: '🎧', label: '客服'),
-                  const SizedBox(width: 8),
-                  const _GlassAction(icon: '⚙️', label: '设置'),
-                ],
-              ),
+              Row(children: _titleRow()),
               const SizedBox(height: 12),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
@@ -81,8 +154,8 @@ class _MineHeader extends StatelessWidget {
                   color: const Color(0xEBFFFFFF),
                   borderRadius: BorderRadius.circular(11),
                 ),
-                child: Row(
-                  children: const [
+                child: const Row(
+                  children: [
                     Text('🐘 会员中心', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
                     Icon(Icons.chevron_right, size: 16, color: Color(0xFF4A3B00)),
                     Spacer(),
@@ -114,8 +187,8 @@ class _MineHeader extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: const [
+                      const Row(
+                        children: [
                           Text('🥇 黄金会员', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFFFFF2CF))),
                           SizedBox(width: 5),
                           Text('★★★★★', style: TextStyle(fontSize: 8, color: Color(0xFFFFE3A0))),
@@ -127,15 +200,7 @@ class _MineHeader extends StatelessWidget {
                         style: TextStyle(fontSize: 10.5, color: Color(0xCCFFF2CF)),
                       ),
                       const SizedBox(height: 10),
-                      Row(
-                        children: const [
-                          Expanded(child: _GoldTile(emoji: '🎁', label: '惊喜多选1')),
-                          SizedBox(width: 6),
-                          Expanded(child: _GoldTile(emoji: '💰', label: '会员神券包')),
-                          SizedBox(width: 6),
-                          Expanded(child: _GoldTile(emoji: '🕒', label: '延迟退房')),
-                        ],
-                      ),
+                      Row(children: _tiles()),
                       const SizedBox(height: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 2),
@@ -143,17 +208,7 @@ class _MineHeader extends StatelessWidget {
                           color: const Color(0xFFFFFFFF),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Row(
-                          children: const [
-                            Expanded(child: _GoldCell(price: '12', label: '外卖大额神券')),
-                            SizedBox(width: 1, height: 34, child: DecoratedBox(decoration: BoxDecoration(color: Color(0xFFF2EBDA)))),
-                            Expanded(child: _GoldCell(price: '12', label: '堂食膨胀神券')),
-                            SizedBox(width: 1, height: 34, child: DecoratedBox(decoration: BoxDecoration(color: Color(0xFFF2EBDA)))),
-                            Expanded(child: _GoldCell(price: '9', label: '堂食神券')),
-                            SizedBox(width: 1, height: 34, child: DecoratedBox(decoration: BoxDecoration(color: Color(0xFFF2EBDA)))),
-                            Expanded(child: _GoldCta()),
-                          ],
-                        ),
+                        child: Row(children: _cells()),
                       ),
                     ],
                   ),
@@ -168,13 +223,14 @@ class _MineHeader extends StatelessWidget {
 }
 
 class _GlassAction extends StatelessWidget {
-  const _GlassAction({required this.icon, required this.label});
+  const _GlassAction({required this.data});
 
-  final String icon;
-  final String label;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String icon = '${data['icon']}';
+    final String label = '${data['label']}';
     return Container(
       width: 36,
       height: 36,
@@ -195,13 +251,14 @@ class _GlassAction extends StatelessWidget {
 }
 
 class _GoldTile extends StatelessWidget {
-  const _GoldTile({required this.emoji, required this.label});
+  const _GoldTile({required this.data});
 
-  final String emoji;
-  final String label;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String emoji = '${data['emoji']}';
+    final String label = '${data['label']}';
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
       decoration: BoxDecoration(
@@ -220,13 +277,14 @@ class _GoldTile extends StatelessWidget {
 }
 
 class _GoldCell extends StatelessWidget {
-  const _GoldCell({required this.price, required this.label});
+  const _GoldCell({required this.data});
 
-  final String price;
-  final String label;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String price = '${data['price']}';
+    final String label = '${data['label']}';
     return Column(
       children: [
         Row(
@@ -268,34 +326,40 @@ class _GoldCta extends StatelessWidget {
 }
 
 class _ServiceRow extends StatelessWidget {
-  const _ServiceRow();
+  const _ServiceRow({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      final Map<String, dynamic> cell333 = items[i];
+      out.add(Expanded(child: _ServiceItem(data: cell333)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
     return Container(
       color: const Color(0xFFFFFFFF),
       padding: const EdgeInsets.symmetric(vertical: 14),
-      child: const Row(
-        children: [
-          Expanded(child: _ServiceItem(emoji: '⭐', label: '收藏')),
-          Expanded(child: _ServiceItem(emoji: '🕘', label: '浏览记录')),
-          Expanded(child: _ServiceItem(emoji: '🎫', label: '红包卡券')),
-          Expanded(child: _ServiceItem(emoji: '🪙', label: '美团币', badge: '25')),
-        ],
-      ),
+      child: Row(children: _cells()),
     );
   }
 }
 
 class _ServiceItem extends StatelessWidget {
-  const _ServiceItem({required this.emoji, required this.label, this.badge});
+  const _ServiceItem({required this.data});
 
-  final String emoji;
-  final String label;
-  final String? badge;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String emoji = '${data['emoji']}';
+    final String label = '${data['label']}';
+    final dynamic badge = data['badge'];
+    final String badgeText = badge == null ? '' : '$badge';
     return Stack(
       alignment: Alignment.center,
       clipBehavior: Clip.none,
@@ -317,7 +381,7 @@ class _ServiceItem extends StatelessWidget {
                 color: const Color(0xFF666666),
                 borderRadius: BorderRadius.circular(7),
               ),
-              child: Text(badge!, style: const TextStyle(fontSize: 8, color: Color(0xFFFFFFFF))),
+              child: Text(badgeText, style: const TextStyle(fontSize: 8, color: Color(0xFFFFFFFF))),
             ),
           ),
       ],
@@ -326,7 +390,18 @@ class _ServiceItem extends StatelessWidget {
 }
 
 class _OrdersPanel extends StatelessWidget {
-  const _OrdersPanel();
+  const _OrdersPanel({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      final Map<String, dynamic> cell396 = items[i];
+      out.add(Expanded(child: _OrderItem(data: cell396)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -337,8 +412,8 @@ class _OrdersPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: const [
+          const Row(
+            children: [
               Text('订单', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
               Spacer(),
               Text('全部订单', style: TextStyle(fontSize: 10.5, color: Color(0xFF999999))),
@@ -346,14 +421,7 @@ class _OrdersPanel extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          Row(
-            children: const [
-              Expanded(child: _OrderItem(emoji: '📋', label: '全部订单')),
-              Expanded(child: _OrderItem(emoji: '🕐', label: '待收货/使用')),
-              Expanded(child: _OrderItem(emoji: '💬', label: '待评价', dot: true)),
-              Expanded(child: _OrderItem(emoji: '💴', label: '退款售后')),
-            ],
-          ),
+          Row(children: _cells()),
         ],
       ),
     );
@@ -361,14 +429,15 @@ class _OrdersPanel extends StatelessWidget {
 }
 
 class _OrderItem extends StatelessWidget {
-  const _OrderItem({required this.emoji, required this.label, this.dot = false});
+  const _OrderItem({required this.data});
 
-  final String emoji;
-  final String label;
-  final bool dot;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final bool dot = data['dot'] == true;
+    final String emoji = '${data['emoji']}';
+    final String label = '${data['label']}';
     return Stack(
       alignment: Alignment.center,
       clipBehavior: Clip.none,
@@ -418,18 +487,33 @@ class _RecommendTag extends StatelessWidget {
 }
 
 class _WalletPanel extends StatelessWidget {
-  const _WalletPanel();
+  const _WalletPanel({required this.left, required this.right});
+
+  final Map<String, dynamic> left;
+  final Map<String, dynamic> right;
 
   @override
   Widget build(BuildContext context) {
+    final String leftTitle = '${left['title']}';
+    final String leftAmount = '${left['amount']}';
+    final String leftUnit = '${left['unit']}';
+    final String leftDesc = '${left['desc']}';
+    final dynamic leftDescRaw = left['descColor'];
+    final Color leftDescColor = Color(leftDescRaw);
+    final String rightTitle = '${right['title']}';
+    final String rightAmount = '${right['amount']}';
+    final String rightUnit = '${right['unit']}';
+    final String rightDesc = '${right['desc']}';
+    final dynamic rightDescRaw = right['descColor'];
+    final Color rightDescColor = Color(rightDescRaw);
     return Container(
       margin: const EdgeInsets.only(top: 8),
       color: const Color(0xFFFFFFFF),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
       child: Column(
         children: [
-          Row(
-            children: const [
+          const Row(
+            children: [
               Text('钱包', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
               Spacer(),
               Text('查看全部', style: TextStyle(fontSize: 10.5, color: Color(0xFF999999))),
@@ -445,22 +529,25 @@ class _WalletPanel extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      children: const [
-                        Text('美团 借钱', style: TextStyle(fontSize: 12.5)),
-                        SizedBox(width: 4),
-                        _RecommendTag(),
+                      children: [
+                        Text(leftTitle, style: const TextStyle(fontSize: 12.5)),
+                        const SizedBox(width: 4),
+                        const _RecommendTag(),
                       ],
                     ),
                     const SizedBox(height: 7),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.end,
-                      children: const [
-                        Text('8,600', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
-                        Text('元', style: TextStyle(fontSize: 11)),
+                      children: [
+                        Text(leftAmount, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                        Text(leftUnit, style: const TextStyle(fontSize: 11)),
                       ],
                     ),
                     const SizedBox(height: 4),
-                    const Text('点击领：14天免息券', style: TextStyle(fontSize: 9.5, color: Color(0xFFFF6B00))),
+                    Text(
+                      leftDesc,
+                      style: TextStyle(fontSize: 9.5, color: leftDescColor),
+                    ),
                   ],
                 ),
               ),
@@ -474,18 +561,21 @@ class _WalletPanel extends StatelessWidget {
                   padding: const EdgeInsets.only(left: 14),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
-                      Text('美团月付', style: TextStyle(fontSize: 12.5)),
-                      SizedBox(height: 7),
+                    children: [
+                      Text(rightTitle, style: const TextStyle(fontSize: 12.5)),
+                      const SizedBox(height: 7),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          Text('3', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
-                          Text('张', style: TextStyle(fontSize: 11)),
+                          Text(rightAmount, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                          Text(rightUnit, style: const TextStyle(fontSize: 11)),
                         ],
                       ),
-                      SizedBox(height: 4),
-                      Text('现金券待领', style: TextStyle(fontSize: 9.5, color: Color(0xFF999999))),
+                      const SizedBox(height: 4),
+                      Text(
+                        rightDesc,
+                        style: TextStyle(fontSize: 9.5, color: rightDescColor),
+                      ),
                     ],
                   ),
                 ),
@@ -499,7 +589,18 @@ class _WalletPanel extends StatelessWidget {
 }
 
 class _ToolsPanel extends StatelessWidget {
-  const _ToolsPanel();
+  const _ToolsPanel({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  List<Widget> _cells(int start) {
+    final List<Widget> out = [];
+    for (var i = start; i < start + 4; i++) {
+      final Map<String, dynamic> cell594 = items[i];
+      out.add(Expanded(child: _ToolItem(data: cell594)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -507,25 +608,11 @@ class _ToolsPanel extends StatelessWidget {
       margin: const EdgeInsets.only(top: 8),
       color: const Color(0xFFFFFFFF),
       padding: const EdgeInsets.fromLTRB(8, 16, 8, 16),
-      child: const Column(
+      child: Column(
         children: [
-          Row(
-            children: [
-              Expanded(child: _ToolItem(emoji: '🧾', label: '开发票')),
-              Expanded(child: _ToolItem(emoji: '👥', label: '小美评审团')),
-              Expanded(child: _ToolItem(emoji: '🤝', label: '我的公益')),
-              Expanded(child: _ToolItem(emoji: '🍱', label: '员工餐补')),
-            ],
-          ),
-          SizedBox(height: 18),
-          Row(
-            children: [
-              Expanded(child: _ToolItem(emoji: '🏷️', label: '入驻美团')),
-              Expanded(child: _ToolItem(emoji: '🏪', label: '我的店铺')),
-              Expanded(child: _ToolItem(emoji: '➕', label: '添加商户')),
-              Expanded(child: _ToolItem(emoji: '▦', label: '更多工具')),
-            ],
-          ),
+          Row(children: _cells(0)),
+          const SizedBox(height: 18),
+          Row(children: _cells(4)),
         ],
       ),
     );
@@ -533,13 +620,14 @@ class _ToolsPanel extends StatelessWidget {
 }
 
 class _ToolItem extends StatelessWidget {
-  const _ToolItem({required this.emoji, required this.label});
+  const _ToolItem({required this.data});
 
-  final String emoji;
-  final String label;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String emoji = '${data['emoji']}';
+    final String label = '${data['label']}';
     return Column(
       children: [
         Text(emoji, style: const TextStyle(fontSize: 22)),

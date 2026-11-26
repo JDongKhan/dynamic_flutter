@@ -1,50 +1,41 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../base/api_client.dart';
 import '../base/app_navigator.dart';
 import '../base/mp_video.dart';
+import '../viewmodels/video_vm.dart';
 
 /// 视频 tab：数据来自 `assets/api/video/feed.json`，竖向 [PageView] 上下滑动。
 /// 每一页的视频由宿主组件 [MpVideo] 播放（自定义组件注册，JS 侧同名类可用）。
+///
+/// **MVVM**：数据与频道状态在 [VideoVm]，页面只是 View。
 @PatchEntry()
-class VideoPage extends StatefulWidget {
+class VideoPage extends StatelessWidget {
   const VideoPage({super.key});
 
   @override
-  State<VideoPage> createState() => _VideoPageState();
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider<VideoVm>(
+      create: (_) => VideoVm()..load(),
+      child: const _VideoView(),
+    );
+  }
 }
 
-class _VideoPageState extends State<VideoPage> {
-  dynamic _data;
-  bool _failed = false;
-  int _tab = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    final dynamic data = await MpApi.get('assets/api/video/feed.json');
-    if (!mounted) return;
-    setState(() {
-      _data = data;
-      _failed = data == null;
-      _tab = data == null ? 0 : data['activeTab'];
-    });
-  }
+class _VideoView extends StatelessWidget {
+  const _VideoView();
 
   @override
   Widget build(BuildContext context) {
-    if (_data == null) {
+    final vm = context.watch<VideoVm>();
+    if (!vm.ready) {
       return Scaffold(
         backgroundColor: const Color(0xFF000000),
         body: Center(
-          child: _failed
+          child: vm.failed
               ? InkWell(
-                  onTap: _load,
+                  onTap: () => vm.load(),
                   child: const Padding(
                     padding: EdgeInsets.all(16),
                     child: Text(
@@ -57,7 +48,7 @@ class _VideoPageState extends State<VideoPage> {
         ),
       );
     }
-    final items = _data['items'];
+    final items = vm.items;
     return Scaffold(
       backgroundColor: const Color(0xFF000000),
       body: Stack(
@@ -70,9 +61,9 @@ class _VideoPageState extends State<VideoPage> {
             ],
           ),
           _VideoTop(
-            tabs: _data['tabs'],
-            active: _tab,
-            onTap: (i) => setState(() => _tab = i),
+            tabs: vm.tabs,
+            active: vm.tab,
+            onTap: (i) => vm.selectTab(i),
           ),
         ],
       ),

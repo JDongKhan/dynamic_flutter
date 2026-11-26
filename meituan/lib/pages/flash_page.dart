@@ -1,16 +1,47 @@
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../base/app_navigator.dart';
+import '../viewmodels/flash_vm.dart';
 import '../widgets/mp_ui.dart';
 
 /// 闪购场景页（同一份代码同时产出原生与 JS 版本）。
+///
+/// **MVVM**：页面数据由 [FlashVm] 提供，页面只是 View。
 @PatchEntry()
 class FlashPage extends StatelessWidget {
   const FlashPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return ChangeNotifierProvider<FlashVm>(
+      create: (_) => FlashVm(),
+      child: const _FlashView(),
+    );
+  }
+}
+
+class _FlashView extends StatelessWidget {
+  const _FlashView();
+
+  /// 页面滚动列表：神价 / 分类 / 筛选 + 商家卡片（数量由数据决定）。
+  List<Widget> _children(FlashVm vm) {
+    final List<Widget> out = [];
+    out.add(_TodayDeals(items: vm.deals));
+    out.add(_FlashCats(items: vm.cats));
+    out.add(_FlashFilter(items: vm.filters));
+    for (var i = 0; i < vm.stores.length; i++) {
+      final Map<String, dynamic> cell35 = vm.stores[i];
+      out.add(_FlashStore(data: cell35));
+    }
+    out.add(const SizedBox(height: 8));
+    return out;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = context.watch<FlashVm>();
     return Scaffold(
       backgroundColor: MpColors.bg,
       body: Stack(
@@ -21,51 +52,7 @@ class FlashPage extends StatelessWidget {
               Expanded(
                 child: ListView(
                   padding: const EdgeInsets.only(bottom: 10),
-                  children: const [
-                    _TodayDeals(),
-                    _FlashCats(),
-                    _FlashFilter(),
-                    _FlashStore(
-                      thumb: 'assets/veg.jpg',
-                      thumbBadge: '火锅季',
-                      brand: '美团自营',
-                      brandColor: Color(0xFFFF6B00),
-                      name: '小象超市（玄武红山店）',
-                      delivery: '商家自配',
-                      rating: '4.6分',
-                      start: '起送¥19.8',
-                      free: '满¥35免配送费',
-                      distance: '3.0km',
-                      sold: '月售8000+',
-                      coupon: '¥6',
-                      couponDesc: '满79可用 · 全店通用',
-                      goods: [
-                        _Goods(image: 'assets/meat_platter.jpg', name: '原切牛肉卷', price: '48.9', oldPrice: '¥68'),
-                        _Goods(image: 'assets/tomato_mix.jpg', name: '缤纷小番茄 400g', price: '17.31', oldPrice: '¥27'),
-                        _Goods(image: 'assets/tomato_plain.jpg', name: '千禧小番茄 500g', price: '4.69', oldPrice: '¥7.9'),
-                        _Goods(image: 'assets/skewers.jpg', name: '烧烤肉串', price: '16.8', oldPrice: '¥28'),
-                      ],
-                    ),
-                    _FlashStore(
-                      thumb: 'assets/burger.jpg',
-                      brand: '品牌',
-                      brandColor: Color(0xFF2F7BFF),
-                      name: '好想来品牌零食（花园路店）',
-                      delivery: '美团配送',
-                      rating: '4.4分',
-                      start: '起送¥20',
-                      free: '满¥20免配送费',
-                      distance: '1.8km',
-                      sold: '月售3000+',
-                      goods: [
-                        _Goods(image: 'assets/lemonade.jpg', name: '冰鲜柠檬水', price: '6.9'),
-                        _Goods(image: 'assets/burger.jpg', name: '香辣鸡腿堡', price: '12.9'),
-                        _Goods(image: 'assets/duck.jpg', name: '烤鸭半只', price: '29.9'),
-                        _Goods(image: 'assets/latte.jpg', name: '茉莉拿铁', price: '9.9'),
-                      ],
-                    ),
-                    SizedBox(height: 8),
-                  ],
+                  children: _children(vm),
                 ),
               ),
               const MpSubNav(items: ['⚡|闪购', '🧧|奥雪生日会', '🎟️|神券', '🏠|宅家', '📋|订单'], active: 0),
@@ -194,14 +181,20 @@ class _FlashHeader extends StatelessWidget {
 }
 
 class _TodayDeals extends StatelessWidget {
-  const _TodayDeals();
+  const _TodayDeals({required this.items});
 
-  static const _deals = [
-    ('assets/cola.jpg', '4.9'),
-    ('assets/beer.jpg', '7.9'),
-    ('assets/drinks_row.jpg', '16'),
-    ('assets/latte.jpg', '4.9'),
-  ];
+  final List<Map<String, dynamic>> items;
+
+  /// 商品等宽排列，商品之间留 7 的间距。
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 7));
+      final Map<String, dynamic> cell192 = items[i];
+      out.add(Expanded(child: _DealProduct(data: cell192)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -222,12 +215,7 @@ class _TodayDeals extends StatelessWidget {
           const SizedBox(height: 10),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (var i = 0; i < _deals.length; i++) ...[
-                if (i > 0) const SizedBox(width: 7),
-                Expanded(child: _DealProduct(image: _deals[i].$1, price: _deals[i].$2)),
-              ],
-            ],
+            children: _cells(),
           ),
         ],
       ),
@@ -236,13 +224,14 @@ class _TodayDeals extends StatelessWidget {
 }
 
 class _DealProduct extends StatelessWidget {
-  const _DealProduct({required this.image, required this.price});
+  const _DealProduct({required this.data});
 
-  final String image;
-  final String price;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String image = '${data['image']}';
+    final String price = '${data['price']}';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -262,42 +251,47 @@ class _DealProduct extends StatelessWidget {
 }
 
 class _FlashCats extends StatelessWidget {
-  const _FlashCats();
+  const _FlashCats({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  /// 六个分类入口等宽排列。
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      final Map<String, dynamic> cell260 = items[i];
+      out.add(Expanded(child: _FCat(data: cell260)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
     return MpSection(
       margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
-      child: const Row(
-        children: [
-          Expanded(child: _FCat(emoji: '⭐', label: '附近商家', color: Color(0xFFFFF3D6))),
-          Expanded(child: _FCat(emoji: '🏪', label: '超市便利', color: Color(0xFFE8F4FF))),
-          Expanded(child: _FCat(emoji: '🥬', label: '蔬菜水果', color: Color(0xFFE9F8E8))),
-          Expanded(child: _FCat(emoji: '🍷', label: '名酒精酿', color: Color(0xFFFFEDE6))),
-          Expanded(child: _FCat(emoji: '📱', label: '手机家电', color: Color(0xFFF0E9FF))),
-          Expanded(child: _FCat(emoji: '💄', label: '美妆个护', color: Color(0xFFFFE9F3))),
-        ],
-      ),
+      child: Row(children: _cells()),
     );
   }
 }
 
 class _FCat extends StatelessWidget {
-  const _FCat({required this.emoji, required this.label, required this.color});
+  const _FCat({required this.data});
 
-  final String emoji;
-  final String label;
-  final Color color;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final dynamic color = data['color'];
+    final Color bg = Color(color);
+    final String emoji = '${data['emoji']}';
+    final String label = '${data['label']}';
     return Column(
       children: [
         Container(
           width: 38,
           height: 38,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
           alignment: Alignment.center,
           child: Text(emoji, style: const TextStyle(fontSize: 19)),
         ),
@@ -309,74 +303,75 @@ class _FCat extends StatelessWidget {
 }
 
 class _FlashFilter extends StatelessWidget {
-  const _FlashFilter();
+  const _FlashFilter({required this.items});
+
+  final List<Map<String, dynamic>> items;
+
+  /// 筛选项依次排列，项之间留 14 的间距。
+  List<Widget> _cells() {
+    final List<Widget> out = [];
+    for (var i = 0; i < items.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 14));
+      final Map<String, dynamic> item = items[i];
+      final bool active = item['active'] == true;
+      final String label = '${item['label']}';
+      out.add(
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: active ? FontWeight.w700 : FontWeight.w400,
+            color: active ? const Color(0xFFFF4B2B) : const Color(0xFF555555),
+          ),
+        ),
+      );
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return const SingleChildScrollView(
+    return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-      child: Row(
-        children: [
-          Text('综合排序', style: TextStyle(fontSize: 12, color: Color(0xFF555555))),
-          SizedBox(width: 14),
-          Text('神券商家', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFFFF4B2B))),
-          SizedBox(width: 14),
-          Text('15分钟达', style: TextStyle(fontSize: 12, color: Color(0xFF555555))),
-          SizedBox(width: 14),
-          Text('免配送费', style: TextStyle(fontSize: 12, color: Color(0xFF555555))),
-          SizedBox(width: 14),
-          Text('⚙', style: TextStyle(fontSize: 12, color: Color(0xFF555555))),
-        ],
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      child: Row(children: _cells()),
     );
   }
 }
 
-class _Goods {
-  const _Goods({required this.image, required this.name, required this.price, this.oldPrice});
-
-  final String image;
-  final String name;
-  final String price;
-  final String? oldPrice;
-}
-
 class _FlashStore extends StatelessWidget {
-  const _FlashStore({
-    required this.thumb,
-    required this.brand,
-    required this.brandColor,
-    required this.name,
-    required this.delivery,
-    required this.rating,
-    required this.start,
-    required this.free,
-    required this.distance,
-    required this.sold,
-    required this.goods,
-    this.thumbBadge,
-    this.coupon,
-    this.couponDesc,
-  });
+  const _FlashStore({required this.data});
 
-  final String thumb;
-  final String name;
-  final String brand;
-  final Color brandColor;
-  final String delivery;
-  final String rating;
-  final String start;
-  final String free;
-  final String distance;
-  final String sold;
-  final List<_Goods> goods;
-  final String? thumbBadge;
-  final String? coupon;
-  final String? couponDesc;
+  final Map<String, dynamic> data;
+
+  /// 商品等宽排列，商品之间留 7 的间距。
+  List<Widget> _goodsCells() {
+    final List<Map<String, dynamic>> goods = data['goods'];
+    final List<Widget> out = [];
+    for (var i = 0; i < goods.length; i++) {
+      if (i > 0) out.add(const SizedBox(width: 7));
+      final Map<String, dynamic> cell350 = goods[i];
+      out.add(Expanded(child: _GoodsCard(data: cell350)));
+    }
+    return out;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final dynamic brandColorValue = data['brandColor'];
+    final Color brandColor = Color(brandColorValue);
+    final String thumb = '${data['thumb']}';
+    final String? thumbBadge = data['thumbBadge'];
+    final String brand = '${data['brand']}';
+    final String name = '${data['name']}';
+    final String delivery = '${data['delivery']}';
+    final String rating = '${data['rating']}';
+    final String start = '${data['start']}';
+    final String free = '${data['free']}';
+    final String distance = '${data['distance']}';
+    final String sold = '${data['sold']}';
+    final String? coupon = data['coupon'];
+    final String couponDesc = '${data['couponDesc'] ?? ''}';
     return Container(
       margin: const EdgeInsets.fromLTRB(8, 0, 8, 8),
       padding: const EdgeInsets.all(12),
@@ -399,7 +394,7 @@ class _FlashStore extends StatelessWidget {
                           color: Color(0xCCFF4B2B),
                           borderRadius: BorderRadius.only(bottomLeft: Radius.circular(8)),
                         ),
-                        child: Text(thumbBadge!, style: const TextStyle(fontSize: 7.5, color: Colors.white)),
+                        child: Text(thumbBadge, style: const TextStyle(fontSize: 7.5, color: Colors.white)),
                       ),
                     ),
                 ],
@@ -459,9 +454,9 @@ class _FlashStore extends StatelessWidget {
               decoration: BoxDecoration(color: const Color(0xFFFFF7F5), borderRadius: BorderRadius.circular(8)),
               child: Row(
                 children: [
-                  Text(coupon!, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFFFF3B2F))),
+                  Text(coupon, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFFFF3B2F))),
                   const SizedBox(width: 7),
-                  Expanded(child: Text(couponDesc!, style: const TextStyle(fontSize: 9, color: Color(0xFFFF6B00)))),
+                  Expanded(child: Text(couponDesc, style: const TextStyle(fontSize: 9, color: Color(0xFFFF6B00)))),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(color: const Color(0xFFFF3B2F), borderRadius: BorderRadius.circular(10)),
@@ -473,12 +468,7 @@ class _FlashStore extends StatelessWidget {
           const SizedBox(height: 10),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (var i = 0; i < goods.length; i++) ...[
-                if (i > 0) const SizedBox(width: 7),
-                Expanded(child: _GoodsCard(goods: goods[i])),
-              ],
-            ],
+            children: _goodsCells(),
           ),
         ],
       ),
@@ -487,29 +477,33 @@ class _FlashStore extends StatelessWidget {
 }
 
 class _GoodsCard extends StatelessWidget {
-  const _GoodsCard({required this.goods});
+  const _GoodsCard({required this.data});
 
-  final _Goods goods;
+  final Map<String, dynamic> data;
 
   @override
   Widget build(BuildContext context) {
+    final String? oldPrice = data['oldPrice'];
+    final String image = '${data['image']}';
+    final String name = '${data['name']}';
+    final String price = '${data['price']}';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(8),
-          child: AspectRatio(aspectRatio: 1, child: Image.asset(goods.image, fit: BoxFit.cover)),
+          child: AspectRatio(aspectRatio: 1, child: Image.asset(image, fit: BoxFit.cover)),
         ),
         const SizedBox(height: 4),
-        Text(goods.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 9.5, color: Color(0xFF555555))),
+        Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 9.5, color: Color(0xFF555555))),
         Text.rich(
           TextSpan(
             children: [
               const TextSpan(text: '¥', style: TextStyle(fontSize: 8)),
-              TextSpan(text: goods.price),
-              if (goods.oldPrice != null)
+              TextSpan(text: price),
+              if (oldPrice != null)
                 TextSpan(
-                  text: ' ${goods.oldPrice}',
+                  text: ' $oldPrice',
                   style: const TextStyle(fontSize: 8, fontWeight: FontWeight.w400, color: Color(0xFFA6A6A6), decoration: TextDecoration.lineThrough),
                 ),
             ],
