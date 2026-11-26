@@ -1,0 +1,90 @@
+dart2js-syntax-reference/Dart转JS语法翻译手册.html
+  h_7886559d21515a 237-238,242,470,810
+meituan/README.md
+  h_7886559d21515a 7,46
+meituan/lib/base/app_routes.dart
+  h_7886559d21515a 5,8,21-22,55-66
+meituan/lib/base/route_mode_panel.dart
+  h_7886559d21515a 164,166-168,178-179
+meituan/lib/base/route_registry.dart
+  h_7886559d21515a 30,72-135
+meituan/lib/pages/flash_page.dart
+  h_7886559d21515a 1,7-8
+meituan/lib/pages/leisure_page.dart
+  h_7886559d21515a 1,7-8
+meituan/lib/pages/market_page.dart
+  h_7886559d21515a 1,7-8
+meituan/lib/pages/movie_page.dart
+  h_7886559d21515a 1,7-8
+meituan/lib/pages/paotui_page.dart
+  h_7886559d21515a 1,7-8
+meituan/lib/pages/travel_page.dart
+  h_7886559d21515a 1,7-8
+meituan/lib/pages/tuangou_page.dart
+  h_7886559d21515a 1,7-8
+meituan/lib/pages/waimai_page.dart
+  h_7886559d21515a 1,6-7
+meituan/mock/api/route_mode.json
+  h_7886559d21515a 8-16,24-31,33
+meituan/patch/flutter.js
+  h_7886559d21515a 349-352,1780-1781,2514-2520,2707-2733
+meituan/patch/manifest.json
+  h_7886559d21515a 4,6,8,10,12-13,16-19,21-22
+meituan/patch/pages/flash_page.js
+  h_7886559d21515a 1-1224
+meituan/patch/pages/leisure_page.js
+  h_7886559d21515a 1-909
+meituan/patch/pages/market_page.js
+  h_7886559d21515a 1-790
+meituan/patch/pages/movie_page.js
+  h_7886559d21515a 1-826
+meituan/patch/pages/paotui_page.js
+  h_7886559d21515a 1-987
+meituan/patch/pages/travel_page.js
+  h_7886559d21515a 1-1732
+meituan/patch/pages/tuangou_page.js
+  h_7886559d21515a 1-944
+meituan/patch/pages/waimai_page.js
+  h_7886559d21515a 1-1079
+meituan/patch/widgets/mp_ui.js
+  h_7886559d21515a 1-331
+packages/dynamic_flutter/lib/src/js_ui/capabilities/canvas/canvas_bridge.dart
+  h_7886559d21515a 22,26,42-52,332-403
+packages/dynamic_flutter/lib/src/js_ui/capabilities/canvas/canvas_from_json.dart
+  h_7886559d21515a 303-312,320-336
+packages/dynamic_flutter_generator/CHANGELOG.md
+  h_7886559d21515a 5-12
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/canvas_js.dart
+  h_7886559d21515a 153-159,345-371
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/flutter/dart_values_js.dart
+  h_7886559d21515a 104-105
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/analysis/analyze_dart_class.dart
+  h_7886559d21515a 492-493,495-499
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/analysis/class_table.dart
+  h_7886559d21515a 22-32,47-48
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/analysis/const_support.dart
+  h_7886559d21515a 151-160
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/component_builder.dart
+  h_7886559d21515a 429-442,457,809-833,836,886-892
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/element2js.dart
+  h_7886559d21515a 335-336,357-366,445-446,1928-1929
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/element_json.dart
+  h_7886559d21515a 34
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/js_translator.dart
+  h_7886559d21515a 147-149
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/js_value.dart
+  h_7886559d21515a 397-399,732-744
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/value_forms.dart
+  h_7886559d21515a 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "76dc21a0c850ceb1e3a0ba7454a109fb119e94b4",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
