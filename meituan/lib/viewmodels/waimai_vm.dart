@@ -61,6 +61,9 @@ class WaimaiVm extends ChangeNotifier {
 
   bool failed = false;
 
+  /// 首页楼层是否已发起加载（共享实例保证只拉一次）。
+  bool loading = false;
+
   /// 当前收货地址下标。
   int addressIndex = 0;
 
@@ -80,6 +83,8 @@ class WaimaiVm extends ChangeNotifier {
   final List<String> subNav = const ['🥡|外卖', '🎟️|神券', '📋|订单', '🙂|我的'];
 
   Future<void> load() async {
+    if (loading) return;
+    loading = true;
     final dynamic a = await MpApi.get('assets/api/waimai/address.json');
     final dynamic f = await MpApi.get('assets/api/waimai/floors.json');
     address = a;
@@ -98,6 +103,7 @@ class WaimaiVm extends ChangeNotifier {
       }
     }
     failed = a == null || f == null;
+    loading = false;
     notifyListeners();
   }
 
@@ -112,15 +118,6 @@ class WaimaiVm extends ChangeNotifier {
   // =========================================================================
   // 全流程状态机
   // =========================================================================
-
-  static const int stepHome = 0;
-  static const int stepShop = 1;
-  static const int stepOrder = 2;
-  static const int stepPay = 3;
-  static const int stepDone = 4;
-
-  /// 当前步骤，见 `stepXxx`。
-  int step = stepHome;
 
   /// `assets/api/waimai/store.json`（按 menu id 取店铺菜单）。
   dynamic storeDoc;
@@ -233,8 +230,8 @@ class WaimaiVm extends ChangeNotifier {
     onTime = false;
     paid = false;
     _rebuildDishes();
-    step = stepShop;
     notifyListeners();
+    AppNavigator.openPage(MpRoutes.waimaiShop);
   }
 
   void selectCat(int index) {
@@ -553,13 +550,12 @@ class WaimaiVm extends ChangeNotifier {
     }
     cartOpen = false;
     sheetOpen = false;
-    step = stepOrder;
     notifyListeners();
+    AppNavigator.openPage(MpRoutes.waimaiOrder);
   }
 
   void goPay() {
-    step = stepPay;
-    notifyListeners();
+    AppNavigator.openPage(MpRoutes.waimaiPay);
   }
 
   void selectPay(String id) {
@@ -571,39 +567,24 @@ class WaimaiVm extends ChangeNotifier {
     paidAmount = payableText;
     paidSaved = savedText;
     paid = true;
-    step = stepDone;
     lines.clear();
     cartOpen = false;
     notifyListeners();
+    AppNavigator.openPage(MpRoutes.waimaiDone);
   }
 
+  /// 成功页「返回首页」：清购物车并 pop 回外卖首页（`/waimai`）。
   void backHome() {
-    step = stepHome;
     lines.clear();
     cartOpen = false;
     sheetOpen = false;
     notifyListeners();
+    AppNavigator.backTo(MpRoutes.waimai);
   }
 
   /// 成功页「查看订单」：只在原型里给个提示，不新增订单路由。
   Future<void> viewOrder() async {
     await AppNavigator.toast('订单已提交，可在「订单」里查看配送进度');
-  }
-
-  /// 各屏左上角返回：完成页回首页，其余逐级回退，首页再交给宿主出栈。
-  void goBack() {
-    if (step == stepDone) {
-      step = stepHome;
-      notifyListeners();
-      return;
-    }
-    if (step > stepHome) {
-      step = step - 1;
-      sheetOpen = false;
-      notifyListeners();
-      return;
-    }
-    AppNavigator.back();
   }
 
   /// 购物车 / 订单页 / 收银台共用的支付方式分组数据。
@@ -623,4 +604,16 @@ class WaimaiVm extends ChangeNotifier {
     }
     return '';
   }
+}
+
+/// 外卖全流程（首页 / 点菜 / 确认订单 / 收银台 / 成功）共用的下单状态。
+///
+/// 五个页面是五个独立路由、独立 JS 产物，但拿到的是**同一个 [WaimaiVm]**：
+/// JS 侧同一模块只求值一次（`G.__modules` 全局表），所以选中的店铺、购物车、
+/// 送达方式、支付方式都天然跨页面保留；路由只是换一屏渲染。
+class WaimaiStore {
+  const WaimaiStore._();
+
+  /// 首次被任一外卖页面访问时（模块只求值一次）就拉取首页数据。
+  static final WaimaiVm vm = WaimaiVm()..load();
 }

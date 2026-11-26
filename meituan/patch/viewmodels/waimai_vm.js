@@ -4,6 +4,7 @@
 
 import { MpApi } from '../base/api_client.js';
 import { AppNavigator } from '../base/app_navigator.js';
+import { MpRoutes } from '../base/app_navigator.js';
 import { ChangeNotifier } from '../flutter.js';
 
 // 模型 WaimaiCartLine
@@ -31,9 +32,9 @@ export class WaimaiVm extends ChangeNotifier {
     this.floors = null;
     this.floorData = [];
     this.failed = false;
+    this.loading = false;
     this.addressIndex = 0;
     this.subNav = ["🥡|外卖", "🎟️|神券", "📋|订单", "🙂|我的"];
-    this.step = 0;
     this.storeDoc = null;
     this.payDoc = null;
     this.store = null;
@@ -77,6 +78,10 @@ export class WaimaiVm extends ChangeNotifier {
     return "" + this.addresses[this.addressIndex]["phone"];
   }
   async load() {
+    if (this.loading) {
+      return;
+    }
+    this.loading = true;
     const a = await MpApi.get("assets/api/waimai/address.json");
     const f = await MpApi.get("assets/api/waimai/floors.json");
     this.address = a;
@@ -95,6 +100,7 @@ export class WaimaiVm extends ChangeNotifier {
       }
     }
     this.failed = ((__nn(a) == null) || (__nn(f) == null));
+    this.loading = false;
     this.notifyListeners();
   }
   async openAddressSheet() {
@@ -172,8 +178,8 @@ export class WaimaiVm extends ChangeNotifier {
     this.onTime = false;
     this.paid = false;
     this._rebuildDishes();
-    this.step = WaimaiVm.stepShop;
     this.notifyListeners();
+    AppNavigator.openPage(MpRoutes.waimaiShop);
   }
   selectCat(index) {
     this.shopCat = index;
@@ -478,12 +484,11 @@ export class WaimaiVm extends ChangeNotifier {
     }
     this.cartOpen = false;
     this.sheetOpen = false;
-    this.step = WaimaiVm.stepOrder;
     this.notifyListeners();
+    AppNavigator.openPage(MpRoutes.waimaiOrder);
   }
   goPay() {
-    this.step = WaimaiVm.stepPay;
-    this.notifyListeners();
+    AppNavigator.openPage(MpRoutes.waimaiPay);
   }
   selectPay(id) {
     this.payId = id;
@@ -493,34 +498,20 @@ export class WaimaiVm extends ChangeNotifier {
     this.paidAmount = this.payableText;
     this.paidSaved = this.savedText;
     this.paid = true;
-    this.step = WaimaiVm.stepDone;
     this.lines.clear();
     this.cartOpen = false;
     this.notifyListeners();
+    AppNavigator.openPage(MpRoutes.waimaiDone);
   }
   backHome() {
-    this.step = WaimaiVm.stepHome;
     this.lines.clear();
     this.cartOpen = false;
     this.sheetOpen = false;
     this.notifyListeners();
+    AppNavigator.backTo(MpRoutes.waimai);
   }
   async viewOrder() {
     await AppNavigator.toast("订单已提交，可在「订单」里查看配送进度");
-  }
-  goBack() {
-    if ((this.step === WaimaiVm.stepDone)) {
-      this.step = WaimaiVm.stepHome;
-      this.notifyListeners();
-      return;
-    }
-    if ((this.step > WaimaiVm.stepHome)) {
-      this.step = (this.step - 1);
-      this.sheetOpen = false;
-      this.notifyListeners();
-      return;
-    }
-    AppNavigator.back();
   }
   get payGroups() {
     return ((__nn(this.payDoc) == null) ? null : this.payDoc["groups"]);
@@ -544,9 +535,16 @@ export class WaimaiVm extends ChangeNotifier {
     return "";
   }
 }
-WaimaiVm.stepHome = 0;
-WaimaiVm.stepShop = 1;
-WaimaiVm.stepOrder = 2;
-WaimaiVm.stepPay = 3;
-WaimaiVm.stepDone = 4;
+
+// 模型 WaimaiStore
+export class WaimaiStore {
+  constructor() {
+  }
+  // 命名构造 WaimaiStore._
+  static _(args) {
+    const __o = new WaimaiStore(args);
+    return __o;
+  }
+}
+WaimaiStore.vm = (() => { const _t = new WaimaiVm(); _t.load(); return _t; })();
 

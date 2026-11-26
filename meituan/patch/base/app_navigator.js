@@ -20,6 +20,10 @@ MpRoutes.message = "/message";
 MpRoutes.cart = "/cart";
 MpRoutes.mine = "/mine";
 MpRoutes.waimai = "/waimai";
+MpRoutes.waimaiShop = "/waimai/shop";
+MpRoutes.waimaiOrder = "/waimai/order";
+MpRoutes.waimaiPay = "/waimai/pay";
+MpRoutes.waimaiDone = "/waimai/done";
 MpRoutes.tuangou = "/tuangou";
 MpRoutes.travel = "/travel";
 MpRoutes.paotui = "/paotui";
@@ -40,6 +44,9 @@ export class AppNavigator {
   }
   static back() {
     return _app_host_.invoke("back", Array.prototype.slice.call(arguments));
+  }
+  static backTo(route) {
+    return _app_host_.invoke("backTo", Array.prototype.slice.call(arguments));
   }
   static async openRouteModePanel() {
     return _app_host_.invoke("openRouteModePanel", Array.prototype.slice.call(arguments));

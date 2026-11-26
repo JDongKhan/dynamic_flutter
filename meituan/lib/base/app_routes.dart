@@ -16,7 +16,11 @@ import '../pages/movie_page.dart';
 import '../pages/paotui_page.dart';
 import '../pages/travel_page.dart';
 import '../pages/tuangou_page.dart';
+import '../pages/waimai_done_page.dart';
+import '../pages/waimai_order_page.dart';
 import '../pages/waimai_page.dart';
+import '../pages/waimai_pay_page.dart';
+import '../pages/waimai_shop_page.dart';
 import 'app_navigator.dart';
 import 'patch_config.dart';
 import 'route_mode_service.dart';
@@ -32,7 +36,8 @@ const Set<String> _tabRoutes = {
 
 Route<dynamic>? appOnGenerateRoute(RouteSettings settings) {
   // MaterialApp 对 initialRoute: '/home' 会先请求 '/'，统一按首页处理。
-  final route = (settings.name == null || settings.name == '/' || settings.name!.isEmpty)
+  final route =
+      (settings.name == null || settings.name == '/' || settings.name!.isEmpty)
       ? MpRoutes.home
       : settings.name!;
   final info = mpRouteInfoOf(route);
@@ -75,6 +80,14 @@ Widget _nativePage(String route) {
   switch (route) {
     case MpRoutes.waimai:
       return const WaimaiPage();
+    case MpRoutes.waimaiShop:
+      return const WaimaiShopPage();
+    case MpRoutes.waimaiOrder:
+      return const WaimaiOrderPage();
+    case MpRoutes.waimaiPay:
+      return const WaimaiPayPage();
+    case MpRoutes.waimaiDone:
+      return const WaimaiDonePage();
     case MpRoutes.tuangou:
       return const TuangouPage();
     case MpRoutes.travel:

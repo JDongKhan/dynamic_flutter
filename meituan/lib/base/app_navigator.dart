@@ -20,6 +20,12 @@ class MpRoutes {
   static const String mine = '/mine';
 
   static const String waimai = '/waimai';
+
+  /// 外卖下单流程的四个后续页面（同一份共享 VM，路由只换渲染）。
+  static const String waimaiShop = '/waimai/shop';
+  static const String waimaiOrder = '/waimai/order';
+  static const String waimaiPay = '/waimai/pay';
+  static const String waimaiDone = '/waimai/done';
   static const String tuangou = '/tuangou';
   static const String travel = '/travel';
   static const String paotui = '/paotui';
@@ -66,6 +72,12 @@ class AppNavigator {
     _navigator?.maybePop();
   }
 
+  /// 回到指定路由：关掉它上面的所有二级页（如支付完回外卖首页）。
+  @HostInjected()
+  static void backTo(String route) {
+    _navigator?.popUntil(ModalRoute.withName(route));
+  }
+
   /// 打开「路由模式」面板：由服务端接口控制每个路由走原生还是 JS。
   @HostInjected()
   static Future<void> openRouteModePanel() async {
@@ -90,7 +102,8 @@ class AppNavigator {
   /// 弹层用路由（DialogRoute）打开，内容是一个独立的 JsUiWidget（`AddressSheet`），
   /// 因此弹层 UI 与页面一样走 JS 翻译。注入而不是直接 import，保持本文件
   /// 「不依赖补丁地址 / 页面」的边界。
-  static Future<int?> Function(dynamic addresses, int selected)? addressSheetOpener;
+  static Future<int?> Function(dynamic addresses, int selected)?
+  addressSheetOpener;
 
   /// 打开收货地址选择弹层，返回选中下标（取消返回 null）。
   @HostInjected()
@@ -109,7 +122,10 @@ class AppNavigator {
   /// 通用选项面板：JS 侧没有 `showModalBottomSheet`，统一由宿主弹出，
   /// 回传选中下标（取消返回 null）。
   @HostInjected()
-  static Future<int?> showOptionSheet(String title, List<dynamic> options) async {
+  static Future<int?> showOptionSheet(
+    String title,
+    List<dynamic> options,
+  ) async {
     final ctx = JsRuntimeManager.navigatorKey?.currentContext;
     if (ctx == null) return null;
     return showModalBottomSheet<int>(
@@ -130,12 +146,19 @@ class AppNavigator {
                     Expanded(
                       child: Text(
                         title,
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                     InkWell(
                       onTap: () => Navigator.of(sheetCtx).pop(),
-                      child: const Icon(Icons.close_rounded, size: 18, color: Color(0xFF999999)),
+                      child: const Icon(
+                        Icons.close_rounded,
+                        size: 18,
+                        color: Color(0xFF999999),
+                      ),
                     ),
                   ],
                 ),
@@ -144,9 +167,14 @@ class AppNavigator {
                 InkWell(
                   onTap: () => Navigator.of(sheetCtx).pop(i),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 13,
+                    ),
                     decoration: const BoxDecoration(
-                      border: Border(top: BorderSide(color: Color(0xFFF2F2F2), width: 0.5)),
+                      border: Border(
+                        top: BorderSide(color: Color(0xFFF2F2F2), width: 0.5),
+                      ),
                     ),
                     child: Row(
                       children: [
@@ -156,7 +184,11 @@ class AppNavigator {
                             style: const TextStyle(fontSize: 13),
                           ),
                         ),
-                        const Icon(Icons.chevron_right, size: 18, color: Color(0xFFBBBBBB)),
+                        const Icon(
+                          Icons.chevron_right,
+                          size: 18,
+                          color: Color(0xFFBBBBBB),
+                        ),
                       ],
                     ),
                   ),

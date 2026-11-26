@@ -14,7 +14,11 @@
     "/movie",
     "/leisure",
     "/flash",
-    "/market"
+    "/market",
+    "/waimai/shop",
+    "/waimai/order",
+    "/waimai/pay",
+    "/waimai/done"
   ],
   "routes": {
     "/": "js",
@@ -30,6 +34,10 @@
     "/movie": "js",
     "/leisure": "js",
     "/flash": "js",
-    "/market": "js"
+    "/market": "js",
+    "/waimai/shop": "js",
+    "/waimai/order": "js",
+    "/waimai/pay": "js",
+    "/waimai/done": "js"
   }
 }

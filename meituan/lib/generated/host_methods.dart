@@ -15,6 +15,7 @@ import '../base/app_navigator.dart';
 List<Map<String, Object?>> get hostMethods => [
   {'name': 'get', 'handler': MpApi.get},
   {'name': 'back', 'handler': AppNavigator.back},
+  {'name': 'backTo', 'handler': AppNavigator.backTo},
   {'name': 'closeAddressSheet', 'handler': AppNavigator.closeAddressSheet},
   {'name': 'openAddressSheet', 'handler': AppNavigator.openAddressSheet},
   {'name': 'openPage', 'handler': AppNavigator.openPage},
