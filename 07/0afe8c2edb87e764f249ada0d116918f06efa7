@@ -1,0 +1,16 @@
+meituan/lib/base/mp_video.dart
+  h_7886559d21515a 38-58,70-71
+meituan/lib/pages/main_shell.dart
+  h_7886559d21515a 35-36,47,54-58,70,83-85,126-128,131-138,148-169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "070afe8c2edb87e764f249ada0d116918f06efa7",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
