@@ -1,0 +1,80 @@
+example/patch/flutter.js
+  h_7886559d21515a 124-128,354-357,1785-1786,2519-2525,2712-2738
+meituan/js/provider.js
+  h_7886559d21515a 1-301
+meituan/lib/viewmodels/address_sheet_vm.dart
+  h_7886559d21515a 1-30
+meituan/lib/viewmodels/cart_vm.dart
+  h_7886559d21515a 1-126
+meituan/lib/viewmodels/flash_vm.dart
+  h_7886559d21515a 1-83
+meituan/lib/viewmodels/home_vm.dart
+  h_7886559d21515a 1-102
+meituan/lib/viewmodels/leisure_vm.dart
+  h_7886559d21515a 1-92
+meituan/lib/viewmodels/main_shell_vm.dart
+  h_7886559d21515a 1-35
+meituan/lib/viewmodels/market_vm.dart
+  h_7886559d21515a 1-92
+meituan/lib/viewmodels/message_vm.dart
+  h_7886559d21515a 1-100
+meituan/lib/viewmodels/mine_vm.dart
+  h_7886559d21515a 1-78
+meituan/lib/viewmodels/movie_vm.dart
+  h_7886559d21515a 1-54
+meituan/lib/viewmodels/paotui_vm.dart
+  h_7886559d21515a 1-52
+meituan/lib/viewmodels/scan_vm.dart
+  h_7886559d21515a 1-32
+meituan/lib/viewmodels/travel_vm.dart
+  h_7886559d21515a 1-113
+meituan/lib/viewmodels/tuangou_vm.dart
+  h_7886559d21515a 1-95
+meituan/lib/viewmodels/video_vm.dart
+  h_7886559d21515a 1-32
+meituan/lib/viewmodels/waimai_vm.dart
+  h_7886559d21515a 1-73
+meituan/patch/packages/provider.js
+  h_7886559d21515a 1-301
+meituan/patch/viewmodels/address_sheet_vm.js
+  h_7886559d21515a 1-30
+meituan/patch/viewmodels/cart_vm.js
+  h_7886559d21515a 1-126
+meituan/patch/viewmodels/flash_vm.js
+  h_7886559d21515a 1-17
+meituan/patch/viewmodels/home_vm.js
+  h_7886559d21515a 1-107
+meituan/patch/viewmodels/leisure_vm.js
+  h_7886559d21515a 1-20
+meituan/patch/viewmodels/main_shell_vm.js
+  h_7886559d21515a 1-23
+meituan/patch/viewmodels/market_vm.js
+  h_7886559d21515a 1-22
+meituan/patch/viewmodels/message_vm.js
+  h_7886559d21515a 1-17
+meituan/patch/viewmodels/mine_vm.js
+  h_7886559d21515a 1-21
+meituan/patch/viewmodels/movie_vm.js
+  h_7886559d21515a 1-17
+meituan/patch/viewmodels/paotui_vm.js
+  h_7886559d21515a 1-19
+meituan/patch/viewmodels/travel_vm.js
+  h_7886559d21515a 1-31
+meituan/patch/viewmodels/tuangou_vm.js
+  h_7886559d21515a 1-17
+meituan/patch/viewmodels/video_vm.js
+  h_7886559d21515a 1-37
+meituan/patch/viewmodels/waimai_vm.js
+  h_7886559d21515a 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "260974a3e73e07cd28dfb9ea32b3bb097fe7593c",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
