@@ -22,17 +22,36 @@ class _TravelPageState extends State<TravelPage> {
         children: [
           _TravelHeader(tab: _tab, onTap: (i) => setState(() => _tab = i)),
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.only(bottom: 10),
-              children: [
-                switch (_tab) {
-                  0 => const _HotelPanel(),
-                  1 => const _FlightPanel(),
-                  2 => const _ScenicPanel(),
-                  _ => const _TourPanel(),
-                },
-                const SizedBox(height: 8),
-              ],
+            child: Container(
+              color: MpColors.bg,
+              child: Column(
+                children: [
+                  // 内容面的白色顶边：与选中 tab 两侧的白耳朵无缝衔接。
+                  Container(
+                    height: _TravelTab.earSize,
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFFFFFFF),
+                      borderRadius: BorderRadius.only(
+                        topRight: Radius.circular(16),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      children: [
+                        switch (_tab) {
+                          0 => const _HotelPanel(),
+                          1 => const _FlightPanel(),
+                          2 => const _ScenicPanel(),
+                          _ => const _TourPanel(),
+                        },
+                        const SizedBox(height: 8),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           const MpSubNav(items: ['🏨|酒店旅行', '⭐|收藏浏览', '✦|旅行助手', '📋|行程订单', '🙂|我的'], active: 0),
@@ -47,8 +66,6 @@ class _TravelHeader extends StatelessWidget {
 
   final int tab;
   final ValueChanged<int> onTap;
-
-  static const _tabs = [('🏨', '酒店民宿'), ('✈️', '机票火车票'), ('🏞️', '景点游玩'), ('🏖️', '旅游度假')];
 
   @override
   Widget build(BuildContext context) {
@@ -78,19 +95,41 @@ class _TravelHeader extends StatelessWidget {
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 2, 12, 10),
+            // 顶部 tab：横向图标 + 文案，选中项是贴住内容面的白色文件夹 tab。
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  for (var i = 0; i < _tabs.length; i++)
-                    Expanded(
-                      child: _TravelTab(
-                        icon: _tabs[i].$1,
-                        label: _tabs[i].$2,
-                        active: i == tab,
-                        onTap: () => onTap(i),
-                      ),
-                    ),
+                  _TravelTab(
+                    icon: Icons.hotel_rounded,
+                    label: '酒店民宿',
+                    badge: '230减18',
+                    active: tab == 0,
+                    onTap: () => onTap(0),
+                  ),
+                  const SizedBox(width: 6),
+                  _TravelTab(
+                    icon: Icons.flight_rounded,
+                    label: '机票火车票',
+                    active: tab == 1,
+                    onTap: () => onTap(1),
+                  ),
+                  const SizedBox(width: 6),
+                  _TravelTab(
+                    icon: Icons.landscape_rounded,
+                    label: '景点游玩',
+                    active: tab == 2,
+                    onTap: () => onTap(2),
+                  ),
+                  const SizedBox(width: 6),
+                  _TravelTab(
+                    icon: Icons.beach_access_rounded,
+                    label: '旅游度假',
+                    active: tab == 3,
+                    onTap: () => onTap(3),
+                  ),
                 ],
               ),
             ),
@@ -102,44 +141,120 @@ class _TravelHeader extends StatelessWidget {
 }
 
 class _TravelTab extends StatelessWidget {
-  const _TravelTab({required this.icon, required this.label, required this.active, required this.onTap});
+  const _TravelTab({
+    required this.icon,
+    required this.label,
+    required this.active,
+    required this.onTap,
+    this.badge,
+  });
 
-  final String icon;
+  static const double earSize = 14;
+
+  final IconData icon;
   final String label;
   final bool active;
   final VoidCallback onTap;
+  final String? badge;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 2),
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        decoration: BoxDecoration(
-          color: active ? const Color(0xFFFFFFFF) : const Color(0x00000000),
-          borderRadius: BorderRadius.circular(10),
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        InkWell(
+          onTap: onTap,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
+          child: Container(
+            height: 42,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            decoration: BoxDecoration(
+              color: active ? const Color(0xFFFFFFFF) : const Color(0x00000000),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  icon,
+                  size: 15,
+                  color: active ? const Color(0xFF2F7BFF) : const Color(0xE6FFFFFF),
+                ),
+                const SizedBox(width: 3),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: active ? FontWeight.w700 : FontWeight.w400,
+                    color: active ? const Color(0xFF111111) : const Color(0xE6FFFFFF),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
-        child: Column(
-          children: [
-            Text(icon, style: const TextStyle(fontSize: 15)),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 10.5,
-                color: active ? const Color(0xFF111111) : const Color(0xE6FFFFFF),
-                fontWeight: active ? FontWeight.w700 : FontWeight.w400,
+        if (active) Positioned(left: -earSize, bottom: 0, child: const _TabEar(left: true)),
+        if (active) Positioned(right: -earSize, bottom: 0, child: const _TabEar(left: false)),
+        if (badge != null)
+          Positioned(
+            left: 2,
+            top: -9,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFF3B30),
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: Text(
+                badge!,
+                style: const TextStyle(fontSize: 8, fontWeight: FontWeight.w600, color: Colors.white),
               ),
             ),
-          ],
-        ),
+          ),
+      ],
+    );
+  }
+}
+
+/// tab 底部的「白耳朵」：方形里挖掉一个四分之一圆，缺口朝外侧上方。
+class _TabEar extends StatelessWidget {
+  const _TabEar({required this.left});
+
+  final bool left;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: _TravelTab.earSize,
+      height: _TravelTab.earSize,
+      child: ClipPath(
+        clipper: _EarClipper(left: left),
+        child: Container(color: const Color(0xFFFFFFFF)),
       ),
     );
   }
+}
+
+class _EarClipper extends CustomClipper<Path> {
+  const _EarClipper({required this.left});
+
+  final bool left;
+
+  @override
+  Path getClip(Size size) {
+    final square = Path()..addRect(Rect.fromLTWH(0, 0, size.width, size.height));
+    final cut = Path()
+      ..addOval(
+        Rect.fromCircle(
+          center: left ? Offset.zero : Offset(size.width, 0),
+          radius: size.width,
+        ),
+      );
+    return Path.combine(PathOperation.difference, square, cut);
+  }
+
+  @override
+  bool shouldReclip(covariant _EarClipper oldClipper) => oldClipper.left != left;
 }
 
 class _Seg extends StatelessWidget {
