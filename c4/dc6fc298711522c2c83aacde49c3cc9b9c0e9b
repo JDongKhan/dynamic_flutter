@@ -1,0 +1,18 @@
+meituan/mock/api/route_mode.json
+  h_7886559d21515a 19
+packages/dynamic_flutter/CHANGELOG.md
+  h_7886559d21515a 5-8
+packages/dynamic_flutter/lib/src/js_ui/js_ui_widget.dart
+  h_7886559d21515a 644-661
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "c4dc6fc298711522c2c83aacde49c3cc9b9c0e9b",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
