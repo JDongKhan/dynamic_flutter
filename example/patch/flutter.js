@@ -121,6 +121,11 @@ export class Component {
   deactivate() {}
   dispose() {}
 
+  // Dart `State.mounted`：组件实例是否仍处于挂载状态。语义与 Flutter 一致——
+  // 构造 / initState 期为 true，`__markUnmounted` 置位后为 false；异步回调里
+  // 的 `if (!mounted) return;` 据此避免向已卸载实例 setState。
+  get mounted() { return !this.__unmounted; }
+
   // 空 build：Dart 里 `State.build` 是抽象方法，但 SDK mixin
   // （AutomaticKeepAliveClientMixin 等）会在自己的 build 里调用 `super.build`。
   // 这些 SDK mixin 不参与翻译，产物中的 `super.build(context)` 因此落到这里。
@@ -343,6 +348,10 @@ export class CircularProgressIndicator extends Component {
 }
 
 export class ClipOval extends Component {
+  // 宿主包装类：实例**自身**就是宿主元素。类型名直接取类名（`__type.name`）。
+}
+
+export class ClipPath extends Component {
   // 宿主包装类：实例**自身**就是宿主元素。类型名直接取类名（`__type.name`）。
 }
 
@@ -1773,6 +1782,8 @@ export class Offset {
     return { dx: this.dx, dy: this.dy };
   }
 }
+// Dart `Offset.zero`：常量在类外赋值（与 Rect.zero / Size.zero 同一写法）。
+Offset.zero = new Offset({ dx: 0, dy: 0 });
 
 // Velocity：`DraggableDetails.velocity`（拖拽结束时的速度）。字段与 Dart 一致，
 // 由拖拽片段把宿主的 `{pxPerSecond: {dx, dy}}` 还原成实例。
@@ -2505,6 +2516,13 @@ export class Path {
     this.ops.push(['addPolygon', points, close === true]);
   }
   reset() { this.ops = []; }
+  // `Path.combine(op, a, b)`：记录一条组合指令，宿主用 dart:ui 的
+  // `Path.combine` 还原（嵌套路径的 ops 递归解析）。
+  static combine(op, path1, path2) {
+    var p = new Path({});
+    p.ops.push(['combine', op, path1, path2]);
+    return p;
+  }
   toJSON() { return { ops: this.ops }; }
 }
 
@@ -2688,6 +2706,33 @@ export class CustomPainter {
     var size = new Size(sizeJson);
     this.paint(canvas, size);
     return canvas;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// CustomClipper：值类 + 句柄（`clipper`）。
+//
+// 与 CustomPainter 同一模式（sync:false）：宿主在**绘制阶段**需要同步拿到
+// 裁剪路径，故 JS 侧只登记句柄，真正求值发生在宿主 `getClip(size)` 时
+//（`__jsui.call(id, 'call', {method:'__record', args:[size]})`）；
+// `__record` 返回 Path，JSON 化后是 `{ops:[…]}`，由宿主 pathFromJson 还原。
+export class CustomClipper {
+  constructor(props) {
+    props = __positionalArgs(props, []);
+    if (props.reclip != null) {
+      __warn('CustomClipper.reclip 暂不支持（父组件重建即重新裁剪）');
+    }
+    this.__id = __registerHandle(this, 'clipper', {
+      sync: false,
+      meta: { type: (this.constructor && this.constructor.name) || 'CustomClipper' }
+    });
+  }
+  getClip(size) { return new Path({}); }
+  shouldReclip(oldClipper) { return true; }
+  toJSON() { return { __handle: this.__id }; }
+  // 宿主入口：以 size 求值一次 getClip，返回 Path（JSON 形态 {ops:[…]}）。
+  __record(sizeJson) {
+    return this.getClip(new Size(sizeJson));
   }
 }
 
