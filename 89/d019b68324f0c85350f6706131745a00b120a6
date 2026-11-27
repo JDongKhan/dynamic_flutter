@@ -1,0 +1,414 @@
+docs/使用手册.md
+  h_7886559d21515a 77-78,88,95-97,105,195-199,201-202,383,390-391,402-403
+docs/组件支持文档.md
+  h_7886559d21515a 416
+docs/项目架构文档.md
+  h_7886559d21515a 86,95-98,265
+example/js/NoteObject.js
+  h_7886559d21515a 3,5,8,10,13-14
+example/lib/base/patch_config.dart
+  h_7886559d21515a 17,21-31,34,37,46-48,51-53
+example/lib/components/asset_override_detail.dart
+  h_7886559d21515a 10
+example/patch/flutter_hot_example/app/app.js
+  h_7886559d21515a 11-12
+example/patch/flutter_hot_example/app/floors/banner_floor.js
+  h_7886559d21515a 10-11
+example/patch/flutter_hot_example/app/floors/floor_status.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/app/floors/grid_floor.js
+  h_7886559d21515a 10-11
+example/patch/flutter_hot_example/app/floors/promo_floor.js
+  h_7886559d21515a 9-10
+example/patch/flutter_hot_example/app/floors/spot_floor.js
+  h_7886559d21515a 10-12
+example/patch/flutter_hot_example/app/model/app_models.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/app/pages/community_page.js
+  h_7886559d21515a 11-12
+example/patch/flutter_hot_example/app/pages/detail_pages.js
+  h_7886559d21515a 10
+example/patch/flutter_hot_example/app/pages/home_page.js
+  h_7886559d21515a 11,16-18
+example/patch/flutter_hot_example/app/pages/mine_page.js
+  h_7886559d21515a 11-12
+example/patch/flutter_hot_example/app/pages/orders_page.js
+  h_7886559d21515a 12-13
+example/patch/flutter_hot_example/app/pages/user_center_page.js
+  h_7886559d21515a 9-10
+example/patch/flutter_hot_example/app/service/app_service.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/app/vm/app_shell_vm.js
+  h_7886559d21515a 7
+example/patch/flutter_hot_example/app/vm/community_vm.js
+  h_7886559d21515a 9
+example/patch/flutter_hot_example/app/vm/home_vm.js
+  h_7886559d21515a 12
+example/patch/flutter_hot_example/app/vm/mine_vm.js
+  h_7886559d21515a 7
+example/patch/flutter_hot_example/app/vm/orders_vm.js
+  h_7886559d21515a 8
+example/patch/flutter_hot_example/app/vm/user_center_vm.js
+  h_7886559d21515a 7
+example/patch/flutter_hot_example/app/widgets/banner_carousel.js
+  h_7886559d21515a 7
+example/patch/flutter_hot_example/app/widgets/countdown_text.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/app/widgets/load_error_view.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/base/app_router.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/base/canvas_image.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/base/host_http.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/base/tracker.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/base/web_view.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/animated_list_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/asset_override_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/automatic_keep_alive_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/banner_component.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/components/button_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/color_filtered_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/composite_component.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/components/construct_only_card.js
+  h_7886559d21515a 5-6
+example/patch/flutter_hot_example/components/container_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/custom_paint_detail.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/components/dialog_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/dio_card.js
+  h_7886559d21515a 6-7
+example/patch/flutter_hot_example/components/dismissible_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/drag_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/drawer_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/explicit_animation_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/fade_in_image_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/focus_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/getx_component.js
+  h_7886559d21515a 6-7
+example/patch/flutter_hot_example/components/grid_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/hello_component.js
+  h_7886559d21515a 5-8
+example/patch/flutter_hot_example/components/hero_detail.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/components/image_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/image_filtered_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/image_icon_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/implicit_animation_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/inherited_widget_demo.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/input_detail.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/components/key_detail.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/components/key_tile.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/keyboard_listener_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/layout_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/layout_more_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/leak_demo_card.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/list_view_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/media_query_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/method_channel_detail.js
+  h_7886559d21515a 5-7
+example/patch/flutter_hot_example/components/mount_fail_card.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/nested_scroll_view_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/note_object_card.js
+  h_7886559d21515a 5-6
+example/patch/flutter_hot_example/components/notifier_card.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/components/orientation_builder_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/overlay_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/overlay_portal_detail.js
+  h_7886559d21515a 5-6
+example/patch/flutter_hot_example/components/page_view_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/perf_list_page.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/phone_label.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/components/phone_text.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/pop_scope_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/preferred_size_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/progress_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/provider_component.js
+  h_7886559d21515a 7-8
+example/patch/flutter_hot_example/components/radio_group_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/reorder_list_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/rich_text_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/safe_area_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/scaffold_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/scroll_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/sliver_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/sliver_fill_remaining_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/sliver_fill_viewport_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/sliver_persistent_header_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/spacer_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/stateless_card.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/tab_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/test_widget.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/components/text_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/third_party_tools_card.js
+  h_7886559d21515a 8
+example/patch/flutter_hot_example/components/timetable_picker_detail.js
+  h_7886559d21515a 5-7
+example/patch/flutter_hot_example/components/tween_animation_builder_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/value_listenable_builder_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/components/visibility_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/alias_detail.js
+  h_7886559d21515a 5-9
+example/patch/flutter_hot_example/grammar/array_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/async_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/basic_api_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/callable_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/collection_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/constructor_detail.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/grammar/cycle_import_a.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/grammar/cycle_import_b.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/grammar/cycle_import_detail.js
+  h_7886559d21515a 7
+example/patch/flutter_hot_example/grammar/enum_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/expression_detail.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/grammar/extension_detail.js
+  h_7886559d21515a 5,8
+example/patch/flutter_hot_example/grammar/function_detail.js
+  h_7886559d21515a 9
+example/patch/flutter_hot_example/grammar/generator_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/generic_detail.js
+  h_7886559d21515a 6-7
+example/patch/flutter_hot_example/grammar/inheritance_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/map_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/mixin_detail.js
+  h_7886559d21515a 5-7
+example/patch/flutter_hot_example/grammar/null_safety_detail.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/grammar/operator_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/part_library.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/pattern_detail.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/grammar/record_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/statement_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/grammar/stream_detail.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/model/counter_vm.js
+  h_7886559d21515a 6
+example/patch/flutter_hot_example/model/getx_counter_vm.js
+  h_7886559d21515a 5
+example/patch/flutter_hot_example/model/network_vm.js
+  h_7886559d21515a 5-6
+example/patch/hot_module_base/src/guide_bubble_widget.js
+  h_7886559d21515a 5
+example/patch/hot_module_base/src/int_extension.js
+  h_7886559d21515a 5
+example/patch/hot_module_base/src/widgets/timetable_date_picker.js
+  h_7886559d21515a 5
+example/patch/hot_module_base/src/widgets/tracker_visibility_widget.js
+  h_7886559d21515a 5-6
+example/patch/hot_plugin_counter/hot_plugin_counter.js
+  h_7886559d21515a 5
+example/patch/hot_plugin_device_info/hot_plugin_device_info.js
+  h_7886559d21515a 5
+example/patch/manifest.json
+  h_7886559d21515a 3-4,7,16-166
+meituan/lib/base/patch_config.dart
+  h_7886559d21515a 9-15,17,20-23,26-28
+meituan/patch/manifest.json
+  h_7886559d21515a 3-4,9-48
+meituan/patch/meituan_app/base/app_navigator.js
+  h_7886559d21515a 5
+meituan/patch/meituan_app/base/mp_tab_host.js
+  h_7886559d21515a 5
+meituan/patch/meituan_app/base/mp_video.js
+  h_7886559d21515a 5
+meituan/patch/meituan_app/pages/address_sheet.js
+  h_7886559d21515a 7-8
+meituan/patch/meituan_app/pages/cart_page.js
+  h_7886559d21515a 6-7
+meituan/patch/meituan_app/pages/flash_page.js
+  h_7886559d21515a 11-12
+meituan/patch/meituan_app/pages/home_page.js
+  h_7886559d21515a 7-8
+meituan/patch/meituan_app/pages/leisure_page.js
+  h_7886559d21515a 10-11
+meituan/patch/meituan_app/pages/main_shell.js
+  h_7886559d21515a 9-10
+meituan/patch/meituan_app/pages/market_page.js
+  h_7886559d21515a 11-12
+meituan/patch/meituan_app/pages/message_page.js
+  h_7886559d21515a 6-7
+meituan/patch/meituan_app/pages/mine_page.js
+  h_7886559d21515a 6-7
+meituan/patch/meituan_app/pages/movie_page.js
+  h_7886559d21515a 11-12
+meituan/patch/meituan_app/pages/paotui_page.js
+  h_7886559d21515a 9-10
+meituan/patch/meituan_app/pages/travel_page.js
+  h_7886559d21515a 10-11
+meituan/patch/meituan_app/pages/tuangou_page.js
+  h_7886559d21515a 11-12
+meituan/patch/meituan_app/pages/video_page.js
+  h_7886559d21515a 9-10
+meituan/patch/meituan_app/pages/waimai_done_page.js
+  h_7886559d21515a 8-9
+meituan/patch/meituan_app/pages/waimai_order_page.js
+  h_7886559d21515a 12-13
+meituan/patch/meituan_app/pages/waimai_page.js
+  h_7886559d21515a 12-13
+meituan/patch/meituan_app/pages/waimai_pay_page.js
+  h_7886559d21515a 10-11
+meituan/patch/meituan_app/pages/waimai_shop_page.js
+  h_7886559d21515a 11-12
+meituan/patch/meituan_app/viewmodels/address_sheet_vm.js
+  h_7886559d21515a 6
+meituan/patch/meituan_app/viewmodels/cart_vm.js
+  h_7886559d21515a 7
+meituan/patch/meituan_app/viewmodels/flash_vm.js
+  h_7886559d21515a 5
+meituan/patch/meituan_app/viewmodels/home_vm.js
+  h_7886559d21515a 7
+meituan/patch/meituan_app/viewmodels/leisure_vm.js
+  h_7886559d21515a 5
+meituan/patch/meituan_app/viewmodels/main_shell_vm.js
+  h_7886559d21515a 6
+meituan/patch/meituan_app/viewmodels/market_vm.js
+  h_7886559d21515a 5
+meituan/patch/meituan_app/viewmodels/message_vm.js
+  h_7886559d21515a 5
+meituan/patch/meituan_app/viewmodels/mine_vm.js
+  h_7886559d21515a 5
+meituan/patch/meituan_app/viewmodels/movie_vm.js
+  h_7886559d21515a 5
+meituan/patch/meituan_app/viewmodels/paotui_vm.js
+  h_7886559d21515a 5
+meituan/patch/meituan_app/viewmodels/travel_vm.js
+  h_7886559d21515a 5
+meituan/patch/meituan_app/viewmodels/tuangou_vm.js
+  h_7886559d21515a 5
+meituan/patch/meituan_app/viewmodels/video_vm.js
+  h_7886559d21515a 6
+meituan/patch/meituan_app/viewmodels/waimai_vm.js
+  h_7886559d21515a 8
+meituan/patch/meituan_app/widgets/mp_tab_bar.js
+  h_7886559d21515a 7
+meituan/patch/meituan_app/widgets/mp_ui.js
+  h_7886559d21515a 5
+meituan/server_main.dart
+  h_7886559d21515a 59
+packages/dynamic_flutter/lib/src/js_ui/js_ui_widget.dart
+  h_7886559d21515a 38
+packages/dynamic_flutter_generator/CHANGELOG.md
+  h_7886559d21515a 5-13
+packages/dynamic_flutter_generator/README.md
+  h_7886559d21515a 28-29,33-37,39-40,65,205
+packages/dynamic_flutter_generator/README_ZH.md
+  h_7886559d21515a 27-29,33-37,39-40,63,178
+packages/dynamic_flutter_generator/build.yaml
+  h_7886559d21515a 4-6,58-62,113-114,130-134,139
+packages/dynamic_flutter_generator/lib/dynamic_flutter_generator.dart
+  h_7886559d21515a 26-28,47-52,99
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/component_builder.dart
+  h_7886559d21515a 32-35,67-68,70,72
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/project_module_builder.dart
+  h_7886559d21515a 2,5,7-8,10-13,22-24,95,136-138,140-141,145,151
+packages/dynamic_flutter_generator/lib/src/builders/shared/paths.dart
+  h_7886559d21515a 3-11,20,22-26,49,65,80
+packages/dynamic_flutter_generator/lib/src/builders/shared/source_index.dart
+  h_7886559d21515a 250-251
+packages/dynamic_flutter_generator/lib/src/builders/ui_patch_archive/patch_archive_builder.dart
+  h_7886559d21515a 1-2,30-31,36-39,50-51,55,105-107
+packages/dynamic_flutter_generator/lib/src/builders/ui_patch_manifest/patch_manifest_builder.dart
+  h_7886559d21515a 71,74-75
+packages/dynamic_flutter_generator/pubspec.yaml
+  h_7886559d21515a 3,14
+start_patch_server.sh
+  h_7886559d21515a 2,9-10,20-21,30-31,37,55,57,59,62,64
+tool/minify_patch.sh
+  h_7886559d21515a 10,13-15,39-42,48,179-180,182-185,189-190,200
+tool/patch_server.dart
+  h_7886559d21515a 37
+tool/server/patch_route.dart
+  h_7886559d21515a 4-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "89d019b68324f0c85350f6706131745a00b120a6",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
