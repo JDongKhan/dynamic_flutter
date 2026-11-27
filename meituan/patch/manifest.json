@@ -1,7 +1,7 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.3",
-  "buildTime": "2026-11-27T22:05:05.603954",
+  "buildTime": "2026-11-27T22:20:40.977831",
   "resources": {
     "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
     "packages/provider.js": "998f91ba6314dff5b811a88baacffdb07a6b35f0901eb5a04e5e8f1d65d93414",
@@ -18,7 +18,7 @@
     "meituan_app/viewmodels/mine_vm.js": "aa92e53909a2809e83c94876f5eea71c51e451f0c25a7f8f4af9abd2188ff2ad",
     "meituan_app/viewmodels/address_sheet_vm.js": "32e1157503b0b36e40bcc76cdf797e25475c952757ce1b5ee160e8a51728bfca",
     "meituan_app/viewmodels/waimai_vm.js": "f89976ac88e02ede79d249fb686e3326d226adbfabc6b7b5b742e8343b320450",
-    "meituan_app/viewmodels/travel_vm.js": "72f67a81b35d4cf2a4e4afe789ff17f2be029d4191ae3cf9a87e203079b0596b",
+    "meituan_app/viewmodels/travel_vm.js": "768fd90006c26a6cad50ecda873144229663f364d3dfd3a1dc0679ff555ac498",
     "meituan_app/viewmodels/movie_vm.js": "dac2b192c34aeae5a577970fe22c6ea97580e56857613b8234b8602c6f0f6139",
     "meituan_app/viewmodels/video_vm.js": "36d6ae3d64bfedebd0d6b55ec08821b90dd5b32fa5af8f329bbeb077cfe90a0b",
     "meituan_app/pages/market_page.js": "2c9affc9d3b3e0ba5e29e3102c650388b7fe667b768bd984f2a2e93a7e1cb3d9",
@@ -38,7 +38,7 @@
     "meituan_app/pages/movie_page.js": "d4f83b910bc7c8a39de40780f84064726623159cfc1c22be77bbaa9069653490",
     "meituan_app/pages/flash_page.js": "5559311f2c73103915bf879a75cf64c1869bced8b8ff11c73feb33aba3639ffc",
     "meituan_app/pages/leisure_page.js": "1a3ce8523b56cc6cb2a42c6f28900c670c52e6f2d56e3d7b4286a8d153d34956",
-    "meituan_app/pages/travel_page.js": "786fed786dd65c2548726bae58870653f9c963fa771c12befdd613bb5cb26a62",
+    "meituan_app/pages/travel_page.js": "c35b7391a09f7a07675891a17aab02be6cd560323df98d16df382cb9fb319f89",
     "meituan_app/pages/mine_page.js": "ff94282ec18c5aae3a6a529b56ef89be1d1e32917766d496b1bbb7381133b1b8",
     "meituan_app/base/mp_video.js": "6dbe95f226795a977380fa07d2bf42f1935d6954bcbaab6e183b9237d0f8017e",
     "meituan_app/base/mp_tab_host.js": "84df8aa73eddb0bcbb9e1043020021c2335b9001b29de2cb87a563332f11b114",

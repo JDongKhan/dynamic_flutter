@@ -258,14 +258,14 @@ void main() {
     await tester.pumpWidget(const MeituanApp());
     await tester.pumpAndSettle();
 
-    // 1. 首页金刚区 → 酒店旅行首页
+    // 1. 首页金刚区 → 酒店旅行查询页（酒店民宿页签）
     await tester.tap(find.text('酒店民宿'));
     await tester.pumpAndSettle();
-    expect(find.text('酒店旅行'), findsOneWidget);
-    expect(find.text('绍兴·为你推荐'), findsOneWidget);
+    expect(find.text('酒店旅行'), findsWidgets);
+    expect(find.text('找酒店'), findsOneWidget);
 
-    // 1.1 首页入口卡 → 酒店查询列表
-    await tester.tap(find.text('酒店民宿').last);
+    // 1.1 查询页「找酒店」→ 酒店查询列表
+    await tester.tap(find.text('找酒店'));
     await tester.pumpAndSettle();
     expect(find.text('里程酒店(柯桥中国轻纺城地铁站店)'), findsOneWidget);
     expect(find.text('¥102'), findsOneWidget);
@@ -304,8 +304,11 @@ void main() {
     await tester.tap(find.text('酒店民宿'));
     await tester.pumpAndSettle();
 
-    // 1. 酒店旅行首页入口卡 → 机票火车票查询列表
+    // 1. 查询页切到「机票火车票」页签 → 「找机票」→ 火车查询列表
     await tester.tap(find.text('机票火车票').last);
+    await tester.pumpAndSettle();
+    expect(find.text('找机票'), findsOneWidget);
+    await tester.tap(find.text('找机票'));
     await tester.pumpAndSettle();
     expect(find.text('火车出行'), findsOneWidget);
     expect(find.text('价格最低中转'), findsOneWidget);
