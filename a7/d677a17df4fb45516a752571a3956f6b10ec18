@@ -1,0 +1,14 @@
+meituan/patch/manifest.json
+  h_7886559d21515a 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "a7d677a17df4fb45516a752571a3956f6b10ec18",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
