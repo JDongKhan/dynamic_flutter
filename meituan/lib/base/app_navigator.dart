@@ -26,7 +26,14 @@ class MpRoutes {
   static const String waimaiOrder = '/waimai/order';
   static const String waimaiPay = '/waimai/pay';
   static const String waimaiDone = '/waimai/done';
+
   static const String tuangou = '/tuangou';
+
+  /// 团购成交流程的四个后续页面（同一份共享 VM，路由只换渲染）。
+  static const String tuangouDetail = '/tuangou/detail';
+  static const String tuangouOrder = '/tuangou/order';
+  static const String tuangouPay = '/tuangou/pay';
+  static const String tuangouDone = '/tuangou/done';
   static const String travel = '/travel';
   static const String paotui = '/paotui';
   static const String movie = '/movie';

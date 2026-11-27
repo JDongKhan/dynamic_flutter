@@ -4,12 +4,12 @@
 
 ## 结构
 
-- `lib/pages/`：主壳 `MainShell`（5 个主 Tab 的原生 / JS 共用实现）+ 5 个主 Tab 页面（首页 / 视频 / 消息 / 购物车 / 我的）+ 8 个场景页（外卖 / 团购 / 酒店旅行 / 跑腿 / 电影 / 休闲 / 闪购 / 超市），全部带 `@PatchEntry`，各自产出 JS 版本。
+- `lib/pages/`：主壳 `MainShell`（5 个主 Tab 的原生 / JS 共用实现）+ 5 个主 Tab 页面（首页 / 视频 / 消息 / 购物车 / 我的）+ 8 个场景页（外卖 / 团购 / 酒店旅行 / 跑腿 / 电影 / 休闲 / 闪购 / 超市），全部带 `@PatchEntry`，各自产出 JS 版本。外卖与团购都拆成独立页面（`waimai_*_page.dart` / `tuangou_*_page.dart`，各自一条路由、共享一个 VM）：团购为列表 `/tuangou` → 详情 `/tuangou/detail` → 确认订单 `/tuangou/order` → 收银台 `/tuangou/pay` → 支付成功 `/tuangou/done`，入口在首页宫格、「美食 / 火锅 / 日料 / 奶茶」等分类与外卖金刚区。
 - `lib/viewmodels/`：每个页面一个 ViewModel（`ChangeNotifier`），持有页面数据与交互状态；页面通过 `ChangeNotifierProvider` 注入、`context.watch` 订阅，页面本身只负责渲染（MVVM）。
 - `lib/base/`：命名路由表、导航入口、路由模式服务、模式面板；`shell_host.dart` 是主壳宿主（决定整壳原生 / JS），`mp_tab_host(.dart/_impl.dart)` 负责按路由模式分发每个 Tab 的内容。
 - `lib/widgets/`：底部导航与通用 UI。
 - `server_main.dart` + `server/`：仿照仓库 `tool/` 的本地服务（patch 静态资源，端口 8766）。
-- `assets/api/`：所有 mock 数据与路由模式配置（直接读 asset，不需要启服务）。
+- `assets/api/`：所有 mock 数据与路由模式配置（直接读 asset，不需要启服务）；团购链路数据在 `assets/api/tuangou/`（`feed.json` 列表 + `detail.json` 商品详情）。
 - `patch/`：`build_runner` 产物（不要手改）。
 
 ## 运行

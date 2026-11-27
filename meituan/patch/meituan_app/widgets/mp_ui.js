@@ -2,7 +2,7 @@
 // 由 dynamic_flutter_generator 从 lib/widgets/mp_ui.dart 自动生成
 // 重新生成：dart run build_runner build
 
-import { Alignment, Axis, Border, BorderRadius, BoxDecoration, BoxFit, ClipRRect, Color, Column, Container, EdgeInsets, Expanded, FontWeight, Image, MainAxisSize, Row, SingleChildScrollView, SizedBox, StatelessWidget, Text, TextStyle } from '../../flutter.js';
+import { Alignment, Axis, Border, BorderRadius, BoxDecoration, BoxFit, ClipRRect, Color, Column, Container, EdgeInsets, Expanded, FontWeight, Image, InkWell, MainAxisSize, Row, SingleChildScrollView, SizedBox, StatelessWidget, Text, TextStyle } from '../../flutter.js';
 
 // 模型 MpColors
 export class MpColors {
@@ -203,54 +203,69 @@ export class MpChipRow extends StatelessWidget {
   __applyProps(args) {
     this.labels = (args && args.labels !== undefined) ? args.labels : [];
     this.active = (args && args.active !== undefined) ? args.active : 0;
+    this.onTap = (args && args.onTap !== undefined) ? args.onTap : null;
+  }
+  _select(index) {
+    const callback = this.onTap;
+    if ((__nn(callback) == null)) {
+      return;
+    }
+    callback(index);
+  }
+  _chipItem(i) {
+    const on = (i === this.active);
+    const bg = (on ? MpColors.yellowSoft : new Color({value: 0xFFFFFFFF}));
+    const borderColor = (on ? new Color({value: 0xFFFFE07A}) : new Color({value: 0xFFE9E9E9}));
+    const labelColor = (on ? new Color({value: 0xFF7A5B00}) : new Color({value: 0xFF444444}));
+    const weight = (on ? FontWeight.w600 : FontWeight.w400);
+    const label = this.labels[i];
+    return new InkWell({
+      "onTap": () => { return this._select(i); },
+      "borderRadius": BorderRadius.circular({
+        "radius": 16
+      }),
+      "child": new Container({
+        "margin": (this.__k0 || (this.__k0 = EdgeInsets.only({
+          "right": 8
+        }))),
+        "padding": (this.__k1 || (this.__k1 = EdgeInsets.symmetric({
+          "horizontal": 12,
+          "vertical": 7
+        }))),
+        "decoration": new BoxDecoration({
+          "color": bg,
+          "borderRadius": BorderRadius.circular({
+            "radius": 16
+          }),
+          "border": Border.all({
+            "color": borderColor,
+            "width": 0.6
+          })
+        }),
+        "child": new Text({
+          "style": new TextStyle({
+            "fontSize": 12,
+            "color": labelColor,
+            "fontWeight": weight
+          }),
+          "data": label
+        })
+      })
+    });
   }
   build(context) {
+    const chips = [];
+    for (let i = 0; (i < this.labels.length); (i++)) {
+      chips.add(this._chipItem(i));
+    }
     return new SingleChildScrollView({
       "scrollDirection": Axis.horizontal,
-      "padding": (this.__k0 || (this.__k0 = EdgeInsets.symmetric({
+      "padding": (this.__k2 || (this.__k2 = EdgeInsets.symmetric({
         "horizontal": 8,
         "vertical": 8
       }))),
       "child": new Row({
-        "children": [
-          ...(() => { var out = []; for (let i = 0; (i < this.labels.length); (i++)) { out.push.apply(out, [new Container({
-                  "margin": (this.__k1 || (this.__k1 = EdgeInsets.only({
-                    "right": 8
-                  }))),
-                  "padding": (this.__k2 || (this.__k2 = EdgeInsets.symmetric({
-                    "horizontal": 12,
-                    "vertical": 7
-                  }))),
-                  "decoration": new BoxDecoration({
-                    "color": (__nn(i) === __nn(this.active)) ? MpColors.yellowSoft : (this.__k3 || (this.__k3 = new Color({
-                      "value": 0xFFFFFFFF
-                    }))),
-                    "borderRadius": BorderRadius.circular({
-                      "radius": 16
-                    }),
-                    "border": Border.all({
-                      "color": (__nn(i) === __nn(this.active)) ? (this.__k4 || (this.__k4 = new Color({
-                        "value": 0xFFFFE07A
-                      }))) : (this.__k5 || (this.__k5 = new Color({
-                        "value": 0xFFE9E9E9
-                      }))),
-                      "width": 0.6
-                    })
-                  }),
-                  "child": new Text({
-                    "style": new TextStyle({
-                      "fontSize": 12,
-                      "color": (__nn(i) === __nn(this.active)) ? (this.__k6 || (this.__k6 = new Color({
-                        "value": 0xFF7A5B00
-                      }))) : (this.__k7 || (this.__k7 = new Color({
-                        "value": 0xFF444444
-                      }))),
-                      "fontWeight": (__nn(i) === __nn(this.active)) ? FontWeight.w600 : FontWeight.w400
-                    }),
-                    "data": this.labels[i]
-                  })
-                })]); } return out; })()
-        ]
+        "children": chips
       })
     });
   }

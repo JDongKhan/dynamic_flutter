@@ -1,7 +1,7 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.3",
-  "buildTime": "2026-11-27T16:34:30.393992",
+  "buildTime": "2026-11-27T19:55:07.705393",
   "resources": {
     "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
     "packages/provider.js": "998f91ba6314dff5b811a88baacffdb07a6b35f0901eb5a04e5e8f1d65d93414",
@@ -12,7 +12,7 @@
     "meituan_app/viewmodels/paotui_vm.js": "46115e3dfd7132b38d3e90babb9b93a5838975f79a130eb45c3f36302b404f06",
     "meituan_app/viewmodels/home_vm.js": "b15825112ddc8314a4fd5bd9346a183e10807977d907efe8ae6237d7b20788fb",
     "meituan_app/viewmodels/cart_vm.js": "9bce977d37faed786585e3d520a3b9f0aa91b362268a6b9d0eed3990de6c48a2",
-    "meituan_app/viewmodels/tuangou_vm.js": "55dbec1155d135b9c7afae20b2fa377ff5654027967a5a50f714c21db023f21e",
+    "meituan_app/viewmodels/tuangou_vm.js": "8baadbab32fc6410b580174a06f57f1c4ac63dc112a3eca92c54fdf31a621277",
     "meituan_app/viewmodels/message_vm.js": "6ba2e269933489a89ca35ac6c65ea11dea93691a2141622f4efd4c52c7754983",
     "meituan_app/viewmodels/market_vm.js": "2370b33eab5cddd816500fbd2f1068541b1b5885c6421f4a8c4fba5853a00ac3",
     "meituan_app/viewmodels/mine_vm.js": "aa92e53909a2809e83c94876f5eea71c51e451f0c25a7f8f4af9abd2188ff2ad",
@@ -28,7 +28,7 @@
     "meituan_app/pages/message_page.js": "1479e0b8f379906d3c50fdc2f8da882176241ac94bfd4d80b2a4e1e31da2f07b",
     "meituan_app/pages/paotui_page.js": "56d5e0197f5f81fd9abb770a4ce3dbc0644812727ef775d87138e65e9ddfc890",
     "meituan_app/pages/waimai_order_page.js": "15452a64bd06b22021dda6ea493656205752f0cb20d68e7ce2b267dcd54ac53b",
-    "meituan_app/pages/tuangou_page.js": "ae82bd8e73d9216632bfc15d6b4c79e504a0b32ebe9abf790d80902d1afdbf42",
+    "meituan_app/pages/tuangou_page.js": "803f2e76c2cb327ffc6bc35b0e508f9a5e1c6f80e1d4384c71a271834544c7ba",
     "meituan_app/pages/waimai_shop_page.js": "bc2d6b8be6804ed4d69adadcc5adafe5b5db07cb64aed17191bcbdeff68729d8",
     "meituan_app/pages/main_shell.js": "3e1e51f1d7bc7458faed322e89f90505060722e7a3d5dc93ec31b2e1416a77f4",
     "meituan_app/pages/waimai_pay_page.js": "943fc00426a6cae747dbf6116bf46e4eb8c2b99571e57fb9b75c2716174b9210",
@@ -42,9 +42,13 @@
     "meituan_app/pages/mine_page.js": "ff94282ec18c5aae3a6a529b56ef89be1d1e32917766d496b1bbb7381133b1b8",
     "meituan_app/base/mp_video.js": "6dbe95f226795a977380fa07d2bf42f1935d6954bcbaab6e183b9237d0f8017e",
     "meituan_app/base/mp_tab_host.js": "84df8aa73eddb0bcbb9e1043020021c2335b9001b29de2cb87a563332f11b114",
-    "meituan_app/base/app_navigator.js": "61e15a3fb42e818212701d7491ef03855406eb58d77dbfeaf2cdd711f9376326",
+    "meituan_app/base/app_navigator.js": "7467bcfc79d54588de72707d17f0569ae2af9c57498f8040fc2d0471f1f3c8d2",
     "meituan_app/base/api_client.js": "774274b9cf22e2a6ec158aa9b1d6c899d4f64ee212142ff008bb883640a1306a",
-    "meituan_app/widgets/mp_ui.js": "3c1d4666107910c61aea902779b25c0d7d278ef6c5d8b4d4c771479714e5807c",
-    "meituan_app/widgets/mp_tab_bar.js": "f6e8647cd414ecab1eeec498cc2dafa8bc3c3beb75f1a3c45d816a2b06f24682"
+    "meituan_app/widgets/mp_ui.js": "df3ffa2961f629a39e76d43a40bd65c72d383fbe3c372f0fd58ba201024d8eb8",
+    "meituan_app/widgets/mp_tab_bar.js": "f6e8647cd414ecab1eeec498cc2dafa8bc3c3beb75f1a3c45d816a2b06f24682",
+    "meituan_app/pages/tuangou_detail_page.js": "cf3d1d920571c301c59c8b99708d40629a34974296ea981b9fe1890572eb7c3d",
+    "meituan_app/pages/tuangou_order_page.js": "9b8c3bbe0dc14883b03e4a626a56aefe2836a05a2ac9bd8be141d1d56df16da4",
+    "meituan_app/pages/tuangou_done_page.js": "d3ac924e1006fb5040aebd39cabe49817a1e604cbc6facde0b10e7170885aef9",
+    "meituan_app/pages/tuangou_pay_page.js": "059386abbe30b964e0c93e68cc2a0a69b3b4762a70ef65684475cd168e1c2248"
   }
 }

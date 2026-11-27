@@ -1,0 +1,214 @@
+{
+  "items": {
+    "qiucuihua": {
+      "hero": "assets/tuangou_hero.jpg",
+      "title": "【惠锅限量】单人牛肉无限续自助火锅（不含锅底/小料）",
+      "tag": "这家牛肉火锅，鲜嫩多汁",
+      "price": 58,
+      "groupPrice": 55.3,
+      "oldPrice": 276,
+      "discount": "2.2折",
+      "sold": "已售1.2万+",
+      "service": ["先用后付", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/tuangou_deal.jpg",
+        "name": "邱翠花·鲜切牛肉自助火锅(南京万寿店)",
+        "rating": "4.4",
+        "kind": "火锅自助",
+        "avg": "¥76/人",
+        "labels": ["万寿商业街自助餐好评榜第8名", "有停车场", "不可吸烟"],
+        "addr": "距您4.2km，迈皋桥街道迈化路南门面房20号",
+        "hours": "营业中 11:00-24:00",
+        "cashback": "¥5"
+      },
+      "order": {
+        "save": "170",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/tomato_mix.jpg",
+          "title": "邱翠花·鲜切牛肉自助火锅｜【惠锅限量】招牌鸳鸯锅锅底 舌尖热恋（口味任选…",
+          "shop": "同门店商品",
+          "sales": "半年售9999+",
+          "price": 34.8,
+          "oldPrice": 96,
+          "discount": "3.63折"
+        }
+      }
+    },
+    "huanle": {
+      "hero": "assets/buffet.jpg",
+      "title": "欢乐牧场主题自助料理【双人畅吃】原切牛肉 + 烤生蚝 + 牛排",
+      "tag": "山西路烤肉自助好评第1名，吃回本系列",
+      "price": 149,
+      "groupPrice": 142,
+      "oldPrice": 256,
+      "discount": "5.9折",
+      "sold": "已售1.1万+",
+      "service": ["先用后付", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/buffet.jpg",
+        "name": "欢乐牧场主题自助料理(山西路店)",
+        "rating": "4.8",
+        "kind": "烤肉自助",
+        "avg": "¥128/人",
+        "labels": ["山西路烤肉自助好评第1名", "有停车场", "可吸烟"],
+        "addr": "距您5.7km，山西路步行街 8 号 3 层",
+        "hours": "营业中 10:30-22:30",
+        "cashback": "¥8"
+      },
+      "order": {
+        "save": "107",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/drinks_row.jpg",
+          "title": "欢乐牧场｜鲜榨果汁畅饮券（橙汁 / 西瓜汁任选）",
+          "shop": "同门店商品",
+          "sales": "半年售6000+",
+          "price": 12,
+          "oldPrice": 26,
+          "discount": "4.62折"
+        }
+      }
+    },
+    "guoquan": {
+      "hero": "assets/meat_platter.jpg",
+      "title": "锅圈食汇【8选3】火锅丸子组合 送3盒丸子 家庭囤货装",
+      "tag": "在家吃火锅，8 选 3 更划算",
+      "price": 9,
+      "groupPrice": 8.5,
+      "oldPrice": 14,
+      "discount": "6.6折",
+      "sold": "已售8000+",
+      "service": ["到店自提", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/meat_platter.jpg",
+        "name": "锅圈食汇(月苑南路店)",
+        "rating": "4.7",
+        "kind": "火锅食材",
+        "avg": "¥35/人",
+        "labels": ["月苑商圈食材好评榜第3名", "免费停车", "可外带"],
+        "addr": "距您1.3km，月苑南路 12 号",
+        "hours": "营业中 08:00-22:00",
+        "cashback": "¥1"
+      },
+      "order": {
+        "save": "5",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/veg.jpg",
+          "title": "锅圈食汇｜时令蔬菜拼盘（生菜 / 金针菇 / 土豆片）",
+          "shop": "同门店商品",
+          "sales": "半年售2万+",
+          "price": 6.9,
+          "oldPrice": 12,
+          "discount": "5.75折"
+        }
+      }
+    },
+    "mcd": {
+      "hero": "assets/burger.jpg",
+      "title": "麦当劳【升级加薯】随心配 1+1 特色堡 4 选 1",
+      "tag": "麦门经典，加薯升级更满足",
+      "price": 13,
+      "groupPrice": 12.5,
+      "oldPrice": 25,
+      "discount": "5.2折",
+      "sold": "已售3.2万+",
+      "service": ["到店取餐", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/burger.jpg",
+        "name": "麦当劳(墨香路店)",
+        "rating": "4.8",
+        "kind": "西式快餐",
+        "avg": "¥22/人",
+        "labels": ["墨香路快餐好评榜第1名", "有停车场", "可外带"],
+        "addr": "距您0.9km，墨香路 66 号",
+        "hours": "营业中 00:00-24:00",
+        "cashback": "¥2"
+      },
+      "order": {
+        "save": "12",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/cola.jpg",
+          "title": "麦当劳｜中杯可口可乐（冰）",
+          "shop": "同门店商品",
+          "sales": "半年售5万+",
+          "price": 6,
+          "oldPrice": 10,
+          "discount": "6折"
+        }
+      }
+    },
+    "tasiting": {
+      "hero": "assets/burger.jpg",
+      "title": "塔斯汀中国汉堡【爆款汉堡】单堡 4 选 1",
+      "tag": "现烤堡胚，国潮汉堡",
+      "price": 7,
+      "groupPrice": 6.6,
+      "oldPrice": 12.5,
+      "discount": "5.6折",
+      "sold": "已售2.8万+",
+      "service": ["到店取餐", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/burger.jpg",
+        "name": "塔斯汀中国汉堡(月苑店)",
+        "rating": "4.6",
+        "kind": "中式汉堡",
+        "avg": "¥18/人",
+        "labels": ["月苑商圈汉堡好评榜第2名", "可外带"],
+        "addr": "距您1.1km，月苑南路 30 号",
+        "hours": "营业中 09:00-22:00",
+        "cashback": "¥1"
+      },
+      "order": {
+        "save": "6",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/lemonade.jpg",
+          "title": "塔斯汀｜冰鲜柠檬水（大杯）",
+          "shop": "同门店商品",
+          "sales": "半年售1.6万+",
+          "price": 5,
+          "oldPrice": 8,
+          "discount": "6.25折"
+        }
+      }
+    },
+    "mixue": {
+      "hero": "assets/lemonade.jpg",
+      "title": "蜜雪冰城 满杯百香果（大杯）",
+      "tag": "真果肉，酸甜解腻",
+      "price": 6,
+      "groupPrice": 5.6,
+      "oldPrice": 8,
+      "discount": "8.8折",
+      "sold": "已售9.9万+",
+      "service": ["到店取餐", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/lemonade.jpg",
+        "name": "蜜雪冰城(月苑南路店)",
+        "rating": "4.7",
+        "kind": "茶饮",
+        "avg": "¥9/人",
+        "labels": ["月苑商圈茶饮好评榜第1名", "可外带"],
+        "addr": "距您0.8km，月苑南路 8 号",
+        "hours": "营业中 09:00-23:00",
+        "cashback": "¥1"
+      },
+      "order": {
+        "save": "2",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/latte.jpg",
+          "title": "蜜雪冰城｜珍珠奶茶（中杯）",
+          "shop": "同门店商品",
+          "sales": "半年售8万+",
+          "price": 7,
+          "oldPrice": 9,
+          "discount": "7.8折"
+        }
+      }
+    }
+  }
+}

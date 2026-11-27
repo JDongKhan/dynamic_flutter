@@ -15,7 +15,11 @@ import '../pages/market_page.dart';
 import '../pages/movie_page.dart';
 import '../pages/paotui_page.dart';
 import '../pages/travel_page.dart';
+import '../pages/tuangou_detail_page.dart';
+import '../pages/tuangou_done_page.dart';
+import '../pages/tuangou_order_page.dart';
 import '../pages/tuangou_page.dart';
+import '../pages/tuangou_pay_page.dart';
 import '../pages/waimai_done_page.dart';
 import '../pages/waimai_order_page.dart';
 import '../pages/waimai_page.dart';
@@ -90,6 +94,14 @@ Widget _nativePage(String route) {
       return const WaimaiDonePage();
     case MpRoutes.tuangou:
       return const TuangouPage();
+    case MpRoutes.tuangouDetail:
+      return const TuangouDetailPage();
+    case MpRoutes.tuangouOrder:
+      return const TuangouOrderPage();
+    case MpRoutes.tuangouPay:
+      return const TuangouPayPage();
+    case MpRoutes.tuangouDone:
+      return const TuangouDonePage();
     case MpRoutes.travel:
       return const TravelPage();
     case MpRoutes.paotui:

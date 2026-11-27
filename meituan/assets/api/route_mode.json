@@ -18,7 +18,11 @@
     "/waimai/shop",
     "/waimai/order",
     "/waimai/pay",
-    "/waimai/done"
+    "/waimai/done",
+    "/tuangou/detail",
+    "/tuangou/order",
+    "/tuangou/pay",
+    "/tuangou/done"
   ],
   "routes": {
     "/": "js",
@@ -38,6 +42,10 @@
     "/waimai/shop": "js",
     "/waimai/order": "js",
     "/waimai/pay": "js",
-    "/waimai/done": "js"
+    "/waimai/done": "js",
+    "/tuangou/detail": "js",
+    "/tuangou/order": "js",
+    "/tuangou/pay": "js",
+    "/tuangou/done": "js"
   }
 }

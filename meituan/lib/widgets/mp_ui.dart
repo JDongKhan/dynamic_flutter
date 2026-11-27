@@ -225,43 +225,67 @@ class MpSubNav extends StatelessWidget {
   }
 }
 
-/// 通用横向筛选条。
+/// 通用横向筛选条（可点击切换选中项）。
 class MpChipRow extends StatelessWidget {
-  const MpChipRow({super.key, required this.labels, this.active = 0});
+  const MpChipRow({
+    super.key,
+    required this.labels,
+    this.active = 0,
+    this.onTap,
+  });
 
   final List<String> labels;
   final int active;
 
+  /// 点击某一项的回调（可空：只展示不交互的页面不传）。
+  final void Function(int index)? onTap;
+
+  void _select(int index) {
+    final callback = onTap;
+    if (callback == null) return;
+    callback(index);
+  }
+
+  Widget _chipItem(int i) {
+    final bool on = i == active;
+    final Color bg = on ? MpColors.yellowSoft : const Color(0xFFFFFFFF);
+    final Color borderColor = on ? const Color(0xFFFFE07A) : const Color(0xFFE9E9E9);
+    final Color labelColor = on ? const Color(0xFF7A5B00) : const Color(0xFF444444);
+    final FontWeight weight = on ? FontWeight.w600 : FontWeight.w400;
+    final String label = labels[i];
+    return InkWell(
+      onTap: () => _select(i),
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        margin: const EdgeInsets.only(right: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: borderColor, width: 0.6),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            color: labelColor,
+            fontWeight: weight,
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final List<Widget> chips = [];
+    for (var i = 0; i < labels.length; i++) {
+      chips.add(_chipItem(i));
+    }
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-      child: Row(
-        children: [
-          for (var i = 0; i < labels.length; i++)
-            Container(
-              margin: const EdgeInsets.only(right: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-              decoration: BoxDecoration(
-                color: i == active ? MpColors.yellowSoft : const Color(0xFFFFFFFF),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: i == active ? const Color(0xFFFFE07A) : const Color(0xFFE9E9E9),
-                  width: 0.6,
-                ),
-              ),
-              child: Text(
-                labels[i],
-                style: TextStyle(
-                  fontSize: 12,
-                  color: i == active ? const Color(0xFF7A5B00) : const Color(0xFF444444),
-                  fontWeight: i == active ? FontWeight.w600 : FontWeight.w400,
-                ),
-              ),
-            ),
-        ],
-      ),
+      child: Row(children: chips),
     );
   }
 }
