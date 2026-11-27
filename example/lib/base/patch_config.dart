@@ -19,7 +19,6 @@ import 'dev_server.dart';
 ///   自己起本地服务。
 /// - 需要指向别处（自己的 CDN / 灰度环境）时用编译期参数覆盖：
 ///   `fvm flutter build apk --dart-define=PATCH_ZIP=https://example.com/xxx.zip`
-library;
 
 /// 本 App 的补丁模块目录名（= 宿主 pubspec 的 `name`）。
 ///

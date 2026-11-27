@@ -1,4 +1,4 @@
-platform :osx, '11.0'
+platform :osx, '12.0'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
@@ -38,5 +38,12 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_macos_build_settings(target)
+    # Xcode 26+ 只接受 macOS 12.0 及以上的部署目标（支持范围 12.0 ~ 27.2.x）。
+    # 插件 podspec（sqflite_darwin / package_info_plus / hot_plugin_* 等）仍写着
+    # 10.14 / 10.15 / 11.0，依赖 Flutter 的 pod 会被 podhelper 删除该设置继承
+    # Runner，不依赖 Flutter 的不会——这里统一抬到与 Runner 一致的 12.0。
+    target.build_configurations.each do |config|
+      config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '12.0'
+    end
   end
 end
