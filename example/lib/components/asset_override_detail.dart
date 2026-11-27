@@ -7,7 +7,7 @@ import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 /// - 图片走 `Image.asset`（宿主统一经 `JsAssets.bundle` 解析）；
 /// - JSON 走 `rootBundle.loadString`（JS 侧同名顶层对象 → 宿主 `assetLoadString`）。
 ///
-/// 补丁包（`patch.zip`）根下放同路径文件即可覆盖：
+/// 补丁包（`<pubspec name>.zip`）根下放同路径文件即可覆盖：
 /// `assets/images/<同名>.jpg`、`assets/data/asset_override_demo.json`。
 @PatchEntry('AssetOverrideDetail')
 class AssetOverrideDetail extends StatefulWidget {

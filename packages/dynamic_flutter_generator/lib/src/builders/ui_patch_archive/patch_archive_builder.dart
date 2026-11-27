@@ -1,4 +1,5 @@
-/// patch 归档 builder：每次 build 把 `patch/` 下的全部文件打成 `patch/patch.zip`。
+/// patch 归档 builder：每次 build 把 `patch/` 下的全部文件打成
+/// `patch/<宿主 pubspec name>.zip`。
 ///
 /// # 内容来源
 ///
@@ -26,13 +27,16 @@ import '../shared/package_sources.dart';
 
 /// patch 归档 builder。
 ///
-/// 产物固定在 [outputPath]，挂在包根伪资产 `$package$` 下（与
-/// `ui_host_register` / `ui_patch_manifest` 同款：输入是整包、产物路径静态）。
+/// 产物固定为 `patch/<宿主 pubspec name>.zip`，挂在包根伪资产 `$package$` 下
+/// （与 `ui_host_register` / `ui_patch_manifest` 同款：输入是整包、产物路径静态）。
 class PatchArchiveBuilder implements Builder {
   const PatchArchiveBuilder();
 
   /// 归档产物路径（相对包根）：与其余产物同在 `patch/` 下，静态服务直接可取。
-  static const String outputPath = 'patch/patch.zip';
+  static String get outputPath {
+    final name = PackageSources.instance?.projectName ?? '';
+    return name.isEmpty ? 'patch/patch.zip' : 'patch/$name.zip';
+  }
 
   /// patch/ 根目录下的构建图资产（生成的产物）。
   static final Glob _patchAssets = Glob('patch/**');
@@ -43,12 +47,12 @@ class PatchArchiveBuilder implements Builder {
   /// 产物目录（相对包根）。
   static const String _patchDir = 'patch';
 
-  /// 不进归档的文件名：zip 自身（避免自我包含），以及 macOS 目录元数据。
-  static const String _archiveName = 'patch.zip';
+  /// 不进归档的文件名：任何 zip（含本归档自身，避免自我包含 / 把其它模块的
+  /// 包打进来），以及 macOS 目录元数据。
   static const String _dsStore = '.DS_Store';
 
   @override
-  Map<String, List<String>> get buildExtensions => const {
+  Map<String, List<String>> get buildExtensions => {
         r'$package$': [outputPath],
       };
 
@@ -98,6 +102,7 @@ class PatchArchiveBuilder implements Builder {
     );
   }
 
-  /// zip 自身与 macOS 目录元数据不进包。
-  bool _isExcluded(String rel) => rel == _archiveName || rel.endsWith(_dsStore);
+  /// zip 自身（含同目录下其它模块的归档）与 macOS 目录元数据不进包。
+  bool _isExcluded(String rel) =>
+      rel.toLowerCase().endsWith('.zip') || rel.endsWith(_dsStore);
 }

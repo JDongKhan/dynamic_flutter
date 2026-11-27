@@ -24,17 +24,20 @@ dart run build_runner build --delete-conflicting-outputs
 
 ## 产物
 
-产物目录 `patch/` 与 `lib/` 源码路径**一一对应**，文件名与 Dart 源文件同名：
+产物目录 `patch/` 与 `lib/` 源码路径**一一对应**，文件名与 Dart 源文件同名；每个 App 的产物
+以 **宿主 pubspec 的 `name`** 建一层模块目录（如 `patch/my_app/`），多个 module 的产物按目录
+直接合并：
 
 | 源码 | 产物 | 说明 |
 | --- | --- | --- |
-| `lib/components/counter.dart` | `patch/components/counter.js` | 含 `@PatchEntry` 的组件产物 |
-| `lib/model/user.dart` | `patch/model/user.js` | 普通类 / 静态单例（`export class` / `export const`） |
-| （包根伪资产 `$package$`） | `patch/flutter.js` | package 模块：`Component` 基类 + 宿主 widget 包装类 + 值类 + JS 逻辑组件 / builder 代理类，**每个 package 一个文件** |
-| `js/<package>.js`（宿主维护的三方 JS） | `patch/packages/<package>.js` | 三方库 JS 由宿主放在工程根 `js/` 下（文件名 = Dart 包名），`ui_third_party_js` 按文件系统扫描原样拷贝（无需改 `build.yaml`）；业务产物按 `../packages/<package>.js` import |
+| `lib/components/counter.dart` | `patch/<pubspec name>/components/counter.js` | 含 `@PatchEntry` 的组件产物 |
+| `lib/model/user.dart` | `patch/<pubspec name>/model/user.js` | 普通类 / 静态单例（`export class` / `export const`） |
+| 本地依赖包 `package:my_base/...` | `patch/my_base/...` | 项目自有的本地包（path 依赖 / workspace 成员）按原文件路径镜像到以包名命名的目录，不进 `packages/` |
+| （包根伪资产 `$package$`） | `patch/flutter.js` | package 模块：`Component` 基类 + 宿主 widget 包装类 + 值类 + JS 逻辑组件 / builder 代理类，**每个 package 一个文件**（共享，留在 patch 根） |
+| `js/<package>.js`（宿主维护的三方 JS） | `patch/packages/<package>.js` | 三方库 JS 由宿主放在工程根 `js/` 下（文件名 = Dart 包名），`ui_third_party_js` 按文件系统扫描原样拷贝（无需改 `build.yaml`）；业务产物按 `../packages/<package>.js` import。`packages/` 只保留这类三方 JS |
 | （包根伪资产 `$package$`） | `patch/runtime.js` | 整个 JS 运行时（mini-react / 句柄表 / 各能力片段）**一个文件**，分区用 `// ===== 【n】… =====` 注释隔开。随补丁发布，JS 修复无需发版；内容哈希写进 `G.__jsuiVersion`，哈希变化即原地重建运行时 |
-| （包根伪资产 `$package$`） | `patch/manifest.json` | patch 清单：基本信息 + **产物协议版本**（`protocol`，当前 `0.14.2`）+ 打包时间 + 各 JS 资源的内容 hash。运行时拒绝载荷**主版本**与应用不匹配的包 |
-| （包根伪资产 `$package$`） | `patch/patch.zip` | 补丁归档：`patch/` 下全部文件（生成的 JS + `manifest.json` + 手工放置的静态资源，如 `patch/assets/...`）；排在 `ui_patch_manifest` 之后打包，zip 里始终是最新清单 |
+| （包根伪资产 `$package$`） | `patch/manifest.json` | patch 清单：基本信息 + **产物协议版本**（`protocol`，当前 `0.14.3`）+ 打包时间 + 各 JS 资源的内容 hash（键含模块目录）。始终在 patch 根 / zip 根；运行时拒绝载荷**主版本**与应用不匹配的包 |
+| （包根伪资产 `$package$`） | `patch/<pubspec name>.zip` | 补丁归档：`patch/` 下全部文件（各 module 目录 + 共享产物 + `manifest.json` + 手工静态资源如 `patch/assets/...`），zip 内条目保留相对路径（`<pubspec name>/pages/...`）；排在 `ui_patch_manifest` 之后打包，zip 里始终是最新清单 |
 
 - 按**文件内容 + 引用可达性**分流（与目录无关）：含 `@PatchEntry` 的文件是根文件，产出这些组件；
   否则只有**真的被可达类引用到**的类才产出（模型 / 单例产物，`export class` / `export const`）；
@@ -57,7 +60,7 @@ dart run build_runner build --delete-conflicting-outputs
 ## 配置
 
 `ui_widget`（package 模块）、`ui_runtime`（JS 运行时）、`patch_entry`（组件/模型产物）与
-`ui_patch_archive`（`patch/patch.zip` 归档）**不读任何 options**。
+`ui_patch_archive`（`patch/<pubspec name>.zip` 归档）**不读任何 options**。
 其余两个 builder 的选项均为可选，缺省即开箱可用：
 
 ```yaml
@@ -172,7 +175,7 @@ shared/  ←  patch_entry/{analysis,translator}  ←  builder.dart
 - `ui_patch_manifest/`：`patch_manifest_builder`（产出 `patch/manifest.json`；靠
   `required_inputs: [".js"]` 排到 `patch_entry` / `ui_widget` 之后的阶段，用
   `findAssets('patch/**.js')` 列出全部 JS 产物逐个算 hash）
-- `ui_patch_archive/`：`patch_archive_builder`（产出 `patch/patch.zip`；靠
+- `ui_patch_archive/`：`patch_archive_builder`（产出 `patch/<pubspec name>.zip`；靠
   `required_inputs: [".json"]` 排到 `ui_patch_manifest` 之后，把 `patch/` 下的生成产物与静态资源
   一起打成归档）
 

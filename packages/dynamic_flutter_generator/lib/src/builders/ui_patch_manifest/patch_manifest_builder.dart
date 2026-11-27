@@ -68,10 +68,11 @@ class PatchManifestBuilder implements Builder {
   static const String outputPath = 'patch/manifest.json';
 
   /// patch/ 根目录下的全部 JS 资源（package 模块 + 组件/模型产物）。
-  /// `**` 跨目录，`patch/flutter.js` 与 `patch/app/pages/home_page.js` 都能命中。
+  /// `**` 跨目录，`patch/flutter.js` 与 `patch/<module>/pages/home_page.js` 都能命中。
   static final Glob _jsResources = Glob('patch/**.js');
 
-  /// 资源路径前缀（清单里以 `patch/` 为根，键去掉该前缀，如 `app/pages/home_page.js`）。
+  /// 资源路径前缀（清单里以 `patch/` 为根，键去掉该前缀，如
+  /// `meituan_app/pages/home_page.js`）。保留模块目录便于多 module 合并。 
   static const String _patchPrefix = 'patch/';
 
   @override

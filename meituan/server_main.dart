@@ -56,7 +56,7 @@ Future<void> main(List<String> args) async {
   stdout.writeln('[meituan_server] patch 根：${router.patchRoot.path}');
   stdout.writeln('[meituan_server] mock 根：${router.mockRoot.path}');
   stdout.writeln('[meituan_server] 路由模式：GET/POST http://localhost:$_port/api/route-mode');
-  stdout.writeln('[meituan_server] 补丁包：http://localhost:$_port/patch/patch.zip');
+  stdout.writeln('[meituan_server] 补丁包：http://localhost:$_port/patch/meituan_app.zip');
 
   await for (final request in server) {
     unawaited(router.handle(request));

@@ -35,7 +35,7 @@ import 'ui_fallback.dart';
 ///
 /// 用法（组件名与入口都通过 URL query 传入，方便运营配置）：
 /// ```dart
-/// JsUiWidget(jsAsset: 'http://host/patch/patch.zip?component=Counter&entry=components/counter.js')
+/// JsUiWidget(jsAsset: 'http://host/patch/<name>.zip?component=Counter&entry=<name>/components/counter.js')
 /// ```
 ///
 /// query 参数：

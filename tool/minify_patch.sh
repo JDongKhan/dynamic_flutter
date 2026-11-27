@@ -7,8 +7,11 @@
 #     类名、全局变量、方法名（属性名）一律保持原样。
 #   - 每个 .js 同时生成同名 .js.map（source 指向 patch/ 下的原产物）。
 #
-# 产出：压缩后的 patch.zip 回填到源目录（默认 example/patch/patch.zip），
+# 产出：压缩后的 <pubspec name>.zip 回填到源目录（默认 example/patch/），
 # sourcemap 按相对路径落到 patch/ 下，临时目录处理完即删除。
+#
+# zip 名取源目录上一级 pubspec.yaml 的 name（生成器 ui_patch_archive 同名产物），
+# 找不到时退回 patch.zip。
 #
 # 依赖 terser（优先用已安装的，找不到时用 npx 缓存）：
 #   npm install -g terser
@@ -33,12 +36,16 @@ SRC_DIR="$(cd "$SRC_DIR" && pwd)"
 mkdir -p "$(dirname "$OUT_DIR")"
 OUT_DIR="$(cd "$(dirname "$OUT_DIR")" && pwd)/$(basename "$OUT_DIR")"
 
+# 归档名与生成器保持一致：<源目录上一级 pubspec 的 name>.zip。
+PKG_NAME="$(awk '/^name:/{print $2; exit}' "$SRC_DIR/../pubspec.yaml" 2>/dev/null || true)"
+ZIP_NAME="${PKG_NAME:-patch}.zip"
+
 if [ "$SRC_DIR" = "$OUT_DIR" ]; then
   PATCH_DIR="$SRC_DIR"
 else
   rm -rf "$OUT_DIR"
   mkdir -p "$OUT_DIR"
-  rsync -a --exclude 'patch.zip' --exclude '.DS_Store' "$SRC_DIR"/ "$OUT_DIR"/
+  rsync -a --exclude '*.zip' --exclude '.DS_Store' "$SRC_DIR"/ "$OUT_DIR"/
   PATCH_DIR="$(cd "$OUT_DIR" && pwd)"
 fi
 
@@ -169,17 +176,18 @@ fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
 NODE
 fi
 
-# 重建归档：条目以 patch/ 为根，与生成器 patch_archive_builder 的口径一致。
+# 重建归档：条目以 patch/ 为根，与生成器 patch_archive_builder 的口径一致
+# （各 module 目录 + 根部 manifest.json / flutter.js / runtime.js / packages/）。
 # sourcemap 不进 zip（体积翻倍且运行时不消费），随产物单独落到 patch/ 下。
-echo "[minify] 重建 patch.zip ..."
-rm -f "$PATCH_DIR/patch.zip"
-(cd "$PATCH_DIR" && zip -qrD patch.zip . \
-  -x 'patch.zip' '*.DS_Store' '*.js.map' '*.minify.tmp')
+echo "[minify] 重建 $ZIP_NAME ..."
+rm -f "$PATCH_DIR/$ZIP_NAME"
+(cd "$PATCH_DIR" && zip -qrD "$ZIP_NAME" . \
+  -x '*.zip' '*.DS_Store' '*.js.map' '*.minify.tmp')
 
 # 输出目录与源目录不同时：zip 与 sourcemap 回填到 patch/，再删掉临时目录。
 if [ "$PATCH_DIR" != "$SRC_DIR" ]; then
-  echo "[minify] 回填 patch.zip 与 sourcemap 到 $SRC_DIR/ ..."
-  cp "$PATCH_DIR/patch.zip" "$SRC_DIR/patch.zip"
+  echo "[minify] 回填 $ZIP_NAME 与 sourcemap 到 $SRC_DIR/ ..."
+  cp "$PATCH_DIR/$ZIP_NAME" "$SRC_DIR/$ZIP_NAME"
   # 清掉上一次遗留、这次已不存在的 map，再把本次 map 按相对路径铺回去。
   find "$SRC_DIR" -type f -name '*.js.map' -delete
   rsync -a --include='*/' --include='*.js.map' --exclude='*' "$PATCH_DIR"/ "$SRC_DIR"/
@@ -189,5 +197,5 @@ fi
 awk -v before="$JS_SIZE_BEFORE" -v after="$JS_SIZE_AFTER" 'BEGIN {
   printf "[minify] JS 合计：%.1f MB → %.1f MB（保留 %.0f%%）\n", before/1048576, after/1048576, after*100/before;
 }'
-echo "[minify] patch.zip：$(du -h "$SRC_DIR/patch.zip" | cut -f1)"
+echo "[minify] $ZIP_NAME：$(du -h "$SRC_DIR/$ZIP_NAME" | cut -f1)"
 echo "[minify] sourcemap 已落到 patch/ 下（$(find "$SRC_DIR" -type f -name '*.js.map' | wc -l | tr -d ' ') 个）"

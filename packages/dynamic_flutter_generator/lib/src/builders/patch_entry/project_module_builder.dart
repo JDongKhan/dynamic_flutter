@@ -1,14 +1,16 @@
 /// 跨包模块 builder：把**本地依赖包**里的 Dart 源文件翻译成
-/// `patch/packages/<package>/<lib 内相对路径>.js`。
+/// `patch/<package>/<lib 内相对路径>.js`。
 ///
 /// **一个源文件一份产物**（与 [productPath] 同一约定）：包内文件按原路径镜像
-/// 到自己的包目录下，`export class` / mixin / `registerExtension(...)` 都写在
+/// 到以包名命名的目录下，`export class` / mixin / `registerExtension(...)` 都写在
 /// 声明它的文件产物里；引用方按 `import { Foo } from
-/// '../packages/<package>/<rel>.js'` 取用——与「跨文件模型产物」同一套
-/// ES module import 协议，运行时不新增任何机制。
+/// '../<package>/<rel>.js'` 取用——与「跨文件模型产物」同一套 ES module import
+/// 协议，运行时不新增任何机制。
 ///
-/// 为什么要独立的 `packages/` 前缀：本项目产物是 `patch/<lib 相对路径>.js`，
-/// 若直接放 `patch/<package>/`，项目 `lib/` 下恰好存在同名目录时会撞名。
+/// 为什么直接平铺在 `patch/<package>/`：本 App 自己的产物在
+/// `patch/<pubspec name>/`（见 [projectProductsRoot]），模块名天然隔离，依赖包
+/// 不再需要 `packages/` 前缀（`packages/` 只留给宿主维护的三方 JS）。多个
+/// module 的产物按目录直接合并即可。
 ///
 /// **谁产出**：「被引用」判定复用 [componentTranslationScope]（文件级可达 +
 /// 符号级引用闭包），只有项目组件真的引用到的类才翻译；但产物按**文件**存在，
@@ -17,9 +19,9 @@
 /// 排除框架包（[nonTranslatedPackages]）——三方宿主包的类型在 JS 侧没有等价
 /// 实现，仍走宿主注册表 / 原生注入。
 ///
-/// **归属唯一**：`patch/packages/<package>/**` 只能有一个产出方——本地依赖包
-/// 归本 builder，框架包（flutter / provider 之流）仍归 `ui_widget` 的单文件
-/// 模块 `patch/<package>.js`，两者按「包是否是本地包」天然互斥
+/// **归属唯一**：`patch/<package>/**` 只能有一个产出方——本地依赖包归本
+/// builder，框架包（flutter / provider 之流）仍归 `ui_widget` 的单文件模块
+/// `patch/<package>.js`，两者按「包是否是本地包」天然互斥
 /// （见 [localTranslationPackages]）。
 library;
 
@@ -90,7 +92,7 @@ List<String> _scanPackageFiles() {
 }
 
 /// 跨包模块 builder：`$package$` 输入 → 每个本地依赖包源文件一份
-/// `patch/packages/<package>/<rel>.js`。输出清单由
+/// `patch/<package>/<rel>.js`。输出清单由
 /// [localTranslationPackageFiles] 静态推导（无需种子文件）。
 class ProjectModuleBuilder implements Builder {
   const ProjectModuleBuilder();
@@ -131,21 +133,22 @@ class ProjectModuleBuilder implements Builder {
   }
 }
 
-/// `patch/packages/<package>/<rel>.js` → `package:<package>/<rel>.dart`；
-/// 不是依赖包产物路径返回 null。
+/// `patch/<package>/<rel>.js` → `package:<package>/<rel>.dart`；不是依赖包产物
+/// 路径返回 null。首段必须是**参与跨包翻译的本地包名**（`packages/` 与宿主
+/// 模块目录因此天然排除）。
 String? _sourceFileOfProductPath(String path) {
-  const prefix = '$packageProductsRoot/';
-  if (!path.startsWith(prefix) || !path.endsWith('.js')) return null;
-  final rest = path.substring(prefix.length);
+  if (!path.startsWith('patch/') || !path.endsWith('.js')) return null;
+  final rest = path.substring('patch/'.length);
   final slash = rest.indexOf('/');
   if (slash <= 0) return null;
   final pkg = rest.substring(0, slash);
+  if (!localTranslationPackages().contains(pkg)) return null;
   final rel = rest.substring(slash + 1, rest.length - '.js'.length);
   if (rel.isEmpty) return null;
   return 'package:$pkg/$rel.dart';
 }
 
-/// 一个依赖包源文件的产物（`patch/packages/<package>/<rel>.js`）。
+/// 一个依赖包源文件的产物（`patch/<package>/<rel>.js`）。
 ///
 /// 库内的类 / 顶层常量 / 顶层函数取 [emittedScope]（[componentTranslationScope]）
 /// 中「真正被引用」的部分，并把 **根 + 全部 part** 合并到库根产物；part 文件

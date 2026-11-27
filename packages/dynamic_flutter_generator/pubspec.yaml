@@ -1,6 +1,6 @@
 name: dynamic_flutter_generator
 description: "Build-time generator that statically translates @PatchEntry-annotated Flutter widgets into matching JS modules (widget factories + component classes) for the dynamic_flutter runtime."
-version: 0.14.2
+version: 0.14.3
 # 属于仓库根的 pub workspace（见根 pubspec.yaml 的 workspace 列表）。
 resolution: workspace
 # pub.dev 溯源信息。
@@ -11,7 +11,7 @@ environment:
 
 dependencies:
   analyzer: ^7.0.0
-  # patch 归档（patch/patch.zip）：ZipEncoder
+  # patch 归档（patch/<pubspec name>.zip）：ZipEncoder
   archive: ^3.6.1
   build: ^2.4.1
   # patch 清单（patch/manifest.json）里资源的内容 hash：sha256

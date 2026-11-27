@@ -14,17 +14,27 @@ import 'dev_server.dart';
 /// - debug：本地 patch 服务（地址见 `base/dev_server.dart` 的
 ///   [devServerBaseUrl]，由 `bash start_patch_server.sh` 启动）；
 /// - release：GitHub Pages 上的静态包（由 start_patch_server.sh 同步到
-///   `docs/blog/patch.zip`，随仓库发布到
+///   `docs/blog/<patchModule>.zip`，随仓库发布到
 ///   https://jdongkhan.github.io/dynamic_flutter/blog/ ）——别人装包后不需要
 ///   自己起本地服务。
 /// - 需要指向别处（自己的 CDN / 灰度环境）时用编译期参数覆盖：
-///   `fvm flutter build apk --dart-define=PATCH_ZIP=https://example.com/patch.zip`
+///   `fvm flutter build apk --dart-define=PATCH_ZIP=https://example.com/xxx.zip`
+library;
+
+/// 本 App 的补丁模块目录名（= 宿主 pubspec 的 `name`）。
+///
+/// 生成器把本项目产物镜像到 `patch/<patchModule>/`（`app/` / `components/` /
+/// `model/` …），归档为 `patch/<patchModule>.zip`；本地依赖包同样是 `patch/<包名>/`，
+/// 多个 module 的产物按目录直接合并。
+const String patchModule = 'flutter_hot_example';
+
+/// 临时覆盖的补丁 zip 地址（编译期参数）：`--dart-define=PATCH_ZIP=...`。
 const String _patchZipOverride = String.fromEnvironment('PATCH_ZIP');
 
-const String _patchZipLocal = '$devServerBaseUrl/patch/patch.zip';
+const String _patchZipLocal = '$devServerBaseUrl/patch/$patchModule.zip';
 
 const String _patchZipPublished =
-    'https://jdongkhan.github.io/dynamic_flutter/blog/patch.zip';
+    'https://jdongkhan.github.io/dynamic_flutter/blog/flutter_hot_example.zip';
 
 /// 当前生效的补丁 zip 地址。
 String get patchZipUrl {
@@ -33,9 +43,13 @@ String get patchZipUrl {
 }
 
 /// 拼接单个组件的补丁 URL：组件名与入口路径都走 query 参数。
-///   `<zip>?component=HelloCard&entry=components/hello_component.js`
+///   `<zip>?component=HelloCard&entry=flutter_hot_example/components/hello_component.js`
+///
+/// [entry] 传相对产物根（模块目录内）的路径；这里统一拼上 [patchModule] 前缀。
 String patchUrl(String component, [String? entry]) {
   final q = StringBuffer('component=$component');
-  if (entry != null) q.write('&entry=${Uri.encodeComponent(entry)}');
+  if (entry != null) {
+    q.write('&entry=${Uri.encodeComponent('$patchModule/$entry')}');
+  }
   return '$patchZipUrl?$q';
 }

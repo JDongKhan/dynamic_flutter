@@ -29,9 +29,10 @@ import '../ui_widget/widget_module_builder.dart'
     show hostWrapperSource, registeredWidgetPackages;
 import 'project_module_builder.dart' show localTranslationPackages;
 
-/// 把 lib/ 下的 Dart 源文件翻译为**同名** JS 产物（`lib/a/b.dart` → `patch/a/b.js`）：
-/// 文件名与 Dart 源文件一一对应，不区分组件/模型，也不预设目录结构——源码
-/// 怎么组织、有哪些目录，由使用方决定，产物跟着走。
+/// 把 lib/ 下的 Dart 源文件翻译为**同名** JS 产物
+/// （`lib/a/b.dart` → `patch/<pubspec name>/a/b.js`）：文件名与 Dart 源文件
+/// 一一对应，不区分组件/模型，也不预设目录结构——源码怎么组织、有哪些目录，
+/// 由使用方决定，产物跟着走。
 ///
 /// 按**文件内容**分「根类」收集（与目录无关），分支只体现在 `isComponent`：
 ///   - 含 `@PatchEntry` 类 → 根类 = 这些注解类（组件产物：Component 类 + build）；
@@ -63,12 +64,12 @@ class ComponentBuilder implements Builder {
   /// JS（`patch/packages/<pkg>.js`）由 ThirdPartyJsBuilder 拷贝；本 builder 只
   /// 产出与源文件同名的产物。
   ///
-  /// 输出路径**直接镜像 lib 源码路径**（`lib/a/b.dart` → `patch/a/b.js`），
-  /// 文件名与 Dart 源文件一致，不预设目录名、不区分组件/模型。
+  /// 输出路径**直接镜像 lib 源码路径**，并以宿主 pubspec 的 name 建一层模块目录
+  /// （`lib/a/b.dart` → `patch/<name>/a/b.js`），多个 module 的产物可直接合并。
   @override
-  Map<String, List<String>> get buildExtensions => const {
+  Map<String, List<String>> get buildExtensions => {
         '^lib/{{}}.dart': [
-          'patch/{{}}.js',
+          '${projectProductsRoot()}/{{}}.js',
         ],
       };
 

@@ -34,7 +34,7 @@ Future<void> main(List<String> args) async {
   stdout.writeln('[patch_server] 已启动 http://localhost:$_port/（监听 0.0.0.0）');
   stdout.writeln('[patch_server] patch 根：${router.patchRoot.path}');
   stdout.writeln('[patch_server] mock 根：${router.mockRoot.path}');
-  stdout.writeln('[patch_server] 试访问：http://localhost:$_port/patch/patch.zip');
+  stdout.writeln('[patch_server] 试访问：http://localhost:$_port/patch/flutter_hot_example.zip');
   stdout.writeln('[patch_server] 试访问：http://localhost:$_port/app/home');
 
   await for (final request in server) {

@@ -247,7 +247,8 @@ List<(MixinDeclRef, String)> resolveMixinDeclRefs(
 /// `patch/packages/<package>.js`，业务产物按相对路径 import 该模块。
 const String thirdPartyJsRoot = 'js';
 
-/// 三方 JS 模块产物根目录：与本地依赖包产物共用一个 `packages/` 前缀。
+/// 三方 JS 模块产物根目录：`packages/` 只留给宿主维护的三方 JS（项目自有模块
+/// 平铺在 `patch/<包名>/`，见 `paths.dart` 的 [projectProductsRoot]）。
 const String thirdPartyJsProductsRoot = 'patch/packages';
 
 /// 宿主工程 `js/` 目录下声明的三方包名（= 文件名去掉 `.js`，仅顶层文件）。

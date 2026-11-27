@@ -1,8 +1,8 @@
 /// patch 静态文件路由。
 ///
 /// 把示例 App 根 `example/patch/` 目录暴露为 http 静态资源，供 demo 里的
-/// JsUiWidget 通过 `http://127.0.0.1:8765/patch/...` 加载（散 .js 与 patch.zip
-/// 都可访问）。
+/// JsUiWidget 通过 `http://127.0.0.1:8765/patch/...` 加载（散 .js 与
+/// `<pubspec name>.zip` 都可访问）。
 ///
 /// 路由规则：
 ///   GET /patch/<相对路径>  → 返回 example/patch/ 下对应文件（Content-Type 按后缀识别）

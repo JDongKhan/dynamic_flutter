@@ -23,9 +23,9 @@ import 'src/builders/ui_widget/widget_module_builder.dart';
 /// 组件/模型 builder 工厂：`patch_entry`。
 ///
 /// 把 lib/ 下的 Dart 源文件翻译为**同名** JS 产物（`lib/a/b.dart` →
-/// `patch/a/b.js`）。按**文件内容**分流（与目录无关）：含 `@PatchEntry`
-/// 类 → 组件产物；仅含普通类 → 模型/单例产物；都没有（如 main.dart）→ 不产出。
-/// 本 builder 不读任何 options。
+/// `patch/<pubspec name>/a/b.js`，按宿主包名建模块目录）。按**文件内容**分流
+/// （与目录无关）：含 `@PatchEntry` 类 → 组件产物；仅含普通类 → 模型/单例
+/// 产物；都没有（如 main.dart）→ 不产出。本 builder 不读任何 options。
 Builder componentBuilder(BuilderOptions _) => const ComponentBuilder();
 
 /// package 模块 builder 工厂：`ui_widget`。
@@ -44,10 +44,12 @@ Builder thirdPartyJsBuilder(BuilderOptions _) => const ThirdPartyJsBuilder();
 
 /// 跨包模块 builder 工厂：`ui_project_module`。
 ///
-/// 每个**本地依赖包**（path 依赖 / workspace 成员）→ 一个共享 JS 模块
-/// `patch/<package>.js`，内容是「被项目组件引用到」的该包类（跨包翻译）。
-/// 挂在包根伪资产 `$package$` 下，输出清单由 [localTranslationPackages] 静态
-/// 推导；没有本地依赖包时不产出任何文件。本 builder 不读任何 options。
+/// 每个**本地依赖包**（path 依赖 / workspace 成员）→ 按原文件路径镜像到
+/// `patch/<package>/<rel>.js`，内容是「被项目组件引用到」的该包类（跨包翻译）。
+/// 项目自有模块平铺在 patch 根（`packages/` 只留给三方 JS），多个 module 的
+/// 产物按目录直接合并。挂在包根伪资产 `$package$` 下，输出清单由
+/// [localTranslationPackages] 静态推导；没有本地依赖包时不产出任何文件。
+/// 本 builder 不读任何 options。
 Builder projectModuleBuilder(BuilderOptions _) => const ProjectModuleBuilder();
 
 /// 核心 JS builder 工厂：`ui_runtime`。
@@ -94,7 +96,7 @@ Builder patchManifestBuilder(BuilderOptions options) {
 /// patch 归档 builder 工厂：`ui_patch_archive`。
 ///
 /// 把 `patch/` 下的全部文件（生成的 JS、`manifest.json` 与手工放置的静态资源）
-/// 打成 `patch/patch.zip`。它靠 `required_inputs: [".json"]` 被排到
+/// 打成 `patch/<宿主 pubspec name>.zip`。它靠 `required_inputs: [".json"]` 被排到
 /// `ui_patch_manifest` **之后**的阶段，从而把最新清单一起打进包。
 /// 本 builder 不读任何 options。
 Builder patchArchiveBuilder(BuilderOptions _) => const PatchArchiveBuilder();

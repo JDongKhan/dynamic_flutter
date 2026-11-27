@@ -1,17 +1,17 @@
 // 自定义类的 JS 同名实现（宿主维护）：NoteObject
 //
-// 落点约定：`js/classes/<ClassName>.js` ↔ 本项目的 `NoteObject`
+// 落点约定：`js/<ClassName>.js` ↔ 本项目的 `NoteObject`
 // （`lib/base/note_object.dart`）。构建时由 `ui_third_party_js` 拷贝到
-// `patch/packages/classes/NoteObject.js`，**类名**即文件名（不是包名）；
+// `patch/packages/NoteObject.js`，**类名**即文件名（不是包名）；
 // 其它产物引用 `NoteObject` 时按「类模块」import：
 //
-//   import { NoteObject } from '../packages/classes/NoteObject.js';
+//   import { NoteObject } from '../packages/NoteObject.js';
 //
-// 本文件**替代**该类的翻译产物：生成器不再为它产出 `patch/app/base/...`，
+// 本文件**替代**该类的翻译产物：生成器不再为它产出 `patch/<模块>/base/...`，
 // JS 侧的一切成员调用都经句柄打到宿主那个真实实例上。
 //
-// import 路径按**产物**位置写（本文件随拷贝落在 `patch/packages/classes/`，
-// 上两级才是 `patch/flutter.js`）。
+// import 路径按**产物**位置写（本文件随拷贝落在 `patch/packages/`，
+// 上一级才是 `patch/flutter.js`）。
 import { JsHandleObject } from '../flutter.js';
 
 export class NoteObject extends JsHandleObject {

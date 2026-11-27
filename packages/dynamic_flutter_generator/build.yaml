@@ -1,13 +1,14 @@
 builders:
   # 组件/模型 builder：lib/ 下的 .dart → 同名 .js。按内容分流（与目录无关）：
   # 含 @PatchEntry 的出组件产物，否则出模型/单例产物；文件名与 dart 源文件一致。
+  # 产物路径实际为 patch/<宿主 pubspec name>/<lib 相对路径>.js（每个 module
+  # 一个目录，便于多 module 产物合并）；下面这段只是 build_config 要求的占位
+  # 输入键，产物清单以 Builder 实例的 buildExtensions getter 为准。
   patch_entry:
     import: "package:dynamic_flutter_generator/dynamic_flutter_generator.dart"
     builder_factories: ["componentBuilder"]
     build_extensions:
       "^lib/{{}}.dart":
-        # 直接镜像 lib 源码路径（lib/a/b.dart → patch/a/b.js）：
-        # 不预设目录名、不区分组件/模型，产物文件名与 dart 源文件一致。
         - "patch/{{}}.js"
     auto_apply: dependents
     build_to: source
@@ -54,11 +55,11 @@ builders:
     auto_apply: dependents
     build_to: source
 
-  # 跨包模块 builder：每个**本地依赖包**（path 依赖 / workspace 成员）→ 一个共享
-  # JS 文件 patch/<package>.js，内容是「被项目组件引用到」的该包类（跨包翻译）。
-  # 与 ui_widget 同款输入（包根伪资产 $package$）与同一套包模块路径约定；差别是
-  # 内容需要「被引用」判定 → 走 componentTranslationScope 扫描，输出清单由
-  # localTranslationPackages() 静态推导（无本地依赖包时零产物）。
+  # 跨包模块 builder：每个**本地依赖包**（path 依赖 / workspace 成员）→ 按原
+  # 文件路径镜像到 patch/<package>/<rel>.js（项目自有模块平铺在 patch 下，不进
+  # packages/；packages/ 只留给宿主三方 JS）。内容是「被项目组件引用到」的该包
+  # 类（跨包翻译）。输出清单由 localTranslationPackages() 静态推导（无本地依赖
+  # 包时零产物）。
   ui_project_module:
     import: "package:dynamic_flutter_generator/dynamic_flutter_generator.dart"
     builder_factories: ["projectModuleBuilder"]
@@ -109,7 +110,8 @@ builders:
 
   # patch 清单 builder：每次 build 产出一份 patch/manifest.json（基本信息 +
   # 打包时间 + 各 JS 资源的内容 hash）。挂在包根伪资产 $package$ 下，产物路径
-  # 静态、无需种子文件。
+  # 静态、无需种子文件。清单始终在 patch 根（不随模块目录走），运行时按 zip 根
+  # 读取。
   #
   # `required_inputs: [".js"]` 是关键：它让 build_runner 把本 builder 排到
   # **所有产出 .js 的 builder（patch_entry / ui_widget）之后**的阶段——同一阶段
@@ -125,12 +127,16 @@ builders:
     auto_apply: dependents
     build_to: source
 
-  # patch 归档 builder：每次 build 把 patch/ 下的全部文件打成 patch/patch.zip
-  # （生成的 JS + manifest.json + 手工放置的静态资源，如 patch/assets/）。
+  # patch 归档 builder：每次 build 把 patch/ 下的全部文件打成
+  # patch/<宿主 pubspec name>.zip（生成的 JS + manifest.json + 手工放置的静态资源，
+  # 如 patch/assets/）。zip 内条目保留 patch/ 下的相对路径，即各 module 目录
+  # （如 meituan_app/pages/home_page.js）+ 根部的 manifest.json / flutter.js /
+  # runtime.js / packages/，多个 module 的产物按目录直接叠加即可合并。
   #
   # `required_inputs: [".json"]` 让它排到 ui_patch_manifest **之后**（同阶段读不到
   # 彼此产物、更早阶段可以），zip 里带的是最新清单；产物清单用
   # findAssets('patch/**') 列全，新增产物 / 静态资源自动进包，无需维护列表。
+  # 下面的 build_extensions 只是占位（实际输出名以实例 getter 为准）。
   ui_patch_archive:
     import: "package:dynamic_flutter_generator/dynamic_flutter_generator.dart"
     builder_factories: ["patchArchiveBuilder"]

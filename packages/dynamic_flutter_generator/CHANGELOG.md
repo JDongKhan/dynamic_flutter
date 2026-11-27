@@ -2,6 +2,15 @@
 
 ## 未发布
 
+**产物布局调整：按宿主 pubspec name 建模块目录、归档改名；无运行时协议变更。**
+
+- 本项目产物由 `patch/<lib 相对路径>.js` 改为 `patch/<宿主 pubspec name>/<lib 相对路径>.js`（如 `patch/meituan_app/pages/home_page.js`）：`paths.dart` 新增 `projectProductsRoot()`，`ComponentBuilder.buildExtensions` 与 `productPath` 同源使用。
+- 本地依赖包（path 依赖 / workspace 成员）产物由 `patch/packages/<pkg>/<rel>.js` 改为 `patch/<pkg>/<rel>.js`：项目自有模块平铺在 patch 根，`packages/` 只保留宿主维护的三方 JS（`js/<pkg>.js` → `patch/packages/<pkg>.js`）。`ProjectModuleBuilder` 的反向映射按「首段 ∈ 本地包名」识别。
+- 归档由 `patch/patch.zip` 改为 `patch/<宿主 pubspec name>.zip`（`PatchArchiveBuilder.outputPath` 动态取值）；zip 内条目保留相对路径（`<name>/pages/...` + 根 `manifest.json` / `flutter.js` / `runtime.js` / `packages/`），任意 `*.zip` 不再被打进归档，便于多 module 产物按目录合并。
+- `patch/manifest.json` 仍在 patch / zip 根；资源键改为含模块目录（如 `meituan_app/pages/home_page.js`）。
+- 宿主：`patchUrl` 统一给 `entry` 拼模块前缀，`patchZipUrl` 指向 `patch/<name>.zip`；`tool/minify_patch.sh`、`start_patch_server.sh` 与本地服务日志同步新命名。
+- 文档同步：`docs/项目架构文档.md`、`docs/使用手册.md`、`docs/组件支持文档.md`、本包 README。
+
 **修复：getter 被当成方法 tear-off（无协议变更）。**
 
 - `FieldScope.methodRef` 对 **getter** 也返回 `this.x`，导致「把 getter 作为实参传出去」时被包成 `(...args) => this.x(...args)`（值变成函数、读取结果丢失）。现在 getter 一律返回 null，值位置按手册第 06 章「getter 只读值」输出 `this.x`；实例方法 / static 方法行为不变。

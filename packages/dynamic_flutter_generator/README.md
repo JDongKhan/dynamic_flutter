@@ -25,17 +25,19 @@ dart run build_runner build --delete-conflicting-outputs
 ### Output
 
 The `patch/` output directory **mirrors** the `lib/` source paths one-to-one, and file names match the Dart
-source file names:
+source file names. Every app gets a module directory named after the **host pubspec `name`**
+(e.g. `patch/my_app/`), so outputs from several modules can be merged by copying directories:
 
 | Source | Output | Notes |
 | --- | --- | --- |
-| `lib/components/counter.dart` | `patch/components/counter.js` | Component output containing `@PatchEntry` |
-| `lib/model/user.dart` | `patch/model/user.js` | Plain classes / static singletons (`export class` / `export const`) |
-| (package-root pseudo asset `$package$`) | `patch/flutter.js` | Package module: `Component` base + host-widget wrapper classes + value classes + JS logic-component / builder-proxy classes, **one file per package** |
-| `js/<package>.js` (host-maintained third-party JS) | `patch/packages/<package>.js` | Third-party library JS lives in the host project's `js/` directory (file name = Dart package name) and is copied verbatim by `ui_third_party_js` (filesystem scan, no `build.yaml` changes needed). Business outputs import it as `../packages/<package>.js` |
+| `lib/components/counter.dart` | `patch/<pubspec name>/components/counter.js` | Component output containing `@PatchEntry` |
+| `lib/model/user.dart` | `patch/<pubspec name>/model/user.js` | Plain classes / static singletons (`export class` / `export const`) |
+| local dependency package `package:my_base/...` | `patch/my_base/...` | Project-owned local packages (path deps / workspace members) mirror their lib paths under a directory named after the package, no longer under `packages/` |
+| (package-root pseudo asset `$package$`) | `patch/flutter.js` | Package module: `Component` base + host-widget wrapper classes + value classes + JS logic-component / builder-proxy classes, **one file per package** (shared, kept at the patch root) |
+| `js/<package>.js` (host-maintained third-party JS) | `patch/packages/<package>.js` | Third-party library JS lives in the host project's `js/` directory (file name = Dart package name) and is copied verbatim by `ui_third_party_js` (filesystem scan, no `build.yaml` changes needed). Business outputs import it as `../packages/<package>.js`. `packages/` only holds such third-party JS |
 | (package-root pseudo asset `$package$`) | `patch/runtime.js` | The whole JS runtime (mini-react, handle registry, capability fragments) as one file, sections separated by `// ===== 【n】… =====`. Shipped with the patch, so JS fixes never need an app release. Its content hash is baked into `G.__jsuiVersion`; a new hash rebuilds the runtime in place |
-| (package-root pseudo asset `$package$`) | `patch/manifest.json` | Patch manifest: basic info + **artifact protocol version** (`protocol`, currently `0.14.2`) + build time + content hash of every JS asset. The runtime refuses bundles whose protocol **major** differs from what the app supports |
-| (package-root pseudo asset `$package$`) | `patch/patch.zip` | Patch bundle: everything under `patch/` (generated JS + `manifest.json` + hand-placed static assets such as `patch/assets/...`); repacked after `ui_patch_manifest`, so the zip always carries the latest manifest |
+| (package-root pseudo asset `$package$`) | `patch/manifest.json` | Patch manifest: basic info + **artifact protocol version** (`protocol`, currently `0.14.3`) + build time + content hash of every JS asset (keys include the module directory). Always at the patch / zip root; the runtime refuses bundles whose protocol **major** differs from what the app supports |
+| (package-root pseudo asset `$package$`) | `patch/<pubspec name>.zip` | Patch bundle: everything under `patch/` (module directories + shared outputs + `manifest.json` + hand-placed static assets such as `patch/assets/...`). Zip entries keep the relative paths (`<pubspec name>/pages/...`); repacked after `ui_patch_manifest`, so the zip always carries the latest manifest |
 
 - Splitting is driven by **file content + reference reachability** (not by directory): a file containing
   `@PatchEntry` classes is a root file and emits those components; otherwise only classes actually referenced
@@ -60,7 +62,7 @@ Browse the JS actually generated for the example app online:
 ### Configuration
 
 `ui_widget` (package modules), `ui_runtime` (the JS runtime), `patch_entry` (component/model outputs) and
-`ui_patch_archive` (the `patch/patch.zip` archive) **read no options**. The options of the remaining two
+`ui_patch_archive` (the `patch/<pubspec name>.zip` archive) **read no options**. The options of the remaining two
 builders are all optional and work out of the box:
 
 ```yaml
@@ -200,7 +202,7 @@ The other builders are self-contained:
 - `ui_patch_manifest/`: `patch_manifest_builder` (produces `patch/manifest.json`; thanks to
   `required_inputs: [".js"]` it is scheduled after `patch_entry` / `ui_widget` / `ui_runtime`, and uses
   `findAssets('patch/**.js')` to list every JS output and hash each one)
-- `ui_patch_archive/`: `patch_archive_builder` (produces `patch/patch.zip`; thanks to
+- `ui_patch_archive/`: `patch_archive_builder` (produces `patch/<pubspec name>.zip`; thanks to
   `required_inputs: [".json"]` it is scheduled after `ui_patch_manifest`, and packs every generated output
   plus the hand-placed static assets under `patch/` into one archive)
 
