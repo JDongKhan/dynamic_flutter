@@ -1,0 +1,22 @@
+example/patch/packages/NoteObject.js
+  h_7886559d21515a 3,5,8,10,13-14
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/component_builder.dart
+  h_7886559d21515a 71-72,112-115,126-129,147-150,333-335,338-342,344-347,369-372,386-402,409-424,637,648-650,659-662,670-673,675-678,850-853,862-863,881-882,892-894,903-907,911-917,1069-1070,1074
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/project_module_builder.dart
+  h_7886559d21515a 85-87,103-106,247-248,309-310,317-322,328-331,347-350,461-464,468-474,514-517,522-525,530-533,570-572,587-589,591-593,598-601,612-614
+packages/dynamic_flutter_generator/lib/src/builders/shared/paths.dart
+  h_7886559d21515a 35-45,87-90
+packages/dynamic_flutter_generator/lib/src/builders/ui_patch_archive/patch_archive_builder.dart
+  h_7886559d21515a 56-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "a8c229df7512305ac1c0f44ab299efae8cc04a9a",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
