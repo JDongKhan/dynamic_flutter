@@ -1,0 +1,18 @@
+example/macos/Podfile
+  h_7886559d21515a 1,41-47
+example/macos/Runner.xcodeproj/project.pbxproj
+  h_7886559d21515a 570,652,702
+example/patch/manifest.json
+  h_7886559d21515a 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "3252d81088fe5c2c8305d8c1778f0a027dc8002e",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
