@@ -35,6 +35,15 @@ class MpRoutes {
   static const String tuangouPay = '/tuangou/pay';
   static const String tuangouDone = '/tuangou/done';
   static const String travel = '/travel';
+
+  /// 酒店旅行两条购买链路（共享 `TravelStore.vm`，路由只换一屏渲染）。
+  static const String travelHotelList = '/travel/hotel/list';
+  static const String travelTrainList = '/travel/train/list';
+  static const String travelHotel = '/travel/hotel';
+  static const String travelHotelOrder = '/travel/hotel/order';
+  static const String travelHotelDone = '/travel/hotel/done';
+  static const String travelTrain = '/travel/train';
+  static const String travelTrainDone = '/travel/train/done';
   static const String paotui = '/paotui';
   static const String movie = '/movie';
   static const String leisure = '/leisure';

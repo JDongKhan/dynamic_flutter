@@ -2,7 +2,8 @@
 // 由 dynamic_flutter_generator 从 lib/widgets/mp_ui.dart 自动生成
 // 重新生成：dart run build_runner build
 
-import { Alignment, Axis, Border, BorderRadius, BoxDecoration, BoxFit, ClipRRect, Color, Column, Container, EdgeInsets, Expanded, FontWeight, Image, InkWell, MainAxisSize, Row, SingleChildScrollView, SizedBox, StatelessWidget, Text, TextStyle } from '../../flutter.js';
+import { AppNavigator } from '../base/app_navigator.js';
+import { Alignment, Axis, Border, BorderRadius, BoxDecoration, BoxFit, ClipRRect, Color, Column, Container, EdgeInsets, Expanded, FontWeight, Icon, IconButton, Icons, Image, InkWell, MainAxisSize, Padding, Row, SafeArea, SingleChildScrollView, SizedBox, Spacer, StatelessWidget, Text, TextStyle } from '../../flutter.js';
 
 // 模型 MpColors
 export class MpColors {
@@ -112,6 +113,78 @@ export class MpThumb extends StatelessWidget {
         "height": this.height,
         "fit": BoxFit.cover,
         "name": this.image
+      })
+    });
+  }
+}
+
+// 组件 MpSubHeader
+export class MpSubHeader extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.title = (args && args.title !== undefined) ? args.title : '';
+    this.background = (args && args.background !== undefined) ? args.background : null;
+    this.titleColor = (args && args.titleColor !== undefined) ? args.titleColor : new Color({value: 0xFF111111});
+    this.subtitle = (args && args.subtitle !== undefined) ? args.subtitle : null;
+    this.subtitleColor = (args && args.subtitleColor !== undefined) ? args.subtitleColor : null;
+    this.trailing = (args && args.trailing !== undefined) ? args.trailing : null;
+    this.bottom = (args && args.bottom !== undefined) ? args.bottom : null;
+  }
+  build(context) {
+    return new Container({
+      "color": this.background,
+      "child": new SafeArea({
+        "bottom": false,
+        "child": new Column({
+          "children": [
+            new Padding({
+              "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
+                "bottom": 8,
+                "left": 8,
+                "right": 12,
+                "top": 4
+              }))),
+              "child": new Row({
+                "children": [
+                  new IconButton({
+                    "onPressed": () => AppNavigator.back(),
+                    "icon": new Icon({
+                      "size": 28,
+                      "color": this.titleColor,
+                      "icon": Icons.chevron_left_rounded
+                    })
+                  }),
+                  new Text({
+                    "style": new TextStyle({
+                      "fontSize": 18,
+                      "fontWeight": FontWeight.w700,
+                      "color": this.titleColor
+                    }),
+                    "data": this.title
+                  }),
+                  ...((__nn(this.subtitle) != null) ? [new Padding({
+                      "padding": (this.__k1 || (this.__k1 = EdgeInsets.only({
+                        "left": 6
+                      }))),
+                      "child": new Text({
+                        "style": new TextStyle({
+                          "fontSize": 12,
+                          "color": (this.subtitleColor ?? this.titleColor)
+                        }),
+                        "data": this.subtitle
+                      })
+                    })] : []),
+                  (this.__k2 || (this.__k2 = new Spacer({}))),
+                  ...((this.trailing) != null ? [this.trailing] : [])
+                ]
+              })
+            }),
+            ...((this.bottom) != null ? [this.bottom] : [])
+          ]
+        })
       })
     });
   }

@@ -22,7 +22,14 @@
     "/tuangou/detail",
     "/tuangou/order",
     "/tuangou/pay",
-    "/tuangou/done"
+    "/tuangou/done",
+    "/travel/hotel",
+    "/travel/hotel/order",
+    "/travel/hotel/done",
+    "/travel/train",
+    "/travel/train/done",
+    "/travel/hotel/list",
+    "/travel/train/list"
   ],
   "routes": {
     "/": "js",
@@ -46,6 +53,13 @@
     "/tuangou/detail": "js",
     "/tuangou/order": "js",
     "/tuangou/pay": "js",
-    "/tuangou/done": "js"
+    "/tuangou/done": "js",
+    "/travel/hotel": "js",
+    "/travel/hotel/order": "js",
+    "/travel/hotel/done": "js",
+    "/travel/train": "js",
+    "/travel/train/done": "js",
+    "/travel/hotel/list": "js",
+    "/travel/train/list": "js"
   }
 }

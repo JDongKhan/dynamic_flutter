@@ -14,7 +14,14 @@ import 'shell_host.dart';
 import '../pages/market_page.dart';
 import '../pages/movie_page.dart';
 import '../pages/paotui_page.dart';
+import '../pages/travel_hotel_done_page.dart';
+import '../pages/travel_hotel_list_page.dart';
+import '../pages/travel_hotel_order_page.dart';
+import '../pages/travel_hotel_page.dart';
 import '../pages/travel_page.dart';
+import '../pages/travel_train_done_page.dart';
+import '../pages/travel_train_list_page.dart';
+import '../pages/travel_train_page.dart';
 import '../pages/tuangou_detail_page.dart';
 import '../pages/tuangou_done_page.dart';
 import '../pages/tuangou_order_page.dart';
@@ -104,6 +111,20 @@ Widget _nativePage(String route) {
       return const TuangouDonePage();
     case MpRoutes.travel:
       return const TravelPage();
+    case MpRoutes.travelHotelList:
+      return const TravelHotelListPage();
+    case MpRoutes.travelTrainList:
+      return const TravelTrainListPage();
+    case MpRoutes.travelHotel:
+      return const TravelHotelPage();
+    case MpRoutes.travelHotelOrder:
+      return const TravelHotelOrderPage();
+    case MpRoutes.travelHotelDone:
+      return const TravelHotelDonePage();
+    case MpRoutes.travelTrain:
+      return const TravelTrainPage();
+    case MpRoutes.travelTrainDone:
+      return const TravelTrainDonePage();
     case MpRoutes.paotui:
       return const PaotuiPage();
     case MpRoutes.movie:

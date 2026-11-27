@@ -1,7 +1,7 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.3",
-  "buildTime": "2026-11-27T19:55:07.705393",
+  "buildTime": "2026-11-27T21:53:09.424741",
   "resources": {
     "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
     "packages/provider.js": "998f91ba6314dff5b811a88baacffdb07a6b35f0901eb5a04e5e8f1d65d93414",
@@ -18,7 +18,7 @@
     "meituan_app/viewmodels/mine_vm.js": "aa92e53909a2809e83c94876f5eea71c51e451f0c25a7f8f4af9abd2188ff2ad",
     "meituan_app/viewmodels/address_sheet_vm.js": "32e1157503b0b36e40bcc76cdf797e25475c952757ce1b5ee160e8a51728bfca",
     "meituan_app/viewmodels/waimai_vm.js": "f89976ac88e02ede79d249fb686e3326d226adbfabc6b7b5b742e8343b320450",
-    "meituan_app/viewmodels/travel_vm.js": "4beb03c4ce80a4653c6ada0af7e30192543a6fe809618a4e404989642760e9be",
+    "meituan_app/viewmodels/travel_vm.js": "72f67a81b35d4cf2a4e4afe789ff17f2be029d4191ae3cf9a87e203079b0596b",
     "meituan_app/viewmodels/movie_vm.js": "dac2b192c34aeae5a577970fe22c6ea97580e56857613b8234b8602c6f0f6139",
     "meituan_app/viewmodels/video_vm.js": "36d6ae3d64bfedebd0d6b55ec08821b90dd5b32fa5af8f329bbeb077cfe90a0b",
     "meituan_app/pages/market_page.js": "2c9affc9d3b3e0ba5e29e3102c650388b7fe667b768bd984f2a2e93a7e1cb3d9",
@@ -38,17 +38,24 @@
     "meituan_app/pages/movie_page.js": "d4f83b910bc7c8a39de40780f84064726623159cfc1c22be77bbaa9069653490",
     "meituan_app/pages/flash_page.js": "5559311f2c73103915bf879a75cf64c1869bced8b8ff11c73feb33aba3639ffc",
     "meituan_app/pages/leisure_page.js": "1a3ce8523b56cc6cb2a42c6f28900c670c52e6f2d56e3d7b4286a8d153d34956",
-    "meituan_app/pages/travel_page.js": "f21d311c504b5cbcb94dbd5f73934ccbe5dc24bf892bd09dc3d77ed1e8b8abac",
+    "meituan_app/pages/travel_page.js": "786fed786dd65c2548726bae58870653f9c963fa771c12befdd613bb5cb26a62",
     "meituan_app/pages/mine_page.js": "ff94282ec18c5aae3a6a529b56ef89be1d1e32917766d496b1bbb7381133b1b8",
     "meituan_app/base/mp_video.js": "6dbe95f226795a977380fa07d2bf42f1935d6954bcbaab6e183b9237d0f8017e",
     "meituan_app/base/mp_tab_host.js": "84df8aa73eddb0bcbb9e1043020021c2335b9001b29de2cb87a563332f11b114",
-    "meituan_app/base/app_navigator.js": "7467bcfc79d54588de72707d17f0569ae2af9c57498f8040fc2d0471f1f3c8d2",
+    "meituan_app/base/app_navigator.js": "91624669c204d476301aeddc80ee0f567bb5b731c530b5116d0b3af8cf40743d",
     "meituan_app/base/api_client.js": "774274b9cf22e2a6ec158aa9b1d6c899d4f64ee212142ff008bb883640a1306a",
-    "meituan_app/widgets/mp_ui.js": "df3ffa2961f629a39e76d43a40bd65c72d383fbe3c372f0fd58ba201024d8eb8",
+    "meituan_app/widgets/mp_ui.js": "bd589c632a667cb3cf75215ef2a93a30cca7c50449c5f80f30bde119b1e881b8",
     "meituan_app/widgets/mp_tab_bar.js": "f6e8647cd414ecab1eeec498cc2dafa8bc3c3beb75f1a3c45d816a2b06f24682",
     "meituan_app/pages/tuangou_detail_page.js": "cf3d1d920571c301c59c8b99708d40629a34974296ea981b9fe1890572eb7c3d",
     "meituan_app/pages/tuangou_order_page.js": "9b8c3bbe0dc14883b03e4a626a56aefe2836a05a2ac9bd8be141d1d56df16da4",
     "meituan_app/pages/tuangou_done_page.js": "d3ac924e1006fb5040aebd39cabe49817a1e604cbc6facde0b10e7170885aef9",
-    "meituan_app/pages/tuangou_pay_page.js": "059386abbe30b964e0c93e68cc2a0a69b3b4762a70ef65684475cd168e1c2248"
+    "meituan_app/pages/tuangou_pay_page.js": "059386abbe30b964e0c93e68cc2a0a69b3b4762a70ef65684475cd168e1c2248",
+    "meituan_app/pages/travel_hotel_done_page.js": "f6ea1a41a18c5aeb3a12273d0b3d34af96e4cef530d62a8793d4f990b97da302",
+    "meituan_app/pages/travel_hotel_order_page.js": "e408fb91d8777547bcc476141c35da64e1c3c20f8af5739382a5c3d029827ed1",
+    "meituan_app/pages/travel_train_page.js": "8abb46f8b4c455d310399f236a11f57ac89f19b6254ec2d976a85363f1df629a",
+    "meituan_app/pages/travel_hotel_page.js": "c04ded6f3db93fbbb68fecf4de3a94c6b5d09bdda7a7150a4f18c1c5cc6d46a0",
+    "meituan_app/pages/travel_train_done_page.js": "88a18c89410ae264bcf747346dc5d220e50ed7160aa2790493b3387252139d07",
+    "meituan_app/pages/travel_train_list_page.js": "5b5915c3526c57f41a6b421c4f3395deb61f0bffab25f0a33035ea1db97548e5",
+    "meituan_app/pages/travel_hotel_list_page.js": "fd83783386110fe1304f2b3b1464b745e92525f1a28142f11d2902c40d34c4f5"
   }
 }
