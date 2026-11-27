@@ -1,0 +1,22 @@
+meituan/lib/pages/travel_page.dart
+  h_7886559d21515a 33,38-56,62,99-102,213-221,269-274,276-277,280-290,293-311,315-317,330,341,369-373,441-445,740,742,749-884,897-901,1013,1026-1032,1036-1038,1040-1052
+meituan/lib/viewmodels/travel_vm.dart
+  h_7886559d21515a 334
+meituan/patch/manifest.json
+  h_7886559d21515a 4,21,41
+meituan/patch/meituan_app/pages/travel_page.js
+  h_7886559d21515a 10,13-14,20-21,23-38,65-67,75-90,92-104,106-152,155-156,159,192-203,208,216,218,223,230,232,246,251,259,620-624,633,639-640,651,725-729,738,743,750,759,765,923-927,1144-1153,1167,1171-1189,1191,1198,1204-1206,1208-1227,1232,1317-1474,1554,1576-1582,1588,1590,1798,1802,1811-1957
+meituan/patch/meituan_app/viewmodels/travel_vm.js
+  h_7886559d21515a 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "bafda2106cd916ff6c85245dba2bc3bd558fad87",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
