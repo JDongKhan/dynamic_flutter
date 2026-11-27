@@ -1,7 +1,7 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.2",
-  "buildTime": "2026-11-26T22:33:11.063649",
+  "buildTime": "2026-11-26T23:06:13.584322",
   "resources": {
     "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
     "packages/provider.js": "998f91ba6314dff5b811a88baacffdb07a6b35f0901eb5a04e5e8f1d65d93414",
@@ -24,7 +24,7 @@
     "pages/market_page.js": "2db2604880ff0af416ab3ac7e9fcaef23428729e36ef866f3537d2e425bfec20",
     "pages/cart_page.js": "0f4413d7249a317dadb070d65b3e7b8a1f08f0244c24756c8324b549ff6648d5",
     "pages/address_sheet.js": "6895e591f610eb572859ba1e8cbe0b7503336f622b843fc347b418dffd949127",
-    "pages/waimai_page.js": "d6cc189f5793a755daef26d033967f33804e919500c1b347c3332c60e06436af",
+    "pages/waimai_page.js": "726a426b1e5831b3bb868e002db74d97221cbea619d761633b43a4872863ca71",
     "pages/message_page.js": "de9008f44e2fb1be40a390572146565b19cdf6c66115e0c06246091f54033b38",
     "pages/paotui_page.js": "2f654cb4b75d111485e1a65eea1b0a0ad67423613edc3b00e2be3209c44864a7",
     "pages/tuangou_page.js": "e51dd03cf72eb97b2451e0af7cfdd6e48434bbf23d82e7cb0c66211742f4f476",

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
 import 'package:meituan_app/base/api_client.dart';
 import 'package:meituan_app/pages/waimai_page.dart';
+import 'package:meituan_app/viewmodels/waimai_vm.dart';
 
 /// 外卖首页楼层数据（不依赖 asset 加载）。
 Future<Object?> _waimaiFetch(String path) async {
@@ -68,6 +70,28 @@ Future<Object?> _waimaiFetch(String path) async {
 }
 
 void main() {
+  testWidgets('选店页：楼层数据缺失时不渲染该层、不抛异常', (tester) async {
+    final vm = WaimaiVm();
+    // floors 已有，但楼层数据还没到（真实场景：async 加载中途 / bundle 切换）。
+    vm.address = {
+      'addresses': [
+        {'name': '跃新园小区-4栋 3单元306', 'detail': '玄武区'},
+      ],
+    };
+    vm.floors = [
+      {'type': 'sectionTitle', 'title': '附近商家'},
+      {'type': 'merchants', 'file': 'assets/api/waimai/merchants.json'},
+    ];
+    await tester.pumpWidget(
+      ChangeNotifierProvider<WaimaiVm>.value(
+        value: vm,
+        child: const MaterialApp(home: WaimaiPage()),
+      ),
+    );
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+  });
+
   setUp(() {
     MpApi.fetcher = _waimaiFetch;
   });

@@ -7,6 +7,7 @@ import 'base/api_client.dart';
 import 'base/api_asset.dart';
 import 'base/app_navigator.dart';
 import 'base/host_widgets.dart';
+import 'base/mp_error_view.dart';
 import 'base/mp_tab_host_impl.dart';
 import 'base/route_mode_panel.dart';
 import 'base/route_mode_service.dart';
@@ -15,6 +16,10 @@ import 'generated/host_methods.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // 出错兜底：别用框架默认的红字黑底错误块，换成与 App 一致的浅色占位。
+  ErrorWidget.builder = (FlutterErrorDetails details) =>
+      MpErrorView(details: details);
 
   // 路由模式面板是宿主侧 UI（依赖 dart:io），通过回调注入给导航器。
   AppNavigator.routeModePanelOpener = showRouteModePanel;

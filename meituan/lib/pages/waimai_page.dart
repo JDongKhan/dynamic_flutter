@@ -81,8 +81,12 @@ class _WaimaiView extends StatelessWidget {
     final floors = vm.floors;
     for (var i = 0; i < floors.length; i++) {
       final dynamic floor = floors[i];
-      final dynamic data = vm.floorData[i];
       final String type = '${floor['type']}';
+      // 楼层数据（floors.json 里 `file` 指向的文件）可能还没到 / 取失败：
+      // 除纯标题楼层外，数据缺失就跳过这一层，不能拿 null 去下标。
+      if (i >= vm.floorData.length) continue;
+      final dynamic data = vm.floorData[i];
+      if (type != 'sectionTitle' && data == null) continue;
       if (type == 'cats') {
         final dynamic catItems = data['items'];
         final dynamic pageSize = data['pageSize'];

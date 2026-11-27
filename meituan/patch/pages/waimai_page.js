@@ -109,8 +109,14 @@ export class _WaimaiView extends StatelessWidget {
     const floors = vm.floors;
     for (let i = 0; (i < floors.length); (i++)) {
       const floor = floors[i];
-      const data = vm.floorData[i];
       const type = "" + floor["type"];
+      if ((i >= vm.floorData.length)) {
+        continue;
+      }
+      const data = vm.floorData[i];
+      if (((type !== "sectionTitle") && (__nn(data) == null))) {
+        continue;
+      }
       if ((type === "cats")) {
         const catItems = data["items"];
         const pageSize = data["pageSize"];
