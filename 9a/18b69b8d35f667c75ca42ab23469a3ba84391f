@@ -1,0 +1,24 @@
+meituan/lib/base/mp_error_view.dart
+  h_7886559d21515a 1-61
+meituan/lib/main.dart
+  h_7886559d21515a 10,20-23
+meituan/lib/pages/waimai_page.dart
+  h_7886559d21515a 85-89
+meituan/patch/manifest.json
+  h_7886559d21515a 4,27
+meituan/patch/pages/waimai_page.js
+  h_7886559d21515a 113-119
+meituan/test/waimai_page_test.dart
+  h_7886559d21515a 3,6,73-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "9a18b69b8d35f667c75ca42ab23469a3ba84391f",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
