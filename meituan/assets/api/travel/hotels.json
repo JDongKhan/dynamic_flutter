@@ -1,0 +1,126 @@
+{
+  "city": "绍兴",
+  "checkIn": "住 11.27",
+  "checkOut": "离 11.28",
+  "keyword": "鲁迅故里",
+  "sorts": [
+    "智能排序",
+    "位置距离",
+    "价格·星级",
+    "筛选"
+  ],
+  "chips": [
+    "神券商家",
+    "2年以内",
+    "免费停车场",
+    "含早餐",
+    "酒店"
+  ],
+  "items": [
+    {
+      "id": "h1",
+      "badge": "美团住吧",
+      "badgeKind": "pip",
+      "image": "assets/hotel_mile.jpg",
+      "name": "里程酒店(绍兴柯桥中国轻纺城地铁站店)",
+      "type": "高档型",
+      "crown": true,
+      "rating": "4.7",
+      "ratingWord": "棒",
+      "quote": "“家庭房儿童拖鞋，细节满分”",
+      "where": "近中国轻纺城地铁站",
+      "tags": [
+        "住就送·20元券包",
+        "亲子酒店",
+        "停车场",
+        "有影音房"
+      ],
+      "stat": "连续46位住客好评",
+      "statKind": "good",
+      "sales": "3万+消费",
+      "price": 102,
+      "origin": 220,
+      "coupon": "神券",
+      "cut": "立减118"
+    },
+    {
+      "id": "h2",
+      "badge": "直播中",
+      "badgeKind": "live",
+      "image": "assets/hotel_jinjiang.jpg",
+      "name": "锦江之星(绍兴柯桥万达广场会展中心店)",
+      "type": "经济型",
+      "crown": true,
+      "rating": "4.7",
+      "ratingWord": "棒",
+      "quote": "“机器人送货超有特色”",
+      "where": "近明珠广场地铁站",
+      "tags": [
+        "住就送·20元券包",
+        "行李寄存",
+        "机器人服务"
+      ],
+      "stat": "7分钟前有人预订",
+      "statKind": "plain",
+      "sales": "",
+      "price": 124,
+      "origin": 129,
+      "coupon": "今夜特价",
+      "cut": "立减5",
+      "low": "低价房仅剩3间"
+    },
+    {
+      "id": "h3",
+      "badge": "优美会",
+      "badgeKind": "member",
+      "image": "assets/hotel_ext.jpg",
+      "name": "云和夜泊酒店(绍兴镜湖湿地奥体中心店)",
+      "type": "豪华型",
+      "crown": false,
+      "rating": "4.8",
+      "ratingWord": "超棒",
+      "quote": "“沉浸式感受江南慢生活”",
+      "where": "湿地公园梅山景区内",
+      "tags": [
+        "住就送·20元券包",
+        "游泳池",
+        "近地铁",
+        "免费停车场"
+      ],
+      "stat": "连续44位住客好评",
+      "statKind": "good",
+      "sales": "200+消费",
+      "price": 384,
+      "origin": 415,
+      "coupon": "神券",
+      "cut": "立减31"
+    },
+    {
+      "id": "h4",
+      "badge": "优美会",
+      "badgeKind": "member",
+      "image": "assets/guesthouse.jpg",
+      "name": "曼居酒店(绍兴仓桥直街迎恩门水街店)",
+      "type": "舒适型",
+      "crown": true,
+      "rating": "4.7",
+      "ratingWord": "棒",
+      "quote": "“前台提供创可贴和针线包”",
+      "where": "绍兴古城内",
+      "tags": [
+        "住就送·20元券包",
+        "近火车站",
+        "近景点",
+        "有影音房"
+      ],
+      "stat": "11分钟前有人预订",
+      "statKind": "plain",
+      "sales": "",
+      "price": 165,
+      "origin": 240,
+      "coupon": "神券",
+      "cut": "立减75",
+      "low": "低价房仅剩1间"
+    }
+  ]
+}
