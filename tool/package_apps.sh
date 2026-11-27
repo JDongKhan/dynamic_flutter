@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 构建 release 包并发布到 docs/downloads/：
 #   - Android: dynamic_flutter-android.apk（arm64 单 ABI）
-#   - macOS:   dynamic_flutter-macos.zip（ad-hoc 重签，未公证）
+#   - macOS:   dynamic_flutter-macos.zip（ad-hoc 重签，未公证；按本机架构单架构构建）
 #
 # macOS 为什么必须重签：
 #   `flutter build macos` 产出的 app 是 ad-hoc 签名（flags=0x2(adhoc)），但构建
@@ -72,7 +72,12 @@ package_android() {
 package_macos() {
   if [ "$SKIP_BUILD" = "no" ]; then
     echo "[mac] 构建 release ..."
-    ( cd example && fvm flutter build macos --release --no-tree-shake-icons )
+    # 新版 Xcode 的 lipo 不再支持一次 `-verify_arch` 传多个架构（会报
+    # "requires exactly one input file"），而 Flutter 3.41 的 release
+    # unpack 步骤仍按「多架构一次校验」调用，导致 macOS release 构建必失败。
+    # 这里用 FLUTTER_XCODE_ARCHS 限定为本机架构单架构构建规避（与 Android 的
+    # arm64 单 ABI 口径一致）；发布包因此只含当前 Mac 的架构。
+    ( cd example && FLUTTER_XCODE_ARCHS="$(uname -m)" fvm flutter build macos --release --no-tree-shake-icons )
   fi
 
   local app="$REPO_ROOT/$MAC_APP_REL"
