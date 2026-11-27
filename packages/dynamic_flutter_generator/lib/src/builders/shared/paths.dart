@@ -32,19 +32,17 @@ String projectProductsRoot() {
 /// 遍历包列表。
 final Map<String, bool> _fileLayoutPackages = {};
 
-bool isFileLayoutPackage(String package) => _fileLayoutPackages.putIfAbsent(
-      package,
-      () {
-        final sources = PackageSources.instance;
-        if (sources == null) return false;
-        if (package == sources.projectName) return false;
-        if (nonTranslatedPackages.contains(package)) return false;
-        for (final r in sources.packages) {
-          if (r.name == package) return r.isLocal && r.hasLib;
-        }
-        return false;
-      },
-    );
+bool isFileLayoutPackage(String package) =>
+    _fileLayoutPackages.putIfAbsent(package, () {
+      final sources = PackageSources.instance;
+      if (sources == null) return false;
+      if (package == sources.projectName) return false;
+      if (nonTranslatedPackages.contains(package)) return false;
+      for (final r in sources.packages) {
+        if (r.name == package) return r.isLocal && r.hasLib;
+      }
+      return false;
+    });
 
 /// 依赖包源文件 → 产物路径 `patch/<package>/<lib 内相对路径>.js`。
 ///
@@ -86,7 +84,10 @@ String productPath(String sourcePath) {
 /// 「产物身份」（`patch/a/b.js`）才能比较「是不是同一个产物」。
 String productJoin(String base, String relative) {
   final dir = base.substring(0, base.lastIndexOf('/') + 1);
-  final segs = <String>[for (final p in dir.split('/')) if (p.isNotEmpty) p];
+  final segs = <String>[
+    for (final p in dir.split('/'))
+      if (p.isNotEmpty) p,
+  ];
   for (final part in relative.split('/')) {
     if (part.isEmpty || part == '.') continue;
     if (part == '..') {

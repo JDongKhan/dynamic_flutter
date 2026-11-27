@@ -82,8 +82,9 @@ List<String> _scanPackageFiles() {
     if (!Directory(libDir).existsSync()) continue;
     for (final f in Directory(libDir).listSync(recursive: true)) {
       if (f is! File || !f.path.endsWith('.dart')) continue;
-      final rel =
-          f.path.substring(libDir.length + 1).replaceAll(Platform.pathSeparator, '/');
+      final rel = f.path
+          .substring(libDir.length + 1)
+          .replaceAll(Platform.pathSeparator, '/');
       out.add('package:$pkg/$rel');
     }
   }
@@ -99,10 +100,10 @@ class ProjectModuleBuilder implements Builder {
 
   @override
   Map<String, List<String>> get buildExtensions => {
-        r'$package$': [
-          for (final f in localTranslationPackageFiles()) productPath(f),
-        ],
-      };
+    r'$package$': [
+      for (final f in localTranslationPackageFiles()) productPath(f),
+    ],
+  };
 
   @override
   Future<void> build(BuildStep buildStep) async {
@@ -243,7 +244,8 @@ String? renderProjectPackageFile(
   for (final name in neededClassesHere) {
     if (!localNames.contains(name) || stateNames.contains(name)) continue;
     for (final e in libraryUnits) {
-      final decl = e.$2.declarations
+      final decl =
+          e.$2.declarations
               .whereType<ClassDeclaration>()
               .where((d) => d.name.lexeme == name)
               .firstOrNull ??
@@ -304,22 +306,29 @@ String? renderProjectPackageFile(
   // `__modules[...]` 里缺少绑定。
   bool emittedInFile(String file, String name) {
     if (libraryPaths.contains(file)) {
-      return neededClassesHere.contains(name) || emittedConsts.containsKey(name);
+      return neededClassesHere.contains(name) ||
+          emittedConsts.containsKey(name);
     }
     return emittedScope.neededClasses[file]?.contains(name) == true ||
         emittedScope.neededConsts[file]?.contains(name) == true ||
         emittedScope.neededFunctions[file]?.contains(name) == true;
   }
 
-  final barrelExports =
-      _barrelExportLines(unit, sourceFile, ownProduct, emittedInFile);
+  final barrelExports = _barrelExportLines(
+    unit,
+    sourceFile,
+    ownProduct,
+    emittedInFile,
+  );
 
   if (decls.isEmpty &&
       extensions.isEmpty &&
       barrelExports.isEmpty &&
       emittedConsts.isEmpty) {
-    b.writeln('// 本文件没有被项目引用的类 / mixin / 顶层常量 / 函数，'
-        '也没有 extension，空模块。');
+    b.writeln(
+      '// 本文件没有被项目引用的类 / mixin / 顶层常量 / 函数，'
+      '也没有 extension，空模块。',
+    );
     return b.toString();
   }
 
@@ -335,8 +344,10 @@ String? renderProjectPackageFile(
     final foreignConsts = referencedImportedConsts(unit, consts);
     if (foreignConsts.isNotEmpty) {
       // ignore: avoid_print - 构建期日志
-      print('[dynamic_flutter_generator] 跨包类 ${e.key}（$sourceFile）引用了包内其它'
-          '文件的顶层常量 ${foreignConsts.join(', ')}：暂未随跨包产物产出');
+      print(
+        '[dynamic_flutter_generator] 跨包类 ${e.key}（$sourceFile）引用了包内其它'
+        '文件的顶层常量 ${foreignConsts.join(', ')}：暂未随跨包产物产出',
+      );
     }
     final info = node is MixinDeclaration
         ? translateMixin(
@@ -447,18 +458,20 @@ String? renderProjectPackageFile(
       ..write(renderTopLevelConstBody(earlyConsts));
   }
   // 基类在前（class 有 TDZ；Dart 不要求基类先声明）。
-  for (final info in orderClassesByBase(
-    [...classInfos, ...appLayers],
-    (c) => baseClassByName[c.name],
-  )) {
+  for (final info in orderClassesByBase([
+    ...classInfos,
+    ...appLayers,
+  ], (c) => baseClassByName[c.name])) {
     body
       ..writeln()
       ..writeln('// ${info.isComponent ? '组件' : '模型'} ${info.name}')
-      ..writeln(dart2js(
-        info,
-        exported: !layerNames.contains(info.name),
-        baseClass: baseClassByName[info.name],
-      ));
+      ..writeln(
+        dart2js(
+          info,
+          exported: !layerNames.contains(info.name),
+          baseClass: baseClassByName[info.name],
+        ),
+      );
   }
   // `__mixinHard` 统一放在全部类声明之后（mixin 类可能声明得比 application
   // 类晚，类之间调用会触发 TDZ）。
@@ -498,20 +511,26 @@ String? renderProjectPackageFile(
   (usedWidgets[nodeHelperPackage] ??= <String>{}).addAll(usedValues);
   for (final e in usedWidgets.entries) {
     if (e.value.isEmpty) continue;
-    imports.add("import { ${(e.value.toList()..sort()).join(', ')} } from "
-        "'${relativeProduct(ownProduct, packageModulePath(e.key))}';");
+    imports.add(
+      "import { ${(e.value.toList()..sort()).join(', ')} } from "
+      "'${relativeProduct(ownProduct, packageModulePath(e.key))}';",
+    );
   }
   // 扩展成员体里的 `p.Foo`（import 前缀）→ 模块命名空间 import。
   for (final e in namespaceImports.entries) {
     if (e.value.isEmpty) continue;
-    imports.add("import * as ${e.key} from "
-        "'${relativeProduct(ownProduct, e.value)}';");
+    imports.add(
+      "import * as ${e.key} from "
+      "'${relativeProduct(ownProduct, e.value)}';",
+    );
   }
   // 顶层常量 / 函数体引用的跨文件常量（同文件常量已内联）。
   for (final e in importedConstRefs.entries) {
     final names = e.value.toList()..sort();
-    imports.add("import { ${names.join(', ')} } from "
-        "'${relativeProduct(ownProduct, productPath(e.key))}';");
+    imports.add(
+      "import { ${names.join(', ')} } from "
+      "'${relativeProduct(ownProduct, productPath(e.key))}';",
+    );
   }
   final deduped = <String>[];
   for (final line in imports..sort()) {
@@ -548,8 +567,9 @@ List<String> _barrelExportLines(
     if (targetUnit == null) continue;
     // 目标库：根 + part（声明分布在各文件，产物统一在库根）。
     final targetRoot = libraryRootPathOf(targetUnit, target);
-    final targetRootUnit =
-        targetRoot == target ? targetUnit : parseUnitFile(targetRoot);
+    final targetRootUnit = targetRoot == target
+        ? targetUnit
+        : parseUnitFile(targetRoot);
     if (targetRootUnit == null) continue;
     final targetProduct = productPath(targetRoot);
     var shown = <String>{};
@@ -564,15 +584,21 @@ List<String> _barrelExportLines(
     }
     for (final c in d.combinators) {
       if (c is ShowCombinator) {
-        shown = shown.where((n) => c.shownNames.any((s) => s.name == n)).toSet();
+        shown = shown
+            .where((n) => c.shownNames.any((s) => s.name == n))
+            .toSet();
       } else if (c is HideCombinator) {
-        shown = shown.where((n) => !c.hiddenNames.any((s) => s.name == n)).toSet();
+        shown = shown
+            .where((n) => !c.hiddenNames.any((s) => s.name == n))
+            .toSet();
       }
     }
     if (shown.isEmpty) continue;
     final sorted = shown.toList()..sort();
-    out.add("export { ${sorted.join(', ')} } from "
-        "'${relativeProduct(ownProduct, targetProduct)}';");
+    out.add(
+      "export { ${sorted.join(', ')} } from "
+      "'${relativeProduct(ownProduct, targetProduct)}';",
+    );
   }
   return out;
 }
@@ -583,7 +609,9 @@ Set<String> _exportedDeclarationNames(CompilationUnit unit) {
   final out = <String>{};
   for (final d in unit.declarations) {
     Iterable<String> names = const [];
-    if (d is ClassDeclaration || d is MixinDeclaration || d is EnumDeclaration) {
+    if (d is ClassDeclaration ||
+        d is MixinDeclaration ||
+        d is EnumDeclaration) {
       names = [(d as NamedCompilationUnitMember).name.lexeme];
     } else if (d is ExtensionDeclaration) {
       final n = d.name?.lexeme;

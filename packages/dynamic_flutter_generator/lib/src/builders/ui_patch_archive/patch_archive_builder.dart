@@ -53,8 +53,8 @@ class PatchArchiveBuilder implements Builder {
 
   @override
   Map<String, List<String>> get buildExtensions => {
-        r'$package$': [outputPath],
-      };
+    r'$package$': [outputPath],
+  };
 
   @override
   Future<void> build(BuildStep buildStep) async {

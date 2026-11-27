@@ -68,10 +68,8 @@ class ComponentBuilder implements Builder {
   /// （`lib/a/b.dart` → `patch/<name>/a/b.js`），多个 module 的产物可直接合并。
   @override
   Map<String, List<String>> get buildExtensions => {
-        '^lib/{{}}.dart': [
-          '${projectProductsRoot()}/{{}}.js',
-        ],
-      };
+    '^lib/{{}}.dart': ['${projectProductsRoot()}/{{}}.js'],
+  };
 
   @override
   Future<void> build(BuildStep buildStep) async {
@@ -111,8 +109,10 @@ class ComponentBuilder implements Builder {
     // 使用方引用它们的结点直接丢弃（不产出半截代码）。
     final ignoredTypes = ignoredClassNamesInScope(parsed.unit, inputId.path);
     // 本库声明的 `@PatchIgnore(isComponent: true)` 类：在本产物末尾生成包装类。
-    final wrapperClasses =
-        ignoredComponentClassNames(parsed.unit, inputId.path).toList();
+    final wrapperClasses = ignoredComponentClassNames(
+      parsed.unit,
+      inputId.path,
+    ).toList();
     final wrapperSet = wrapperClasses.toSet();
     // `importResolver` / `productOf` 里的「整类忽略」判定（同库含 part）。
     bool isWholeIgnored(String name) =>
@@ -123,8 +123,10 @@ class ComponentBuilder implements Builder {
     final ownProduct = productPath(inputId.path); // patch/.../x.js
     final ownName = ownProduct.substring(ownProduct.lastIndexOf('/') + 1);
     // 跨文件组件名 → 产物路径（按**类名**精确绑定；见 resolveImportedComponentProducts）。
-    final importProducts =
-        resolveImportedComponentProducts(parsed.unit, inputId.path);
+    final importProducts = resolveImportedComponentProducts(
+      parsed.unit,
+      inputId.path,
+    );
 
     // 全量「类表」：同文件 + 跨文件 import 的所有 Dart 类（公共、非抽象），
     // 组件 / widget 类打 isComponent 标记、普通类不打标（含 @HostInjected 类：
@@ -142,8 +144,10 @@ class ComponentBuilder implements Builder {
     );
     // 本文件可见的 extension 运算符（目标类型 → 运算符 → `__op$…`）：
     // 调用点按接收者静态类型改写，类自身运算符优先（见 js_translator）。
-    final extensionOperators =
-        extensionOperatorsInScope(parsed.unit, inputId.path);
+    final extensionOperators = extensionOperatorsInScope(
+      parsed.unit,
+      inputId.path,
+    );
     // 本文件可见的具名 extension（显式调用 `E(x).m()` 的绑定判据）。
     final extensionNames = extensionScopesInScope(parsed.unit, inputId.path);
     warnExtensionConflicts(extensionNames, inputId.path);
@@ -326,13 +330,21 @@ class ComponentBuilder implements Builder {
       // 它依赖的产物也不会产出，按全文件扫描会 import 到不存在的模块。
       final usedNames = {
         ...referencedImportedConstsIn(
-            libraryUnits.map((e) => e.$2), constResolver),
+          libraryUnits.map((e) => e.$2),
+          constResolver,
+        ),
         ...neededFunctions,
       };
-      _addConstImports(importByFile, constResolver,
-          constResolver.importedFileOf.keys.where(usedNames.contains).toSet());
+      _addConstImports(
+        importByFile,
+        constResolver,
+        constResolver.importedFileOf.keys.where(usedNames.contains).toSet(),
+      );
       _addClassImports(
-          importByFile, classTable, constResolver.sameFileConstClasses);
+        importByFile,
+        classTable,
+        constResolver.sameFileConstClasses,
+      );
       final text = renderTopLevelConstProduct(
         inputId.path,
         consts: consts,
@@ -354,10 +366,10 @@ class ComponentBuilder implements Builder {
         for (final d in e.$2.declarations.whereType<FunctionDeclaration>())
           if (d.name.lexeme != 'main') d.name.lexeme,
     };
-    final neededFunctions =
-        scope == null ? allFunctionNames : unionFor(scope.neededFunctions);
-    final neededConsts =
-        scope == null ? null : unionFor(scope.neededConsts);
+    final neededFunctions = scope == null
+        ? allFunctionNames
+        : unionFor(scope.neededFunctions);
+    final neededConsts = scope == null ? null : unionFor(scope.neededConsts);
     final constResolver = buildTopLevelConstResolver(
       parsed.unit,
       inputId.path,
@@ -371,41 +383,45 @@ class ComponentBuilder implements Builder {
     final exportedClasses = <ClassInfo>[];
     for (final (decl, isComponent) in roots) {
       final source = declUnits[decl] ?? (parsed.unit, inputId.path);
-      exportedClasses.add(translateClass(
-        decl,
-        source.$1,
-        source.$2,
-        classTable: classTable,
-        importResolver: importResolver,
-        jsClassWidgets: jsClassWidgetTypes,
-        delegateClassWidgets: builderFormTypes,
-        ignoredTypes: ignoredTypes,
-        globalConsts: globalConsts,
-        isComponent: isComponent,
-        prefixProducts: prefixProducts,
-        extensionOperators: extensionOperators,
-        extensionNames: extensionNames,
-      ));
+      exportedClasses.add(
+        translateClass(
+          decl,
+          source.$1,
+          source.$2,
+          classTable: classTable,
+          importResolver: importResolver,
+          jsClassWidgets: jsClassWidgetTypes,
+          delegateClassWidgets: builderFormTypes,
+          ignoredTypes: ignoredTypes,
+          globalConsts: globalConsts,
+          isComponent: isComponent,
+          prefixProducts: prefixProducts,
+          extensionOperators: extensionOperators,
+          extensionNames: extensionNames,
+        ),
+      );
     }
 
     // 纯 mixin：按声明所在文件产出独立类（`export class M { … }`），供 with 的
     // 消费者产物 import + `__mixinHard` 应用。
     for (final d in mixinDecls) {
       final source = mixinUnitOf[d] ?? (parsed.unit, inputId.path);
-      exportedClasses.add(translateMixin(
-        d,
-        source.$1,
-        source.$2,
-        classTable: classTable,
-        importResolver: importResolver,
-        jsClassWidgets: jsClassWidgetTypes,
-        delegateClassWidgets: builderFormTypes,
-        ignoredTypes: ignoredTypes,
-        globalConsts: globalConsts,
-        prefixProducts: prefixProducts,
-        extensionOperators: extensionOperators,
-        extensionNames: extensionNames,
-      ));
+      exportedClasses.add(
+        translateMixin(
+          d,
+          source.$1,
+          source.$2,
+          classTable: classTable,
+          importResolver: importResolver,
+          jsClassWidgets: jsClassWidgetTypes,
+          delegateClassWidgets: builderFormTypes,
+          ignoredTypes: ignoredTypes,
+          globalConsts: globalConsts,
+          prefixProducts: prefixProducts,
+          extensionOperators: extensionOperators,
+          extensionNames: extensionNames,
+        ),
+      );
     }
 
     // 本文件声明的 `extension`：注册语句**写在声明处**（该文件自身的产物里），
@@ -618,8 +634,7 @@ class ComponentBuilder implements Builder {
     // **只用「用到」的扩展**：import 了扩展文件但整个文件没调用它时，不产生
     // 任何 import（否则每次加载本模块都要白注册一批原型成员）。判据见
     // [extensionCallSiteNames] / [identifierNamesIn]——宽松命中，多导入不会漏。
-    final usedIdentifiers =
-        identifierNamesInProduct(parsed.unit, inputId.path);
+    final usedIdentifiers = identifierNamesInProduct(parsed.unit, inputId.path);
     final extNamesByProduct = <String, Set<String>>{};
     for (final file in extensionScopeFiles(parsed.unit, inputId.path)) {
       final imported = parseUnitFile(file);
@@ -630,8 +645,9 @@ class ComponentBuilder implements Builder {
           if (decl.name?.lexeme case final n?
               when n.isNotEmpty &&
                   file != inputId.path &&
-                  extensionCallSiteNames(decl).intersection(usedIdentifiers)
-                      .isNotEmpty)
+                  extensionCallSiteNames(
+                    decl,
+                  ).intersection(usedIdentifiers).isNotEmpty)
             n,
       };
       if (names.isEmpty) continue;
@@ -640,8 +656,10 @@ class ComponentBuilder implements Builder {
     }
     for (final e in extNamesByProduct.entries) {
       final names = e.value.toList()..sort();
-      dependencyImports.add("import { ${names.join(', ')} } from "
-          "'${relativeProduct(ownProduct, e.key)}';");
+      dependencyImports.add(
+        "import { ${names.join(', ')} } from "
+        "'${relativeProduct(ownProduct, e.key)}';",
+      );
     }
 
     // 顶层常量：本文件常量内联进产物（见 _renderJsProduct），引用到的跨文件常量
@@ -649,12 +667,15 @@ class ComponentBuilder implements Builder {
     // 后统一去重。
     final constImportsByFile = <String, Set<String>>{};
     _addConstImports(
-        constImportsByFile,
-        constResolver,
-        referencedImportedConstsIn(
-            libraryUnits.map((e) => e.$2), constResolver));
+      constImportsByFile,
+      constResolver,
+      referencedImportedConstsIn(libraryUnits.map((e) => e.$2), constResolver),
+    );
     _addClassImports(
-        constImportsByFile, classTable, constResolver.sameFileConstClasses);
+      constImportsByFile,
+      classTable,
+      constResolver.sameFileConstClasses,
+    );
     dependencyImports.addAll(_importLines(constImportsByFile, ownProduct));
     final dedupedImports = <String>[];
     for (final line in dependencyImports) {
@@ -826,8 +847,10 @@ String _renderJsProduct(
   bool referencesProductClass(String js) {
     for (final n in productClassNames) {
       // 只认值位置形态：构造 `new X(` / 静态成员 `X.`，避免字符串里的同名文字。
-      final re = RegExp('(\\bnew\\s+${RegExp.escape(n)}\\s*\\()'
-          '|(\\b${RegExp.escape(n)}\\s*\\.)');
+      final re = RegExp(
+        '(\\bnew\\s+${RegExp.escape(n)}\\s*\\()'
+        '|(\\b${RegExp.escape(n)}\\s*\\.)',
+      );
       if (re.hasMatch(js)) return true;
     }
     return false;
@@ -836,7 +859,8 @@ String _renderJsProduct(
   final earlyConsts = <String, String>{};
   final lateConsts = <String, String>{};
   for (final e in consts.entries) {
-    (referencesProductClass(e.value) ? lateConsts : earlyConsts)[e.key] = e.value;
+    (referencesProductClass(e.value) ? lateConsts : earlyConsts)[e.key] =
+        e.value;
   }
   if (earlyConsts.isNotEmpty) {
     b
@@ -854,7 +878,8 @@ String _renderJsProduct(
   // mixin application 类（`_C_Base_M1` …）是本产物内的合成类，不 export；
   // 它们必须排在自己的基类之后、最终类之前（[orderClassesByBase] 保证）。
   final applications = <MixinApplication>[
-    for (final c in [...inlineClasses, ...exportedClasses]) ...c.mixinApplications,
+    for (final c in [...inlineClasses, ...exportedClasses])
+      ...c.mixinApplications,
   ];
   final appLayers = [for (final a in applications) a.layer];
   final layerNames = {for (final a in applications) a.layer.name};
@@ -864,8 +889,9 @@ String _renderJsProduct(
         c.name: c.mixinApplications.last.layer.name,
     for (final a in applications) a.layer.name: a.layer.superType,
   };
-  String? baseOf(ClassInfo c) =>
-      baseOverride.containsKey(c.name) ? baseOverride[c.name] : baseClassOf?.call(c);
+  String? baseOf(ClassInfo c) => baseOverride.containsKey(c.name)
+      ? baseOverride[c.name]
+      : baseClassOf?.call(c);
 
   // mixin application 类的 `__mixinHard` 调用统一放在**全部类声明之后**：
   // mixin 类可能在同文件里声明得比 application 类晚（class 有 TDZ），
@@ -874,18 +900,21 @@ String _renderJsProduct(
     for (final a in applications)
       '__mixinHard(${a.layer.name}, ${a.mixinName});',
   ];
-  for (final cls in orderClassesByBase(
-    [...inlineClasses, ...exportedClasses, ...appLayers],
-    baseOf,
-  )) {
+  for (final cls in orderClassesByBase([
+    ...inlineClasses,
+    ...exportedClasses,
+    ...appLayers,
+  ], baseOf)) {
     b
       ..writeln()
       ..writeln('// ${cls.isComponent ? '组件' : '模型'} ${cls.name}')
-      ..writeln(dart2js(
-        cls,
-        exported: !layerNames.contains(cls.name),
-        baseClass: baseOf(cls),
-      ));
+      ..writeln(
+        dart2js(
+          cls,
+          exported: !layerNames.contains(cls.name),
+          baseClass: baseOf(cls),
+        ),
+      );
   }
   for (final call in mixinCalls) {
     b.writeln(call);
@@ -1037,7 +1066,8 @@ void _addClassImports(
 }
 
 /// 按源文件归集的 import 表 → ES module import 行（`import { a, b } from 'x.js';`）。
-List<String> _importLines(Map<String, Set<String>> byFile, String ownProduct) => [
+List<String> _importLines(Map<String, Set<String>> byFile, String ownProduct) =>
+    [
       for (final entry in byFile.entries)
         "import { ${(entry.value.toList()..sort()).join(', ')} } from "
             "'${relativeProduct(ownProduct, productPath(entry.key))}';",
