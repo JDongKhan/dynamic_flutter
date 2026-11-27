@@ -1,0 +1,50 @@
+meituan/assets/api/travel/hotel.json
+  h_7886559d21515a 1-161
+meituan/assets/api/travel/hotels.json
+  h_7886559d21515a 1-126
+meituan/assets/api/travel/train.json
+  h_7886559d21515a 1-102
+meituan/assets/api/travel/trains.json
+  h_7886559d21515a 1-223
+meituan/lib/pages/travel_hotel_done_page.dart
+  h_7886559d21515a 1-193
+meituan/lib/pages/travel_hotel_list_page.dart
+  h_7886559d21515a 1-598
+meituan/lib/pages/travel_hotel_order_page.dart
+  h_7886559d21515a 1-575
+meituan/lib/pages/travel_hotel_page.dart
+  h_7886559d21515a 1-919
+meituan/lib/pages/travel_train_done_page.dart
+  h_7886559d21515a 1-174
+meituan/lib/pages/travel_train_list_page.dart
+  h_7886559d21515a 1-603
+meituan/lib/pages/travel_train_page.dart
+  h_7886559d21515a 1-820
+meituan/patch/meituan_app/pages/travel_hotel_done_page.js
+  h_7886559d21515a 1-282
+meituan/patch/meituan_app/pages/travel_hotel_list_page.js
+  h_7886559d21515a 1-876
+meituan/patch/meituan_app/pages/travel_hotel_order_page.js
+  h_7886559d21515a 1-960
+meituan/patch/meituan_app/pages/travel_hotel_page.js
+  h_7886559d21515a 1-1407
+meituan/patch/meituan_app/pages/travel_train_done_page.js
+  h_7886559d21515a 1-263
+meituan/patch/meituan_app/pages/travel_train_list_page.js
+  h_7886559d21515a 1-870
+meituan/patch/meituan_app/pages/travel_train_page.js
+  h_7886559d21515a 1-1331
+meituan/test/travel_flow_test.dart
+  h_7886559d21515a 1-331
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "3a1886a2c43140f7e7779c331b75802efe28e2c7",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
