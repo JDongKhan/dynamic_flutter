@@ -49,30 +49,14 @@ class _TrainListView extends StatelessWidget {
     final dynamic options = vm.trainOptions;
     final List<Widget> children = [
       Padding(
-        padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+        padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
         child: Row(
           children: [
-            const Expanded(
-              child: SizedBox(
-                height: 1,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(color: Color(0xFFE6E6E6)),
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
+            const Text('✈️', style: TextStyle(fontSize: 12)),
+            const SizedBox(width: 4),
             Text(
               vm.trainHeadline,
-              style: const TextStyle(fontSize: 11.5, color: Color(0xFF888888)),
-            ),
-            const SizedBox(width: 8),
-            const Expanded(
-              child: SizedBox(
-                height: 1,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(color: Color(0xFFE6E6E6)),
-                ),
-              ),
+              style: const TextStyle(fontSize: 11.5, color: Color(0xFF666666)),
             ),
           ],
         ),
@@ -98,7 +82,7 @@ class _TrainListView extends StatelessWidget {
     if (options != null) {
       for (var i = 0; i < options.length; i++) {
         final int index = i;
-        if (index == 4) children.add(_AiTip(text: vm.trainAiTip));
+        if (index == 1) children.add(_AiTip(text: vm.trainAiTip));
         children.add(_TrainCard(vm: vm, index: index));
       }
     }
@@ -131,9 +115,7 @@ class _TrainListHeader extends StatelessWidget {
       color: const Color(0xFFFFFFFF),
       child: SafeArea(
         bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.only(top: 12),
-          child: Column(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
@@ -142,55 +124,40 @@ class _TrainListHeader extends StatelessWidget {
                   onPressed: () => AppNavigator.back(),
                   icon: const Icon(Icons.chevron_left_rounded, size: 26),
                 ),
-                Expanded(
-                  child: Center(
-                    child: InkWell(
-                      onTap: () => vm.toggleSwapTip(),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            vm.fromCity,
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              color: Color(0xFF111111),
-                            ),
-                          ),
-                          const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 4),
-                            child: Icon(Icons.arrow_right_alt_rounded, size: 18),
-                          ),
-                          Text(
-                            vm.toCity,
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              color: Color(0xFF111111),
-                            ),
-                          ),
-                          const Icon(Icons.keyboard_arrow_down_rounded, size: 16),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(6, 0, 12, 0),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
+                InkWell(
+                  onTap: () => vm.toggleSwapTip(),
+                  child: Row(
                     children: [
-                      Icon(
-                        Icons.calendar_month_outlined,
-                        size: 19,
-                        color: Color(0xFF333333),
+                      Text(
+                        vm.fromCity,
+                        style: const TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF111111),
+                        ),
                       ),
-                      Icon(
-                        Icons.keyboard_arrow_down_rounded,
-                        size: 13,
-                        color: Color(0xFF333333),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 5),
+                        child: Icon(Icons.swap_horiz_rounded, size: 17),
+                      ),
+                      Text(
+                        vm.toCity,
+                        style: const TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF111111),
+                        ),
                       ),
                     ],
+                  ),
+                ),
+                const Spacer(),
+                const Padding(
+                  padding: EdgeInsets.only(right: 12),
+                  child: Icon(
+                    Icons.calendar_month_outlined,
+                    size: 19,
+                    color: Color(0xFF666666),
                   ),
                 ),
               ],
@@ -212,7 +179,6 @@ class _TrainListHeader extends StatelessWidget {
               ),
             _TrainDates(vm: vm),
           ],
-          ),
         ),
       ),
     );
@@ -371,29 +337,39 @@ class _TrainCard extends StatelessWidget {
     );
   }
 
-  Widget _stationPill(String name) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-      decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFFDEDEDE), width: 0.6),
-        color: const Color(0xFFFFFFFF),
-        borderRadius: BorderRadius.circular(3),
+  List<Widget> _priceRow(dynamic option, List<Widget> otherPrices) {
+    final List<Widget> row = [
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+        decoration: BoxDecoration(
+          border: Border.all(color: const Color(0xFFE0E0E0), width: 0.6),
+          borderRadius: BorderRadius.circular(3),
+        ),
+        child: Text(
+          '${option['kind']}',
+          style: const TextStyle(fontSize: 9.5, color: Color(0xFF777777)),
+        ),
       ),
-      child: Text(
-        name,
-        style: const TextStyle(fontSize: 9.5, color: Color(0xFF555555)),
+      const Spacer(),
+      const Text(
+        '¥',
+        style: TextStyle(
+          fontSize: 11,
+          color: Color(0xFFE23A1E),
+          fontWeight: FontWeight.w600,
+        ),
       ),
-    );
-  }
-
-  List<Widget> _transferStations(String text) {
-    final List<Widget> row = [];
-    final List<String> parts = text.split('|');
-    for (var i = 0; i < parts.length; i++) {
-      if (i > 0) {
-        row.add(const SizedBox(width: 4));
-      }
-      row.add(_stationPill(parts[i]));
+      Text(
+        '${option['price']}',
+        style: const TextStyle(
+          fontSize: 16,
+          color: Color(0xFFE23A1E),
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    ];
+    for (var i = 0; i < otherPrices.length; i++) {
+      row.add(otherPrices[i]);
     }
     return row;
   }
@@ -403,16 +379,7 @@ class _TrainCard extends StatelessWidget {
     final dynamic option = vm.trainOptions[index];
     final String tag = '${option['tag']}';
     final String next = '${option['arriveNext']}';
-    final String kind = '${option['kind']}';
-    final String transfer = '${option['transfer']}';
-    final String duration = '${option['duration']}';
-    final String transferTime = '${option['transferTime']}';
-    final String depart = '${option['depart']}';
-    final String arrive = '${option['arrive']}';
-    final String fromStation = '${option['fromStation']}';
-    final String toStation = '${option['toStation']}';
-    final String price = '${option['price']}';
-    final List<Widget> stations = _transferStations(transfer);
+    final dynamic priceList = option['priceList'];
     final List<Widget> legs = [];
     final dynamic legData = option['legs'];
     if (legData != null) {
@@ -420,8 +387,24 @@ class _TrainCard extends StatelessWidget {
         legs.add(_leg(i));
       }
     }
+    final List<Widget> otherPrices = [];
+    if (priceList != null) {
+      for (var i = 0; i < priceList.length; i++) {
+        final dynamic priceItem = priceList[i];
+        otherPrices.add(
+          Padding(
+            padding: const EdgeInsets.only(left: 4),
+            child: Text(
+              '¥$priceItem',
+              style: const TextStyle(fontSize: 10, color: Color(0xFF999999)),
+            ),
+          ),
+        );
+      }
+    }
     return Container(
       margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       decoration: BoxDecoration(
         color: const Color(0xFFFFFFFF),
         borderRadius: BorderRadius.circular(8),
@@ -432,165 +415,126 @@ class _TrainCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (tag != '')
-              Padding(
-                padding: const EdgeInsets.only(left: 10, top: 6),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFF1B8),
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                  child: Text(
-                    tag,
-                    style: const TextStyle(
-                      fontSize: 9.5,
-                      color: Color(0xFF7A5B00),
-                      fontWeight: FontWeight.w600,
-                    ),
+              Container(
+                margin: const EdgeInsets.only(bottom: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF1B8),
+                  borderRadius: BorderRadius.circular(3),
+                ),
+                child: Text(
+                  tag,
+                  style: const TextStyle(
+                    fontSize: 9.5,
+                    color: Color(0xFF7A5B00),
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 6, 10, 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            depart,
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              color: Color(0xFF111111),
-                              height: 1.1,
-                            ),
-                          ),
-                          Text(
-                            fromStation,
-                            style: const TextStyle(
-                              fontSize: 10,
-                              color: Color(0xFF888888),
-                            ),
-                          ),
-                        ],
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${option['depart']}',
+                      style: const TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF111111),
+                        height: 1.1,
                       ),
-                      Expanded(
-                        child: Column(
-                          children: [
-                            Text(
-                              duration,
-                              style: const TextStyle(
-                                fontSize: 9.5,
-                                color: Color(0xFF999999),
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: stations,
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              transferTime,
-                              style: const TextStyle(
-                                fontSize: 9.5,
-                                color: Color(0xFF999999),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                arrive,
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF111111),
-                                  height: 1.1,
-                                ),
-                              ),
-                              if (next != '')
-                                Text(
-                                  next,
-                                  style: const TextStyle(
-                                    fontSize: 9,
-                                    color: Color(0xFFE23A1E),
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                            ],
-                          ),
-                          Text(
-                            toStation,
-                            style: const TextStyle(
-                              fontSize: 10,
-                              color: Color(0xFF888888),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(width: 8),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          const Padding(
-                            padding: EdgeInsets.only(bottom: 2),
-                            child: Text(
-                              '¥',
-                              style: TextStyle(
-                                fontSize: 10,
-                                color: Color(0xFFE23A1E),
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                          Text(
-                            price,
-                            style: const TextStyle(
-                              fontSize: 15,
-                              color: Color(0xFFE23A1E),
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 5),
-                  Row(
+                    ),
+                    Text(
+                      '${option['fromStation']}',
+                      style: const TextStyle(fontSize: 10.5, color: Color(0xFF888888)),
+                    ),
+                  ],
+                ),
+                Expanded(
+                  child: Column(
                     children: [
                       Text(
-                        kind,
-                        style: const TextStyle(
-                          fontSize: 10,
-                          color: Color(0xFF666666),
-                        ),
+                        '${option['duration']}',
+                        style: const TextStyle(fontSize: 10, color: Color(0xFF888888)),
                       ),
-                      Container(
-                        width: 1,
-                        height: 10,
-                        margin: const EdgeInsets.fromLTRB(6, 0, 6, 0),
-                        color: const Color(0xFFE0E0E0),
+                      const SizedBox(height: 2),
+                      Row(
+                        children: [
+                          const Expanded(
+                            child: SizedBox(
+                              height: 1,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(color: Color(0xFFDDDDDD)),
+                              ),
+                            ),
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 3),
+                            child: Text(
+                              '⇄',
+                              style: TextStyle(fontSize: 10, color: Color(0xFFBBBBBB)),
+                            ),
+                          ),
+                          const Expanded(
+                            child: SizedBox(
+                              height: 1,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(color: Color(0xFFDDDDDD)),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                      Expanded(
-                        child: Wrap(children: legs),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${option['transfer']} ${option['transferTime']}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 9.5, color: Color(0xFF999999)),
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(width: 6),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          '${option['arrive']}',
+                          style: const TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF111111),
+                            height: 1.1,
+                          ),
+                        ),
+                        if (next != '')
+                          Text(
+                            next,
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: Color(0xFFE23A1E),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                      ],
+                    ),
+                    Text(
+                      '${option['toStation']}',
+                      style: const TextStyle(fontSize: 10.5, color: Color(0xFF888888)),
+                    ),
+                  ],
+                ),
+              ],
             ),
+            const SizedBox(height: 4),
+            Row(children: _priceRow(option, otherPrices)),
+            Wrap(children: legs),
           ],
         ),
       ),

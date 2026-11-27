@@ -1,7 +1,7 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.3",
-  "buildTime": "2026-11-27T22:01:14.520405",
+  "buildTime": "2026-11-27T22:05:05.603954",
   "resources": {
     "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
     "packages/provider.js": "998f91ba6314dff5b811a88baacffdb07a6b35f0901eb5a04e5e8f1d65d93414",
@@ -55,7 +55,7 @@
     "meituan_app/pages/travel_train_page.js": "8abb46f8b4c455d310399f236a11f57ac89f19b6254ec2d976a85363f1df629a",
     "meituan_app/pages/travel_hotel_page.js": "c04ded6f3db93fbbb68fecf4de3a94c6b5d09bdda7a7150a4f18c1c5cc6d46a0",
     "meituan_app/pages/travel_train_done_page.js": "88a18c89410ae264bcf747346dc5d220e50ed7160aa2790493b3387252139d07",
-    "meituan_app/pages/travel_train_list_page.js": "5b5915c3526c57f41a6b421c4f3395deb61f0bffab25f0a33035ea1db97548e5",
+    "meituan_app/pages/travel_train_list_page.js": "83747046c74f3970ed1b1136170c89b33b5b59980d145eda10684c6a8e11322b",
     "meituan_app/pages/travel_hotel_list_page.js": "fd83783386110fe1304f2b3b1464b745e92525f1a28142f11d2902c40d34c4f5"
   }
 }
