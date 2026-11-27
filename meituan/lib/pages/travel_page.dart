@@ -30,24 +30,36 @@ class _TravelView extends StatelessWidget {
     final vm = context.watch<TravelVm>();
     final tab = vm.tab;
     return Scaffold(
-      backgroundColor: MpColors.bg,
+      backgroundColor: const Color(0xFFFFFFFF),
       body: Column(
         children: [
           _TravelHeader(tab: tab, onTap: (i) => vm.selectTab(i)),
           Expanded(
-            child: Container(
-              color: MpColors.bg,
+            child: Stack(
+              children: [
+                // 垫底：只用于露出内容面顶部两个圆角外的蓝底
+                const Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.topRight,
+                        colors: [Color(0xFF1B4B96), Color(0xFF3E7CCB)],
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned.fill(
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+                    child: Container(
+              color: const Color(0xFFFFFFFF),
               child: Column(
                 children: [
                   // 内容面的白色顶边：与选中 tab 两侧的白耳朵无缝衔接。
                   Container(
                     height: _TravelTab.earSize,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFFFFFFF),
-                      borderRadius: BorderRadius.only(
-                        topRight: Radius.circular(16),
-                      ),
-                    ),
+                    color: const Color(0xFFFFFFFF),
                   ),
                   Expanded(
                     child: ListView(
@@ -84,6 +96,10 @@ class _TravelView extends StatelessWidget {
                   ),
                 ],
               ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           const MpSubNav(items: ['🏨|酒店旅行', '⭐|收藏浏览', '✦|旅行助手', '📋|行程订单', '🙂|我的'], active: 0),
@@ -194,16 +210,20 @@ class _TravelTab extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
+        Positioned(
+          left: -earSize,
+          right: -earSize,
+          top: 0,
+          bottom: 0,
+          child: CustomPaint(
+            painter: _TabSilhouettePainter(active: active, ear: earSize),
+          ),
+        ),
         InkWell(
           onTap: onTap,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
           child: Container(
             height: 42,
             padding: const EdgeInsets.symmetric(horizontal: 8),
-            decoration: BoxDecoration(
-              color: active ? const Color(0xFFFFFFFF) : const Color(0x00000000),
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
-            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -225,8 +245,6 @@ class _TravelTab extends StatelessWidget {
             ),
           ),
         ),
-        if (active) Positioned(left: -earSize, bottom: 0, child: const _TabEar(left: true)),
-        if (active) Positioned(right: -earSize, bottom: 0, child: const _TabEar(left: false)),
         if (badge != null)
           Positioned(
             left: 2,
@@ -248,45 +266,55 @@ class _TravelTab extends StatelessWidget {
   }
 }
 
-/// tab 底部的「白耳朵」：方形里挖掉一个四分之一圆，缺口朝外侧上方。
-class _TabEar extends StatelessWidget {
-  const _TabEar({required this.left});
+/// 选中页签的白色轮廓：一次 `Path` 合并（圆角卡片 + 左右两个底角「耳朵」）后单次填充。
+///
+/// 旧实现把卡片和两只耳朵分别画成三块白，相邻边缘各自做抗锯齿，
+/// 于是交界处透出 1px 的缝（就是看到的竖线）。
+class _TabSilhouettePainter extends CustomPainter {
+  const _TabSilhouettePainter({required this.active, required this.ear});
 
-  final bool left;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: _TravelTab.earSize,
-      height: _TravelTab.earSize,
-      child: ClipPath(
-        clipper: _EarClipper(left: left),
-        child: Container(color: const Color(0xFFFFFFFF)),
-      ),
-    );
-  }
-}
-
-class _EarClipper extends CustomClipper<Path> {
-  const _EarClipper({required this.left});
-
-  final bool left;
+  final bool active;
+  final double ear;
 
   @override
-  Path getClip(Size size) {
-    final square = Path()..addRect(Rect.fromLTWH(0, 0, size.width, size.height));
-    final cut = Path()
-      ..addOval(
-        Rect.fromCircle(
-          center: left ? Offset.zero : Offset(size.width, 0),
-          radius: size.width,
+  void paint(Canvas canvas, Size size) {
+    if (!active) return;
+    final double w = size.width;
+    final double h = size.height;
+    final double e = ear;
+    final Path body = Path()
+      ..addRRect(
+        RRect.fromRectAndCorners(
+          Rect.fromLTWH(e, 0, w - 2 * e, h),
+          topLeft: const Radius.circular(14),
+          topRight: const Radius.circular(14),
         ),
       );
-    return Path.combine(PathOperation.difference, square, cut);
+    final Path leftEar = Path.combine(
+      PathOperation.difference,
+      Path()..addRect(Rect.fromLTWH(0, h - e, e, e)),
+      Path()..addOval(Rect.fromCircle(center: Offset(0, h - e), radius: e)),
+    );
+    final Path rightEar = Path.combine(
+      PathOperation.difference,
+      Path()..addRect(Rect.fromLTWH(w - e, h - e, e, e)),
+      Path()..addOval(Rect.fromCircle(center: Offset(w, h - e), radius: e)),
+    );
+    final Path silhouette = Path.combine(
+      PathOperation.union,
+      Path.combine(PathOperation.union, body, leftEar),
+      rightEar,
+    );
+    final Paint fill = Paint()
+      ..color = const Color(0xFFFFFFFF)
+      ..isAntiAlias = true;
+    canvas.drawPath(silhouette, fill);
   }
 
   @override
-  bool shouldReclip(covariant _EarClipper oldClipper) => oldClipper.left != left;
+  bool shouldRepaint(covariant _TabSilhouettePainter oldDelegate) {
+    return oldDelegate.active != active || oldDelegate.ear != ear;
+  }
 }
 
 class _Seg extends StatelessWidget {
@@ -299,7 +327,7 @@ class _Seg extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 10, 12, 0),
       padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: const Color(0xFFF2F2F2), borderRadius: BorderRadius.circular(18)),
+      decoration: BoxDecoration(color: const Color(0xFFF5F5F5), borderRadius: BorderRadius.circular(18)),
       child: Row(
         children: [
           for (var i = 0; i < labels.length; i++)
@@ -310,6 +338,7 @@ class _Seg extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: i == 0 ? const Color(0xFFFFFFFF) : const Color(0x00000000),
                   borderRadius: BorderRadius.circular(15),
+                  border: Border.all(color: i == 0 ? const Color(0xFFEFEFEF) : const Color(0x00000000)),
                 ),
                 child: Text(
                   labels[i],
@@ -337,7 +366,11 @@ class _FormCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 10, 12, 0),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: const Color(0xFFFFFFFF), borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFFFF),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFEFEFEF)),
+      ),
       child: child,
     );
   }
@@ -405,7 +438,11 @@ class _ColCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(color: const Color(0xFFFFFFFF), borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFFFF),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFEFEFEF)),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -700,9 +737,147 @@ class _HotelPanel extends StatelessWidget {
           onTap: () => vm.openHotelList(),
           child: const _Btn(label: '找酒店'),
         ),
+        const _MemberBar(),
         _MiniTileRow(items: tiles),
+        const _CouponBanner(),
         _ImageCards(items: images),
       ],
+    );
+  }
+}
+
+/// 找酒店按钮下方的一行会员权益说明（原型里贴在按钮和金刚区之间）。
+class _MemberBar extends StatelessWidget {
+  const _MemberBar();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 9, 12, 1),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Text('👑', style: TextStyle(fontSize: 10)),
+          const SizedBox(width: 4),
+          const Text('黄金会员', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: Color(0xFFB08200))),
+          const SizedBox(width: 5),
+          const Text(
+            '享预订 9 折起、免费升房等 8 项权益',
+            style: TextStyle(fontSize: 10, color: Color(0xFF999999)),
+          ),
+          const Icon(Icons.chevron_right, size: 12, color: Color(0xFFBBBBBB)),
+        ],
+      ),
+    );
+  }
+}
+
+/// 橙红券包条：跟着小象去旅游 抢1000元券包
+class _CouponBanner extends StatelessWidget {
+  const _CouponBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 38,
+      margin: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+      padding: const EdgeInsets.fromLTRB(12, 0, 8, 0),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(colors: [Color(0xFFFF7A3D), Color(0xFFF5333F)]),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        children: [
+          const Text('🐘', style: TextStyle(fontSize: 12)),
+          const SizedBox(width: 7),
+          const Expanded(
+            child: Text(
+              '跟着小象去旅游 抢1000元券包',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white),
+            ),
+          ),
+          Container(
+            height: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: MpColors.yellow, borderRadius: BorderRadius.circular(10)),
+            child: const Text('抢', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: Color(0xFF3A2D00))),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 机票页右侧的权益卡（成对摆放在特价机票右边）
+class _RightsCard extends StatelessWidget {
+  const _RightsCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFFFF),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFEFEFEF)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            children: [
+              Text('权益卡', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
+              SizedBox(width: 3),
+              Text('🎫', style: TextStyle(fontSize: 12)),
+            ],
+          ),
+          const SizedBox(height: 7),
+          Row(
+            children: [
+              Expanded(
+                child: Container(
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(color: const Color(0xFFF2F5FF), borderRadius: BorderRadius.circular(7)),
+                  child: const Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('超多航线', style: TextStyle(fontSize: 10, color: Color(0xFF2F7BFF), fontWeight: FontWeight.w600)),
+                      Text('随时可退', style: TextStyle(fontSize: 9, color: Color(0xFF5B8DEF)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Container(
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(color: const Color(0xFFEAF7EF), borderRadius: BorderRadius.circular(7)),
+                  child: const Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('青春省飞', style: TextStyle(fontSize: 10, color: Color(0xFF00A45A), fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 5),
+          const Row(
+            children: [
+              Text('权益卡次卡', style: TextStyle(fontSize: 9, color: Color(0xFF999999))),
+              Spacer(),
+              Text('青年权益卡', style: TextStyle(fontSize: 9, color: Color(0xFF999999))),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -719,7 +894,11 @@ class _MiniTile extends StatelessWidget {
     final String sub = '${data['sub']}';
     return Container(
       padding: const EdgeInsets.all(9),
-      decoration: BoxDecoration(color: const Color(0xFFFFFFFF), borderRadius: BorderRadius.circular(10)),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFFFF),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: const Color(0xFFEFEFEF)),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -831,6 +1010,7 @@ class _FlightPanel extends StatelessWidget {
                   const SizedBox(width: 8),
                   const Text('公务/头等舱', style: TextStyle(fontSize: 10.5, color: Color(0xFF999999))),
                   const Spacer(),
+                  const Text('1成人 · 0儿童 · 0婴儿', style: TextStyle(fontSize: 10, color: Color(0xFF999999))),
                   const Icon(Icons.chevron_right, size: 16, color: Color(0xFF777777)),
                 ],
               ),
@@ -843,15 +1023,33 @@ class _FlightPanel extends StatelessWidget {
         ),
         const Padding(
           padding: EdgeInsets.only(top: 10),
-          child: Text('单单返现金 · 出差返百元', style: TextStyle(fontSize: 10, color: Color(0xFF2F7BFF))),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text('单单返现金  内测模式邀请你进入，出差返百元', style: TextStyle(fontSize: 10, color: Color(0xFF2F7BFF))),
+              Icon(Icons.chevron_right, size: 12, color: Color(0xFF2F7BFF)),
+            ],
+          ),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
-          child: _ColCard(
-            title: '特价机票 ✈️',
-            child: Column(
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (var i = 0; i < prices.length; i++) _PriceRow(data: prices[i]),
+                Expanded(
+                  flex: 5,
+                  child: _ColCard(
+                    title: '特价机票 ✈️',
+                    child: Column(
+                      children: [
+                        for (var i = 0; i < prices.length; i++) _PriceRow(data: prices[i]),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                const Expanded(flex: 4, child: _RightsCard()),
               ],
             ),
           ),

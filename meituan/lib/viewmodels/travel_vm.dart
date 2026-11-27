@@ -331,7 +331,7 @@ class TravelVm extends ChangeNotifier {
   }
 
   /// 酒店面板顶部分段。
-  final List<String> hotelSegs = const ['国内', '民宿', '钟点房'];
+  final List<String> hotelSegs = const ['国内', '民宿', '钟点房', '短租', '海外'];
 
   /// 酒店面板的服务入口（三列等宽）。
   final List<Map<String, dynamic>> hotelTiles = const [

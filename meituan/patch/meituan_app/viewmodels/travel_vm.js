@@ -35,7 +35,7 @@ export class TravelVm extends ChangeNotifier {
     this.passengerSheet = false;
     this.trainOrderNo = "";
     this.tab = 0;
-    this.hotelSegs = ["国内", "民宿", "钟点房"];
+    this.hotelSegs = ["国内", "民宿", "钟点房", "短租", "海外"];
     this.hotelTiles = [new Map([["icon", "🏷️"], ["title", "特价酒店"], ["sub", "好酒店 真便宜"]]), new Map([["icon", "🎟️"], ["title", "酒店团购"], ["sub", "全国通兑百元起"]]), new Map([["icon", "🧭"], ["title", "旅行攻略"], ["sub", "美团官方精选"]])];
     this.hotelImages = [new Map([["image", "assets/hotel_room.jpg"], ["cap", "🏨 酒店 · 仓桥直街"]]), new Map([["image", "assets/guesthouse.jpg"], ["cap", "🏠 民宿 · 鲁迅故居"]])];
     this.flightSegs = ["机票", "火车票", "汽车票"];
