@@ -1,0 +1,64 @@
+meituan/assets/api/route_mode.json
+  h_7886559d21515a 17-18,50-51
+meituan/lib/base/app_navigator.dart
+  h_7886559d21515a 51-52
+meituan/lib/base/app_routes.dart
+  h_7886559d21515a 11,13,138-141
+meituan/lib/base/route_registry.dart
+  h_7886559d21515a 256-271
+meituan/lib/pages/flash_done_page.dart
+  h_7886559d21515a 1-147
+meituan/lib/pages/flash_page.dart
+  h_7886559d21515a 375-378,478
+meituan/lib/pages/flash_store_page.dart
+  h_7886559d21515a 1-71
+meituan/lib/viewmodels/flash_store_vm.dart
+  h_7886559d21515a 1-372
+meituan/lib/widgets/flash_store/cart_sheet.dart
+  h_7886559d21515a 1-466
+meituan/lib/widgets/flash_store/shelf_section.dart
+  h_7886559d21515a 1-143
+meituan/lib/widgets/flash_store/spot_row.dart
+  h_7886559d21515a 1-121
+meituan/lib/widgets/flash_store/store_bottom_bar.dart
+  h_7886559d21515a 1-66
+meituan/lib/widgets/flash_store/store_header.dart
+  h_7886559d21515a 1-258
+meituan/lib/widgets/flash_store/store_nav.dart
+  h_7886559d21515a 1-207
+meituan/patch/manifest.json
+  h_7886559d21515a 4,39,45,59-68
+meituan/patch/meituan_app/base/app_navigator.js
+  h_7886559d21515a 44-45
+meituan/patch/meituan_app/pages/flash_done_page.js
+  h_7886559d21515a 1-299
+meituan/patch/meituan_app/pages/flash_page.js
+  h_7886559d21515a 8,12,473-480,482-498,500-509,514-518,520-523,525-527,529,531-550,552-565,568-585,587-603,605-633,635-637,639,641-655,657,659-661,663-667,670-673,677-678,680-684,686-692,694-701,703,705-706,708-711,713-721,724-756
+meituan/patch/meituan_app/pages/flash_store_page.js
+  h_7886559d21515a 1-101
+meituan/patch/meituan_app/viewmodels/flash_store_vm.js
+  h_7886559d21515a 1-184
+meituan/patch/meituan_app/widgets/flash_store/cart_sheet.js
+  h_7886559d21515a 1-1081
+meituan/patch/meituan_app/widgets/flash_store/shelf_section.js
+  h_7886559d21515a 1-317
+meituan/patch/meituan_app/widgets/flash_store/spot_row.js
+  h_7886559d21515a 1-234
+meituan/patch/meituan_app/widgets/flash_store/store_bottom_bar.js
+  h_7886559d21515a 1-139
+meituan/patch/meituan_app/widgets/flash_store/store_header.js
+  h_7886559d21515a 1-567
+meituan/patch/meituan_app/widgets/flash_store/store_nav.js
+  h_7886559d21515a 1-398
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "a6faeada5a616d6949479aa0e4e89aac0c09a969",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
