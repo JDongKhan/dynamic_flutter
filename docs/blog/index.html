@@ -136,17 +136,17 @@
   <footer>MIT · protocol 0.14.3</footer>
 </main>
 <script>
-  // 下载地址：本地 file:// 直接读仓库里的相邻目录；线上按 RELEASE_TAG 切基址。
-  // 发布时由 `bash tool/package_apps.sh --release vX.Y.Z` 写入 tag，
-  // 未发布（空串）则回落到仓库 raw/main，保证页面随时可点。
+  // 下载地址：页面本身就在 GitHub Pages 的 docs/ 下，相邻文件用相对路径即可；
+  // 只有打 tag 发布到 GitHub Releases 时，才由
+  // `bash tool/package_apps.sh --release vX.Y.Z` 写入 tag，把链接切到 Releases 资产。
   var RELEASE_TAG = '';
   (function () {
+    if (!RELEASE_TAG) return;
     var isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     if (isLocal) return;
     var releaseBase = 'https://github.com/JDongKhan/dynamic_flutter/releases/download/' + RELEASE_TAG + '/';
-    var rawBase = 'https://github.com/JDongKhan/dynamic_flutter/raw/main/docs/';
     document.querySelectorAll('a[data-asset]').forEach(function (a) {
-      a.href = RELEASE_TAG ? releaseBase + a.dataset.asset : rawBase + a.dataset.path;
+      a.href = releaseBase + a.dataset.asset;
     });
   })();
 </script>

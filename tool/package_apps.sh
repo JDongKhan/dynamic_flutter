@@ -95,9 +95,9 @@ prepare_release_asset() {
 import json, sys
 path = sys.argv[1]
 cfg = json.load(open(path))
-cfg['remote'] = 'https://github.com/JDongKhan/dynamic_flutter/raw/main/docs/blog/route_config.json'
+cfg['remote'] = 'https://jdongkhan.github.io/dynamic_flutter/blog/route_config.json'
 json.dump(cfg, open(path, 'w'), ensure_ascii=False, indent=2)
-print('[package] release 配置：remote → GitHub docs/blog/route_config.json')
+print('[package] release 配置：remote → GitHub Pages blog/route_config.json')
 PY
 }
 
