@@ -190,7 +190,6 @@ export class _OrdersView extends StatelessWidget {
   }
   _card(order) {
     const statusText = "" + __nn(__idx(order, "statusText"));
-    const no = "" + __nn(__idx(order, "no"));
     const image = "" + __nn(__idx(order, "image"));
     const store = "" + __nn(__idx(order, "store"));
     const title = "" + __nn(__idx(order, "title"));
@@ -201,7 +200,7 @@ export class _OrdersView extends StatelessWidget {
         "bottom": 8
       }))),
       "child": new InkWell({
-        "onTap": () => { return OrderStore.vm.openDetail(no); },
+        "onTap": () => { return OrderStore.vm.openDetail(order); },
         "child": new Container({
           "padding": (this.__k15 || (this.__k15 = EdgeInsets.fromLTRB({
             "bottom": 12,

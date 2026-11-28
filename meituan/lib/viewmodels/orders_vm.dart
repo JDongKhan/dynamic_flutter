@@ -8,7 +8,8 @@ import '../base/app_navigator.dart';
 class OrdersVm extends ChangeNotifier {
   /// 0 全部 / 1 待付款 / 2 待收货 / 3 待评价 / 4 退款售后。
   int chip = 0;
-  String selectedNo = '';
+  /// 当前选中的那条订单（列表点进来时直接记住对象，不再按单号反查）。
+  Map<String, dynamic>? selected;
 
   final List<String> chips = const ['全部', '待付款', '待收货', '待评价', '退款售后'];
 
@@ -76,7 +77,9 @@ class OrdersVm extends ChangeNotifier {
     if (chip == 0) return orders;
     final List<Map<String, dynamic>> out = <Map<String, dynamic>>[];
     for (var i = 0; i < orders.length; i++) {
-      if (orders[i]['status'] == chip) out.add(orders[i]);
+      final Map<String, dynamic> order = orders[i];
+      final dynamic status = order['status'];
+      if (status == chip) out.add(order);
     }
     return out;
   }
@@ -92,31 +95,15 @@ class OrdersVm extends ChangeNotifier {
     AppNavigator.openPage('/orders');
   }
 
-  /// 列表点一项：记下订单号并进详情页。
-  void openDetail(String no) {
-    select(no);
+  /// 列表点一项：记下订单对象并进详情页。
+  void openDetail(Map<String, dynamic> order) {
+    selected = order;
+    notifyListeners();
     AppNavigator.openPage('/orders/detail');
   }
 
-  /// 列表点一项：记下订单号，详情页读。
-  void select(String no) {
-    selectedNo = no;
-    notifyListeners();
-  }
-
-  /// 当前选中的订单（找不到返回 null）。
-  Map<String, dynamic>? get detail {
-    for (var i = 0; i < orders.length; i++) {
-      if ('${orders[i]['no']}' == selectedNo) return orders[i];
-    }
-    return null;
-  }
-
-  /// 订单列表页里的一条订单（详情页标题用）。
-  String get selectedTip {
-    final Map<String, dynamic>? order = detail;
-    return order == null ? '' : '${order['tip']}';
-  }
+  /// 当前选中的订单（没选过返回 null）。
+  Map<String, dynamic>? get detail => selected;
 }
 
 class OrderStore {

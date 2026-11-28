@@ -53,6 +53,7 @@ export class MessageDetailVm extends ChangeNotifier {
     this.right.add(text);
     this.left.add("已收到您的消息，客服正在处理中～");
     this.notifyListeners();
+    AppNavigator.toast("已发送");
   }
 }
 

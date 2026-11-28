@@ -9,7 +9,7 @@ import '../widgets/mp_ui.dart';
 
 /// 订单详情页（`/orders/detail`）：状态 / 单号 / 商品 / 金额 / 常用操作。
 ///
-/// 订单列表点一条后进来（`OrderStore.vm.select(no)`）。
+/// 订单列表点一条后进来（`OrderStore.vm.openDetail(order)`）。
 @PatchEntry()
 class OrderDetailPage extends StatelessWidget {
   const OrderDetailPage({super.key});

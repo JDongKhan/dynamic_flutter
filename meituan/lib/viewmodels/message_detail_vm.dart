@@ -54,6 +54,7 @@ class MessageDetailVm extends ChangeNotifier {
     right.add(text);
     left.add('已收到您的消息，客服正在处理中～');
     notifyListeners();
+    AppNavigator.toast('已发送');
   }
 }
 

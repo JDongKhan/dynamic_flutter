@@ -131,7 +131,6 @@ class _OrdersView extends StatelessWidget {
 
   Widget _card(Map<String, dynamic> order) {
     final String statusText = '${order['statusText']}';
-    final String no = '${order['no']}';
     final String image = '${order['image']}';
     final String store = '${order['store']}';
     final String title = '${order['title']}';
@@ -140,7 +139,7 @@ class _OrdersView extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: InkWell(
-        onTap: () => OrderStore.vm.openDetail(no),
+        onTap: () => OrderStore.vm.openDetail(order),
         child: Container(
           padding: const EdgeInsets.fromLTRB(12, 11, 12, 12),
           decoration: BoxDecoration(

@@ -1,7 +1,7 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.3",
-  "buildTime": "2026-11-28T22:59:28.576215",
+  "buildTime": "2026-11-28T23:27:57.208498",
   "resources": {
     "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
     "packages/provider.js": "998f91ba6314dff5b811a88baacffdb07a6b35f0901eb5a04e5e8f1d65d93414",
@@ -113,11 +113,11 @@
     "meituan_app/widgets/cart_checkout/pay_footer.js": "c15a54b21fa6f1553a6a595af08e32e7e861b3770201afe306995aa55364371f",
     "meituan_app/widgets/cart_checkout/done_summary.js": "3db5ca0940e3a209db1926d87862e72769f215b9fc2577b599667299c496161a",
     "meituan_app/widgets/cart_checkout/checkout_top_bar.js": "785db65eb2714fb84422bf8abfb88c63e9be647e4a03f51a99efe54ed30a0cfe",
-    "meituan_app/viewmodels/message_detail_vm.js": "8aa3e59516ced4d973c0a3e64e4c7c1fd80e70b880bdf855b7f588eec87d0842",
+    "meituan_app/viewmodels/message_detail_vm.js": "a5b28002226428e55febb6aff367000543a452f4e6d35fd3e55b902ad8dc4cdd",
     "meituan_app/viewmodels/simple_vm.js": "5a68424287ef6f66623d8b6614579d5af4e95ce3c852367bf9ea5756cb82e9ee",
-    "meituan_app/viewmodels/orders_vm.js": "86dce64bc83bcd46222af6ad3e1012116131f73143d91ceb2cd2edb23f776f41",
+    "meituan_app/viewmodels/orders_vm.js": "5f77f924bc1c53a5590f6a5d1ef0c1b93c49e87582e654b4f5fb8ecc830148e7",
     "meituan_app/viewmodels/goods_vm.js": "80cd863938ef1cc4c5328919ee79bfa82ea8834f700f3dd3ec78b781de9f14e8",
-    "meituan_app/pages/orders_page.js": "6429327418eb5c3111863566d410b812b017ab4f53b38d02a1985cd96f045e77",
+    "meituan_app/pages/orders_page.js": "84cea7fe9d56dd0e713f44ecda228eb1101bc2f18fbad6794542c3e40b1706c7",
     "meituan_app/pages/order_detail_page.js": "90ed2d7ce88e2728f8e2877f77ffa187bb6a134248819e01c81e4d332e3b1cac",
     "meituan_app/pages/message_detail_page.js": "e7fc14a409cf9803085d489be7abe4ba386b432d04bf5d82893e4b85625e701b",
     "meituan_app/pages/simple_page.js": "d10cd6493955c8e5e530c9699fe987cd2e87b787303501a4b3e264430cf7eea4",
