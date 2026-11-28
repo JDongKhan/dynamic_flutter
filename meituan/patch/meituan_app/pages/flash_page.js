@@ -5,10 +5,11 @@
 import { FlashVm } from '../viewmodels/flash_vm.js';
 import { MpColors } from '../widgets/mp_ui.js';
 import { AppNavigator } from '../base/app_navigator.js';
+import { MpRoutes } from '../base/app_navigator.js';
 import { MpSubNav } from '../widgets/mp_ui.js';
 import { MpThumb } from '../widgets/mp_ui.js';
 import { MpSection } from '../widgets/mp_ui.js';
-import { Alignment, AspectRatio, Axis, BorderRadius, BoxDecoration, BoxFit, BoxShadow, BoxShape, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, IconButton, Icons, Image, LinearGradient, ListView, Offset, Padding, Positioned, Radius, Row, SafeArea, Scaffold, SingleChildScrollView, SizedBox, Spacer, Stack, StatelessWidget, Text, TextDecoration, TextOverflow, TextSpan, TextStyle } from '../../flutter.js';
+import { Alignment, AspectRatio, Axis, BorderRadius, BoxDecoration, BoxFit, BoxShadow, BoxShape, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, IconButton, Icons, Image, InkWell, LinearGradient, ListView, Offset, Padding, Positioned, Radius, Row, SafeArea, Scaffold, SingleChildScrollView, SizedBox, Spacer, Stack, StatelessWidget, Text, TextDecoration, TextOverflow, TextSpan, TextStyle } from '../../flutter.js';
 import { ChangeNotifierProvider } from '../../packages/provider.js';
 
 // 组件 FlashPage
@@ -469,287 +470,290 @@ export class _FlashStore extends StatelessWidget {
     const sold = "" + __nn(__idx(this.data, "sold"));
     const coupon = __nn(__idx(this.data, "coupon"));
     const couponDesc = "" + (__idx(this.data, "couponDesc") ?? "");
-    return new Container({
-      "margin": (this.__k1 || (this.__k1 = EdgeInsets.fromLTRB({
-        "bottom": 8,
-        "left": 8,
-        "right": 8,
-        "top": 0
-      }))),
-      "padding": (this.__k2 || (this.__k2 = EdgeInsets.all({
-        "value": 12
-      }))),
-      "decoration": new BoxDecoration({
-        "color": (this.__k3 || (this.__k3 = new Color({
-          "value": 0xFFFFFFFF
+    return new InkWell({
+      "onTap": () => AppNavigator.openPage(MpRoutes.flashStore),
+      "child": new Container({
+        "margin": (this.__k1 || (this.__k1 = EdgeInsets.fromLTRB({
+          "bottom": 8,
+          "left": 8,
+          "right": 8,
+          "top": 0
         }))),
-        "borderRadius": BorderRadius.circular({
-          "radius": 12
-        })
-      }),
-      "child": new Column({
-        "children": [
-          new Row({
-            "crossAxisAlignment": CrossAxisAlignment.start,
-            "children": [
-              new Stack({
-                "children": [
-                  new MpThumb({
-                    "image": thumb,
-                    "width": 56,
-                    "height": 56,
-                    "radius": 8
-                  }),
-                  ...((__nn(thumbBadge) != null) ? [new Positioned({
-                      "left": 0,
-                      "bottom": 0,
-                      "child": new Container({
-                        "padding": (this.__k4 || (this.__k4 = EdgeInsets.symmetric({
-                          "horizontal": 3,
-                          "vertical": 1
-                        }))),
-                        "decoration": (this.__k5 || (this.__k5 = new BoxDecoration({
-                          "borderRadius": BorderRadius.only({
-                            "bottomLeft": Radius.circular({
-                              "radius": 8
-                            })
-                          }),
-                          "color": new Color({
-                            "value": 0xCCFF4B2B
-                          })
-                        }))),
-                        "child": new Text({
-                          "style": (this.__k6 || (this.__k6 = new TextStyle({
-                            "color": Colors.white,
-                            "fontSize": 7.5
-                          }))),
-                          "data": thumbBadge
-                        })
-                      })
-                    })] : [])
-                ]
-              }),
-              (this.__k7 || (this.__k7 = new SizedBox({
-                "width": 9
-              }))),
-              new Expanded({
-                "child": new Column({
-                  "crossAxisAlignment": CrossAxisAlignment.start,
+        "padding": (this.__k2 || (this.__k2 = EdgeInsets.all({
+          "value": 12
+        }))),
+        "decoration": new BoxDecoration({
+          "color": (this.__k3 || (this.__k3 = new Color({
+            "value": 0xFFFFFFFF
+          }))),
+          "borderRadius": BorderRadius.circular({
+            "radius": 12
+          })
+        }),
+        "child": new Column({
+          "children": [
+            new Row({
+              "crossAxisAlignment": CrossAxisAlignment.start,
+              "children": [
+                new Stack({
                   "children": [
-                    new Row({
-                      "children": [
-                        new Container({
-                          "margin": (this.__k8 || (this.__k8 = EdgeInsets.only({
-                            "right": 4
-                          }))),
+                    new MpThumb({
+                      "image": thumb,
+                      "width": 56,
+                      "height": 56,
+                      "radius": 8
+                    }),
+                    ...((__nn(thumbBadge) != null) ? [new Positioned({
+                        "left": 0,
+                        "bottom": 0,
+                        "child": new Container({
                           "padding": (this.__k4 || (this.__k4 = EdgeInsets.symmetric({
                             "horizontal": 3,
                             "vertical": 1
                           }))),
-                          "decoration": new BoxDecoration({
-                            "color": (this.__k9 || (this.__k9 = new Color({
-                              "value": 0xFFFFF1E6
-                            }))),
-                            "borderRadius": BorderRadius.circular({
-                              "radius": 3
-                            })
-                          }),
-                          "child": new Text({
-                            "style": new TextStyle({
-                              "fontSize": 8.5,
-                              "color": brandColor
+                          "decoration": (this.__k5 || (this.__k5 = new BoxDecoration({
+                            "borderRadius": BorderRadius.only({
+                              "bottomLeft": Radius.circular({
+                                "radius": 8
+                              })
                             }),
-                            "data": brand
-                          })
-                        }),
-                        new Expanded({
-                          "child": new Text({
-                            "maxLines": 1,
-                            "overflow": TextOverflow.ellipsis,
-                            "style": (this.__k10 || (this.__k10 = new TextStyle({
-                              "fontSize": 13.5,
-                              "fontWeight": FontWeight.w700
-                            }))),
-                            "data": name
-                          })
-                        }),
-                        new Container({
-                          "margin": (this.__k11 || (this.__k11 = EdgeInsets.only({
-                            "left": 4
-                          }))),
-                          "padding": (this.__k4 || (this.__k4 = EdgeInsets.symmetric({
-                            "horizontal": 3,
-                            "vertical": 1
-                          }))),
-                          "decoration": new BoxDecoration({
-                            "color": (this.__k12 || (this.__k12 = new Color({
-                              "value": 0xFFF5F5F5
-                            }))),
-                            "borderRadius": BorderRadius.circular({
-                              "radius": 3
+                            "color": new Color({
+                              "value": 0xCCFF4B2B
                             })
-                          }),
+                          }))),
                           "child": new Text({
-                            "style": (this.__k13 || (this.__k13 = new TextStyle({
-                              "color": new Color({
-                                "value": 0xFF888888
-                              }),
-                              "fontSize": 8
+                            "style": (this.__k6 || (this.__k6 = new TextStyle({
+                              "color": Colors.white,
+                              "fontSize": 7.5
                             }))),
-                            "data": delivery
+                            "data": thumbBadge
                           })
                         })
-                      ]
-                    }),
-                    (this.__k14 || (this.__k14 = new SizedBox({
-                      "height": 4
-                    }))),
-                    Text.rich({
-                      "style": (this.__k17 || (this.__k17 = new TextStyle({
-                        "fontSize": 9.5
-                      }))),
-                      "textSpan": new TextSpan({
+                      })] : [])
+                  ]
+                }),
+                (this.__k7 || (this.__k7 = new SizedBox({
+                  "width": 9
+                }))),
+                new Expanded({
+                  "child": new Column({
+                    "crossAxisAlignment": CrossAxisAlignment.start,
+                    "children": [
+                      new Row({
                         "children": [
-                          new TextSpan({
-                            "text": rating,
-                            "style": (this.__k15 || (this.__k15 = new TextStyle({
-                              "color": new Color({
-                                "value": 0xFFFF6B00
+                          new Container({
+                            "margin": (this.__k8 || (this.__k8 = EdgeInsets.only({
+                              "right": 4
+                            }))),
+                            "padding": (this.__k4 || (this.__k4 = EdgeInsets.symmetric({
+                              "horizontal": 3,
+                              "vertical": 1
+                            }))),
+                            "decoration": new BoxDecoration({
+                              "color": (this.__k9 || (this.__k9 = new Color({
+                                "value": 0xFFFFF1E6
+                              }))),
+                              "borderRadius": BorderRadius.circular({
+                                "radius": 3
+                              })
+                            }),
+                            "child": new Text({
+                              "style": new TextStyle({
+                                "fontSize": 8.5,
+                                "color": brandColor
                               }),
-                              "fontWeight": FontWeight.w700
-                            })))
+                              "data": brand
+                            })
                           }),
-                          new TextSpan({
-                            "text": "  " + start + "  " + free,
-                            "style": (this.__k16 || (this.__k16 = new TextStyle({
+                          new Expanded({
+                            "child": new Text({
+                              "maxLines": 1,
+                              "overflow": TextOverflow.ellipsis,
+                              "style": (this.__k10 || (this.__k10 = new TextStyle({
+                                "fontSize": 13.5,
+                                "fontWeight": FontWeight.w700
+                              }))),
+                              "data": name
+                            })
+                          }),
+                          new Container({
+                            "margin": (this.__k11 || (this.__k11 = EdgeInsets.only({
+                              "left": 4
+                            }))),
+                            "padding": (this.__k4 || (this.__k4 = EdgeInsets.symmetric({
+                              "horizontal": 3,
+                              "vertical": 1
+                            }))),
+                            "decoration": new BoxDecoration({
+                              "color": (this.__k12 || (this.__k12 = new Color({
+                                "value": 0xFFF5F5F5
+                              }))),
+                              "borderRadius": BorderRadius.circular({
+                                "radius": 3
+                              })
+                            }),
+                            "child": new Text({
+                              "style": (this.__k13 || (this.__k13 = new TextStyle({
+                                "color": new Color({
+                                  "value": 0xFF888888
+                                }),
+                                "fontSize": 8
+                              }))),
+                              "data": delivery
+                            })
+                          })
+                        ]
+                      }),
+                      (this.__k14 || (this.__k14 = new SizedBox({
+                        "height": 4
+                      }))),
+                      Text.rich({
+                        "style": (this.__k17 || (this.__k17 = new TextStyle({
+                          "fontSize": 9.5
+                        }))),
+                        "textSpan": new TextSpan({
+                          "children": [
+                            new TextSpan({
+                              "text": rating,
+                              "style": (this.__k15 || (this.__k15 = new TextStyle({
+                                "color": new Color({
+                                  "value": 0xFFFF6B00
+                                }),
+                                "fontWeight": FontWeight.w700
+                              })))
+                            }),
+                            new TextSpan({
+                              "text": "  " + start + "  " + free,
+                              "style": (this.__k16 || (this.__k16 = new TextStyle({
+                                "color": new Color({
+                                  "value": 0xFF777777
+                                })
+                              })))
+                            })
+                          ]
+                        })
+                      }),
+                      (this.__k18 || (this.__k18 = new SizedBox({
+                        "height": 3
+                      }))),
+                      new Row({
+                        "children": [
+                          (this.__k19 || (this.__k19 = new Expanded({
+                            "child": new Text({
+                              "maxLines": 1,
+                              "overflow": TextOverflow.ellipsis,
+                              "style": new TextStyle({
+                                "fontSize": 9,
+                                "color": new Color({
+                                  "value": 0xFFAAAAAA
+                                })
+                              }),
+                              "data": "近期下单用户好评不断"
+                            })
+                          }))),
+                          new Text({
+                            "style": (this.__k20 || (this.__k20 = new TextStyle({
                               "color": new Color({
                                 "value": 0xFF777777
-                              })
-                            })))
+                              }),
+                              "fontSize": 9
+                            }))),
+                            "data": distance
+                          }),
+                          (this.__k21 || (this.__k21 = new SizedBox({
+                            "width": 5
+                          }))),
+                          new Text({
+                            "style": (this.__k20 || (this.__k20 = new TextStyle({
+                              "color": new Color({
+                                "value": 0xFF777777
+                              }),
+                              "fontSize": 9
+                            }))),
+                            "data": sold
                           })
                         ]
                       })
-                    }),
-                    (this.__k18 || (this.__k18 = new SizedBox({
-                      "height": 3
-                    }))),
-                    new Row({
-                      "children": [
-                        (this.__k19 || (this.__k19 = new Expanded({
-                          "child": new Text({
-                            "maxLines": 1,
-                            "overflow": TextOverflow.ellipsis,
-                            "style": new TextStyle({
-                              "fontSize": 9,
-                              "color": new Color({
-                                "value": 0xFFAAAAAA
-                              })
-                            }),
-                            "data": "近期下单用户好评不断"
-                          })
-                        }))),
-                        new Text({
-                          "style": (this.__k20 || (this.__k20 = new TextStyle({
-                            "color": new Color({
-                              "value": 0xFF777777
-                            }),
-                            "fontSize": 9
-                          }))),
-                          "data": distance
+                    ]
+                  })
+                })
+              ]
+            }),
+            ...((__nn(coupon) != null) ? [new Container({
+                "margin": (this.__k22 || (this.__k22 = EdgeInsets.only({
+                  "top": 9
+                }))),
+                "padding": (this.__k23 || (this.__k23 = EdgeInsets.symmetric({
+                  "horizontal": 9,
+                  "vertical": 7
+                }))),
+                "decoration": new BoxDecoration({
+                  "color": (this.__k24 || (this.__k24 = new Color({
+                    "value": 0xFFFFF7F5
+                  }))),
+                  "borderRadius": BorderRadius.circular({
+                    "radius": 8
+                  })
+                }),
+                "child": new Row({
+                  "children": [
+                    new Text({
+                      "style": (this.__k25 || (this.__k25 = new TextStyle({
+                        "color": new Color({
+                          "value": 0xFFFF3B2F
                         }),
-                        (this.__k21 || (this.__k21 = new SizedBox({
-                          "width": 5
+                        "fontSize": 15,
+                        "fontWeight": FontWeight.w700
+                      }))),
+                      "data": coupon
+                    }),
+                    (this.__k0 || (this.__k0 = new SizedBox({
+                      "width": 7
+                    }))),
+                    new Expanded({
+                      "child": new Text({
+                        "style": (this.__k26 || (this.__k26 = new TextStyle({
+                          "color": new Color({
+                            "value": 0xFFFF6B00
+                          }),
+                          "fontSize": 9
                         }))),
-                        new Text({
-                          "style": (this.__k20 || (this.__k20 = new TextStyle({
-                            "color": new Color({
-                              "value": 0xFF777777
-                            }),
-                            "fontSize": 9
-                          }))),
-                          "data": sold
+                        "data": couponDesc
+                      })
+                    }),
+                    new Container({
+                      "padding": (this.__k27 || (this.__k27 = EdgeInsets.symmetric({
+                        "horizontal": 8,
+                        "vertical": 3
+                      }))),
+                      "decoration": new BoxDecoration({
+                        "color": (this.__k28 || (this.__k28 = new Color({
+                          "value": 0xFFFF3B2F
+                        }))),
+                        "borderRadius": BorderRadius.circular({
+                          "radius": 10
                         })
-                      ]
+                      }),
+                      "child": (this.__k29 || (this.__k29 = new Text({
+                        "data": "去领取",
+                        "style": new TextStyle({
+                          "fontSize": 9,
+                          "color": Colors.white
+                        })
+                      })))
                     })
                   ]
                 })
-              })
-            ]
-          }),
-          ...((__nn(coupon) != null) ? [new Container({
-              "margin": (this.__k22 || (this.__k22 = EdgeInsets.only({
-                "top": 9
-              }))),
-              "padding": (this.__k23 || (this.__k23 = EdgeInsets.symmetric({
-                "horizontal": 9,
-                "vertical": 7
-              }))),
-              "decoration": new BoxDecoration({
-                "color": (this.__k24 || (this.__k24 = new Color({
-                  "value": 0xFFFFF7F5
-                }))),
-                "borderRadius": BorderRadius.circular({
-                  "radius": 8
-                })
-              }),
-              "child": new Row({
-                "children": [
-                  new Text({
-                    "style": (this.__k25 || (this.__k25 = new TextStyle({
-                      "color": new Color({
-                        "value": 0xFFFF3B2F
-                      }),
-                      "fontSize": 15,
-                      "fontWeight": FontWeight.w700
-                    }))),
-                    "data": coupon
-                  }),
-                  (this.__k0 || (this.__k0 = new SizedBox({
-                    "width": 7
-                  }))),
-                  new Expanded({
-                    "child": new Text({
-                      "style": (this.__k26 || (this.__k26 = new TextStyle({
-                        "color": new Color({
-                          "value": 0xFFFF6B00
-                        }),
-                        "fontSize": 9
-                      }))),
-                      "data": couponDesc
-                    })
-                  }),
-                  new Container({
-                    "padding": (this.__k27 || (this.__k27 = EdgeInsets.symmetric({
-                      "horizontal": 8,
-                      "vertical": 3
-                    }))),
-                    "decoration": new BoxDecoration({
-                      "color": (this.__k28 || (this.__k28 = new Color({
-                        "value": 0xFFFF3B2F
-                      }))),
-                      "borderRadius": BorderRadius.circular({
-                        "radius": 10
-                      })
-                    }),
-                    "child": (this.__k29 || (this.__k29 = new Text({
-                      "data": "去领取",
-                      "style": new TextStyle({
-                        "fontSize": 9,
-                        "color": Colors.white
-                      })
-                    })))
-                  })
-                ]
-              })
-            })] : []),
-          (this.__k30 || (this.__k30 = new SizedBox({
-            "height": 10
-          }))),
-          new Row({
-            "crossAxisAlignment": CrossAxisAlignment.start,
-            "children": this._goodsCells()
-          })
-        ]
+              })] : []),
+            (this.__k30 || (this.__k30 = new SizedBox({
+              "height": 10
+            }))),
+            new Row({
+              "crossAxisAlignment": CrossAxisAlignment.start,
+              "children": this._goodsCells()
+            })
+          ]
+        })
       })
     });
   }

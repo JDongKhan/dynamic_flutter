@@ -254,6 +254,22 @@ const List<MpRouteInfo> mpRouteInfos = <MpRouteInfo>[
     entry: 'pages/flash_page.js',
   ),
   MpRouteInfo(
+    route: MpRoutes.flashStore,
+    label: '闪购店铺',
+    group: '闪购流程',
+    hasJs: true,
+    component: 'FlashStorePage',
+    entry: 'pages/flash_store_page.js',
+  ),
+  MpRouteInfo(
+    route: MpRoutes.flashDone,
+    label: '闪购支付成功',
+    group: '闪购流程',
+    hasJs: true,
+    component: 'FlashDonePage',
+    entry: 'pages/flash_done_page.js',
+  ),
+  MpRouteInfo(
     route: MpRoutes.market,
     label: '小象超市',
     group: '场景页',

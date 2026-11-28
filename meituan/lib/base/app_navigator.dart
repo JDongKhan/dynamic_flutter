@@ -48,6 +48,8 @@ class MpRoutes {
   static const String movie = '/movie';
   static const String leisure = '/leisure';
   static const String flash = '/flash';
+  static const String flashStore = '/flash/store';
+  static const String flashDone = '/flash/done';
   static const String market = '/market';
 }
 

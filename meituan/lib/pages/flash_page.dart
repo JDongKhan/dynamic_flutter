@@ -372,7 +372,10 @@ class _FlashStore extends StatelessWidget {
     final String sold = '${data['sold']}';
     final String? coupon = data['coupon'];
     final String couponDesc = '${data['couponDesc'] ?? ''}';
-    return Container(
+    // 点店铺卡 → 店铺页（img/1.jpg 小象超市）
+    return InkWell(
+      onTap: () => AppNavigator.openPage(MpRoutes.flashStore),
+      child: Container(
       margin: const EdgeInsets.fromLTRB(8, 0, 8, 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(color: const Color(0xFFFFFFFF), borderRadius: BorderRadius.circular(12)),
@@ -471,6 +474,7 @@ class _FlashStore extends StatelessWidget {
             children: _goodsCells(),
           ),
         ],
+      ),
       ),
     );
   }

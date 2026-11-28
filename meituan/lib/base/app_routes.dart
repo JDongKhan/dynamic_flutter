@@ -8,7 +8,9 @@ library;
 import 'package:dynamic_flutter/dynamic_flutter.dart';
 import 'package:flutter/material.dart';
 
+import '../pages/flash_done_page.dart';
 import '../pages/flash_page.dart';
+import '../pages/flash_store_page.dart';
 import '../pages/leisure_page.dart';
 import 'shell_host.dart';
 import '../pages/market_page.dart';
@@ -133,6 +135,10 @@ Widget _nativePage(String route) {
       return const LeisurePage();
     case MpRoutes.flash:
       return const FlashPage();
+    case MpRoutes.flashStore:
+      return const FlashStorePage();
+    case MpRoutes.flashDone:
+      return const FlashDonePage();
     case MpRoutes.market:
       return const MarketPage();
   }

@@ -41,6 +41,8 @@ MpRoutes.paotui = "/paotui";
 MpRoutes.movie = "/movie";
 MpRoutes.leisure = "/leisure";
 MpRoutes.flash = "/flash";
+MpRoutes.flashStore = "/flash/store";
+MpRoutes.flashDone = "/flash/done";
 MpRoutes.market = "/market";
 
 // 模型 AppNavigator
