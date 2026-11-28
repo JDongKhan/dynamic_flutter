@@ -1,0 +1,16 @@
+meituan/lib/base/route_mode_service.dart
+  h_7886559d21515a 130,133,174,177
+tool/package_apps.sh
+  h_7886559d21515a 9-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "15fe002d9e55b38e3002c8444966914d02abb0ef",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
