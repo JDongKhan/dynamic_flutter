@@ -14,6 +14,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'dev_server.dart';
 import 'route_config.dart';
 
 class RouteModeService {
@@ -102,7 +103,43 @@ class RouteModeService {
 
     if (next != null) _config = next;
     _source = source;
+
+    // release：默认走 JS（从 GitHub 拉补丁）。远端补丁不可达时直接降级原生，
+    // 避免下载安装包后一开就黑屏——探活只发一次 GET，失败不影响启动。
+    if (kReleaseMode && _config.defaultMode == modeJs) {
+      final bool reachable = await _probe(patchZipSourceUrl);
+      if (!reachable) {
+        debugPrint('[route-config] 远端补丁不可达，release 降级为原生：$patchZipSourceUrl');
+        _config = RouteConfig(
+          specs: _config.specs,
+          defaultMode: modeNative,
+          remoteUrl: _config.remoteUrl,
+        );
+        _modes.clear();
+      }
+    }
+
     if (_signature() != before) revision.value++;
+  }
+
+  /// 远端补丁是否可下载（3 秒超时，只看状态码，不读包体）。
+  Future<bool> _probe(String url) async {
+    HttpClient? client;
+    try {
+      client = HttpClient()
+        ..connectionTimeout = const Duration(milliseconds: 600);
+      final HttpClientRequest request = await client.getUrl(Uri.parse(url));
+      final HttpClientResponse response = await request.close().timeout(
+        const Duration(seconds: 3),
+      );
+      await response.drain<void>();
+      return response.statusCode == HttpStatus.ok;
+    } catch (e) {
+      debugPrint('[route-config] 补丁探活失败（$url）：$e');
+      return false;
+    } finally {
+      client?.close(force: true);
+    }
   }
 
   /// 切换只影响当前进程内存；不写文件、不发请求。

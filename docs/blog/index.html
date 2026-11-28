@@ -49,7 +49,7 @@
   .card h2{font-size:19px;line-height:1.35;margin:2px 0 0}
   .card p{margin:0;color:var(--muted);font-size:14px;flex:1}
   .go{color:var(--accent);font-size:14px;font-weight:700}
-  /* 下载区：三个入口（APK / macOS / 源码） */
+  /* 下载区：四个入口（APK / macOS / 示例源码 / 补丁包） */
   .downloads{margin:8px 0 36px;padding:28px;border:1px solid var(--line);border-radius:16px;
     background:var(--surface);box-shadow:var(--shadow)}
   .downloads h2{font-size:20px;margin:10px 0 6px}
@@ -75,17 +75,20 @@
 
   <section class="downloads">
     <span class="eyebrow">下载</span>
-    <h2>直接体验，或拿走源码</h2>
-    <p>三个包都已内置 mock 数据（release 读 assets，不依赖本地服务），装上即可浏览原生页面。</p>
+    <h2>美团示例，装上看效果</h2>
+    <p>release 包默认走原生页面、内置 mock 数据，不依赖本地补丁服务；补丁包就是运行时请求的那个 zip。</p>
     <div class="download-actions">
-      <a class="btn primary" href="../downloads/dynamic_flutter-android.apk" data-path="downloads/dynamic_flutter-android.apk" download>
-        下载 APK <span>Android · release · arm64 · 26.9 MB</span>
+      <a class="btn primary" href="../downloads/meituan-android.apk" data-path="downloads/meituan-android.apk" data-asset="meituan-android.apk" download>
+        下载 APK <span>Android · release · arm64 · 43 MB · 调试签名</span>
       </a>
-      <a class="btn" href="../downloads/dynamic_flutter-macos.zip" data-path="downloads/dynamic_flutter-macos.zip" download>
-        下载 macOS 版 <span>app bundle · Apple Silicon (arm64) · 15 MB · 未签名，右键打开</span>
+      <a class="btn" href="../downloads/meituan-macos.zip" data-path="downloads/meituan-macos.zip" data-asset="meituan-macos.zip" download>
+        下载 macOS 版 <span>app bundle · Apple Silicon · 24 MB · 未公证，右键打开</span>
       </a>
-      <a class="btn" href="../downloads/dynamic_flutter-source.zip" data-path="downloads/dynamic_flutter-source.zip" download>
-        下载源码 <span>源码 + assets · 已剔除 .git / build / 文档 · 5.7 MB</span>
+      <a class="btn" href="../blog/meituan_example.zip" data-path="blog/meituan_example.zip" data-asset="meituan_example.zip" download>
+        下载示例源码 <span>meituan_app · 18 MB · 已剔除 build / patch</span>
+      </a>
+      <a class="btn" href="../blog/meituan_app.zip" data-path="blog/meituan_app.zip" data-asset="meituan_app.zip" download>
+        下载补丁包 <span>patch/meituan_app.zip · 572 KB · 热更请求用</span>
       </a>
     </div>
   </section>
@@ -130,17 +133,20 @@
   </section>
 
 
-  <footer>MIT · protocol 0.13.0</footer>
+  <footer>MIT · protocol 0.14.3</footer>
 </main>
 <script>
-  // 线上预览（html-preview.github.io 等）里相对路径会解析到预览域名下 → 404；
-  // 本地 file:// 打开则直接读仓库里的 ../downloads/。这里按运行位置切换基址。
+  // 下载地址：本地 file:// 直接读仓库里的相邻目录；线上按 RELEASE_TAG 切基址。
+  // 发布时由 `bash tool/package_apps.sh --release vX.Y.Z` 写入 tag，
+  // 未发布（空串）则回落到仓库 raw/main，保证页面随时可点。
+  var RELEASE_TAG = '';
   (function () {
-    var raw = 'https://github.com/JDongKhan/dynamic_flutter/raw/main/docs/';
     var isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     if (isLocal) return;
-    document.querySelectorAll('a[data-path]').forEach(function (a) {
-      a.href = raw + a.dataset.path;
+    var releaseBase = 'https://github.com/JDongKhan/dynamic_flutter/releases/download/' + RELEASE_TAG + '/';
+    var rawBase = 'https://github.com/JDongKhan/dynamic_flutter/raw/main/docs/';
+    document.querySelectorAll('a[data-asset]').forEach(function (a) {
+      a.href = RELEASE_TAG ? releaseBase + a.dataset.asset : rawBase + a.dataset.path;
     });
   })();
 </script>

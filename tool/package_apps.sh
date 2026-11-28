@@ -1,137 +1,245 @@
 #!/usr/bin/env bash
-# 构建 release 包并发布到 docs/downloads/：
-#   - Android: dynamic_flutter-android.apk（arm64 单 ABI）
-#   - macOS:   dynamic_flutter-macos.zip（ad-hoc 重签，未公证；按本机架构单架构构建）
+# meituan 示例 App 的发布打包：
+#   docs/downloads/meituan-android.apk   Android（release，debug 签名，arm64）
+#   docs/downloads/meituan-macos.zip     macOS（ad-hoc 重签，未公证；按本机架构）
+#   docs/blog/meituan_example.zip        示例源码（剔除 .git / build / patch / 文档）
+#   docs/blog/meituan_app.zip            热更补丁包（就是运行时请求的那个 zip）
+#
+# 为什么构建前要改路由配置：
+#   meituan 的页面默认走 JS（从 127.0.0.1:8766 拉补丁），下载到别人机器上
+#   没有这个服务就会黑屏报「JS 组件加载失败」。发布包必须自洽，所以打包时
+#   把 assets/api/route_mode.json 的 default 改成 native、remote 清空，
+#   构建完（成功或失败）自动还原，仓库里那份配置不受影响。
 #
 # macOS 为什么必须重签：
-#   `flutter build macos` 产出的 app 是 ad-hoc 签名（flags=0x2(adhoc)），但构建
-#   过程会改写 Frameworks 下的嵌套产物，导致 `spctl -a` 报
-#   "nested code is modified or invalid"。本地直接运行不受影响（没有
-#   com.apple.quarantine），一旦通过浏览器下载，zip 带上 quarantine →
-#   解压后的 app 被 Gatekeeper 判为「已损坏，无法打开」。
-#   对 app 做一次 ad-hoc 深度重签可让嵌套签名自洽（codesign --verify --deep
-#   --strict 通过），下载后提示变为「无法验证开发者」，右键打开即可运行。
-#
-# 真正「下载即双击打开」需要 Developer ID Application 证书 + notarize + staple，
-# 本机没有该证书时这一步做不到，详见 zip 内的「说明.txt」。
+#   `flutter build macos` 产物是 ad-hoc 签名，构建过程会改写 Frameworks 里的
+#   嵌套产物，`spctl -a` 报 "nested code is modified or invalid"。zip 经浏览器
+#   下载会带 com.apple.quarantine，不重签就会提示「已损坏」。深度重签后提示
+#   变为「无法验证开发者」，右键打开或点「打开.command」即可。
 #
 # 用法：
-#   bash tool/package_apps.sh                    # Android + macOS 都打包
-#   bash tool/package_apps.sh android            # 只打包 Android
-#   bash tool/package_apps.sh macos              # 只打包 macOS
-#   bash tool/package_apps.sh --skip-build       # 复用已有产物，只重签 / 拷贝
-#   bash tool/package_apps.sh android --skip-build
+#   bash tool/package_apps.sh                  # apk + macos + 两个 zip
+#   bash tool/package_apps.sh android          # 只打 apk
+#   bash tool/package_apps.sh macos            # 只打 macos
+#   bash tool/package_apps.sh zips             # 只产出 blog 的两个 zip
+#   bash tool/package_apps.sh --skip-build     # 复用已有 release 产物，只签名/拷贝
+#   bash tool/package_apps.sh --release v0.15.0
+#       打包并把 docs/blog/index.html 的下载地址切到
+#       https://github.com/JDongKhan/dynamic_flutter/releases/download/<tag>/
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-REPO_ROOT="$(pwd)"
-OUT_DIR="$REPO_ROOT/docs/downloads"
+ROOT="$(pwd)"
+MT="$ROOT/meituan"
+DL="$ROOT/docs/downloads"
+BLOG="$ROOT/docs/blog"
 
-ANDROID_APK_REL="example/build/app/outputs/flutter-apk/app-release.apk"
-ANDROID_OUT="$OUT_DIR/dynamic_flutter-android.apk"
+APK_OUT="$DL/meituan-android.apk"
+MAC_OUT="$DL/meituan-macos.zip"
+SRC_OUT="$BLOG/meituan_example.zip"
+PATCH_OUT="$BLOG/meituan_app.zip"
 
-MAC_APP_REL="example/build/macos/Build/Products/Release/flutter_hot.app"
-MAC_OUT="$OUT_DIR/dynamic_flutter-macos.zip"
+APK_SRC="$MT/build/app/outputs/flutter-apk/app-release.apk"
+MAC_SRC="$MT/build/macos/Build/Products/Release/meituan_app.app"
+PATCH_SRC="$MT/patch/meituan_app.zip"
+ROUTE_JSON="$MT/assets/api/route_mode.json"
 
 STAGE="$(mktemp -d)"
-trap 'rm -rf "$STAGE"' EXIT
+ROUTE_BAK=""
+
+restore() {
+  if [ -n "$ROUTE_BAK" ] && [ -f "$ROUTE_BAK" ]; then
+    cp "$ROUTE_BAK" "$ROUTE_JSON"
+  fi
+  rm -rf "$STAGE"
+  [ -n "$ROUTE_BAK" ] && rm -f "$ROUTE_BAK"
+  return 0
+}
+trap restore EXIT
 
 TARGET="all"
 SKIP_BUILD="no"
-for arg in "$@"; do
-  case "$arg" in
-    android | macos | all) TARGET="$arg" ;;
+RELEASE_TAG=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    android | macos | zips | all) TARGET="$1" ;;
     --skip-build) SKIP_BUILD="yes" ;;
+    --release)
+      shift
+      RELEASE_TAG="${1:-}"
+      if [ -z "$RELEASE_TAG" ]; then
+        echo "[package] --release 需要 tag，例如 --release v0.15.0"
+        exit 1
+      fi
+      ;;
     *)
-      echo "[package] 未知参数：$arg"
+      echo "[package] 未知参数：$1"
       exit 1
       ;;
   esac
+  shift
 done
 
-mkdir -p "$OUT_DIR"
+mkdir -p "$DL" "$BLOG"
+
+# 发布包自洽：默认走原生，且不去请求本地补丁服务。
+prepare_release_asset() {
+  if [ "$SKIP_BUILD" = "yes" ]; then
+    return 0
+  fi
+  ROUTE_BAK="$(mktemp)"
+  cp "$ROUTE_JSON" "$ROUTE_BAK"
+  python3 - "$ROUTE_JSON" <<'PY'
+import json, sys
+path = sys.argv[1]
+cfg = json.load(open(path))
+cfg['remote'] = 'https://github.com/JDongKhan/dynamic_flutter/raw/main/docs/blog/route_config.json'
+json.dump(cfg, open(path, 'w'), ensure_ascii=False, indent=2)
+print('[package] release 配置：remote → GitHub docs/blog/route_config.json')
+PY
+}
 
 package_android() {
   if [ "$SKIP_BUILD" = "no" ]; then
     echo "[android] 构建 release APK ..."
-    # --target-platform android-arm64：只编 arm64 的 Flutter 产物；
-    # ONLY_ARM64=true：连插件 AAR 里的 x86_64 / armeabi-v7a so 一起剔除
-    # （--target-platform / ndk.abiFilters 过滤不掉，见 android/app/build.gradle.kts）。
-    # --no-tree-shake-icons：icon_from_json.dart 的动态 IconData 不能 tree-shake。
-    ( cd example && ONLY_ARM64=true fvm flutter build apk --release --no-tree-shake-icons --target-platform android-arm64 )
+    ( cd "$MT" && ONLY_ARM64=true fvm flutter build apk --release --no-tree-shake-icons --target-platform android-arm64 )
   fi
-  local apk="$REPO_ROOT/$ANDROID_APK_REL"
-  if [ ! -f "$apk" ]; then
-    echo "[android] 未找到 $ANDROID_APK_REL，先去掉 --skip-build 构建"
+  if [ ! -f "$APK_SRC" ]; then
+    echo "[android] 未找到 ${APK_SRC#$ROOT/}，先去掉 --skip-build 构建"
     return 1
   fi
-  cp "$apk" "$ANDROID_OUT"
-  echo "[android] 已发布：${ANDROID_OUT}（$(du -h "$ANDROID_OUT" | cut -f1)）"
+  cp "$APK_SRC" "$APK_OUT"
+  echo "[android] 已发布：docs/downloads/meituan-android.apk（$(du -h "$APK_OUT" | cut -f1)）"
 }
 
 package_macos() {
   if [ "$SKIP_BUILD" = "no" ]; then
     echo "[mac] 构建 release ..."
-    # 新版 Xcode 的 lipo 不再支持一次 `-verify_arch` 传多个架构（会报
-    # "requires exactly one input file"），而 Flutter 3.41 的 release
-    # unpack 步骤仍按「多架构一次校验」调用，导致 macOS release 构建必失败。
-    # 这里用 FLUTTER_XCODE_ARCHS 限定为本机架构单架构构建规避（与 Android 的
-    # arm64 单 ABI 口径一致）；发布包因此只含当前 Mac 的架构。
-    ( cd example && FLUTTER_XCODE_ARCHS="$(uname -m)" fvm flutter build macos --release --no-tree-shake-icons )
+    # 新版 Xcode 的 lipo 不接受一次 -verify_arch 传多个架构，Flutter 3.41 的
+    # release unpack 仍按多架构调用 → 用 FLUTTER_XCODE_ARCHS 锁定本机架构。
+    ( cd "$MT" && FLUTTER_XCODE_ARCHS="$(uname -m)" fvm flutter build macos --release --no-tree-shake-icons )
   fi
-
-  local app="$REPO_ROOT/$MAC_APP_REL"
-  if [ ! -d "$app" ]; then
-    echo "[mac] 未找到 $MAC_APP_REL，先去掉 --skip-build 构建"
+  if [ ! -d "$MAC_SRC" ]; then
+    echo "[mac] 未找到 ${MAC_SRC#$ROOT/}，先去掉 --skip-build 构建"
     return 1
   fi
 
   echo "[mac] ad-hoc 深度重签（修嵌套签名）..."
-  codesign --force --deep --sign - "$app"
-  codesign --verify --deep --strict "$app"
-  echo "[mac] 签名校验通过；spctl 判定（未公证时必为 rejected，属预期）："
-  spctl -a -vv "$app" 2>&1 | head -3 || true
+  codesign --force --deep --sign - "$MAC_SRC"
+  codesign --verify --deep --strict "$MAC_SRC"
+  echo "[mac] 签名校验通过；spctl（未公证时必为 rejected，属预期）："
+  spctl -a -vv "$MAC_SRC" 2>&1 | head -3 || true
 
-  echo "[mac] 组装发布目录 ..."
-  mkdir -p "$STAGE/flutter_hot"
-  cp -R "$app" "$STAGE/flutter_hot/"
+  mkdir -p "$STAGE/meituan"
+  cp -R "$MAC_SRC" "$STAGE/meituan/"
 
-  cat > "$STAGE/flutter_hot/打开.command" <<'SH'
+  cat > "$STAGE/meituan/打开.command" <<'SH'
 #!/bin/bash
 # 去掉网页下载附加的 quarantine 属性后启动（App 为 ad-hoc 签名，未做 Apple 公证）。
 cd "$(dirname "$0")" || exit 1
-xattr -dr com.apple.quarantine flutter_hot.app 2>/dev/null
-open flutter_hot.app
+xattr -dr com.apple.quarantine meituan_app.app 2>/dev/null
+open meituan_app.app
 SH
-  chmod +x "$STAGE/flutter_hot/打开.command"
+  chmod +x "$STAGE/meituan/打开.command"
 
-  cat > "$STAGE/flutter_hot/说明.txt" <<'TXT'
-flutter_hot（macOS demo）
+  cat > "$STAGE/meituan/说明.txt" <<'TXT'
+meituan_app（macOS demo）
 ====================================
 
-这个 App 是本地构建的 ad-hoc 签名包，没有 Apple Developer ID 签名与公证。
-网页下载的压缩包会被 macOS 打上 com.apple.quarantine 标记，因此第一次双击
-可能提示「无法验证开发者」或「已损坏，无法打开」——这不是文件损坏。
+这是一个本地构建的 ad-hoc 签名包，没有 Apple Developer ID 签名与公证。
+网页下载的压缩包会被 macOS 打上 com.apple.quarantine 标记，第一次双击可能
+提示「无法验证开发者」或「已损坏，无法打开」——不是文件损坏。
 
 推荐方式（二选一）：
-1) 双击同目录下的「打开.command」，它会去掉 quarantine 标记并启动 App。
+1) 双击同目录下的「打开.command」，它去掉 quarantine 标记并启动 App。
 2) 终端进入本目录后执行：
-     xattr -dr com.apple.quarantine flutter_hot.app
-     open flutter_hot.app
+     xattr -dr com.apple.quarantine meituan_app.app
+     open meituan_app.app
 
-如果仍然提示无法打开，去「系统设置 → 隐私与安全性」里点「仍要打开」。
+仍然提示无法打开时，去「系统设置 → 隐私与安全性」点「仍要打开」。
+
+说明：发布包默认走 JS 页面，补丁从仓库 docs/blog/ 的 GitHub 直链拉取
+（不依赖本地 127.0.0.1 服务）；拉不到时自动降级为原生页面，不会黑屏。
 TXT
 
   rm -f "$MAC_OUT"
-  ( cd "$STAGE" && ditto -c -k --sequesterRsrc --keepParent flutter_hot "$MAC_OUT" )
-  echo "[mac] 已发布：${MAC_OUT}（$(du -h "$MAC_OUT" | cut -f1)）"
+  ( cd "$STAGE" && ditto -c -k --sequesterRsrc --keepParent meituan "$MAC_OUT" )
+  echo "[mac] 已发布：docs/downloads/meituan-macos.zip（$(du -h "$MAC_OUT" | cut -f1)）"
+}
+
+package_zips() {
+  echo "[zip] 示例源码 ..."
+  rm -f "$SRC_OUT"
+  rsync -a \
+    --exclude '.git' \
+    --exclude '.dart_tool' \
+    --exclude '.fvm' \
+    --exclude '.fvmrc' \
+    --exclude '.idea' \
+    --exclude '.DS_Store' \
+    --exclude 'build' \
+    --exclude 'patch' \
+    --exclude '*.iml' \
+    --exclude 'Pods' \
+    --exclude '.symlinks' \
+    --exclude '.gradle' \
+    --exclude 'local.properties' \
+    "$MT/" "$STAGE/meituan_app/"
+  ( cd "$STAGE" && zip -qry "$SRC_OUT" meituan_app )
+  echo "[zip] 已发布：docs/blog/meituan_example.zip（$(du -h "$SRC_OUT" | cut -f1)）"
+
+  if [ -f "$PATCH_SRC" ]; then
+    cp "$PATCH_SRC" "$PATCH_OUT"
+    echo "[zip] 已发布：docs/blog/meituan_app.zip（$(du -h "$PATCH_OUT" | cut -f1)）"
+  else
+    echo "[zip] 缺少 meituan/patch/meituan_app.zip：先在 meituan 里跑 build_runner"
+  fi
+
+  # 远程路由配置：dev 配置的副本，remote 清空（否则远程文件又会去拉自己）。
+  python3 - "$ROUTE_JSON" "$BLOG/route_config.json" <<'PYCONF'
+import json, sys
+src, dst = sys.argv[1], sys.argv[2]
+cfg = json.load(open(src))
+cfg['remote'] = ''
+json.dump(cfg, open(dst, 'w'), ensure_ascii=False, indent=2)
+print('[zip] 已发布：docs/blog/route_config.json（%d 条路由）' % len(cfg.get('routes', {})))
+PYCONF
+}
+
+# 发布时把 blog 首页的下载基址指到 GitHub Releases（本地 file:// 打开不受影响）。
+apply_release_tag() {
+  [ -z "$RELEASE_TAG" ] && return 0
+  python3 - "$BLOG/index.html" "$RELEASE_TAG" <<'PY'
+import re, sys
+path, tag = sys.argv[1], sys.argv[2]
+html = open(path).read()
+new, n = re.subn(r"var RELEASE_TAG = '[^']*';", "var RELEASE_TAG = '%s';" % tag, html, count=1)
+if n != 1:
+    raise SystemExit('[release] index.html 里没找到 RELEASE_TAG 占位')
+open(path, 'w').write(new)
+print('[release] blog 下载基址 → releases/download/%s/' % tag)
+PY
 }
 
 case "$TARGET" in
-  android) package_android ;;
-  macos) package_macos ;;
-  all)
+  android)
+    prepare_release_asset
     package_android
+    ;;
+  macos)
+    prepare_release_asset
     package_macos
     ;;
+  zips)
+    package_zips
+    ;;
+  all)
+    prepare_release_asset
+    package_android
+    package_macos
+    package_zips
+    ;;
 esac
+
+apply_release_tag
+echo "[package] 完成。"

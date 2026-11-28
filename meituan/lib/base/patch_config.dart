@@ -1,6 +1,7 @@
 /// 补丁包地址：所有 JsUiWidget 都从这里取。
 ///
-/// 补丁仍由本地服务分发（`meituan/server_main.dart` 暴露 `meituan/patch/`）。
+/// debug 由本地服务分发（`meituan/server_main.dart` 暴露 `meituan/patch/`），
+/// release 走 `docs/blog/` 的 GitHub 直链（见 dev_server.dart）。
 /// 只允许宿主侧文件引用；页面（会参与翻译）不要 import 本文件。
 library;
 
@@ -14,7 +15,7 @@ import 'dev_server.dart';
 const String patchModule = 'meituan_app';
 
 /// 本地补丁 zip（由 meituan/server_main.dart 暴露 meituan/patch/）。
-String get patchZipUrl => '$devServerBaseUrl/patch/$patchModule.zip';
+String get patchZipUrl => patchZipSourceUrl;
 
 /// 拼接单个组件的补丁 URL：
 ///   `<zip>?component=HomePage&entry=meituan_app/pages/home_page.js`
