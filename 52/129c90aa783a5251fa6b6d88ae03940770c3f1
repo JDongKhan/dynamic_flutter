@@ -1,0 +1,30 @@
+docs/blog/index.html
+  h_7886559d21515a 52,78-79,81-82,84-85,87-91,136,139-142,146-149
+docs/blog/route_config.json
+  h_7886559d21515a 1-366
+meituan/android/app/build.gradle.kts
+  h_7886559d21515a 8-14,38-51
+meituan/assets/api/route_mode.json
+  h_7886559d21515a 366
+meituan/lib/base/dev_server.dart
+  h_7886559d21515a 1-5,10-30
+meituan/lib/base/patch_config.dart
+  h_7886559d21515a 3-4,18
+meituan/lib/base/route_mode_service.dart
+  h_7886559d21515a 17,106-121,125-144
+meituan/patch/manifest.json
+  h_7886559d21515a 4
+tool/package_apps.sh
+  h_7886559d21515a 2-6,8-12,14-18,21-28,32-35,37-40,42-45,48-58,62-65,67-74,76,80,83-100,105,107-108,111-112,118-120,122-123,128-131,133-134,136,140-141,143,145-146,149-151,154,156-159,161-162,166-221,225-235,237,240,243-245
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "52129c90aa783a5251fa6b6d88ae03940770c3f1",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
