@@ -1,0 +1,26 @@
+meituan/assets/api/home/cats.json
+  h_7886559d21515a 19,55,73,91,97
+meituan/lib/base/app_routes.dart
+  h_7886559d21515a 63,67-72,97,106,110-127,150
+meituan/lib/pages/travel_page.dart
+  h_7886559d21515a 14-17,22
+meituan/lib/viewmodels/travel_vm.dart
+  h_7886559d21515a 21-25,479
+meituan/patch/manifest.json
+  h_7886559d21515a 4,21,41
+meituan/patch/meituan_app/pages/travel_page.js
+  h_7886559d21515a 46-49,53
+meituan/patch/meituan_app/viewmodels/travel_vm.js
+  h_7886559d21515a 14,53,329
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "b9987f43a43354af7353c6a7903a8ba30ef54750",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
