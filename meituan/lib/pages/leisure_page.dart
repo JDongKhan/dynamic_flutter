@@ -397,7 +397,10 @@ class _StoreCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String image = '${data['image']}';
-    return Container(
+    return GestureDetector(
+      onTap: () => MassageStore.vm.openShop(0),
+      behavior: HitTestBehavior.opaque,
+      child: Container(
       margin: const EdgeInsets.fromLTRB(12, 5, 12, 6),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -417,6 +420,7 @@ class _StoreCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

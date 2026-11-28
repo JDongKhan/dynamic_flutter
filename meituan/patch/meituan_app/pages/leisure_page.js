@@ -384,49 +384,53 @@ export class _StoreCard extends StatelessWidget {
   }
   build(context) {
     const image = "" + __nn(__idx(this.data, "image"));
-    return new Container({
-      "margin": (this.__k11 || (this.__k11 = EdgeInsets.fromLTRB({
-        "bottom": 6,
-        "left": 12,
-        "right": 12,
-        "top": 5
-      }))),
-      "padding": (this.__k12 || (this.__k12 = EdgeInsets.all({
-        "value": 10
-      }))),
-      "decoration": new BoxDecoration({
-        "color": (this.__k13 || (this.__k13 = new Color({
-          "value": 0xFFFFFFFF
+    return new GestureDetector({
+      "onTap": () => { return MassageStore.vm.openShop(0); },
+      "behavior": HitTestBehavior.opaque,
+      "child": new Container({
+        "margin": (this.__k11 || (this.__k11 = EdgeInsets.fromLTRB({
+          "bottom": 6,
+          "left": 12,
+          "right": 12,
+          "top": 5
         }))),
-        "borderRadius": BorderRadius.circular({
-          "radius": 12
-        }),
-        "border": Border.all({
-          "color": (this.__k14 || (this.__k14 = new Color({
-            "value": 0xFFF0F0F0
+        "padding": (this.__k12 || (this.__k12 = EdgeInsets.all({
+          "value": 10
+        }))),
+        "decoration": new BoxDecoration({
+          "color": (this.__k13 || (this.__k13 = new Color({
+            "value": 0xFFFFFFFF
           }))),
-          "width": 0.6
-        })
-      }),
-      "child": new Row({
-        "crossAxisAlignment": CrossAxisAlignment.start,
-        "children": [
-          new MpThumb({
-            "image": image,
-            "width": 86,
-            "height": 86,
-            "radius": 9
+          "borderRadius": BorderRadius.circular({
+            "radius": 12
           }),
-          (this.__k15 || (this.__k15 = new SizedBox({
-            "width": 10
-          }))),
-          new Expanded({
-            "child": new Column({
-              "crossAxisAlignment": CrossAxisAlignment.start,
-              "children": this._info()
-            })
+          "border": Border.all({
+            "color": (this.__k14 || (this.__k14 = new Color({
+              "value": 0xFFF0F0F0
+            }))),
+            "width": 0.6
           })
-        ]
+        }),
+        "child": new Row({
+          "crossAxisAlignment": CrossAxisAlignment.start,
+          "children": [
+            new MpThumb({
+              "image": image,
+              "width": 86,
+              "height": 86,
+              "radius": 9
+            }),
+            (this.__k15 || (this.__k15 = new SizedBox({
+              "width": 10
+            }))),
+            new Expanded({
+              "child": new Column({
+                "crossAxisAlignment": CrossAxisAlignment.start,
+                "children": this._info()
+              })
+            })
+          ]
+        })
       })
     });
   }

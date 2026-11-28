@@ -1,7 +1,7 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.3",
-  "buildTime": "2026-11-28T16:05:05.854421",
+  "buildTime": "2026-11-28T16:17:14.169358",
   "resources": {
     "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
     "packages/provider.js": "998f91ba6314dff5b811a88baacffdb07a6b35f0901eb5a04e5e8f1d65d93414",
@@ -37,7 +37,7 @@
     "meituan_app/pages/waimai_done_page.js": "7ac40dbd400a3272aac8427b1a76a362961f16048bdb2796e8fb10a1c7179a24",
     "meituan_app/pages/movie_page.js": "ca42e3b22a1e3ee2490212da6dcfd0cd8444a618bc044ae03b90f4c422f1ccfd",
     "meituan_app/pages/flash_page.js": "fb11d198fbe90b90b7e5b257a4d2db56a13ab5af69220f9b5ba811bde13b9e16",
-    "meituan_app/pages/leisure_page.js": "7cf3c516d4ea4d7c543dc478db5133de3a1b04107df97dff2cb32c183437c4eb",
+    "meituan_app/pages/leisure_page.js": "e9f5e5f6381e1abc1b549e6310748eaeed95a8ea6b4a3eac6bf21db30b8b1fd6",
     "meituan_app/pages/travel_page.js": "31780a20194ac82e80bacca7604c7922147d57096d2ee3a5ba0e1b006d52a035",
     "meituan_app/pages/mine_page.js": "ff94282ec18c5aae3a6a529b56ef89be1d1e32917766d496b1bbb7381133b1b8",
     "meituan_app/base/mp_video.js": "6dbe95f226795a977380fa07d2bf42f1935d6954bcbaab6e183b9237d0f8017e",
