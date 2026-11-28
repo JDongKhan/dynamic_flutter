@@ -6,10 +6,12 @@
 #   docs/blog/meituan_app.zip            热更补丁包（就是运行时请求的那个 zip）
 #
 # 为什么构建前要改路由配置：
-#   meituan 的页面默认走 JS（从 127.0.0.1:8766 拉补丁），下载到别人机器上
-#   没有这个服务就会黑屏报「JS 组件加载失败」。发布包必须自洽，所以打包时
-#   把 assets/api/route_mode.json 的 default 改成 native、remote 清空，
-#   构建完（成功或失败）自动还原，仓库里那份配置不受影响。
+#   meituan 的页面默认走 JS。App 里的补丁地址分两套（见 lib/base/dev_server.dart）：
+#   debug 只拉本地 127.0.0.1:8766，release 拉仓库 docs/blog/ 的 GitHub 直链。
+#   打包时把 assets/api/route_mode.json 的 remote 指向 GitHub 上那份
+#   docs/blog/route_config.json（45 条路由表），这样改了路由不用重发安装包，
+#   下次启动拉新的配置即可。构建完（成功或失败）自动还原仓库里那份配置。
+#   远端拉不到时 App 会自动降级成原生页面，不会黑屏。
 #
 # macOS 为什么必须重签：
 #   `flutter build macos` 产物是 ad-hoc 签名，构建过程会改写 Frameworks 里的

@@ -127,10 +127,10 @@ class RouteModeService {
     HttpClient? client;
     try {
       client = HttpClient()
-        ..connectionTimeout = const Duration(milliseconds: 600);
+        ..connectionTimeout = const Duration(seconds: 3);
       final HttpClientRequest request = await client.getUrl(Uri.parse(url));
       final HttpClientResponse response = await request.close().timeout(
-        const Duration(seconds: 3),
+        const Duration(seconds: 8),
       );
       await response.drain<void>();
       return response.statusCode == HttpStatus.ok;
@@ -171,10 +171,10 @@ class RouteModeService {
     HttpClient? client;
     try {
       client = HttpClient()
-        ..connectionTimeout = const Duration(milliseconds: 600);
+        ..connectionTimeout = const Duration(seconds: 3);
       final HttpClientRequest request = await client.getUrl(Uri.parse(url));
       final HttpClientResponse response = await request.close().timeout(
-        const Duration(seconds: 2),
+        const Duration(seconds: 8),
       );
       if (response.statusCode != HttpStatus.ok) {
         await response.drain<void>();
