@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../base/app_navigator.dart';
 import '../viewmodels/leisure_vm.dart';
+import '../viewmodels/massage_vm.dart';
 import '../widgets/mp_ui.dart';
 
 /// 休闲玩乐场景页（同一份代码同时产出原生与 JS 版本）。
@@ -259,13 +260,26 @@ class _LCat extends StatelessWidget {
   Widget build(BuildContext context) {
     final String emoji = '${data['emoji']}';
     final String label = '${data['label']}';
-    return Column(
-      children: [
-        Text(emoji, style: const TextStyle(fontSize: 24)),
-        const SizedBox(height: 3),
-        Text(label, maxLines: 1, style: const TextStyle(fontSize: 9.5, color: Color(0xFF333333))),
-      ],
+    return GestureDetector(
+      onTap: () => _onCatTap(label),
+      behavior: HitTestBehavior.opaque,
+      child: Column(
+        children: [
+          Text(emoji, style: const TextStyle(fontSize: 24)),
+          const SizedBox(height: 3),
+          Text(label, maxLines: 1, style: const TextStyle(fontSize: 9.5, color: Color(0xFF333333))),
+        ],
+      ),
     );
+  }
+
+  /// 分类格只在「按摩足疗」下有三级页面（img/4.jpg 店铺详情），其余仅提示。
+  void _onCatTap(String label) {
+    if (label == '按摩足疗') {
+      MassageStore.vm.openShop(0);
+      return;
+    }
+    AppNavigator.toast('该分类暂未接入，先看按摩足疗');
   }
 }
 

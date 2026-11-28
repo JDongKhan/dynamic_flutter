@@ -58,6 +58,11 @@ class FlashStoreVm extends ChangeNotifier {
 
   void pickTab(int index) {
     tabIndex = index;
+    if (index == 1) {
+      notifyListeners();
+      AppNavigator.openPage(MpRoutes.flashCategory);
+      return;
+    }
     notifyListeners();
   }
 
@@ -259,6 +264,13 @@ class FlashStoreVm extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// 购物车页首次进入时按原型（img/3.jpg）预置两行商品，避免空车。
+  void seedCartIfEmpty() {
+    if (cart.isNotEmpty) return;
+    cart.add(FlashCartLine(image: 'assets/cherry_berry.jpg', name: '智利车厘子 3J 250g', spec: '250g/份', price: 45.79, old: 59.8, tag: '3J'));
+    cart.add(FlashCartLine(image: 'assets/grapes.jpg', name: '缤纷什锦小番茄 400g', spec: '400g/份', price: 10.9, old: 11.31, checked: false));
+  }
+
   void openCart() {
     cartOpen = true;
     notifyListeners();
@@ -343,6 +355,193 @@ class FlashStoreVm extends ChangeNotifier {
   String get payAmountText => '¥${payAmount.toStringAsFixed(1)}';
   String get savedText => '¥${savedAmount.toStringAsFixed(1)}';
 
+  // =========================================================================
+  // 分类商品列表（img/2.jpg）
+  // =========================================================================
+
+  /// 顶部圆形品类条。
+  final List<MarketCat> marketCats = [
+    MarketCat(emoji: '🍒', label: '水果鲜花'),
+    MarketCat(emoji: '🥬', label: '蔬菜豆制品'),
+    MarketCat(emoji: '🥩', label: '肉禽蛋'),
+    MarketCat(emoji: '🐟', label: '海鲜水产'),
+    MarketCat(emoji: '🥛', label: '乳品烘焙'),
+    MarketCat(emoji: '🍱', label: '熟食快餐'),
+  ];
+
+  /// 左侧竖导航。
+  final List<String> marketNav = const [
+    '时令推荐',
+    '会员折扣',
+    '鲜花绿植',
+    '车厘子/草莓',
+    '柑/桔/橙/柚',
+    '蓝莓/奇异果',
+    '苹果/梨/蕉',
+    '果切',
+    '严选',
+    '葡提/小番茄',
+    '榴莲/热带果',
+    '柿子/枣/李',
+    '西瓜/蜜瓜',
+    '进口水果',
+  ];
+
+  /// 左侧竖导航选中下标。
+  int marketNavIndex = 0;
+
+  /// 筛选胶囊。
+  final List<String> marketChips = const ['全部', '省心价', '小象独家', '地标认证'];
+
+  /// 筛选胶囊选中下标（-1 表示没选）。
+  int marketChip = 0;
+
+  /// 排序：0 综合 / 1 销量 / 2 折扣 / 3 价格。
+  int marketSort = 0;
+
+  /// 分类页 banner。
+  final String marketBanner = 'assets/strawberry_banner.jpg';
+
+  /// 分类页搜索提示。
+  final String marketHint = '实现榴莲自由啦!';
+
+  /// 分类页商品。
+  final List<MarketItem> marketItems = [
+    MarketItem(image: 'assets/cherry_berry.jpg', name: '【空运尝鲜】智利车厘子4J 250g', sub: '超大果径｜南半球直采', price: 59.8, old: 79.8, badge: '4J', tag: '严选', hot: '', notes: const ['时令']),
+    MarketItem(image: 'assets/cherry_berry.jpg', name: '【空运尝鲜】智利车厘子3J 250g', sub: '果大过瘾｜南半球直采', price: 45.79, old: 59.9, badge: '3J', tag: '时令', hot: '2万人好评', notes: const ['秒杀价']),
+    MarketItem(image: 'assets/cherry_berry.jpg', name: '丹东99红颜草莓300g（单果15g起）', sub: '地标｜298项检测｜蜜蜂授粉', price: 29.89, old: 39.9, badge: '草莓季', tag: '时令', hot: '5万人好评', notes: const ['38%人回购', '榜单 时令上新榜第1名']),
+    MarketItem(image: 'assets/mandarins.jpg', name: '临海蜜橘950g(果径50mm起)', sub: '地标｜仅售11-12月｜千年特产', price: 9.9, old: 11.5, badge: '蜜橘', tag: '地标', hot: '', notes: const []),
+  ];
+
+  void pickMarketNav(int i) {
+    marketNavIndex = i;
+    notifyListeners();
+  }
+
+  void pickMarketChip(int i) {
+    marketChip = i;
+    notifyListeners();
+  }
+
+  void pickMarketSort(int i) {
+    marketSort = i;
+    notifyListeners();
+  }
+
+  void openCategory() {
+    AppNavigator.openPage(MpRoutes.flashCategory);
+  }
+
+  void openCartPage() {
+    AppNavigator.openPage(MpRoutes.flashCart);
+  }
+
+  /// 分类页「抢」→ 加进同一个购物车。
+  void addMarketItem(int i) {
+    final MarketItem it = marketItems[i];
+    cart.add(FlashCartLine(image: it.image, name: it.name, spec: '1份', price: it.price, old: it.old));
+    AppNavigator.toast('已加入购物车');
+    notifyListeners();
+  }
+
+  /// 店铺页「全部商品」页签 / 品类格 → 分类列表页。
+  void goCategory() {
+    AppNavigator.openPage(MpRoutes.flashCategory);
+  }
+
+  // =========================================================================
+  // 购物车页（img/3.jpg）
+  // =========================================================================
+
+  /// 全场换购商品。
+  final List<SwapItem> swapItems = [
+    SwapItem(image: 'assets/lemons.jpg', price: 9.9, old: 12.9, discount: '7.7折'),
+    SwapItem(image: 'assets/bananas.jpg', price: 8.2, old: 8.8, discount: '9.3折'),
+    SwapItem(image: 'assets/watermelon.jpg', price: 25.9, old: 29.9, discount: '8.7折'),
+    SwapItem(image: 'assets/cherry_berry.jpg', price: 18.9, old: 21.9, discount: '8.6折'),
+    SwapItem(image: 'assets/mandarins.jpg', price: 10.9, old: 11.9, discount: '9.2折'),
+  ];
+
+  /// 满赠门槛与差额（原型文案）。
+  final String giftTip = '满199/269元可选赠品(赠完即止)，还差153.21元，可获得满199元的赠品';
+  final String giftName = '小象 × 它基金联名粘毛器1+3组合(180张)';
+  final String giftGap = '还差153.21元可选赠品';
+
+  /// 购物车行勾选总价。
+  num get checkedTotal {
+    num total = 0;
+    for (var i = 0; i < cart.length; i++) {
+      if (cart[i].checked) {
+        total = total + cart[i].price * cart[i].qty;
+      }
+    }
+    return total;
+  }
+
+  /// 打包费（原型 ¥46.29 = ¥45.79 + ¥0.5）。
+  num get cartPackFee => cart.isEmpty ? 0 : 0.5;
+
+  num get cartPayTotal => checkedTotal + cartPackFee;
+
+  String get cartPayText => '¥${cartPayTotal.toStringAsFixed(2)}';
+
+  int get checkedCount {
+    int total = 0;
+    for (var i = 0; i < cart.length; i++) {
+      if (cart[i].checked) {
+        total = total + 1;
+      }
+    }
+    return total;
+  }
+
+  String get checkedCountText => '$checkedCount';
+
+  bool get allChecked {
+    if (cart.isEmpty) return false;
+    for (var i = 0; i < cart.length; i++) {
+      if (!cart[i].checked) return false;
+    }
+    return true;
+  }
+
+  void toggleLine(int i) {
+    cart[i].checked = !cart[i].checked;
+    notifyListeners();
+  }
+
+  void incLine(int i) {
+    final FlashCartLine old = cart[i];
+    cart[i] = FlashCartLine(image: old.image, name: old.name, spec: old.spec, price: old.price, old: old.old, qty: old.qty + 1, checked: old.checked);
+    notifyListeners();
+  }
+
+  void decLine(int i) {
+    final FlashCartLine old = cart[i];
+    if (old.qty <= 1) return;
+    cart[i] = FlashCartLine(image: old.image, name: old.name, spec: old.spec, price: old.price, old: old.old, qty: old.qty - 1, checked: old.checked);
+    notifyListeners();
+  }
+
+  void toggleAll() {
+    final bool next = !allChecked;
+    for (var i = 0; i < cart.length; i++) {
+      cart[i].checked = next;
+    }
+    notifyListeners();
+  }
+
+  /// 结算 → 支付成功页。
+  void cartSettle() {
+    if (checkedTotal <= 0) {
+      AppNavigator.toast('请先勾选要结算的商品');
+      return;
+    }
+    orderNo = 'SG2611280002';
+    notifyListeners();
+    AppNavigator.openPage(MpRoutes.flashDone);
+  }
+
   /// 极速支付 → 支付成功页。
   void payFlash() {
     orderNo = 'SG2611280001';
@@ -353,15 +552,53 @@ class FlashStoreVm extends ChangeNotifier {
 }
 
 /// 购物车里的一个商品行。
-class FlashCartLine {
-  FlashCartLine({required this.image, required this.name, required this.spec, required this.price, required this.old, this.qty = 1});
+/// 分类页顶部圆形品类。
+class MarketCat {
+  MarketCat({required this.emoji, required this.label});
 
+  final String emoji;
+  final String label;
+}
+
+class FlashCartLine {
+  FlashCartLine({required this.image, required this.name, required this.spec, required this.price, required this.old, this.qty = 1, this.checked = true, this.tag = ''});
+
+  /// 商品图角标（如「3J」「4J」），空串表示不显示。
+  final String tag;
   final String image;
   final String name;
   final String spec;
   final num price;
   final num old;
   final int qty;
+
+  /// 购物车页是否勾选（img/3.jpg 的行首绿勾）。
+  bool checked;
+}
+
+/// 小象超市分类列表（img/2.jpg）的一个商品。
+class MarketItem {
+  MarketItem({required this.image, required this.name, required this.sub, required this.price, required this.old, required this.badge, required this.tag, required this.hot, required this.notes});
+
+  final String image;
+  final String name;
+  final String sub;
+  final num price;
+  final num old;
+  final String badge;
+  final String tag;
+  final String hot;
+  final List<String> notes;
+}
+
+/// 购物车页（img/3.jpg）全场换购的一个商品。
+class SwapItem {
+  SwapItem({required this.image, required this.price, required this.old, required this.discount});
+
+  final String image;
+  final num price;
+  final num old;
+  final String discount;
 }
 
 /// 闪购店铺页 / 结算浮层 / 支付成功页共用的状态（同一模块只求值一次）。

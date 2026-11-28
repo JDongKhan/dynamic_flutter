@@ -4,7 +4,7 @@
 
 import { FlashStoreVm } from '../../viewmodels/flash_store_vm.js';
 import { MpColors } from '../mp_ui.js';
-import { Alignment, Border, BorderRadius, BorderSide, BoxDecoration, Color, Colors, Container, EdgeInsets, Expanded, FontWeight, InkWell, Row, SafeArea, SizedBox, StatelessWidget, Text, TextOverflow, TextStyle } from '../../../flutter.js';
+import { Alignment, Border, BorderRadius, BorderSide, BoxDecoration, Color, Colors, Container, EdgeInsets, Expanded, FontWeight, GestureDetector, InkWell, Row, SafeArea, SizedBox, StatelessWidget, Text, TextOverflow, TextStyle } from '../../../flutter.js';
 
 // 组件 BottomBar
 export class BottomBar extends StatelessWidget {
@@ -38,16 +38,23 @@ export class BottomBar extends StatelessWidget {
         "top": false,
         "child": new Row({
           "children": [
-            (this.__k2 || (this.__k2 = new Text({
-              "data": "🛍️",
-              "style": new TextStyle({
-                "fontSize": 20
-              })
-            }))),
-            (this.__k3 || (this.__k3 = new SizedBox({
-              "width": 8
-            }))),
-            (this.__k4 || (this.__k4 = new Expanded({
+            new GestureDetector({
+              "onTap": () => { return this.vm.openCartPage(); },
+              "child": (this.__k2 || (this.__k2 = new Row({
+                "children": [
+                  new Text({
+                    "style": new TextStyle({
+                      "fontSize": 20
+                    }),
+                    "data": "🛍️"
+                  }),
+                  new SizedBox({
+                    "width": 8
+                  })
+                ]
+              })))
+            }),
+            (this.__k3 || (this.__k3 = new Expanded({
               "child": new Text({
                 "maxLines": 1,
                 "overflow": TextOverflow.ellipsis,
@@ -60,7 +67,7 @@ export class BottomBar extends StatelessWidget {
                 "data": "配送¥3(满35免配送费)|打包费¥0起"
               })
             }))),
-            (this.__k3 || (this.__k3 = new SizedBox({
+            (this.__k4 || (this.__k4 = new SizedBox({
               "width": 8
             }))),
             ...((this.vm.qtyCount === 0) ? [new Container({

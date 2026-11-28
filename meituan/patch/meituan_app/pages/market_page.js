@@ -4,11 +4,12 @@
 
 import { MarketVm } from '../viewmodels/market_vm.js';
 import { MpColors } from '../widgets/mp_ui.js';
+import { FlashStore } from '../viewmodels/flash_store_vm.js';
 import { AppNavigator } from '../base/app_navigator.js';
 import { MpSubNav } from '../widgets/mp_ui.js';
 import { MpThumb } from '../widgets/mp_ui.js';
 import { MpSection } from '../widgets/mp_ui.js';
-import { Align, Alignment, Border, BorderRadius, BoxDecoration, BoxFit, BoxShape, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, IconButton, Icons, Image, LinearGradient, ListView, Padding, Positioned, Radius, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../../flutter.js';
+import { Align, Alignment, Border, BorderRadius, BoxDecoration, BoxFit, BoxShape, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, GestureDetector, HitTestBehavior, Icon, IconButton, Icons, Image, LinearGradient, ListView, Padding, Positioned, Radius, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../../flutter.js';
 import { ChangeNotifierProvider } from '../../packages/provider.js';
 
 // 组件 MarketPage
@@ -425,37 +426,41 @@ export class _MCat extends StatelessWidget {
     const color = new Color({value: colorRaw});
     const emoji = "" + __nn(__idx(this.data, "emoji"));
     const label = "" + __nn(__idx(this.data, "label"));
-    return new Column({
-      "children": [
-        new Container({
-          "width": 50,
-          "height": 50,
-          "decoration": new BoxDecoration({
-            "color": color,
-            "shape": BoxShape.circle
-          }),
-          "alignment": Alignment.center,
-          "child": new Text({
-            "style": (this.__k0 || (this.__k0 = new TextStyle({
-              "fontSize": 25
-            }))),
-            "data": emoji
-          })
-        }),
-        (this.__k1 || (this.__k1 = new SizedBox({
-          "height": 4
-        }))),
-        new Text({
-          "maxLines": 1,
-          "style": (this.__k2 || (this.__k2 = new TextStyle({
-            "color": new Color({
-              "value": 0xFF333333
+    return new GestureDetector({
+      "onTap": () => { return FlashStore.vm.openCategory(); },
+      "behavior": HitTestBehavior.opaque,
+      "child": new Column({
+        "children": [
+          new Container({
+            "width": 50,
+            "height": 50,
+            "decoration": new BoxDecoration({
+              "color": color,
+              "shape": BoxShape.circle
             }),
-            "fontSize": 9
+            "alignment": Alignment.center,
+            "child": new Text({
+              "style": (this.__k0 || (this.__k0 = new TextStyle({
+                "fontSize": 25
+              }))),
+              "data": emoji
+            })
+          }),
+          (this.__k1 || (this.__k1 = new SizedBox({
+            "height": 4
           }))),
-          "data": label
-        })
-      ]
+          new Text({
+            "maxLines": 1,
+            "style": (this.__k2 || (this.__k2 = new TextStyle({
+              "color": new Color({
+                "value": 0xFF333333
+              }),
+              "fontSize": 9
+            }))),
+            "data": label
+          })
+        ]
+      })
     });
   }
 }

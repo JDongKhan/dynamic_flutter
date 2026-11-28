@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../base/app_navigator.dart';
+import '../viewmodels/flash_store_vm.dart';
 import '../viewmodels/market_vm.dart';
 import '../widgets/mp_ui.dart';
 
@@ -271,18 +272,22 @@ class _MCat extends StatelessWidget {
     final Color color = Color(colorRaw);
     final String emoji = '${data['emoji']}';
     final String label = '${data['label']}';
-    return Column(
-      children: [
-        Container(
-          width: 50,
-          height: 50,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          alignment: Alignment.center,
-          child: Text(emoji, style: const TextStyle(fontSize: 25)),
-        ),
-        const SizedBox(height: 4),
-        Text(label, maxLines: 1, style: const TextStyle(fontSize: 9, color: Color(0xFF333333))),
-      ],
+    return GestureDetector(
+      onTap: () => FlashStore.vm.openCategory(),
+      behavior: HitTestBehavior.opaque,
+      child: Column(
+        children: [
+          Container(
+            width: 50,
+            height: 50,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            alignment: Alignment.center,
+            child: Text(emoji, style: const TextStyle(fontSize: 25)),
+          ),
+          const SizedBox(height: 4),
+          Text(label, maxLines: 1, style: const TextStyle(fontSize: 9, color: Color(0xFF333333))),
+        ],
+      ),
     );
   }
 }

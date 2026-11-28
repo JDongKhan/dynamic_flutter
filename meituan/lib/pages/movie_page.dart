@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../base/app_navigator.dart';
+import '../viewmodels/movie_show_vm.dart';
 import '../viewmodels/movie_vm.dart';
 import '../widgets/mp_ui.dart';
 
@@ -280,7 +281,8 @@ class _PosterGrid extends StatelessWidget {
     for (var i = 0; i < posters.length; i++) {
       if (i > 0) out.add(const SizedBox(width: 8));
       final Map<String, dynamic> cell281 = posters[i];
-      out.add(Expanded(child: _PosterItem(data: cell281)));
+      final int idx = i;
+      out.add(Expanded(child: _PosterItem(data: cell281, index: idx)));
     }
     return out;
   }
@@ -298,9 +300,10 @@ class _PosterGrid extends StatelessWidget {
 }
 
 class _PosterItem extends StatelessWidget {
-  const _PosterItem({required this.data});
+  const _PosterItem({required this.data, required this.index});
 
   final Map<String, dynamic> data;
+  final int index;
 
   @override
   Widget build(BuildContext context) {
@@ -308,7 +311,9 @@ class _PosterItem extends StatelessWidget {
     final String tag = '${data['tag']}';
     final String title = '${data['title']}';
     final String rating = '${data['rating']}';
-    return Column(
+    return GestureDetector(
+      onTap: () => MovieShowStore.vm.openDetail(index),
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ClipRRect(
@@ -340,6 +345,7 @@ class _PosterItem extends StatelessWidget {
           child: const Text('购票', style: TextStyle(fontSize: 9, fontWeight: FontWeight.w600, color: Color(0xFF3A2D00))),
         ),
       ],
+      ),
     );
   }
 }

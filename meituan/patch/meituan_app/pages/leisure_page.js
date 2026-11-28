@@ -4,10 +4,11 @@
 
 import { LeisureVm } from '../viewmodels/leisure_vm.js';
 import { MpColors } from '../widgets/mp_ui.js';
+import { MassageStore } from '../viewmodels/massage_vm.js';
 import { AppNavigator } from '../base/app_navigator.js';
 import { MpSubNav } from '../widgets/mp_ui.js';
 import { MpThumb } from '../widgets/mp_ui.js';
-import { Alignment, Axis, Border, BorderRadius, BoxDecoration, BoxFit, BoxShape, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, Flexible, FontWeight, Icon, IconButton, Icons, Image, LinearGradient, ListView, MainAxisAlignment, Padding, Positioned, Radius, Row, SafeArea, Scaffold, SingleChildScrollView, SizedBox, Spacer, Stack, StatelessWidget, Text, TextDecoration, TextOverflow, TextSpan, TextStyle, double } from '../../flutter.js';
+import { Alignment, Axis, Border, BorderRadius, BoxDecoration, BoxFit, BoxShape, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, Flexible, FontWeight, GestureDetector, HitTestBehavior, Icon, IconButton, Icons, Image, LinearGradient, ListView, MainAxisAlignment, Padding, Positioned, Radius, Row, SafeArea, Scaffold, SingleChildScrollView, SizedBox, Spacer, Stack, StatelessWidget, Text, TextDecoration, TextOverflow, TextSpan, TextStyle, double } from '../../flutter.js';
 import { ChangeNotifierProvider } from '../../packages/provider.js';
 
 // 组件 LeisurePage
@@ -617,29 +618,40 @@ export class _LCat extends StatelessWidget {
   build(context) {
     const emoji = "" + __nn(__idx(this.data, "emoji"));
     const label = "" + __nn(__idx(this.data, "label"));
-    return new Column({
-      "children": [
-        new Text({
-          "style": (this.__k0 || (this.__k0 = new TextStyle({
-            "fontSize": 24
+    return new GestureDetector({
+      "onTap": () => { return this._onCatTap(label); },
+      "behavior": HitTestBehavior.opaque,
+      "child": new Column({
+        "children": [
+          new Text({
+            "style": (this.__k0 || (this.__k0 = new TextStyle({
+              "fontSize": 24
+            }))),
+            "data": emoji
+          }),
+          (this.__k1 || (this.__k1 = new SizedBox({
+            "height": 3
           }))),
-          "data": emoji
-        }),
-        (this.__k1 || (this.__k1 = new SizedBox({
-          "height": 3
-        }))),
-        new Text({
-          "maxLines": 1,
-          "style": (this.__k2 || (this.__k2 = new TextStyle({
-            "color": new Color({
-              "value": 0xFF333333
-            }),
-            "fontSize": 9.5
-          }))),
-          "data": label
-        })
-      ]
+          new Text({
+            "maxLines": 1,
+            "style": (this.__k2 || (this.__k2 = new TextStyle({
+              "color": new Color({
+                "value": 0xFF333333
+              }),
+              "fontSize": 9.5
+            }))),
+            "data": label
+          })
+        ]
+      })
     });
+  }
+  _onCatTap(label) {
+    if ((label === "按摩足疗")) {
+      MassageStore.vm.openShop(0);
+      return;
+    }
+    AppNavigator.toast("该分类暂未接入，先看按摩足疗");
   }
 }
 

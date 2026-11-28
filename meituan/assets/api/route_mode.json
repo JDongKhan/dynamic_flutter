@@ -31,7 +31,18 @@
     "/travel/train",
     "/travel/train/done",
     "/travel/hotel/list",
-    "/travel/train/list"
+    "/travel/train/list",
+    "/medicine",
+    "/medicine/list",
+    "/medicine/detail",
+    "/medicine/done",
+    "/massage/store",
+    "/massage/done",
+    "/movie/detail",
+    "/movie/cinema",
+    "/movie/done",
+    "/flash/category",
+    "/flash/cart"
   ],
   "routes": {
     "/": "js",
@@ -64,6 +75,17 @@
     "/travel/train": "js",
     "/travel/train/done": "js",
     "/travel/hotel/list": "js",
-    "/travel/train/list": "js"
+    "/travel/train/list": "js",
+    "/medicine": "js",
+    "/medicine/list": "js",
+    "/medicine/detail": "js",
+    "/medicine/done": "js",
+    "/massage/store": "js",
+    "/massage/done": "js",
+    "/movie/detail": "js",
+    "/movie/cinema": "js",
+    "/movie/done": "js",
+    "/flash/category": "js",
+    "/flash/cart": "js"
   }
 }

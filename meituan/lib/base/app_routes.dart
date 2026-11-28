@@ -14,6 +14,17 @@ import '../pages/flash_store_page.dart';
 import '../pages/leisure_page.dart';
 import 'shell_host.dart';
 import '../pages/market_page.dart';
+import '../pages/massage_done_page.dart';
+import '../pages/massage_store_page.dart';
+import '../pages/medicine_detail_page.dart';
+import '../pages/medicine_done_page.dart';
+import '../pages/medicine_list_page.dart';
+import '../pages/medicine_page.dart';
+import '../pages/movie_cinema_page.dart';
+import '../pages/movie_detail_page.dart';
+import '../pages/movie_done_page.dart';
+import '../pages/flash_cart_page.dart';
+import '../pages/flash_category_page.dart';
 import '../pages/movie_page.dart';
 import '../pages/paotui_page.dart';
 import '../pages/travel_hotel_done_page.dart';
@@ -141,6 +152,28 @@ Widget _nativePage(String route) {
       return const FlashDonePage();
     case MpRoutes.market:
       return const MarketPage();
+    case MpRoutes.medicine:
+      return const MedicinePage();
+    case MpRoutes.medicineList:
+      return const MedicineListPage();
+    case MpRoutes.medicineDetail:
+      return const MedicineDetailPage();
+    case MpRoutes.medicineDone:
+      return const MedicineDonePage();
+    case MpRoutes.massageStore:
+      return const MassageStorePage();
+    case MpRoutes.massageDone:
+      return const MassageDonePage();
+    case MpRoutes.movieDetail:
+      return const MovieDetailPage();
+    case MpRoutes.movieCinema:
+      return const MovieCinemaPage();
+    case MpRoutes.movieDone:
+      return const MovieDonePage();
+    case MpRoutes.flashCategory:
+      return const FlashCategoryPage();
+    case MpRoutes.flashCart:
+      return const FlashCartPage();
   }
   return _RouteErrorPage(message: '未实现路由：$route');
 }

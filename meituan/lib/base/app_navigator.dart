@@ -46,11 +46,32 @@ class MpRoutes {
   static const String travelTrainDone = '/travel/train/done';
   static const String paotui = '/paotui';
   static const String movie = '/movie';
+
+  /// 电影演出：影片详情（影院排期） → 影院详情（场次） → 购票成功。
+  static const String movieDetail = '/movie/detail';
+  static const String movieCinema = '/movie/cinema';
+  static const String movieDone = '/movie/done';
+
   static const String leisure = '/leisure';
   static const String flash = '/flash';
   static const String flashStore = '/flash/store';
   static const String flashDone = '/flash/done';
+
+  /// 小象超市：分类商品列表 → 购物车。
+  static const String flashCategory = '/flash/category';
+  static const String flashCart = '/flash/cart';
+
   static const String market = '/market';
+
+  /// 看病买药：二级页 → 药品列表 → 药品详情 → 支付成功。
+  static const String medicine = '/medicine';
+  static const String medicineList = '/medicine/list';
+  static const String medicineDetail = '/medicine/detail';
+  static const String medicineDone = '/medicine/done';
+
+  /// 按摩足疗：店铺列表 → 店铺详情（团购） → 购买成功。
+  static const String massageStore = '/massage/store';
+  static const String massageDone = '/massage/done';
 }
 
 class AppNavigator {

@@ -22,8 +22,15 @@ class BottomBar extends StatelessWidget {
         top: false,
         child: Row(
           children: [
-            const Text('🛍️', style: TextStyle(fontSize: 20)),
-            const SizedBox(width: 8),
+            GestureDetector(
+              onTap: () => vm.openCartPage(),
+              child: const Row(
+                children: [
+                  Text('🛍️', style: TextStyle(fontSize: 20)),
+                  SizedBox(width: 8),
+                ],
+              ),
+            ),
             const Expanded(
               child: Text(
                 '配送¥3(满35免配送费)|打包费¥0起',

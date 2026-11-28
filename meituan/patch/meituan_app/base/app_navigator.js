@@ -39,11 +39,22 @@ MpRoutes.travelTrain = "/travel/train";
 MpRoutes.travelTrainDone = "/travel/train/done";
 MpRoutes.paotui = "/paotui";
 MpRoutes.movie = "/movie";
+MpRoutes.movieDetail = "/movie/detail";
+MpRoutes.movieCinema = "/movie/cinema";
+MpRoutes.movieDone = "/movie/done";
 MpRoutes.leisure = "/leisure";
 MpRoutes.flash = "/flash";
 MpRoutes.flashStore = "/flash/store";
 MpRoutes.flashDone = "/flash/done";
+MpRoutes.flashCategory = "/flash/category";
+MpRoutes.flashCart = "/flash/cart";
 MpRoutes.market = "/market";
+MpRoutes.medicine = "/medicine";
+MpRoutes.medicineList = "/medicine/list";
+MpRoutes.medicineDetail = "/medicine/detail";
+MpRoutes.medicineDone = "/medicine/done";
+MpRoutes.massageStore = "/massage/store";
+MpRoutes.massageDone = "/massage/done";
 
 // 模型 AppNavigator
 export class AppNavigator {

@@ -1,35 +1,185 @@
 {
   "pageSize": 15,
   "items": [
-    { "emoji": "🥡", "label": "外卖", "route": "/waimai", "badge": "" },
-    { "emoji": "🎟️", "label": "团购", "route": "/tuangou", "badge": "" },
-    { "emoji": "🏨", "label": "酒店民宿", "route": "/travel", "badge": "" },
-    { "emoji": "⚡", "label": "闪购", "route": "/flash", "badge": "" },
-    { "emoji": "💊", "label": "看病买药", "route": "", "badge": "" },
-    { "emoji": "🐘", "label": "小象超市", "route": "/market", "badge": "车厘子" },
-    { "emoji": "🍜", "label": "美食", "route": "/tuangou", "badge": "" },
-    { "emoji": "🎡", "label": "休闲玩乐", "route": "/leisure", "badge": "" },
-    { "emoji": "🏛️", "label": "景点游玩", "route": "/travel", "badge": "神券" },
-    { "emoji": "🎬", "label": "电影演出", "route": "/movie", "badge": "" },
-    { "emoji": "💆", "label": "按摩足疗", "route": "/leisure", "badge": "" },
-    { "emoji": "✈️", "label": "机票火车票", "route": "/travel", "badge": "" },
-    { "emoji": "🏃", "label": "跑腿", "route": "/paotui", "badge": "" },
-    { "emoji": "🍎", "label": "免费水果", "route": "", "badge": "" },
-    { "emoji": "🏖️", "label": "旅游度假", "route": "/travel", "badge": "" },
-    { "emoji": "🚄", "label": "火车票", "route": "/travel", "badge": "" },
-    { "emoji": "🛵", "label": "骑车", "route": "/paotui", "badge": "" },
-    { "emoji": "🏦", "label": "借钱", "route": "", "badge": "" },
-    { "emoji": "🎁", "label": "签到领券", "route": "", "badge": "领" },
-    { "emoji": "🧋", "label": "甜品饮品", "route": "/tuangou", "badge": "" },
-    { "emoji": "🍲", "label": "火锅", "route": "/tuangou", "badge": "" },
-    { "emoji": "🍣", "label": "日料", "route": "/tuangou", "badge": "" },
-    { "emoji": "🛒", "label": "超市便利", "route": "/market", "badge": "" },
-    { "emoji": "💐", "label": "鲜花绿植", "route": "/flash", "badge": "" },
-    { "emoji": "🐶", "label": "宠物", "route": "/flash", "badge": "" },
-    { "emoji": "👶", "label": "亲子", "route": "/leisure", "badge": "" },
-    { "emoji": "💅", "label": "丽人", "route": "/leisure", "badge": "" },
-    { "emoji": "🏋️", "label": "健身", "route": "/leisure", "badge": "" },
-    { "emoji": "🎤", "label": "KTV", "route": "/leisure", "badge": "" },
-    { "emoji": "🎮", "label": "电玩", "route": "/leisure", "badge": "" }
+    {
+      "emoji": "🥡",
+      "label": "外卖",
+      "route": "/waimai",
+      "badge": ""
+    },
+    {
+      "emoji": "🎟️",
+      "label": "团购",
+      "route": "/tuangou",
+      "badge": ""
+    },
+    {
+      "emoji": "🏨",
+      "label": "酒店民宿",
+      "route": "/travel",
+      "badge": ""
+    },
+    {
+      "emoji": "⚡",
+      "label": "闪购",
+      "route": "/flash",
+      "badge": ""
+    },
+    {
+      "emoji": "💊",
+      "label": "看病买药",
+      "route": "/medicine",
+      "badge": ""
+    },
+    {
+      "emoji": "🐘",
+      "label": "小象超市",
+      "route": "/market",
+      "badge": "车厘子"
+    },
+    {
+      "emoji": "🍜",
+      "label": "美食",
+      "route": "/tuangou",
+      "badge": ""
+    },
+    {
+      "emoji": "🎡",
+      "label": "休闲玩乐",
+      "route": "/leisure",
+      "badge": ""
+    },
+    {
+      "emoji": "🏛️",
+      "label": "景点游玩",
+      "route": "/travel",
+      "badge": "神券"
+    },
+    {
+      "emoji": "🎬",
+      "label": "电影演出",
+      "route": "/movie",
+      "badge": ""
+    },
+    {
+      "emoji": "💆",
+      "label": "按摩足疗",
+      "route": "/leisure",
+      "badge": ""
+    },
+    {
+      "emoji": "✈️",
+      "label": "机票火车票",
+      "route": "/travel",
+      "badge": ""
+    },
+    {
+      "emoji": "🏃",
+      "label": "跑腿",
+      "route": "/paotui",
+      "badge": ""
+    },
+    {
+      "emoji": "🍎",
+      "label": "免费水果",
+      "route": "",
+      "badge": ""
+    },
+    {
+      "emoji": "🏖️",
+      "label": "旅游度假",
+      "route": "/travel",
+      "badge": ""
+    },
+    {
+      "emoji": "🚄",
+      "label": "火车票",
+      "route": "/travel",
+      "badge": ""
+    },
+    {
+      "emoji": "🛵",
+      "label": "骑车",
+      "route": "/paotui",
+      "badge": ""
+    },
+    {
+      "emoji": "🏦",
+      "label": "借钱",
+      "route": "",
+      "badge": ""
+    },
+    {
+      "emoji": "🎁",
+      "label": "签到领券",
+      "route": "",
+      "badge": "领"
+    },
+    {
+      "emoji": "🧋",
+      "label": "甜品饮品",
+      "route": "/tuangou",
+      "badge": ""
+    },
+    {
+      "emoji": "🍲",
+      "label": "火锅",
+      "route": "/tuangou",
+      "badge": ""
+    },
+    {
+      "emoji": "🍣",
+      "label": "日料",
+      "route": "/tuangou",
+      "badge": ""
+    },
+    {
+      "emoji": "🛒",
+      "label": "超市便利",
+      "route": "/market",
+      "badge": ""
+    },
+    {
+      "emoji": "💐",
+      "label": "鲜花绿植",
+      "route": "/flash",
+      "badge": ""
+    },
+    {
+      "emoji": "🐶",
+      "label": "宠物",
+      "route": "/flash",
+      "badge": ""
+    },
+    {
+      "emoji": "👶",
+      "label": "亲子",
+      "route": "/leisure",
+      "badge": ""
+    },
+    {
+      "emoji": "💅",
+      "label": "丽人",
+      "route": "/leisure",
+      "badge": ""
+    },
+    {
+      "emoji": "🏋️",
+      "label": "健身",
+      "route": "/leisure",
+      "badge": ""
+    },
+    {
+      "emoji": "🎤",
+      "label": "KTV",
+      "route": "/leisure",
+      "badge": ""
+    },
+    {
+      "emoji": "🎮",
+      "label": "电玩",
+      "route": "/leisure",
+      "badge": ""
+    }
   ]
 }

@@ -5,10 +5,11 @@
 import { MovieVm } from '../viewmodels/movie_vm.js';
 import { MpColors } from '../widgets/mp_ui.js';
 import { AppNavigator } from '../base/app_navigator.js';
+import { MovieShowStore } from '../viewmodels/movie_show_vm.js';
 import { MpSubNav } from '../widgets/mp_ui.js';
 import { MpThumb } from '../widgets/mp_ui.js';
 import { MpSection } from '../widgets/mp_ui.js';
-import { Alignment, AspectRatio, BorderRadius, BoxDecoration, BoxFit, BoxShape, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, IconButton, Icons, Image, LinearGradient, ListView, Padding, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../../flutter.js';
+import { Alignment, AspectRatio, BorderRadius, BoxDecoration, BoxFit, BoxShape, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, GestureDetector, Icon, IconButton, Icons, Image, LinearGradient, ListView, Padding, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../../flutter.js';
 import { ChangeNotifierProvider } from '../../packages/provider.js';
 
 // 组件 MoviePage
@@ -334,9 +335,11 @@ export class _PosterGrid extends StatelessWidget {
         }))));
       }
       const cell281 = this.posters[i];
+      const idx = i;
       out.add(new Expanded({
         "child": new _PosterItem({
-          "data": cell281
+          "data": cell281,
+          "index": idx
         })
       }));
     }
@@ -363,107 +366,111 @@ export class _PosterItem extends StatelessWidget {
   }
   __applyProps(args) {
     this.data = (args && args.data !== undefined) ? args.data : new Map();
+    this.index = (args && args.index !== undefined) ? args.index : 0;
   }
   build(context) {
     const image = "" + __nn(__idx(this.data, "image"));
     const tag = "" + __nn(__idx(this.data, "tag"));
     const title = "" + __nn(__idx(this.data, "title"));
     const rating = "" + __nn(__idx(this.data, "rating"));
-    return new Column({
-      "crossAxisAlignment": CrossAxisAlignment.start,
-      "children": [
-        new ClipRRect({
-          "borderRadius": BorderRadius.circular({
-            "radius": 8
-          }),
-          "child": new Stack({
-            "children": [
-              new AspectRatio({
-                "aspectRatio": 0.72,
-                "child": Image.asset({
-                  "fit": BoxFit.cover,
-                  "name": image
-                })
-              }),
-              new Positioned({
-                "left": 4,
-                "top": 4,
-                "child": new Container({
-                  "padding": (this.__k0 || (this.__k0 = EdgeInsets.symmetric({
-                    "horizontal": 3,
-                    "vertical": 1
-                  }))),
-                  "decoration": new BoxDecoration({
-                    "color": (this.__k1 || (this.__k1 = new Color({
-                      "value": 0xAA000000
+    return new GestureDetector({
+      "onTap": () => { return MovieShowStore.vm.openDetail(this.index); },
+      "child": new Column({
+        "crossAxisAlignment": CrossAxisAlignment.start,
+        "children": [
+          new ClipRRect({
+            "borderRadius": BorderRadius.circular({
+              "radius": 8
+            }),
+            "child": new Stack({
+              "children": [
+                new AspectRatio({
+                  "aspectRatio": 0.72,
+                  "child": Image.asset({
+                    "fit": BoxFit.cover,
+                    "name": image
+                  })
+                }),
+                new Positioned({
+                  "left": 4,
+                  "top": 4,
+                  "child": new Container({
+                    "padding": (this.__k0 || (this.__k0 = EdgeInsets.symmetric({
+                      "horizontal": 3,
+                      "vertical": 1
                     }))),
-                    "borderRadius": BorderRadius.circular({
-                      "radius": 3
+                    "decoration": new BoxDecoration({
+                      "color": (this.__k1 || (this.__k1 = new Color({
+                        "value": 0xAA000000
+                      }))),
+                      "borderRadius": BorderRadius.circular({
+                        "radius": 3
+                      })
+                    }),
+                    "child": new Text({
+                      "style": (this.__k2 || (this.__k2 = new TextStyle({
+                        "color": Colors.white,
+                        "fontSize": 7
+                      }))),
+                      "data": tag
                     })
-                  }),
-                  "child": new Text({
-                    "style": (this.__k2 || (this.__k2 = new TextStyle({
-                      "color": Colors.white,
-                      "fontSize": 7
-                    }))),
-                    "data": tag
                   })
                 })
-              })
-            ]
-          })
-        }),
-        (this.__k3 || (this.__k3 = new SizedBox({
-          "height": 5
-        }))),
-        new Text({
-          "maxLines": 1,
-          "overflow": TextOverflow.ellipsis,
-          "style": (this.__k4 || (this.__k4 = new TextStyle({
-            "fontSize": 10,
-            "fontWeight": FontWeight.w600
-          }))),
-          "data": title
-        }),
-        (this.__k5 || (this.__k5 = new SizedBox({
-          "height": 2
-        }))),
-        new Text({
-          "maxLines": 1,
-          "style": (this.__k6 || (this.__k6 = new TextStyle({
-            "color": new Color({
-              "value": 0xFF999999
-            }),
-            "fontSize": 8.5
-          }))),
-          "data": rating
-        }),
-        (this.__k7 || (this.__k7 = new SizedBox({
-          "height": 4
-        }))),
-        new Container({
-          "padding": (this.__k8 || (this.__k8 = EdgeInsets.symmetric({
-            "vertical": 3
-          }))),
-          "alignment": Alignment.center,
-          "decoration": new BoxDecoration({
-            "color": MpColors.yellow,
-            "borderRadius": BorderRadius.circular({
-              "radius": 9
+              ]
             })
           }),
-          "child": (this.__k9 || (this.__k9 = new Text({
-            "data": "购票",
-            "style": new TextStyle({
-              "fontSize": 9,
-              "fontWeight": FontWeight.w600,
+          (this.__k3 || (this.__k3 = new SizedBox({
+            "height": 5
+          }))),
+          new Text({
+            "maxLines": 1,
+            "overflow": TextOverflow.ellipsis,
+            "style": (this.__k4 || (this.__k4 = new TextStyle({
+              "fontSize": 10,
+              "fontWeight": FontWeight.w600
+            }))),
+            "data": title
+          }),
+          (this.__k5 || (this.__k5 = new SizedBox({
+            "height": 2
+          }))),
+          new Text({
+            "maxLines": 1,
+            "style": (this.__k6 || (this.__k6 = new TextStyle({
               "color": new Color({
-                "value": 0xFF3A2D00
+                "value": 0xFF999999
+              }),
+              "fontSize": 8.5
+            }))),
+            "data": rating
+          }),
+          (this.__k7 || (this.__k7 = new SizedBox({
+            "height": 4
+          }))),
+          new Container({
+            "padding": (this.__k8 || (this.__k8 = EdgeInsets.symmetric({
+              "vertical": 3
+            }))),
+            "alignment": Alignment.center,
+            "decoration": new BoxDecoration({
+              "color": MpColors.yellow,
+              "borderRadius": BorderRadius.circular({
+                "radius": 9
               })
-            })
-          })))
-        })
-      ]
+            }),
+            "child": (this.__k9 || (this.__k9 = new Text({
+              "data": "购票",
+              "style": new TextStyle({
+                "fontSize": 9,
+                "fontWeight": FontWeight.w600,
+                "color": new Color({
+                  "value": 0xFF3A2D00
+                })
+              })
+            })))
+          })
+        ]
+      })
     });
   }
 }
