@@ -1,0 +1,92 @@
+meituan/assets/api/route_mode.json
+  h_7886559d21515a 45-48,92-95
+meituan/lib/base/app_navigator.dart
+  h_7886559d21515a 66-70
+meituan/lib/base/app_routes.dart
+  h_7886559d21515a 16-18,152-157
+meituan/lib/base/route_registry.dart
+  h_7886559d21515a 72-95
+meituan/lib/pages/cart_confirm_page.dart
+  h_7886559d21515a 1-84
+meituan/lib/pages/cart_done_page.dart
+  h_7886559d21515a 1-146
+meituan/lib/pages/cart_page.dart
+  h_7886559d21515a 17
+meituan/lib/pages/cart_pay_page.dart
+  h_7886559d21515a 1-66
+meituan/lib/viewmodels/cart_vm.dart
+  h_7886559d21515a 1,14-18,124-244,247-257,259-291
+meituan/lib/widgets/cart_checkout/checkout_address.dart
+  h_7886559d21515a 1-72
+meituan/lib/widgets/cart_checkout/checkout_amount.dart
+  h_7886559d21515a 1-93
+meituan/lib/widgets/cart_checkout/checkout_delivery.dart
+  h_7886559d21515a 1-70
+meituan/lib/widgets/cart_checkout/checkout_footer.dart
+  h_7886559d21515a 1-61
+meituan/lib/widgets/cart_checkout/checkout_service_note.dart
+  h_7886559d21515a 1-25
+meituan/lib/widgets/cart_checkout/checkout_store_block.dart
+  h_7886559d21515a 1-105
+meituan/lib/widgets/cart_checkout/checkout_top_bar.dart
+  h_7886559d21515a 1-53
+meituan/lib/widgets/cart_checkout/done_order_info.dart
+  h_7886559d21515a 1-66
+meituan/lib/widgets/cart_checkout/done_summary.dart
+  h_7886559d21515a 1-49
+meituan/lib/widgets/cart_checkout/pay_amount_card.dart
+  h_7886559d21515a 1-64
+meituan/lib/widgets/cart_checkout/pay_footer.dart
+  h_7886559d21515a 1-42
+meituan/lib/widgets/cart_checkout/pay_methods.dart
+  h_7886559d21515a 1-99
+meituan/patch/manifest.json
+  h_7886559d21515a 4,14,25,45,100-115
+meituan/patch/meituan_app/base/app_navigator.js
+  h_7886559d21515a 52-54
+meituan/patch/meituan_app/pages/cart_confirm_page.js
+  h_7886559d21515a 1-105
+meituan/patch/meituan_app/pages/cart_done_page.js
+  h_7886559d21515a 1-251
+meituan/patch/meituan_app/pages/cart_page.js
+  h_7886559d21515a 6,17
+meituan/patch/meituan_app/pages/cart_pay_page.js
+  h_7886559d21515a 1-92
+meituan/patch/meituan_app/viewmodels/cart_vm.js
+  h_7886559d21515a 7,17-34,136-234,237-282,285
+meituan/patch/meituan_app/widgets/cart_checkout/checkout_address.js
+  h_7886559d21515a 1-149
+meituan/patch/meituan_app/widgets/cart_checkout/checkout_amount.js
+  h_7886559d21515a 1-206
+meituan/patch/meituan_app/widgets/cart_checkout/checkout_delivery.js
+  h_7886559d21515a 1-139
+meituan/patch/meituan_app/widgets/cart_checkout/checkout_footer.js
+  h_7886559d21515a 1-127
+meituan/patch/meituan_app/widgets/cart_checkout/checkout_service_note.js
+  h_7886559d21515a 1-48
+meituan/patch/meituan_app/widgets/cart_checkout/checkout_store_block.js
+  h_7886559d21515a 1-208
+meituan/patch/meituan_app/widgets/cart_checkout/checkout_top_bar.js
+  h_7886559d21515a 1-85
+meituan/patch/meituan_app/widgets/cart_checkout/done_order_info.js
+  h_7886559d21515a 1-126
+meituan/patch/meituan_app/widgets/cart_checkout/done_summary.js
+  h_7886559d21515a 1-108
+meituan/patch/meituan_app/widgets/cart_checkout/pay_amount_card.js
+  h_7886559d21515a 1-138
+meituan/patch/meituan_app/widgets/cart_checkout/pay_footer.js
+  h_7886559d21515a 1-75
+meituan/patch/meituan_app/widgets/cart_checkout/pay_methods.js
+  h_7886559d21515a 1-203
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "becdad84194148759ffab126e7b1b535558f1dbe",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
