@@ -1,97 +1,366 @@
 {
   "default": "js",
-  "jsCapable": [
-    "/",
-    "/home",
-    "/video",
-    "/message",
-    "/cart",
-    "/mine",
-    "/waimai",
-    "/tuangou",
-    "/travel",
-    "/paotui",
-    "/movie",
-    "/leisure",
-    "/flash",
-    "/flash/store",
-    "/flash/done",
-    "/market",
-    "/waimai/shop",
-    "/waimai/order",
-    "/waimai/pay",
-    "/waimai/done",
-    "/tuangou/detail",
-    "/tuangou/order",
-    "/tuangou/pay",
-    "/tuangou/done",
-    "/travel/hotel",
-    "/travel/hotel/order",
-    "/travel/hotel/done",
-    "/travel/train",
-    "/travel/train/done",
-    "/travel/hotel/list",
-    "/travel/train/list",
-    "/medicine",
-    "/medicine/list",
-    "/medicine/detail",
-    "/medicine/done",
-    "/massage/store",
-    "/massage/done",
-    "/movie/detail",
-    "/movie/cinema",
-    "/movie/done",
-    "/flash/category",
-    "/flash/cart",
-    "/cart/confirm",
-    "/cart/pay",
-    "/cart/done"
-  ],
+  "remote": "http://127.0.0.1:8766/patch/route_config.json",
   "routes": {
-    "/": "js",
-    "/home": "js",
-    "/video": "js",
-    "/message": "js",
-    "/cart": "js",
-    "/mine": "js",
-    "/waimai": "js",
-    "/tuangou": "js",
-    "/travel": "js",
-    "/paotui": "js",
-    "/movie": "js",
-    "/leisure": "js",
-    "/flash": "js",
-    "/flash/store": "js",
-    "/flash/done": "js",
-    "/market": "js",
-    "/waimai/shop": "js",
-    "/waimai/order": "js",
-    "/waimai/pay": "js",
-    "/waimai/done": "js",
-    "/tuangou/detail": "js",
-    "/tuangou/order": "js",
-    "/tuangou/pay": "js",
-    "/tuangou/done": "js",
-    "/travel/hotel": "js",
-    "/travel/hotel/order": "js",
-    "/travel/hotel/done": "js",
-    "/travel/train": "js",
-    "/travel/train/done": "js",
-    "/travel/hotel/list": "js",
-    "/travel/train/list": "js",
-    "/medicine": "js",
-    "/medicine/list": "js",
-    "/medicine/detail": "js",
-    "/medicine/done": "js",
-    "/massage/store": "js",
-    "/massage/done": "js",
-    "/movie/detail": "js",
-    "/movie/cinema": "js",
-    "/movie/done": "js",
-    "/flash/category": "js",
-    "/flash/cart": "js",
-    "/cart/confirm": "js",
-    "/cart/pay": "js",
-    "/cart/done": "js"
+    "/": {
+      "label": "主壳",
+      "group": "主壳",
+      "kind": "tab",
+      "native": "",
+      "component": "MainShell",
+      "entry": "pages/main_shell.js"
+    },
+    "/home": {
+      "label": "首页",
+      "group": "主 Tab",
+      "kind": "tab",
+      "native": "home",
+      "component": "HomePage",
+      "entry": "pages/home_page.js"
+    },
+    "/video": {
+      "label": "视频",
+      "group": "主 Tab",
+      "kind": "tab",
+      "native": "video",
+      "component": "VideoPage",
+      "entry": "pages/video_page.js"
+    },
+    "/message": {
+      "label": "消息",
+      "group": "主 Tab",
+      "kind": "tab",
+      "native": "message",
+      "component": "MessagePage",
+      "entry": "pages/message_page.js"
+    },
+    "/cart": {
+      "label": "购物车",
+      "group": "主 Tab",
+      "kind": "tab",
+      "native": "cart",
+      "component": "CartPage",
+      "entry": "pages/cart_page.js"
+    },
+    "/cart/confirm": {
+      "label": "确认订单",
+      "group": "购物车",
+      "kind": "page",
+      "native": "cartConfirm",
+      "component": "CartConfirmPage",
+      "entry": "pages/cart_confirm_page.js"
+    },
+    "/cart/pay": {
+      "label": "收银台",
+      "group": "购物车",
+      "kind": "page",
+      "native": "cartPay",
+      "component": "CartPayPage",
+      "entry": "pages/cart_pay_page.js"
+    },
+    "/cart/done": {
+      "label": "支付成功",
+      "group": "购物车",
+      "kind": "page",
+      "native": "cartDone",
+      "component": "CartDonePage",
+      "entry": "pages/cart_done_page.js"
+    },
+    "/mine": {
+      "label": "我的",
+      "group": "主 Tab",
+      "kind": "tab",
+      "native": "mine",
+      "component": "MinePage",
+      "entry": "pages/mine_page.js"
+    },
+    "/waimai": {
+      "label": "外卖",
+      "group": "场景页",
+      "kind": "page",
+      "native": "waimai",
+      "component": "WaimaiPage",
+      "entry": "pages/waimai_page.js"
+    },
+    "/waimai/shop": {
+      "label": "外卖·点菜",
+      "group": "外卖流程",
+      "kind": "page",
+      "native": "waimaiShop",
+      "component": "WaimaiShopPage",
+      "entry": "pages/waimai_shop_page.js"
+    },
+    "/waimai/order": {
+      "label": "外卖·确认订单",
+      "group": "外卖流程",
+      "kind": "page",
+      "native": "waimaiOrder",
+      "component": "WaimaiOrderPage",
+      "entry": "pages/waimai_order_page.js"
+    },
+    "/waimai/pay": {
+      "label": "外卖·收银台",
+      "group": "外卖流程",
+      "kind": "page",
+      "native": "waimaiPay",
+      "component": "WaimaiPayPage",
+      "entry": "pages/waimai_pay_page.js"
+    },
+    "/waimai/done": {
+      "label": "外卖·支付成功",
+      "group": "外卖流程",
+      "kind": "page",
+      "native": "waimaiDone",
+      "component": "WaimaiDonePage",
+      "entry": "pages/waimai_done_page.js"
+    },
+    "/tuangou": {
+      "label": "团购",
+      "group": "场景页",
+      "kind": "page",
+      "native": "tuangou",
+      "component": "TuangouPage",
+      "entry": "pages/tuangou_page.js"
+    },
+    "/tuangou/detail": {
+      "label": "团购·详情",
+      "group": "团购流程",
+      "kind": "page",
+      "native": "tuangouDetail",
+      "component": "TuangouDetailPage",
+      "entry": "pages/tuangou_detail_page.js"
+    },
+    "/tuangou/order": {
+      "label": "团购·确认订单",
+      "group": "团购流程",
+      "kind": "page",
+      "native": "tuangouOrder",
+      "component": "TuangouOrderPage",
+      "entry": "pages/tuangou_order_page.js"
+    },
+    "/tuangou/pay": {
+      "label": "团购·收银台",
+      "group": "团购流程",
+      "kind": "page",
+      "native": "tuangouPay",
+      "component": "TuangouPayPage",
+      "entry": "pages/tuangou_pay_page.js"
+    },
+    "/tuangou/done": {
+      "label": "团购·支付成功",
+      "group": "团购流程",
+      "kind": "page",
+      "native": "tuangouDone",
+      "component": "TuangouDonePage",
+      "entry": "pages/tuangou_done_page.js"
+    },
+    "/travel": {
+      "label": "酒店旅行",
+      "group": "场景页",
+      "kind": "page",
+      "native": "travel",
+      "component": "TravelPage",
+      "entry": "pages/travel_page.js"
+    },
+    "/travel/hotel/list": {
+      "label": "酒店·查询列表",
+      "group": "酒店旅行流程",
+      "kind": "page",
+      "native": "travelHotelList",
+      "component": "TravelHotelListPage",
+      "entry": "pages/travel_hotel_list_page.js"
+    },
+    "/travel/train/list": {
+      "label": "火车·查询列表",
+      "group": "酒店旅行流程",
+      "kind": "page",
+      "native": "travelTrainList",
+      "component": "TravelTrainListPage",
+      "entry": "pages/travel_train_list_page.js"
+    },
+    "/travel/hotel": {
+      "label": "酒店·详情",
+      "group": "酒店旅行流程",
+      "kind": "page",
+      "native": "travelHotel",
+      "component": "TravelHotelPage",
+      "entry": "pages/travel_hotel_page.js"
+    },
+    "/travel/hotel/order": {
+      "label": "酒店·确认订单",
+      "group": "酒店旅行流程",
+      "kind": "page",
+      "native": "travelHotelOrder",
+      "component": "TravelHotelOrderPage",
+      "entry": "pages/travel_hotel_order_page.js"
+    },
+    "/travel/hotel/done": {
+      "label": "酒店·支付成功",
+      "group": "酒店旅行流程",
+      "kind": "page",
+      "native": "travelHotelDone",
+      "component": "TravelHotelDonePage",
+      "entry": "pages/travel_hotel_done_page.js"
+    },
+    "/travel/train": {
+      "label": "火车·车次预订",
+      "group": "酒店旅行流程",
+      "kind": "page",
+      "native": "travelTrain",
+      "component": "TravelTrainPage",
+      "entry": "pages/travel_train_page.js"
+    },
+    "/travel/train/done": {
+      "label": "火车·订单提交",
+      "group": "酒店旅行流程",
+      "kind": "page",
+      "native": "travelTrainDone",
+      "component": "TravelTrainDonePage",
+      "entry": "pages/travel_train_done_page.js"
+    },
+    "/paotui": {
+      "label": "跑腿",
+      "group": "场景页",
+      "kind": "page",
+      "native": "paotui",
+      "component": "PaotuiPage",
+      "entry": "pages/paotui_page.js"
+    },
+    "/movie": {
+      "label": "电影演出",
+      "group": "场景页",
+      "kind": "page",
+      "native": "movie",
+      "component": "MoviePage",
+      "entry": "pages/movie_page.js"
+    },
+    "/leisure": {
+      "label": "休闲玩乐",
+      "group": "场景页",
+      "kind": "page",
+      "native": "leisure",
+      "component": "LeisurePage",
+      "entry": "pages/leisure_page.js"
+    },
+    "/flash": {
+      "label": "闪购",
+      "group": "场景页",
+      "kind": "page",
+      "native": "flash",
+      "component": "FlashPage",
+      "entry": "pages/flash_page.js"
+    },
+    "/flash/store": {
+      "label": "闪购店铺",
+      "group": "闪购流程",
+      "kind": "page",
+      "native": "flashStore",
+      "component": "FlashStorePage",
+      "entry": "pages/flash_store_page.js"
+    },
+    "/flash/done": {
+      "label": "闪购支付成功",
+      "group": "闪购流程",
+      "kind": "page",
+      "native": "flashDone",
+      "component": "FlashDonePage",
+      "entry": "pages/flash_done_page.js"
+    },
+    "/market": {
+      "label": "小象超市",
+      "group": "场景页",
+      "kind": "page",
+      "native": "market",
+      "component": "MarketPage",
+      "entry": "pages/market_page.js"
+    },
+    "/flash/category": {
+      "label": "小象超市分类",
+      "group": "闪购流程",
+      "kind": "page",
+      "native": "flashCategory",
+      "component": "FlashCategoryPage",
+      "entry": "pages/flash_category_page.js"
+    },
+    "/flash/cart": {
+      "label": "小象超市购物车",
+      "group": "闪购流程",
+      "kind": "page",
+      "native": "flashCart",
+      "component": "FlashCartPage",
+      "entry": "pages/flash_cart_page.js"
+    },
+    "/medicine": {
+      "label": "看病买药",
+      "group": "看病买药流程",
+      "kind": "page",
+      "native": "medicine",
+      "component": "MedicinePage",
+      "entry": "pages/medicine_page.js"
+    },
+    "/medicine/list": {
+      "label": "药品列表",
+      "group": "看病买药流程",
+      "kind": "page",
+      "native": "medicineList",
+      "component": "MedicineListPage",
+      "entry": "pages/medicine_list_page.js"
+    },
+    "/medicine/detail": {
+      "label": "药品详情",
+      "group": "看病买药流程",
+      "kind": "page",
+      "native": "medicineDetail",
+      "component": "MedicineDetailPage",
+      "entry": "pages/medicine_detail_page.js"
+    },
+    "/medicine/done": {
+      "label": "买药支付成功",
+      "group": "看病买药流程",
+      "kind": "page",
+      "native": "medicineDone",
+      "component": "MedicineDonePage",
+      "entry": "pages/medicine_done_page.js"
+    },
+    "/massage/store": {
+      "label": "按摩店铺详情",
+      "group": "按摩足疗流程",
+      "kind": "page",
+      "native": "massageStore",
+      "component": "MassageStorePage",
+      "entry": "pages/massage_store_page.js"
+    },
+    "/massage/done": {
+      "label": "团购券码",
+      "group": "按摩足疗流程",
+      "kind": "page",
+      "native": "massageDone",
+      "component": "MassageDonePage",
+      "entry": "pages/massage_done_page.js"
+    },
+    "/movie/detail": {
+      "label": "影片详情",
+      "group": "电影演出流程",
+      "kind": "page",
+      "native": "movieDetail",
+      "component": "MovieDetailPage",
+      "entry": "pages/movie_detail_page.js"
+    },
+    "/movie/cinema": {
+      "label": "影院场次",
+      "group": "电影演出流程",
+      "kind": "page",
+      "native": "movieCinema",
+      "component": "MovieCinemaPage",
+      "entry": "pages/movie_cinema_page.js"
+    },
+    "/movie/done": {
+      "label": "购票成功",
+      "group": "电影演出流程",
+      "kind": "page",
+      "native": "movieDone",
+      "component": "MovieDonePage",
+      "entry": "pages/movie_done_page.js"
+    }
   }
 }

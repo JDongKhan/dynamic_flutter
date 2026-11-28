@@ -9,6 +9,7 @@ import 'base/app_navigator.dart';
 import 'base/host_widgets.dart';
 import 'base/mp_error_view.dart';
 import 'base/mp_tab_host_impl.dart';
+import 'base/native_pages_builtin.dart';
 import 'base/route_mode_panel.dart';
 import 'base/route_mode_service.dart';
 import 'base/scan_route.dart';
@@ -35,6 +36,9 @@ Future<void> main() async {
 
   // 主壳 Tab 内容的分发实现（原生页面 / JS 产物）。
   installTabHost();
+
+  // 原生页面注册（键名与 assets/api/route_mode.json 的 native 字段对应）。
+  registerBuiltinNativePages();
 
   // UI 能力装配（一次完成通道 / 宿主组件表 / 内建与业务宿主方法）。
   initJsUi(

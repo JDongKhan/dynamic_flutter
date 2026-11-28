@@ -7,8 +7,8 @@ library;
 import 'package:dynamic_flutter/dynamic_flutter.dart';
 import 'package:flutter/material.dart';
 
+import 'route_config.dart';
 import 'route_mode_service.dart';
-import 'route_registry.dart';
 
 Future<void> showRouteModePanel() async {
   final ctx = JsRuntimeManager.navigatorKey?.currentContext;
@@ -80,9 +80,12 @@ class _RouteModeSheetState extends State<RouteModeSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final shells = mpRouteInfos.where((e) => e.group == '主壳').toList();
-    final tabs = mpRouteInfos.where((e) => e.group == '主 Tab').toList();
-    final scenes = mpRouteInfos.where((e) => e.group == '场景页').toList();
+    final List<RouteSpec> specs = _service.specs;
+    final shells = specs.where((e) => e.group == '主壳').toList();
+    final tabs = specs.where((e) => e.group == '主 Tab').toList();
+    final scenes = specs
+        .where((e) => e.group != '主壳' && e.group != '主 Tab')
+        .toList();
     return Container(
       height: 600,
       decoration: const BoxDecoration(
@@ -180,7 +183,8 @@ class _RouteModeSheetState extends State<RouteModeSheet> {
                   ),
                 const SizedBox(height: 18),
                 Text(
-                  '配置来源：assets/api/route_mode.json（默认全部 JS，切换只影响本次运行）'
+                  '配置来源：${_service.sourceLabel}'
+                  '（assets/api/route_mode.json，声明 remote 即优先用远程配置；切换只影响本次运行）'
                   '${_service.loaded ? '' : '（读取失败，使用内置默认）'}',
                   style: const TextStyle(fontSize: 10, color: Color(0xFFA6A6A6)),
                 ),
@@ -212,7 +216,8 @@ class _RouteModeSheetState extends State<RouteModeSheet> {
     );
   }
 
-  Widget _switchRow(MpRouteInfo info, bool value) {
+  Widget _switchRow(RouteSpec spec, bool value) {
+    final bool canToggle = spec.hasJs;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -222,12 +227,13 @@ class _RouteModeSheetState extends State<RouteModeSheet> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  info.label,
+                  spec.label,
                   style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${info.route}  ·  ${value ? 'JS 版本' : '原生版本'}',
+                  '${spec.route}  ·  '
+                  '${canToggle ? (value ? 'JS 版本' : '原生版本') : '只有原生实现'}',
                   style: TextStyle(
                     fontSize: 11,
                     color: value
@@ -242,7 +248,9 @@ class _RouteModeSheetState extends State<RouteModeSheet> {
             value: value,
             activeThumbColor: const Color(0xFFFFD400),
             activeTrackColor: const Color(0xFFFFEFA6),
-            onChanged: _busy ? null : (v) => _toggle(info.route, v),
+            onChanged: (_busy || !canToggle)
+                ? null
+                : (v) => _toggle(spec.route, v),
           ),
         ],
       ),
