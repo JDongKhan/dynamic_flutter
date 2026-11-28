@@ -1,0 +1,84 @@
+meituan/assets/api/route_mode.json
+  h_7886559d21515a 364-411
+meituan/lib/base/api_client.dart
+  h_7886559d21515a 28-49
+meituan/lib/base/native_pages_builtin.dart
+  h_7886559d21515a 16,27,29-32,117-124
+meituan/lib/generated/host_methods.dart
+  h_7886559d21515a 16
+meituan/lib/main.dart
+  h_7886559d21515a 30-38
+meituan/lib/pages/goods_detail_page.dart
+  h_7886559d21515a 1-451
+meituan/lib/pages/home_page.dart
+  h_7886559d21515a 6,34,37-88,149
+meituan/lib/pages/message_detail_page.dart
+  h_7886559d21515a 1-227
+meituan/lib/pages/message_page.dart
+  h_7886559d21515a 5,147-150,210,271-279,350
+meituan/lib/pages/mine_page.dart
+  h_7886559d21515a 5-6,8-37,121-127,157-162,171-176,199-215,389-395,459-465,479,481-492,587,589-600,680-686
+meituan/lib/pages/order_detail_page.dart
+  h_7886559d21515a 1-295
+meituan/lib/pages/orders_page.dart
+  h_7886559d21515a 1-246
+meituan/lib/pages/profile_page.dart
+  h_7886559d21515a 1-304
+meituan/lib/pages/simple_page.dart
+  h_7886559d21515a 1-93
+meituan/lib/viewmodels/cart_vm.dart
+  h_7886559d21515a 113-147
+meituan/lib/viewmodels/goods_vm.dart
+  h_7886559d21515a 1-89
+meituan/lib/viewmodels/message_detail_vm.dart
+  h_7886559d21515a 1-64
+meituan/lib/viewmodels/orders_vm.dart
+  h_7886559d21515a 1-126
+meituan/lib/viewmodels/simple_vm.dart
+  h_7886559d21515a 1-36
+meituan/patch/manifest.json
+  h_7886559d21515a 4,14,28,36,42,46,115-125
+meituan/patch/meituan_app/base/api_client.js
+  h_7886559d21515a 13-15
+meituan/patch/meituan_app/pages/goods_detail_page.js
+  h_7886559d21515a 1-763
+meituan/patch/meituan_app/pages/home_page.js
+  h_7886559d21515a 6,44-62,64,67-76,78-90,93-103,177,218-219,225-227,231-232,237,239-280,282,284-291,293-294,296-298,300,302-325,334-335,341-345,349-372,503-698,700-701,703,705-709,711-718,720-756,758-770,779-780,786,788-799,801-844,848-856,858,860-878,880-905,915-916,922,925-928,930-945,951-952,957-978,980-997,999-1025,1027-1030,1032-1034,1036-1037,1039-1045,1048-1049,1052-1053
+meituan/patch/meituan_app/pages/message_detail_page.js
+  h_7886559d21515a 1-386
+meituan/patch/meituan_app/pages/message_page.js
+  h_7886559d21515a 6-7,216-230,232-238,241-246,248-297,299-304,307-311,313,315-316,318-328,332-333,541-554,557-572,574-580,582-597,599-636,638-641
+meituan/patch/meituan_app/pages/mine_page.js
+  h_7886559d21515a 6-10,13-30,105,107-111,223,225-226,230-255,258-259,272,277,280,283,290,297,304,320,326,333,338,345,352,359,426,428-432,455,457-458,462-487,490-491,574,576-580,721-726,766-770,785-790,834-837,839-859,861-862,864-866,868-880
+meituan/patch/meituan_app/pages/order_detail_page.js
+  h_7886559d21515a 1-517
+meituan/patch/meituan_app/pages/orders_page.js
+  h_7886559d21515a 1-395
+meituan/patch/meituan_app/pages/profile_page.js
+  h_7886559d21515a 1-512
+meituan/patch/meituan_app/pages/simple_page.js
+  h_7886559d21515a 1-140
+meituan/patch/meituan_app/viewmodels/cart_vm.js
+  h_7886559d21515a 126-160
+meituan/patch/meituan_app/viewmodels/goods_vm.js
+  h_7886559d21515a 1-78
+meituan/patch/meituan_app/viewmodels/message_detail_vm.js
+  h_7886559d21515a 1-70
+meituan/patch/meituan_app/viewmodels/orders_vm.js
+  h_7886559d21515a 1-70
+meituan/patch/meituan_app/viewmodels/simple_vm.js
+  h_7886559d21515a 1-41
+meituan/patch/route_config.json
+  h_7886559d21515a 3,364-411,414
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "83d5dff39757355ef36ac8faa7f362c62a01a17a",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
