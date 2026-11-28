@@ -110,6 +110,41 @@ class CartVm extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// 商品详情页「加入购物车」：并进「小象超市」分组，同名商品累加数量。
+  ///
+  /// 新行交给宿主构造（[MpApi.buildCartLine]）：Dart 的 `{}` 在 JS 产物里是
+  /// 原生 Map，与 cart.json 解析出的普通对象承载不同，混在同一个数组里会让
+  /// 购物车页里「原样下标」的读取取不到值，所以统一用宿主回填的普通对象。
+  Future<bool> addGoods({
+    required String name,
+    required String desc,
+    required String image,
+    required num price,
+  }) async {
+    if (data == null) return false;
+    final stores = data['stores'];
+    // ignore: avoid_init_to_null
+    dynamic target = null;
+    for (var i = 0; i < stores.length; i++) {
+      if ('${stores[i]['name']}' == '小象超市') target = stores[i];
+    }
+    if (target == null) return false;
+    final lines = target['lines'];
+    for (var j = 0; j < lines.length; j++) {
+      if ('${lines[j]['name']}' == name) {
+        lines[j]['count'] = lines[j]['count'] + 1;
+        lines[j]['checked'] = true;
+        notifyListeners();
+        return true;
+      }
+    }
+    final Object? line = await MpApi.buildCartLine(image, name, desc, price);
+    if (line == null) return false;
+    lines.add(line);
+    notifyListeners();
+    return true;
+  }
+
   void toggleAll() {
     final bool target = !allChecked;
     for (var i = 0; i < stores.length; i++) {

@@ -2,7 +2,39 @@ import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../base/app_navigator.dart';
+import '../viewmodels/message_detail_vm.dart';
 import '../viewmodels/mine_vm.dart';
+import '../viewmodels/orders_vm.dart';
+import '../viewmodels/simple_vm.dart';
+
+/// 没有独立页面的入口统一落到通用说明页 `/simple`。
+void _openSimple(String label) {
+  SimpleStore.vm.open(
+    label,
+    label,
+    '「$label」入口已经接上路由，演示版本用说明页承接，方便演示点击链路。',
+    '返回首页',
+  );
+}
+
+/// 订单入口：先按标签定好筛选，再进订单列表。
+void _openOrders(String label) {
+  int chip = 0;
+  if (label == '待收货/使用') chip = 2;
+  if (label == '待评价') chip = 3;
+  if (label == '退款售后') chip = 4;
+  OrderStore.vm.openList(chip);
+}
+
+/// 头部圆按钮：客服进会话，设置进个人中心。
+void _tapHeader(String label) {
+  if (label == '客服') {
+    MessageDetailStore.vm.open('美团客服', '您好，我是美团客服，请问有什么可以帮您？', '刚刚', 'chat');
+  } else {
+    AppNavigator.openPage('/profile');
+  }
+}
 
 /// 我的 tab：会员金卡 + 服务入口 + 订单 / 钱包 / 工具。
 ///
@@ -86,7 +118,13 @@ class _MineHeader extends StatelessWidget {
     for (var i = 0; i < actions.length; i++) {
       if (i > 0) out.add(const SizedBox(width: 8));
       final Map<String, dynamic> cell88 = actions[i];
-      out.add(_GlassAction(data: cell88));
+      final String label88 = '${cell88['label']}';
+      out.add(
+        InkWell(
+          onTap: () => _tapHeader(label88),
+          child: _GlassAction(data: cell88),
+        ),
+      );
     }
     return out;
   }
@@ -116,7 +154,12 @@ class _MineHeader extends StatelessWidget {
         );
       }
       final Map<String, dynamic> cell116 = cells[i];
-      out.add(Expanded(child: _GoldCell(data: cell116)));
+      out.add(Expanded(
+        child: InkWell(
+          onTap: () => AppNavigator.openPage('/profile'),
+          child: _GoldCell(data: cell116),
+        ),
+      ));
     }
     out.add(
       const SizedBox(
@@ -125,7 +168,12 @@ class _MineHeader extends StatelessWidget {
         child: DecoratedBox(decoration: BoxDecoration(color: Color(0xFFF2EBDA))),
       ),
     );
-    out.add(const Expanded(child: _GoldCta()));
+    out.add(Expanded(
+      child: InkWell(
+        onTap: () => AppNavigator.toast('已领取 3 张神券，可在红包卡券里查看'),
+        child: const _GoldCta(),
+      ),
+    ));
     return out;
   }
 
@@ -148,19 +196,23 @@ class _MineHeader extends StatelessWidget {
             children: [
               Row(children: _titleRow()),
               const SizedBox(height: 12),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-                decoration: BoxDecoration(
-                  color: const Color(0xEBFFFFFF),
-                  borderRadius: BorderRadius.circular(11),
-                ),
-                child: const Row(
-                  children: [
-                    Text('🐘 会员中心', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-                    Icon(Icons.chevron_right, size: 16, color: Color(0xFF4A3B00)),
-                    Spacer(),
-                    Text('查看11项权益', style: TextStyle(fontSize: 10, color: Color(0xFF999999))),
-                  ],
+              InkWell(
+                onTap: () => AppNavigator.openPage('/profile'),
+                borderRadius: BorderRadius.circular(11),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                  decoration: BoxDecoration(
+                    color: const Color(0xEBFFFFFF),
+                    borderRadius: BorderRadius.circular(11),
+                  ),
+                  child: const Row(
+                    children: [
+                      Text('🐘 会员中心', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                      Icon(Icons.chevron_right, size: 16, color: Color(0xFF4A3B00)),
+                      Spacer(),
+                      Text('查看11项权益', style: TextStyle(fontSize: 10, color: Color(0xFF999999))),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: 8),
@@ -334,7 +386,13 @@ class _ServiceRow extends StatelessWidget {
     final List<Widget> out = [];
     for (var i = 0; i < items.length; i++) {
       final Map<String, dynamic> cell333 = items[i];
-      out.add(Expanded(child: _ServiceItem(data: cell333)));
+      final String label333 = '${cell333['label']}';
+      out.add(Expanded(
+        child: InkWell(
+          onTap: () => _openSimple(label333),
+          child: _ServiceItem(data: cell333),
+        ),
+      ));
     }
     return out;
   }
@@ -398,7 +456,13 @@ class _OrdersPanel extends StatelessWidget {
     final List<Widget> out = [];
     for (var i = 0; i < items.length; i++) {
       final Map<String, dynamic> cell396 = items[i];
-      out.add(Expanded(child: _OrderItem(data: cell396)));
+      final String label396 = '${cell396['label']}';
+      out.add(Expanded(
+        child: InkWell(
+          onTap: () => _openOrders(label396),
+          child: _OrderItem(data: cell396),
+        ),
+      ));
     }
     return out;
   }
@@ -412,12 +476,20 @@ class _OrdersPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
-              Text('订单', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-              Spacer(),
-              Text('全部订单', style: TextStyle(fontSize: 10.5, color: Color(0xFF999999))),
-              Icon(Icons.chevron_right, size: 14, color: Color(0xFF999999)),
+              const Text('订单', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+              const Spacer(),
+              InkWell(
+                onTap: () => _openOrders('全部订单'),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('全部订单', style: TextStyle(fontSize: 10.5, color: Color(0xFF999999))),
+                    Icon(Icons.chevron_right, size: 14, color: Color(0xFF999999)),
+                  ],
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -512,12 +584,20 @@ class _WalletPanel extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
       child: Column(
         children: [
-          const Row(
+          Row(
             children: [
-              Text('钱包', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-              Spacer(),
-              Text('查看全部', style: TextStyle(fontSize: 10.5, color: Color(0xFF999999))),
-              Icon(Icons.chevron_right, size: 14, color: Color(0xFF999999)),
+              const Text('钱包', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+              const Spacer(),
+              InkWell(
+                onTap: () => AppNavigator.openPage('/profile'),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('查看全部', style: TextStyle(fontSize: 10.5, color: Color(0xFF999999))),
+                    Icon(Icons.chevron_right, size: 14, color: Color(0xFF999999)),
+                  ],
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -597,7 +677,13 @@ class _ToolsPanel extends StatelessWidget {
     final List<Widget> out = [];
     for (var i = start; i < start + 4; i++) {
       final Map<String, dynamic> cell594 = items[i];
-      out.add(Expanded(child: _ToolItem(data: cell594)));
+      final String label594 = '${cell594['label']}';
+      out.add(Expanded(
+        child: InkWell(
+          onTap: () => _openSimple(label594),
+          child: _ToolItem(data: cell594),
+        ),
+      ));
     }
     return out;
   }

@@ -27,6 +27,15 @@ Future<void> main() async {
 
   // 模拟接口的本地实现（assets/api/**，不需要启动服务），只在这里注入给数据通道。
   MpApi.fetcher = loadAssetJson;
+  MpApi.cartLineBuilder = (image, name, desc, price) => <String, dynamic>{
+        'image': image,
+        'name': name,
+        'desc': desc,
+        'price': price,
+        'count': 1,
+        'checked': true,
+        'down': '',
+      };
 
   // 地址弹层：路由打开 + 内容是 JS 页面（`AddressSheet`）。
   AppNavigator.addressSheetOpener = openAddressSheetRoute;

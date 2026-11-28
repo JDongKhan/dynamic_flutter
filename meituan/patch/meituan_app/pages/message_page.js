@@ -3,7 +3,8 @@
 // 重新生成：dart run build_runner build
 
 import { MessageVm } from '../viewmodels/message_vm.js';
-import { Alignment, Border, BorderRadius, BorderSide, BoxDecoration, BoxFit, ClipRRect, Color, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, Icons, Image, LinearGradient, ListView, Padding, Row, SafeArea, Scaffold, SizedBox, Spacer, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../../flutter.js';
+import { MessageDetailStore } from '../viewmodels/message_detail_vm.js';
+import { Alignment, Border, BorderRadius, BorderSide, BoxDecoration, BoxFit, ClipRRect, Color, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, Icons, Image, InkWell, LinearGradient, ListView, Padding, Row, SafeArea, Scaffold, SizedBox, Spacer, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../../flutter.js';
 import { ChangeNotifierProvider } from '../../packages/provider.js';
 
 // 组件 MessagePage
@@ -212,120 +213,124 @@ export class _MessageRow extends StatelessWidget {
     const title = "" + __nn(__idx(this.data, "title"));
     const desc = "" + __nn(__idx(this.data, "desc"));
     const date = "" + __nn(__idx(this.data, "date"));
-    return new Container({
-      "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
-        "bottom": 12,
-        "left": 14,
-        "right": 14,
-        "top": 12
-      }))),
-      "decoration": (this.__k1 || (this.__k1 = new BoxDecoration({
-        "border": new Border({
-          "bottom": new BorderSide({
-            "color": new Color({
-              "value": 0xFFF2F2F2
-            }),
-            "width": 0.5
-          })
-        })
-      }))),
-      "child": new Row({
-        "children": [
-          ...((imageName !== "") ? [new ClipRRect({
-              "borderRadius": BorderRadius.circular({
-                "radius": 9
+    const kind = ((imageName === "") ? "chat" : "order");
+    return new InkWell({
+      "onTap": () => { return MessageDetailStore.vm.open(title, ((desc === "") ? "您的订单有新动态，点击查看详情。" : desc), date, kind); },
+      "child": new Container({
+        "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
+          "bottom": 12,
+          "left": 14,
+          "right": 14,
+          "top": 12
+        }))),
+        "decoration": (this.__k1 || (this.__k1 = new BoxDecoration({
+          "border": new Border({
+            "bottom": new BorderSide({
+              "color": new Color({
+                "value": 0xFFF2F2F2
               }),
-              "child": Image.asset({
-                "width": 46,
-                "height": 46,
-                "fit": BoxFit.cover,
-                "name": imageName
-              })
-            })] : [new Container({
-              "width": 46,
-              "height": 46,
-              "decoration": new BoxDecoration({
-                "color": avatarBg,
+              "width": 0.5
+            })
+          })
+        }))),
+        "child": new Row({
+          "children": [
+            ...((imageName !== "") ? [new ClipRRect({
                 "borderRadius": BorderRadius.circular({
                   "radius": 9
+                }),
+                "child": Image.asset({
+                  "width": 46,
+                  "height": 46,
+                  "fit": BoxFit.cover,
+                  "name": imageName
                 })
-              }),
-              "alignment": Alignment.center,
-              "child": new Text({
-                "style": (this.__k2 || (this.__k2 = new TextStyle({
-                  "fontSize": 20
-                }))),
-                "data": emojiText
+              })] : [new Container({
+                "width": 46,
+                "height": 46,
+                "decoration": new BoxDecoration({
+                  "color": avatarBg,
+                  "borderRadius": BorderRadius.circular({
+                    "radius": 9
+                  })
+                }),
+                "alignment": Alignment.center,
+                "child": new Text({
+                  "style": (this.__k2 || (this.__k2 = new TextStyle({
+                    "fontSize": 20
+                  }))),
+                  "data": emojiText
+                })
+              })]),
+            (this.__k3 || (this.__k3 = new SizedBox({
+              "width": 10
+            }))),
+            new Expanded({
+              "child": new Column({
+                "crossAxisAlignment": CrossAxisAlignment.start,
+                "children": [
+                  new Text({
+                    "maxLines": 1,
+                    "overflow": TextOverflow.ellipsis,
+                    "style": (this.__k4 || (this.__k4 = new TextStyle({
+                      "fontSize": 14,
+                      "fontWeight": FontWeight.w600
+                    }))),
+                    "data": title
+                  }),
+                  (this.__k5 || (this.__k5 = new SizedBox({
+                    "height": 4
+                  }))),
+                  new Text({
+                    "maxLines": 1,
+                    "overflow": TextOverflow.ellipsis,
+                    "style": new TextStyle({
+                      "fontSize": 12,
+                      "color": orange ? (this.__k6 || (this.__k6 = new Color({
+                        "value": 0xFFFF6B00
+                      }))) : (this.__k7 || (this.__k7 = new Color({
+                        "value": 0xFF999999
+                      })))
+                    }),
+                    "data": desc
+                  })
+                ]
               })
-            })]),
-          (this.__k3 || (this.__k3 = new SizedBox({
-            "width": 10
-          }))),
-          new Expanded({
-            "child": new Column({
-              "crossAxisAlignment": CrossAxisAlignment.start,
+            }),
+            (this.__k8 || (this.__k8 = new SizedBox({
+              "width": 8
+            }))),
+            new Column({
+              "crossAxisAlignment": CrossAxisAlignment.end,
               "children": [
                 new Text({
-                  "maxLines": 1,
-                  "overflow": TextOverflow.ellipsis,
-                  "style": (this.__k4 || (this.__k4 = new TextStyle({
-                    "fontSize": 14,
-                    "fontWeight": FontWeight.w600
+                  "style": (this.__k9 || (this.__k9 = new TextStyle({
+                    "color": new Color({
+                      "value": 0xFFB5B5B5
+                    }),
+                    "fontSize": 9.5
                   }))),
-                  "data": title
+                  "data": date
                 }),
-                (this.__k5 || (this.__k5 = new SizedBox({
-                  "height": 4
+                (this.__k10 || (this.__k10 = new SizedBox({
+                  "height": 8
                 }))),
-                new Text({
-                  "maxLines": 1,
-                  "overflow": TextOverflow.ellipsis,
-                  "style": new TextStyle({
-                    "fontSize": 12,
-                    "color": orange ? (this.__k6 || (this.__k6 = new Color({
-                      "value": 0xFFFF6B00
-                    }))) : (this.__k7 || (this.__k7 = new Color({
-                      "value": 0xFF999999
-                    })))
-                  }),
-                  "data": desc
+                new Container({
+                  "width": 6,
+                  "height": 6,
+                  "decoration": new BoxDecoration({
+                    "color": (this.__k11 || (this.__k11 = new Color({
+                      "value": 0xFFC9C9C9
+                    }))),
+                    "borderRadius": BorderRadius.circular({
+                      "radius": 3
+                    })
+                  })
                 })
               ]
             })
-          }),
-          (this.__k8 || (this.__k8 = new SizedBox({
-            "width": 8
-          }))),
-          new Column({
-            "crossAxisAlignment": CrossAxisAlignment.end,
-            "children": [
-              new Text({
-                "style": (this.__k9 || (this.__k9 = new TextStyle({
-                  "color": new Color({
-                    "value": 0xFFB5B5B5
-                  }),
-                  "fontSize": 9.5
-                }))),
-                "data": date
-              }),
-              (this.__k10 || (this.__k10 = new SizedBox({
-                "height": 8
-              }))),
-              new Container({
-                "width": 6,
-                "height": 6,
-                "decoration": new BoxDecoration({
-                  "color": (this.__k11 || (this.__k11 = new Color({
-                    "value": 0xFFC9C9C9
-                  }))),
-                  "borderRadius": BorderRadius.circular({
-                    "radius": 3
-                  })
-                })
-              })
-            ]
-          })
-        ]
+          ]
+        })
       })
     });
   }
@@ -533,103 +538,107 @@ export class _QuickCard extends StatelessWidget {
     const icon = "" + __nn(__idx(this.data, "icon"));
     const name = "" + __nn(__idx(this.data, "name"));
     const desc = "" + __nn(__idx(this.data, "desc"));
-    return new Container({
-      "padding": (this.__k0 || (this.__k0 = EdgeInsets.all({
-        "value": 10
-      }))),
-      "decoration": new BoxDecoration({
-        "gradient": new LinearGradient({
-          "begin": Alignment.topLeft,
-          "end": Alignment.bottomRight,
-          "colors": [
-            bg1,
-            bg2
-          ]
-        }),
-        "borderRadius": BorderRadius.circular({
-          "radius": 12
-        })
-      }),
-      "child": new Column({
-        "crossAxisAlignment": CrossAxisAlignment.start,
-        "children": [
-          new Row({
-            "children": [
-              new Text({
-                "style": new TextStyle({
-                  "fontSize": 13,
-                  "fontWeight": FontWeight.w700,
-                  "color": color
-                }),
-                "data": title
-              }),
-              (this.__k1 || (this.__k1 = new SizedBox({
-                "width": 2
-              }))),
-              new Icon({
-                "size": 14,
-                "color": color,
-                "icon": Icons.chevron_right
-              })
+    const kind = ((title === "订单动态") ? "order" : "coupon");
+    return new InkWell({
+      "onTap": () => { return MessageDetailStore.vm.open(name, desc, "今天 09:12", kind); },
+      "child": new Container({
+        "padding": (this.__k0 || (this.__k0 = EdgeInsets.all({
+          "value": 10
+        }))),
+        "decoration": new BoxDecoration({
+          "gradient": new LinearGradient({
+            "begin": Alignment.topLeft,
+            "end": Alignment.bottomRight,
+            "colors": [
+              bg1,
+              bg2
             ]
           }),
-          new SizedBox({
-            "height": wide ? 6 : 8
-          }),
-          new Row({
-            "children": [
-              new Container({
-                "width": 34,
-                "height": 34,
-                "decoration": new BoxDecoration({
-                  "color": (this.__k2 || (this.__k2 = new Color({
-                    "value": 0xFFFFFFFF
-                  }))),
-                  "borderRadius": BorderRadius.circular({
-                    "radius": 9
+          "borderRadius": BorderRadius.circular({
+            "radius": 12
+          })
+        }),
+        "child": new Column({
+          "crossAxisAlignment": CrossAxisAlignment.start,
+          "children": [
+            new Row({
+              "children": [
+                new Text({
+                  "style": new TextStyle({
+                    "fontSize": 13,
+                    "fontWeight": FontWeight.w700,
+                    "color": color
+                  }),
+                  "data": title
+                }),
+                (this.__k1 || (this.__k1 = new SizedBox({
+                  "width": 2
+                }))),
+                new Icon({
+                  "size": 14,
+                  "color": color,
+                  "icon": Icons.chevron_right
+                })
+              ]
+            }),
+            new SizedBox({
+              "height": wide ? 6 : 8
+            }),
+            new Row({
+              "children": [
+                new Container({
+                  "width": 34,
+                  "height": 34,
+                  "decoration": new BoxDecoration({
+                    "color": (this.__k2 || (this.__k2 = new Color({
+                      "value": 0xFFFFFFFF
+                    }))),
+                    "borderRadius": BorderRadius.circular({
+                      "radius": 9
+                    })
+                  }),
+                  "alignment": Alignment.center,
+                  "child": new Text({
+                    "style": (this.__k3 || (this.__k3 = new TextStyle({
+                      "fontSize": 18
+                    }))),
+                    "data": icon
                   })
                 }),
-                "alignment": Alignment.center,
-                "child": new Text({
-                  "style": (this.__k3 || (this.__k3 = new TextStyle({
-                    "fontSize": 18
-                  }))),
-                  "data": icon
+                (this.__k4 || (this.__k4 = new SizedBox({
+                  "width": 8
+                }))),
+                new Expanded({
+                  "child": new Column({
+                    "crossAxisAlignment": CrossAxisAlignment.start,
+                    "children": [
+                      new Text({
+                        "maxLines": 1,
+                        "overflow": TextOverflow.ellipsis,
+                        "style": (this.__k5 || (this.__k5 = new TextStyle({
+                          "fontSize": 12,
+                          "fontWeight": FontWeight.w600
+                        }))),
+                        "data": name
+                      }),
+                      new Text({
+                        "maxLines": 1,
+                        "overflow": TextOverflow.ellipsis,
+                        "style": (this.__k6 || (this.__k6 = new TextStyle({
+                          "color": new Color({
+                            "value": 0xFF8A8A8A
+                          }),
+                          "fontSize": 10
+                        }))),
+                        "data": desc
+                      })
+                    ]
+                  })
                 })
-              }),
-              (this.__k4 || (this.__k4 = new SizedBox({
-                "width": 8
-              }))),
-              new Expanded({
-                "child": new Column({
-                  "crossAxisAlignment": CrossAxisAlignment.start,
-                  "children": [
-                    new Text({
-                      "maxLines": 1,
-                      "overflow": TextOverflow.ellipsis,
-                      "style": (this.__k5 || (this.__k5 = new TextStyle({
-                        "fontSize": 12,
-                        "fontWeight": FontWeight.w600
-                      }))),
-                      "data": name
-                    }),
-                    new Text({
-                      "maxLines": 1,
-                      "overflow": TextOverflow.ellipsis,
-                      "style": (this.__k6 || (this.__k6 = new TextStyle({
-                        "color": new Color({
-                          "value": 0xFF8A8A8A
-                        }),
-                        "fontSize": 10
-                      }))),
-                      "data": desc
-                    })
-                  ]
-                })
-              })
-            ]
-          })
-        ]
+              ]
+            })
+          ]
+        })
       })
     });
   }

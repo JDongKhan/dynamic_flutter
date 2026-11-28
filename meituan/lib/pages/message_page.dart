@@ -2,6 +2,7 @@ import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../viewmodels/message_detail_vm.dart';
 import '../viewmodels/message_vm.dart';
 
 /// 消息 tab：快捷卡片 + 消息列表 + 满意度问卷 + 通知引导条。
@@ -143,7 +144,10 @@ class _QuickCard extends StatelessWidget {
     final String icon = '${data['icon']}';
     final String name = '${data['name']}';
     final String desc = '${data['desc']}';
-    return Container(
+    final String kind = title == '订单动态' ? 'order' : 'coupon';
+    return InkWell(
+      onTap: () => MessageDetailStore.vm.open(name, desc, '今天 09:12', kind),
+      child: Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -202,6 +206,7 @@ class _QuickCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
       ),
     );
   }
@@ -263,7 +268,15 @@ class _MessageRow extends StatelessWidget {
     final String title = '${data['title']}';
     final String desc = '${data['desc']}';
     final String date = '${data['date']}';
-    return Container(
+    final String kind = imageName == '' ? 'chat' : 'order';
+    return InkWell(
+      onTap: () => MessageDetailStore.vm.open(
+        title,
+        desc == '' ? '您的订单有新动态，点击查看详情。' : desc,
+        date,
+        kind,
+      ),
+      child: Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(color: Color(0xFFF2F2F2), width: 0.5)),
@@ -333,6 +346,7 @@ class _MessageRow extends StatelessWidget {
             ],
           ),
         ],
+      ),
       ),
     );
   }

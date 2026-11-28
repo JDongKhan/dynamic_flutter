@@ -10,5 +10,8 @@ export class MpApi {
   static async get(path) {
     return _app_host_.invoke("get", Array.prototype.slice.call(arguments));
   }
+  static async buildCartLine(image, name, desc, price) {
+    return _app_host_.invoke("buildCartLine", Array.prototype.slice.call(arguments));
+  }
 }
 

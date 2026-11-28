@@ -3,6 +3,7 @@
 // 重新生成：dart run build_runner build
 
 import { HomeVm } from '../viewmodels/home_vm.js';
+import { GoodsStore } from '../viewmodels/goods_vm.js';
 import { AppNavigator } from '../base/app_navigator.js';
 import { Alignment, Border, BorderRadius, BoxDecoration, BoxFit, BoxShadow, Center, Clip, ClipRRect, Color, Column, Container, CrossAxisAlignment, CustomScrollView, EdgeInsets, Expanded, Flexible, FontWeight, Icon, Icons, Image, InkWell, LinearGradient, MainAxisAlignment, MainAxisSize, Offset, Padding, PageView, Positioned, Radius, Row, SafeArea, Scaffold, SizedBox, SliverToBoxAdapter, Spacer, Stack, StatefulWidget, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../../flutter.js';
 import { ChangeNotifierProvider } from '../../packages/provider.js';
@@ -40,18 +41,66 @@ export class _HomeView extends StatelessWidget {
   }
   _feedCard(item) {
     const type = item["type"];
+    const title = "" + item["title"];
+    const image = "" + item["image"];
+    const tagRaw = item["tag"];
+    const tag = "" + (tagRaw ?? "团购");
+    const descRaw = item["desc"];
+    const subRaw = item["subtitle"];
+    let desc = "";
+    if ((__nn(descRaw) != null)) {
+      desc = "" + descRaw;
+    } else {
+      if ((__nn(subRaw) != null)) {
+        desc = "" + subRaw;
+      } else {
+        desc = "" + item["audience"];
+      }
+    }
+    const priceRaw = item["price"];
+    const price = (priceRaw ?? 0);
+    let card = null;
     if ((type === "live")) {
-      return new _LiveCard({
+      card = new _LiveCard({
         "data": item
       });
+    } else {
+      if ((type === "food")) {
+        card = new _FoodCard({
+          "data": item
+        });
+      } else {
+        card = new _CutCard({
+          "data": item
+        });
+      }
     }
-    if ((type === "food")) {
-      return new _FoodCard({
-        "data": item
+    return new InkWell({
+      "onTap": () => { return GoodsStore.vm.open(title, image, tag, desc, "", price); },
+      "child": card
+    });
+  }
+  _floorCard(floor) {
+    const type = "" + floor["type"];
+    if ((type === "elephant")) {
+      return new InkWell({
+        "onTap": () => AppNavigator.openPage("/market"),
+        "child": new _Floor({
+          "data": floor
+        })
       });
     }
-    return new _CutCard({
-      "data": item
+    const title = "" + floor["title"];
+    const image = "" + floor["image"];
+    const tagRaw = floor["tag"];
+    const tag = "" + (tagRaw ?? "活动");
+    const subRaw = floor["subtitle"];
+    const desc = ((__nn(subRaw) == null) ? "" : "" + subRaw);
+    return new InkWell({
+      "onTap": () => { GoodsStore.vm.select(title, image, tag, desc, "", 0); },
+      "child": new _Floor({
+        "data": floor
+      })
     });
   }
   build(context) {
@@ -125,9 +174,7 @@ export class _HomeView extends StatelessWidget {
             })
           }),
           ...(() => { var out = []; for (let i = 0; (i < floors.length); (i++)) { out.push.apply(out, [new SliverToBoxAdapter({
-                  "child": new _Floor({
-                    "data": floors[i]
-                  })
+                  "child": this._floorCard(floors[i])
                 })]); } return out; })(),
           new SliverToBoxAdapter({
             "child": new Padding({
@@ -162,286 +209,6 @@ export class _HomeView extends StatelessWidget {
               "height": 12
             })
           })))
-        ]
-      })
-    });
-  }
-}
-
-// 组件 _Floor
-export class _Floor extends StatelessWidget {
-  constructor(args) {
-    super(args);
-    this.__applyProps(args);
-  }
-  __applyProps(args) {
-    this.data = (args && args.data !== undefined) ? args.data : null;
-  }
-  build(context) {
-    const type = this.data["type"];
-    if ((type === "elephant")) {
-      return (this.__k0 || (this.__k0 = new Padding({
-        "child": new _ElephantCard({}),
-        "padding": EdgeInsets.fromLTRB({
-          "left": 8,
-          "top": 8,
-          "right": 8,
-          "bottom": 0
-        })
-      })));
-    }
-    if ((type === "live")) {
-      return new Padding({
-        "padding": (this.__k1 || (this.__k1 = EdgeInsets.fromLTRB({
-          "bottom": 0,
-          "left": 8,
-          "right": 8,
-          "top": 8
-        }))),
-        "child": new _WideFloor({
-          "title": "" + this.data["title"],
-          "subtitle": "" + this.data["audience"],
-          "tag": "" + this.data["tag"],
-          "image": this.data["image"]
-        })
-      });
-    }
-    return new Padding({
-      "padding": (this.__k1 || (this.__k1 = EdgeInsets.fromLTRB({
-        "bottom": 0,
-        "left": 8,
-        "right": 8,
-        "top": 8
-      }))),
-      "child": new _WideFloor({
-        "title": "" + this.data["title"],
-        "subtitle": "" + this.data["subtitle"],
-        "tag": "活动",
-        "image": this.data["image"]
-      })
-    });
-  }
-}
-
-// 组件 _WideFloor
-export class _WideFloor extends StatelessWidget {
-  constructor(args) {
-    super(args);
-    this.__applyProps(args);
-  }
-  __applyProps(args) {
-    this.title = (args && args.title !== undefined) ? args.title : '';
-    this.subtitle = (args && args.subtitle !== undefined) ? args.subtitle : '';
-    this.tag = (args && args.tag !== undefined) ? args.tag : '';
-    this.image = (args && args.image !== undefined) ? args.image : null;
-  }
-  build(context) {
-    return new Container({
-      "decoration": new BoxDecoration({
-        "color": (this.__k0 || (this.__k0 = new Color({
-          "value": 0xFFFFFFFF
-        }))),
-        "borderRadius": BorderRadius.circular({
-          "radius": 12
-        })
-      }),
-      "clipBehavior": Clip.antiAlias,
-      "child": new Column({
-        "crossAxisAlignment": CrossAxisAlignment.start,
-        "children": [
-          new ClipRRect({
-            "borderRadius": BorderRadius.circular({
-              "radius": 10
-            }),
-            "child": Image.asset({
-              "width": double.infinity,
-              "height": 118,
-              "fit": BoxFit.cover,
-              "name": this.image
-            })
-          }),
-          new Padding({
-            "padding": (this.__k1 || (this.__k1 = EdgeInsets.fromLTRB({
-              "bottom": 10,
-              "left": 9,
-              "right": 9,
-              "top": 7
-            }))),
-            "child": new Row({
-              "children": [
-                new _HomeTag({
-                  "text": this.tag
-                }),
-                (this.__k2 || (this.__k2 = new SizedBox({
-                  "width": 6
-                }))),
-                new Expanded({
-                  "child": new Text({
-                    "maxLines": 1,
-                    "overflow": TextOverflow.ellipsis,
-                    "style": (this.__k3 || (this.__k3 = new TextStyle({
-                      "fontSize": 13,
-                      "fontWeight": FontWeight.w600
-                    }))),
-                    "data": this.title
-                  })
-                }),
-                new Text({
-                  "style": (this.__k4 || (this.__k4 = new TextStyle({
-                    "color": new Color({
-                      "value": 0xFF999999
-                    }),
-                    "fontSize": 9.5
-                  }))),
-                  "data": this.subtitle
-                })
-              ]
-            })
-          })
-        ]
-      })
-    });
-  }
-}
-
-// 组件 _HomeTag
-export class _HomeTag extends StatelessWidget {
-  constructor(args) {
-    super(args);
-    this.__applyProps(args);
-  }
-  __applyProps(args) {
-    this.text = (args && args.text !== undefined) ? args.text : '';
-  }
-  build(context) {
-    return new Container({
-      "padding": (this.__k0 || (this.__k0 = EdgeInsets.symmetric({
-        "horizontal": 5,
-        "vertical": 1
-      }))),
-      "decoration": new BoxDecoration({
-        "color": (this.__k1 || (this.__k1 = new Color({
-          "value": 0xFFFFF1E6
-        }))),
-        "borderRadius": BorderRadius.circular({
-          "radius": 4
-        })
-      }),
-      "child": new Text({
-        "style": (this.__k2 || (this.__k2 = new TextStyle({
-          "color": new Color({
-            "value": 0xFFFF6B00
-          }),
-          "fontSize": 10
-        }))),
-        "data": this.text
-      })
-    });
-  }
-}
-
-// 组件 _ElephantCard
-export class _ElephantCard extends StatelessWidget {
-  constructor(args) {
-    super(args);
-  }
-  build(context) {
-    return new Container({
-      "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
-        "bottom": 0,
-        "left": 12,
-        "right": 12,
-        "top": 16
-      }))),
-      "decoration": new BoxDecoration({
-        "gradient": (this.__k1 || (this.__k1 = new LinearGradient({
-          "begin": Alignment.topCenter,
-          "colors": [
-            new Color({
-              "value": 0xFF12C074
-            }),
-            new Color({
-              "value": 0xFF0EA65F
-            }),
-            new Color({
-              "value": 0xFF0A8E51
-            })
-          ],
-          "end": Alignment.bottomCenter
-        }))),
-        "borderRadius": BorderRadius.circular({
-          "radius": 12
-        })
-      }),
-      "child": new Row({
-        "children": [
-          (this.__k2 || (this.__k2 = new Text({
-            "data": "🐘",
-            "style": new TextStyle({
-              "fontSize": 54
-            })
-          }))),
-          (this.__k3 || (this.__k3 = new SizedBox({
-            "width": 14
-          }))),
-          new Expanded({
-            "child": new Column({
-              "crossAxisAlignment": CrossAxisAlignment.start,
-              "children": [
-                (this.__k4 || (this.__k4 = new Text({
-                  "data": "小象超市",
-                  "style": new TextStyle({
-                    "fontSize": 21,
-                    "letterSpacing": 2,
-                    "fontWeight": FontWeight.w800,
-                    "color": new Color({
-                      "value": 0xFFFFFFFF
-                    })
-                  })
-                }))),
-                (this.__k5 || (this.__k5 = new SizedBox({
-                  "height": 3
-                }))),
-                (this.__k6 || (this.__k6 = new Text({
-                  "data": "美 团 自 营 · 最快30分钟达",
-                  "style": new TextStyle({
-                    "fontSize": 10,
-                    "letterSpacing": 1,
-                    "color": new Color({
-                      "value": 0xE6FFFFFF
-                    })
-                  })
-                }))),
-                (this.__k7 || (this.__k7 = new SizedBox({
-                  "height": 10
-                }))),
-                new Container({
-                  "padding": (this.__k8 || (this.__k8 = EdgeInsets.symmetric({
-                    "horizontal": 10,
-                    "vertical": 6
-                  }))),
-                  "decoration": new BoxDecoration({
-                    "color": (this.__k9 || (this.__k9 = new Color({
-                      "value": 0xFFFFFFFF
-                    }))),
-                    "borderRadius": BorderRadius.circular({
-                      "radius": 8
-                    })
-                  }),
-                  "child": (this.__k10 || (this.__k10 = new Text({
-                    "data": "生鲜零食百货一站购 ›",
-                    "style": new TextStyle({
-                      "fontSize": 11,
-                      "fontWeight": FontWeight.w700,
-                      "color": new Color({
-                        "value": 0xFF0B9A58
-                      })
-                    })
-                  })))
-                })
-              ]
-            })
-          })
         ]
       })
     });
@@ -1004,6 +771,286 @@ export class _HomeCat extends StatelessWidget {
             })
           ]
         })
+      })
+    });
+  }
+}
+
+// 组件 _Floor
+export class _Floor extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.data = (args && args.data !== undefined) ? args.data : null;
+  }
+  build(context) {
+    const type = this.data["type"];
+    if ((type === "elephant")) {
+      return (this.__k0 || (this.__k0 = new Padding({
+        "child": new _ElephantCard({}),
+        "padding": EdgeInsets.fromLTRB({
+          "left": 8,
+          "top": 8,
+          "right": 8,
+          "bottom": 0
+        })
+      })));
+    }
+    if ((type === "live")) {
+      return new Padding({
+        "padding": (this.__k1 || (this.__k1 = EdgeInsets.fromLTRB({
+          "bottom": 0,
+          "left": 8,
+          "right": 8,
+          "top": 8
+        }))),
+        "child": new _WideFloor({
+          "title": "" + this.data["title"],
+          "subtitle": "" + this.data["audience"],
+          "tag": "" + this.data["tag"],
+          "image": this.data["image"]
+        })
+      });
+    }
+    return new Padding({
+      "padding": (this.__k1 || (this.__k1 = EdgeInsets.fromLTRB({
+        "bottom": 0,
+        "left": 8,
+        "right": 8,
+        "top": 8
+      }))),
+      "child": new _WideFloor({
+        "title": "" + this.data["title"],
+        "subtitle": "" + this.data["subtitle"],
+        "tag": "活动",
+        "image": this.data["image"]
+      })
+    });
+  }
+}
+
+// 组件 _WideFloor
+export class _WideFloor extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.title = (args && args.title !== undefined) ? args.title : '';
+    this.subtitle = (args && args.subtitle !== undefined) ? args.subtitle : '';
+    this.tag = (args && args.tag !== undefined) ? args.tag : '';
+    this.image = (args && args.image !== undefined) ? args.image : null;
+  }
+  build(context) {
+    return new Container({
+      "decoration": new BoxDecoration({
+        "color": (this.__k0 || (this.__k0 = new Color({
+          "value": 0xFFFFFFFF
+        }))),
+        "borderRadius": BorderRadius.circular({
+          "radius": 12
+        })
+      }),
+      "clipBehavior": Clip.antiAlias,
+      "child": new Column({
+        "crossAxisAlignment": CrossAxisAlignment.start,
+        "children": [
+          new ClipRRect({
+            "borderRadius": BorderRadius.circular({
+              "radius": 10
+            }),
+            "child": Image.asset({
+              "width": double.infinity,
+              "height": 118,
+              "fit": BoxFit.cover,
+              "name": this.image
+            })
+          }),
+          new Padding({
+            "padding": (this.__k1 || (this.__k1 = EdgeInsets.fromLTRB({
+              "bottom": 10,
+              "left": 9,
+              "right": 9,
+              "top": 7
+            }))),
+            "child": new Row({
+              "children": [
+                new _HomeTag({
+                  "text": this.tag
+                }),
+                (this.__k2 || (this.__k2 = new SizedBox({
+                  "width": 6
+                }))),
+                new Expanded({
+                  "child": new Text({
+                    "maxLines": 1,
+                    "overflow": TextOverflow.ellipsis,
+                    "style": (this.__k3 || (this.__k3 = new TextStyle({
+                      "fontSize": 13,
+                      "fontWeight": FontWeight.w600
+                    }))),
+                    "data": this.title
+                  })
+                }),
+                new Text({
+                  "style": (this.__k4 || (this.__k4 = new TextStyle({
+                    "color": new Color({
+                      "value": 0xFF999999
+                    }),
+                    "fontSize": 9.5
+                  }))),
+                  "data": this.subtitle
+                })
+              ]
+            })
+          })
+        ]
+      })
+    });
+  }
+}
+
+// 组件 _HomeTag
+export class _HomeTag extends StatelessWidget {
+  constructor(args) {
+    super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.text = (args && args.text !== undefined) ? args.text : '';
+  }
+  build(context) {
+    return new Container({
+      "padding": (this.__k0 || (this.__k0 = EdgeInsets.symmetric({
+        "horizontal": 5,
+        "vertical": 1
+      }))),
+      "decoration": new BoxDecoration({
+        "color": (this.__k1 || (this.__k1 = new Color({
+          "value": 0xFFFFF1E6
+        }))),
+        "borderRadius": BorderRadius.circular({
+          "radius": 4
+        })
+      }),
+      "child": new Text({
+        "style": (this.__k2 || (this.__k2 = new TextStyle({
+          "color": new Color({
+            "value": 0xFFFF6B00
+          }),
+          "fontSize": 10
+        }))),
+        "data": this.text
+      })
+    });
+  }
+}
+
+// 组件 _ElephantCard
+export class _ElephantCard extends StatelessWidget {
+  constructor(args) {
+    super(args);
+  }
+  build(context) {
+    return new Container({
+      "padding": (this.__k0 || (this.__k0 = EdgeInsets.fromLTRB({
+        "bottom": 0,
+        "left": 12,
+        "right": 12,
+        "top": 16
+      }))),
+      "decoration": new BoxDecoration({
+        "gradient": (this.__k1 || (this.__k1 = new LinearGradient({
+          "begin": Alignment.topCenter,
+          "colors": [
+            new Color({
+              "value": 0xFF12C074
+            }),
+            new Color({
+              "value": 0xFF0EA65F
+            }),
+            new Color({
+              "value": 0xFF0A8E51
+            })
+          ],
+          "end": Alignment.bottomCenter
+        }))),
+        "borderRadius": BorderRadius.circular({
+          "radius": 12
+        })
+      }),
+      "child": new Row({
+        "children": [
+          (this.__k2 || (this.__k2 = new Text({
+            "data": "🐘",
+            "style": new TextStyle({
+              "fontSize": 54
+            })
+          }))),
+          (this.__k3 || (this.__k3 = new SizedBox({
+            "width": 14
+          }))),
+          new Expanded({
+            "child": new Column({
+              "crossAxisAlignment": CrossAxisAlignment.start,
+              "children": [
+                (this.__k4 || (this.__k4 = new Text({
+                  "data": "小象超市",
+                  "style": new TextStyle({
+                    "fontSize": 21,
+                    "letterSpacing": 2,
+                    "fontWeight": FontWeight.w800,
+                    "color": new Color({
+                      "value": 0xFFFFFFFF
+                    })
+                  })
+                }))),
+                (this.__k5 || (this.__k5 = new SizedBox({
+                  "height": 3
+                }))),
+                (this.__k6 || (this.__k6 = new Text({
+                  "data": "美 团 自 营 · 最快30分钟达",
+                  "style": new TextStyle({
+                    "fontSize": 10,
+                    "letterSpacing": 1,
+                    "color": new Color({
+                      "value": 0xE6FFFFFF
+                    })
+                  })
+                }))),
+                (this.__k7 || (this.__k7 = new SizedBox({
+                  "height": 10
+                }))),
+                new Container({
+                  "padding": (this.__k8 || (this.__k8 = EdgeInsets.symmetric({
+                    "horizontal": 10,
+                    "vertical": 6
+                  }))),
+                  "decoration": new BoxDecoration({
+                    "color": (this.__k9 || (this.__k9 = new Color({
+                      "value": 0xFFFFFFFF
+                    }))),
+                    "borderRadius": BorderRadius.circular({
+                      "radius": 8
+                    })
+                  }),
+                  "child": (this.__k10 || (this.__k10 = new Text({
+                    "data": "生鲜零食百货一站购 ›",
+                    "style": new TextStyle({
+                      "fontSize": 11,
+                      "fontWeight": FontWeight.w700,
+                      "color": new Color({
+                        "value": 0xFF0B9A58
+                      })
+                    })
+                  })))
+                })
+              ]
+            })
+          })
+        ]
       })
     });
   }

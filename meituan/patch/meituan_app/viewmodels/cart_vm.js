@@ -123,6 +123,41 @@ export class CartVm extends ChangeNotifier {
     line["count"] = next;
     this.notifyListeners();
   }
+  async addGoods(__o) {
+    let name = (__o && __o.name !== undefined) ? __o.name : null;
+    let desc = (__o && __o.desc !== undefined) ? __o.desc : null;
+    let image = (__o && __o.image !== undefined) ? __o.image : null;
+    let price = (__o && __o.price !== undefined) ? __o.price : null;
+    if ((__nn(this.data) == null)) {
+      return false;
+    }
+    const stores = this.data["stores"];
+    let target = null;
+    for (let i = 0; (i < stores.length); (i++)) {
+      if (("" + stores[i]["name"] === "小象超市")) {
+        target = stores[i];
+      }
+    }
+    if ((__nn(target) == null)) {
+      return false;
+    }
+    const lines = target["lines"];
+    for (let j = 0; (j < lines.length); (j++)) {
+      if (("" + lines[j]["name"] === name)) {
+        lines[j]["count"] = (lines[j]["count"] + 1);
+        lines[j]["checked"] = true;
+        this.notifyListeners();
+        return true;
+      }
+    }
+    const line = await MpApi.buildCartLine(image, name, desc, price);
+    if ((__nn(line) == null)) {
+      return false;
+    }
+    lines.add(line);
+    this.notifyListeners();
+    return true;
+  }
   toggleAll() {
     const target = (!this.allChecked);
     for (let i = 0; (i < this.stores.length); (i++)) {

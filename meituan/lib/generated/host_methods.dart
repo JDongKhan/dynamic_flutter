@@ -13,6 +13,7 @@ import '../base/app_navigator.dart';
 /// 本包全部 `@HostInjected` 宿主方法：`{name: 通道名, handler: 实现}`。
 /// 交给 `initJsUi(hostMethods: hostMethods)` 一次注册。
 List<Map<String, Object?>> get hostMethods => [
+  {'name': 'buildCartLine', 'handler': MpApi.buildCartLine},
   {'name': 'get', 'handler': MpApi.get},
   {'name': 'back', 'handler': AppNavigator.back},
   {'name': 'backTo', 'handler': AppNavigator.backTo},

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../base/app_navigator.dart';
+import '../viewmodels/goods_vm.dart';
 import '../viewmodels/home_vm.dart';
 
 /// 首页（主 Tab）：楼层式布局。
@@ -30,11 +31,61 @@ class HomePage extends StatelessWidget {
 class _HomeView extends StatelessWidget {
   const _HomeView();
 
+  /// 推荐流卡片：外层的点击统一进商品详情（`/goods`）。
   Widget _feedCard(dynamic item) {
     final type = item['type'];
-    if (type == 'live') return _LiveCard(data: item);
-    if (type == 'food') return _FoodCard(data: item);
-    return _CutCard(data: item);
+    final String title = '${item['title']}';
+    final String image = '${item['image']}';
+    final dynamic tagRaw = item['tag'];
+    final String tag = '${tagRaw ?? '团购'}';
+    final dynamic descRaw = item['desc'];
+    final dynamic subRaw = item['subtitle'];
+    String desc = '';
+    if (descRaw != null) {
+      desc = '$descRaw';
+    } else if (subRaw != null) {
+      desc = '$subRaw';
+    } else {
+      desc = '${item['audience']}';
+    }
+    final dynamic priceRaw = item['price'];
+    final num price = priceRaw ?? 0;
+    Widget card;
+    if (type == 'live') {
+      card = _LiveCard(data: item);
+    } else if (type == 'food') {
+      card = _FoodCard(data: item);
+    } else {
+      card = _CutCard(data: item);
+    }
+    return InkWell(
+      onTap: () => GoodsStore.vm.open(title, image, tag, desc, '', price),
+      child: card,
+    );
+  }
+
+  /// 楼层卡：小象超市直接进超市页，其余进商品详情。
+  Widget _floorCard(dynamic floor) {
+    final String type = '${floor['type']}';
+    if (type == 'elephant') {
+      return InkWell(
+        onTap: () => AppNavigator.openPage('/market'),
+        child: _Floor(data: floor),
+      );
+    }
+    final String title = '${floor['title']}';
+    final String image = '${floor['image']}';
+    final dynamic tagRaw = floor['tag'];
+    final String tag = '${tagRaw ?? '活动'}';
+    final dynamic subRaw = floor['subtitle'];
+    final String desc = subRaw == null ? '' : '$subRaw';
+    return InkWell(
+      onTap: () {
+        GoodsStore.vm.select(title, image, tag, desc, '', 0);
+        AppNavigator.openPage('/goods');
+      },
+      child: _Floor(data: floor),
+    );
   }
 
   @override
@@ -95,7 +146,7 @@ class _HomeView extends StatelessWidget {
                 ),
               ),
               for (var i = 0; i < floors.length; i++)
-                SliverToBoxAdapter(child: _Floor(data: floors[i])),
+                SliverToBoxAdapter(child: _floorCard(floors[i])),
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),

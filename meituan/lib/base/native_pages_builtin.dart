@@ -13,6 +13,7 @@ import '../pages/flash_category_page.dart';
 import '../pages/flash_done_page.dart';
 import '../pages/flash_page.dart';
 import '../pages/flash_store_page.dart';
+import '../pages/goods_detail_page.dart';
 import '../pages/home_page.dart';
 import '../pages/leisure_page.dart';
 import '../pages/market_page.dart';
@@ -23,7 +24,12 @@ import '../pages/medicine_done_page.dart';
 import '../pages/medicine_list_page.dart';
 import '../pages/medicine_page.dart';
 import '../pages/message_page.dart';
+import '../pages/message_detail_page.dart';
 import '../pages/mine_page.dart';
+import '../pages/order_detail_page.dart';
+import '../pages/orders_page.dart';
+import '../pages/profile_page.dart';
+import '../pages/simple_page.dart';
 import '../pages/movie_cinema_page.dart';
 import '../pages/movie_detail_page.dart';
 import '../pages/movie_done_page.dart';
@@ -107,6 +113,14 @@ void registerBuiltinNativePages() {
   // 按摩足疗
   registerNativePage('massageStore', (_) => const MassageStorePage());
   registerNativePage('massageDone', (_) => const MassageDonePage());
+
+  // 商品详情 / 消息详情 / 订单 / 个人中心 / 通用说明页
+  registerNativePage('goodsDetail', (_) => const GoodsDetailPage());
+  registerNativePage('messageDetail', (_) => const MessageDetailPage());
+  registerNativePage('orders', (_) => const OrdersPage());
+  registerNativePage('orderDetail', (_) => const OrderDetailPage());
+  registerNativePage('profile', (_) => const ProfilePage());
+  registerNativePage('simplePage', (_) => const SimplePage());
 
   // 电影演出
   registerNativePage('movie', (_) => const MoviePage());

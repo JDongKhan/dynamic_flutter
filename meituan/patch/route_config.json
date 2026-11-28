@@ -1,6 +1,6 @@
 {
   "default": "js",
-  "remote": "http://127.0.0.1:8766/patch/route_config.json",
+  "remote": "",
   "routes": {
     "/": {
       "label": "主壳",
@@ -361,6 +361,54 @@
       "native": "movieDone",
       "component": "MovieDonePage",
       "entry": "pages/movie_done_page.js"
+    },
+    "/goods": {
+      "label": "商品详情",
+      "group": "商品与订单",
+      "kind": "page",
+      "native": "goodsDetail",
+      "component": "GoodsDetailPage",
+      "entry": "pages/goods_detail_page.js"
+    },
+    "/message/detail": {
+      "label": "消息详情",
+      "group": "消息",
+      "kind": "page",
+      "native": "messageDetail",
+      "component": "MessageDetailPage",
+      "entry": "pages/message_detail_page.js"
+    },
+    "/orders": {
+      "label": "订单列表",
+      "group": "商品与订单",
+      "kind": "page",
+      "native": "orders",
+      "component": "OrdersPage",
+      "entry": "pages/orders_page.js"
+    },
+    "/orders/detail": {
+      "label": "订单详情",
+      "group": "商品与订单",
+      "kind": "page",
+      "native": "orderDetail",
+      "component": "OrderDetailPage",
+      "entry": "pages/order_detail_page.js"
+    },
+    "/profile": {
+      "label": "个人中心",
+      "group": "我的",
+      "kind": "page",
+      "native": "profile",
+      "component": "ProfilePage",
+      "entry": "pages/profile_page.js"
+    },
+    "/simple": {
+      "label": "通用说明页",
+      "group": "通用",
+      "kind": "page",
+      "native": "simplePage",
+      "component": "SimplePage",
+      "entry": "pages/simple_page.js"
     }
   }
 }

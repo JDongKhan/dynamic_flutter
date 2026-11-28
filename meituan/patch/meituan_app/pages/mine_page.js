@@ -3,8 +3,30 @@
 // 重新生成：dart run build_runner build
 
 import { MineVm } from '../viewmodels/mine_vm.js';
-import { Alignment, BorderRadius, BoxDecoration, BoxShape, Clip, Color, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, Icons, LinearGradient, ListView, MainAxisAlignment, Padding, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextStyle } from '../../flutter.js';
+import { AppNavigator } from '../base/app_navigator.js';
+import { MessageDetailStore } from '../viewmodels/message_detail_vm.js';
+import { OrderStore } from '../viewmodels/orders_vm.js';
+import { SimpleStore } from '../viewmodels/simple_vm.js';
+import { Alignment, BorderRadius, BoxDecoration, BoxShape, Clip, Color, Column, Container, CrossAxisAlignment, DecoratedBox, EdgeInsets, Expanded, FontWeight, Icon, Icons, InkWell, LinearGradient, ListView, MainAxisAlignment, MainAxisSize, Padding, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextStyle } from '../../flutter.js';
 import { ChangeNotifierProvider } from '../../packages/provider.js';
+
+const _openSimple = (label) => { SimpleStore.vm.open(label, label, "「" + label + "」入口已经接上路由，演示版本用说明页承接，方便演示点击链路。", "返回首页"); };
+const _openOrders = (label) => { let chip = 0;
+  if ((label === "待收货/使用")) {
+    chip = 2;
+  }
+  if ((label === "待评价")) {
+    chip = 3;
+  }
+  if ((label === "退款售后")) {
+    chip = 4;
+  }
+  OrderStore.vm.openList(chip); };
+const _tapHeader = (label) => { if ((label === "客服")) {
+    MessageDetailStore.vm.open("美团客服", "您好，我是美团客服，请问有什么可以帮您？", "刚刚", "chat");
+  } else {
+    AppNavigator.openPage("/profile");
+  } };
 
 // 组件 MinePage
 export class MinePage extends StatelessWidget {
@@ -80,9 +102,13 @@ export class _ToolsPanel extends StatelessWidget {
     const out = [];
     for (let i = start; (i < (start + 4)); (i++)) {
       const cell594 = this.items[i];
+      const label594 = "" + __nn(__idx(cell594, "label"));
       out.add(new Expanded({
-        "child": new _ToolItem({
-          "data": cell594
+        "child": new InkWell({
+          "onTap": () => { return _openSimple(label594); },
+          "child": new _ToolItem({
+            "data": cell594
+          })
         })
       }));
     }
@@ -194,35 +220,43 @@ export class _WalletPanel extends StatelessWidget {
       }))),
       "child": new Column({
         "children": [
-          (this.__k3 || (this.__k3 = new Row({
+          new Row({
             "children": [
-              new Text({
+              (this.__k3 || (this.__k3 = new Text({
+                "data": "钱包",
                 "style": new TextStyle({
                   "fontSize": 15,
                   "fontWeight": FontWeight.w700
-                }),
-                "data": "钱包"
-              }),
-              new Spacer({}),
-              new Text({
-                "style": new TextStyle({
-                  "fontSize": 10.5,
-                  "color": new Color({
-                    "value": 0xFF999999
-                  })
-                }),
-                "data": "查看全部"
-              }),
-              new Icon({
-                "size": 14,
-                "color": new Color({
-                  "value": 0xFF999999
-                }),
-                "icon": Icons.chevron_right
+                })
+              }))),
+              (this.__k4 || (this.__k4 = new Spacer({}))),
+              new InkWell({
+                "onTap": () => AppNavigator.openPage("/profile"),
+                "child": (this.__k5 || (this.__k5 = new Row({
+                  "children": [
+                    new Text({
+                      "style": new TextStyle({
+                        "fontSize": 10.5,
+                        "color": new Color({
+                          "value": 0xFF999999
+                        })
+                      }),
+                      "data": "查看全部"
+                    }),
+                    new Icon({
+                      "size": 14,
+                      "color": new Color({
+                        "value": 0xFF999999
+                      }),
+                      "icon": Icons.chevron_right
+                    })
+                  ],
+                  "mainAxisSize": MainAxisSize.min
+                })))
               })
             ]
-          }))),
-          (this.__k4 || (this.__k4 = new SizedBox({
+          }),
+          (this.__k6 || (this.__k6 = new SizedBox({
             "height": 12
           }))),
           new Row({
@@ -235,39 +269,39 @@ export class _WalletPanel extends StatelessWidget {
                     new Row({
                       "children": [
                         new Text({
-                          "style": (this.__k5 || (this.__k5 = new TextStyle({
+                          "style": (this.__k7 || (this.__k7 = new TextStyle({
                             "fontSize": 12.5
                           }))),
                           "data": leftTitle
                         }),
-                        (this.__k6 || (this.__k6 = new SizedBox({
+                        (this.__k8 || (this.__k8 = new SizedBox({
                           "width": 4
                         }))),
-                        (this.__k7 || (this.__k7 = new _RecommendTag({})))
+                        (this.__k9 || (this.__k9 = new _RecommendTag({})))
                       ]
                     }),
-                    (this.__k8 || (this.__k8 = new SizedBox({
+                    (this.__k10 || (this.__k10 = new SizedBox({
                       "height": 7
                     }))),
                     new Row({
                       "crossAxisAlignment": CrossAxisAlignment.end,
                       "children": [
                         new Text({
-                          "style": (this.__k9 || (this.__k9 = new TextStyle({
+                          "style": (this.__k11 || (this.__k11 = new TextStyle({
                             "fontSize": 22,
                             "fontWeight": FontWeight.w700
                           }))),
                           "data": leftAmount
                         }),
                         new Text({
-                          "style": (this.__k10 || (this.__k10 = new TextStyle({
+                          "style": (this.__k12 || (this.__k12 = new TextStyle({
                             "fontSize": 11
                           }))),
                           "data": leftUnit
                         })
                       ]
                     }),
-                    (this.__k11 || (this.__k11 = new SizedBox({
+                    (this.__k13 || (this.__k13 = new SizedBox({
                       "height": 4
                     }))),
                     new Text({
@@ -283,46 +317,46 @@ export class _WalletPanel extends StatelessWidget {
               new Container({
                 "width": 0.5,
                 "height": 58,
-                "color": (this.__k12 || (this.__k12 = new Color({
+                "color": (this.__k14 || (this.__k14 = new Color({
                   "value": 0xFFF0F0F0
                 })))
               }),
               new Expanded({
                 "child": new Padding({
-                  "padding": (this.__k13 || (this.__k13 = EdgeInsets.only({
+                  "padding": (this.__k15 || (this.__k15 = EdgeInsets.only({
                     "left": 14
                   }))),
                   "child": new Column({
                     "crossAxisAlignment": CrossAxisAlignment.start,
                     "children": [
                       new Text({
-                        "style": (this.__k5 || (this.__k5 = new TextStyle({
+                        "style": (this.__k7 || (this.__k7 = new TextStyle({
                           "fontSize": 12.5
                         }))),
                         "data": rightTitle
                       }),
-                      (this.__k8 || (this.__k8 = new SizedBox({
+                      (this.__k10 || (this.__k10 = new SizedBox({
                         "height": 7
                       }))),
                       new Row({
                         "crossAxisAlignment": CrossAxisAlignment.end,
                         "children": [
                           new Text({
-                            "style": (this.__k9 || (this.__k9 = new TextStyle({
+                            "style": (this.__k11 || (this.__k11 = new TextStyle({
                               "fontSize": 22,
                               "fontWeight": FontWeight.w700
                             }))),
                             "data": rightAmount
                           }),
                           new Text({
-                            "style": (this.__k10 || (this.__k10 = new TextStyle({
+                            "style": (this.__k12 || (this.__k12 = new TextStyle({
                               "fontSize": 11
                             }))),
                             "data": rightUnit
                           })
                         ]
                       }),
-                      (this.__k11 || (this.__k11 = new SizedBox({
+                      (this.__k13 || (this.__k13 = new SizedBox({
                         "height": 4
                       }))),
                       new Text({
@@ -389,9 +423,13 @@ export class _OrdersPanel extends StatelessWidget {
     const out = [];
     for (let i = 0; (i < this.items.length); (i++)) {
       const cell396 = this.items[i];
+      const label396 = "" + __nn(__idx(cell396, "label"));
       out.add(new Expanded({
-        "child": new _OrderItem({
-          "data": cell396
+        "child": new InkWell({
+          "onTap": () => { return _openOrders(label396); },
+          "child": new _OrderItem({
+            "data": cell396
+          })
         })
       }));
     }
@@ -414,35 +452,43 @@ export class _OrdersPanel extends StatelessWidget {
       "child": new Column({
         "crossAxisAlignment": CrossAxisAlignment.start,
         "children": [
-          (this.__k3 || (this.__k3 = new Row({
+          new Row({
             "children": [
-              new Text({
+              (this.__k3 || (this.__k3 = new Text({
+                "data": "订单",
                 "style": new TextStyle({
                   "fontSize": 15,
                   "fontWeight": FontWeight.w700
-                }),
-                "data": "订单"
-              }),
-              new Spacer({}),
-              new Text({
-                "style": new TextStyle({
-                  "fontSize": 10.5,
-                  "color": new Color({
-                    "value": 0xFF999999
-                  })
-                }),
-                "data": "全部订单"
-              }),
-              new Icon({
-                "size": 14,
-                "color": new Color({
-                  "value": 0xFF999999
-                }),
-                "icon": Icons.chevron_right
+                })
+              }))),
+              (this.__k4 || (this.__k4 = new Spacer({}))),
+              new InkWell({
+                "onTap": () => { return _openOrders("全部订单"); },
+                "child": (this.__k5 || (this.__k5 = new Row({
+                  "children": [
+                    new Text({
+                      "style": new TextStyle({
+                        "fontSize": 10.5,
+                        "color": new Color({
+                          "value": 0xFF999999
+                        })
+                      }),
+                      "data": "全部订单"
+                    }),
+                    new Icon({
+                      "size": 14,
+                      "color": new Color({
+                        "value": 0xFF999999
+                      }),
+                      "icon": Icons.chevron_right
+                    })
+                  ],
+                  "mainAxisSize": MainAxisSize.min
+                })))
               })
             ]
-          }))),
-          (this.__k4 || (this.__k4 = new SizedBox({
+          }),
+          (this.__k6 || (this.__k6 = new SizedBox({
             "height": 12
           }))),
           new Row({
@@ -525,9 +571,13 @@ export class _ServiceRow extends StatelessWidget {
     const out = [];
     for (let i = 0; (i < this.items.length); (i++)) {
       const cell333 = this.items[i];
+      const label333 = "" + __nn(__idx(cell333, "label"));
       out.add(new Expanded({
-        "child": new _ServiceItem({
-          "data": cell333
+        "child": new InkWell({
+          "onTap": () => { return _openSimple(label333); },
+          "child": new _ServiceItem({
+            "data": cell333
+          })
         })
       }));
     }
@@ -668,8 +718,12 @@ export class _MineHeader extends StatelessWidget {
         }))));
       }
       const cell88 = this.actions[i];
-      out.add(new _GlassAction({
-        "data": cell88
+      const label88 = "" + __nn(__idx(cell88, "label"));
+      out.add(new InkWell({
+        "onTap": () => { return _tapHeader(label88); },
+        "child": new _GlassAction({
+          "data": cell88
+        })
       }));
     }
     return out;
@@ -709,8 +763,11 @@ export class _MineHeader extends StatelessWidget {
       }
       const cell116 = this.cells[i];
       out.add(new Expanded({
-        "child": new _GoldCell({
-          "data": cell116
+        "child": new InkWell({
+          "onTap": () => AppNavigator.openPage("/profile"),
+          "child": new _GoldCell({
+            "data": cell116
+          })
         })
       }));
     }
@@ -725,9 +782,12 @@ export class _MineHeader extends StatelessWidget {
       "height": 34,
       "width": 1
     }))));
-    out.add((this.__k8 || (this.__k8 = new Expanded({
-      "child": new _GoldCta({})
-    }))));
+    out.add(new Expanded({
+      "child": new InkWell({
+        "onTap": () => AppNavigator.toast("已领取 3 张神券，可在红包卡券里查看"),
+        "child": (this.__k8 || (this.__k8 = new _GoldCta({})))
+      })
+    }));
     return out;
   }
   build(context) {
@@ -771,47 +831,53 @@ export class _MineHeader extends StatelessWidget {
               (this.__k11 || (this.__k11 = new SizedBox({
                 "height": 12
               }))),
-              new Container({
-                "padding": (this.__k12 || (this.__k12 = EdgeInsets.symmetric({
-                  "horizontal": 12,
-                  "vertical": 9
-                }))),
-                "decoration": new BoxDecoration({
-                  "color": (this.__k13 || (this.__k13 = new Color({
-                    "value": 0xEBFFFFFF
-                  }))),
-                  "borderRadius": BorderRadius.circular({
-                    "radius": 11
-                  })
+              new InkWell({
+                "onTap": () => AppNavigator.openPage("/profile"),
+                "borderRadius": BorderRadius.circular({
+                  "radius": 11
                 }),
-                "child": (this.__k14 || (this.__k14 = new Row({
-                  "children": [
-                    new Text({
-                      "style": new TextStyle({
-                        "fontSize": 13,
-                        "fontWeight": FontWeight.w600
-                      }),
-                      "data": "🐘 会员中心"
-                    }),
-                    new Icon({
-                      "size": 16,
-                      "color": new Color({
-                        "value": 0xFF4A3B00
-                      }),
-                      "icon": Icons.chevron_right
-                    }),
-                    new Spacer({}),
-                    new Text({
-                      "style": new TextStyle({
-                        "fontSize": 10,
-                        "color": new Color({
-                          "value": 0xFF999999
-                        })
-                      }),
-                      "data": "查看11项权益"
+                "child": new Container({
+                  "padding": (this.__k12 || (this.__k12 = EdgeInsets.symmetric({
+                    "horizontal": 12,
+                    "vertical": 9
+                  }))),
+                  "decoration": new BoxDecoration({
+                    "color": (this.__k13 || (this.__k13 = new Color({
+                      "value": 0xEBFFFFFF
+                    }))),
+                    "borderRadius": BorderRadius.circular({
+                      "radius": 11
                     })
-                  ]
-                })))
+                  }),
+                  "child": (this.__k14 || (this.__k14 = new Row({
+                    "children": [
+                      new Text({
+                        "style": new TextStyle({
+                          "fontSize": 13,
+                          "fontWeight": FontWeight.w600
+                        }),
+                        "data": "🐘 会员中心"
+                      }),
+                      new Icon({
+                        "size": 16,
+                        "color": new Color({
+                          "value": 0xFF4A3B00
+                        }),
+                        "icon": Icons.chevron_right
+                      }),
+                      new Spacer({}),
+                      new Text({
+                        "style": new TextStyle({
+                          "fontSize": 10,
+                          "color": new Color({
+                            "value": 0xFF999999
+                          })
+                        }),
+                        "data": "查看11项权益"
+                      })
+                    ]
+                  })))
+                })
               }),
               (this.__k15 || (this.__k15 = new SizedBox({
                 "height": 8
