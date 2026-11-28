@@ -20,12 +20,7 @@ const String remotePatchBaseUrl =
 /// 当前该用的补丁基址。
 String get patchBaseUrl => kReleaseMode ? remotePatchBaseUrl : localPatchBaseUrl;
 
-/// 补丁 zip 地址（debug 走 `/patch/<name>.zip`，release 直接取文档目录里的同名文件）。
+/// 补丁 zip 地址（debug 走本地 `/patch/<name>.zip`，release 取 Pages 上的同名文件）。
 String get patchZipSourceUrl => kReleaseMode
     ? '$remotePatchBaseUrl/meituan_app.zip'
     : '$localPatchBaseUrl/patch/meituan_app.zip';
-
-/// 路由配置地址：debug 读本地 patch 目录，release 读文档目录里的 route_config.json。
-String get routeConfigUrl => kReleaseMode
-    ? '$remotePatchBaseUrl/route_config.json'
-    : '$localPatchBaseUrl/patch/route_config.json';

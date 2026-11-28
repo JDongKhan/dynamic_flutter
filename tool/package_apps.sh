@@ -6,12 +6,12 @@
 #   docs/blog/meituan_app.zip            热更补丁包（就是运行时请求的那个 zip）
 #
 # 为什么构建前要改路由配置：
-#   meituan 的页面默认走 JS。App 里的补丁地址分两套（见 lib/base/dev_server.dart）：
-#   debug 只拉本地 127.0.0.1:8766，release 拉仓库 docs/blog/ 的 GitHub 直链。
-#   打包时把 assets/api/route_mode.json 的 remote 指向 GitHub 上那份
-#   docs/blog/route_config.json（45 条路由表），这样改了路由不用重发安装包，
-#   下次启动拉新的配置即可。构建完（成功或失败）自动还原仓库里那份配置。
-#   远端拉不到时 App 会自动降级成原生页面，不会黑屏。
+#   meituan 的页面默认走 JS，补丁地址分两套（见 lib/base/dev_server.dart）：
+#   debug 只拉本地 127.0.0.1:8766，release 拉 GitHub Pages 的
+#   https://jdongkhan.github.io/dynamic_flutter/blog/meituan_app.zip。
+#   assets/api/route_mode.json 里的 remote 只用于开发期远程改路由，发布包一律
+#   清空，路由表用安装包内自带的那份；构建完（成功或失败）自动还原仓库配置。
+#   补丁拉不到时 App 会自动降级成原生页面，不会黑屏。
 #
 # macOS 为什么必须重签：
 #   `flutter build macos` 产物是 ad-hoc 签名，构建过程会改写 Frameworks 里的
@@ -84,7 +84,8 @@ done
 
 mkdir -p "$DL" "$BLOG"
 
-# 发布包自洽：默认走原生，且不去请求本地补丁服务。
+# 发布包自洽：路由表用安装包内自带的那份，不去请求本地补丁服务。
+# （补丁 JS 仍从 GitHub Pages 的 docs/blog/<name>.zip 拉，见 lib/base/dev_server.dart）
 prepare_release_asset() {
   if [ "$SKIP_BUILD" = "yes" ]; then
     return 0
@@ -95,9 +96,9 @@ prepare_release_asset() {
 import json, sys
 path = sys.argv[1]
 cfg = json.load(open(path))
-cfg['remote'] = 'https://jdongkhan.github.io/dynamic_flutter/blog/route_config.json'
+cfg['remote'] = ''
 json.dump(cfg, open(path, 'w'), ensure_ascii=False, indent=2)
-print('[package] release 配置：remote → GitHub Pages blog/route_config.json')
+print('[package] release 配置：remote 清空，路由表走安装包内 asset')
 PY
 }
 
@@ -160,8 +161,9 @@ meituan_app（macOS demo）
 
 仍然提示无法打开时，去「系统设置 → 隐私与安全性」点「仍要打开」。
 
-说明：发布包默认走 JS 页面，补丁从仓库 docs/blog/ 的 GitHub 直链拉取
-（不依赖本地 127.0.0.1 服务）；拉不到时自动降级为原生页面，不会黑屏。
+说明：发布包默认走 JS 页面，补丁从 GitHub Pages
+（jdongkhan.github.io/dynamic_flutter/blog/meituan_app.zip）拉取，
+不依赖本地 127.0.0.1 服务；拉不到时自动降级为原生页面，不会黑屏。
 TXT
 
   rm -f "$MAC_OUT"
@@ -197,15 +199,6 @@ package_zips() {
     echo "[zip] 缺少 meituan/patch/meituan_app.zip：先在 meituan 里跑 build_runner"
   fi
 
-  # 远程路由配置：dev 配置的副本，remote 清空（否则远程文件又会去拉自己）。
-  python3 - "$ROUTE_JSON" "$BLOG/route_config.json" <<'PYCONF'
-import json, sys
-src, dst = sys.argv[1], sys.argv[2]
-cfg = json.load(open(src))
-cfg['remote'] = ''
-json.dump(cfg, open(dst, 'w'), ensure_ascii=False, indent=2)
-print('[zip] 已发布：docs/blog/route_config.json（%d 条路由）' % len(cfg.get('routes', {})))
-PYCONF
 }
 
 # 发布时把 blog 首页的下载基址指到 GitHub Releases（本地 file:// 打开不受影响）。
