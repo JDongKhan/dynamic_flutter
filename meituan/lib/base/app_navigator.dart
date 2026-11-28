@@ -63,6 +63,11 @@ class MpRoutes {
 
   static const String market = '/market';
 
+  /// 购物车结算：确认订单 → 收银台 → 支付成功。
+  static const String cartConfirm = '/cart/confirm';
+  static const String cartPay = '/cart/pay';
+  static const String cartDone = '/cart/done';
+
   /// 看病买药：二级页 → 药品列表 → 药品详情 → 支付成功。
   static const String medicine = '/medicine';
   static const String medicineList = '/medicine/list';

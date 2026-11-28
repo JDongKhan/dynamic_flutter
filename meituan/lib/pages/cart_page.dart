@@ -14,7 +14,7 @@ class CartPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<CartVm>(
-      create: (_) => CartVm()..load(),
+      create: (_) => CartStore.vm,
       child: const _CartView(),
     );
   }

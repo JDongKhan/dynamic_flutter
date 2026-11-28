@@ -4,6 +4,7 @@
 
 import { MpApi } from '../base/api_client.js';
 import { AppNavigator } from '../base/app_navigator.js';
+import { MpRoutes } from '../base/app_navigator.js';
 import { ChangeNotifier } from '../../flutter.js';
 
 // 模型 CartVm
@@ -13,6 +14,24 @@ export class CartVm extends ChangeNotifier {
     this.data = null;
     this.failed = false;
     this.chip = 0;
+    this.addressName = "李女士";
+    this.addressPhone = "138****8899";
+    this.addressLabel = "家";
+    this.addressDetail = "南京市玄武区锁金村 4 号 3 栋 502 室";
+    this.deliveryMode = 0;
+    this.couponCut = 5;
+    this.packFee = 2;
+    this.couponName = "小象超市满 30 减 5";
+    this.remark = "";
+    this.payMethod = 0;
+    this.orderNo = "";
+    this.paid = false;
+    this.paidAmount = 0;
+    this.paidQty = 0;
+    this._orderSeq = 0;
+  }
+  dispose() {
+
   }
   get ready() {
     return (__nn(this.data) != null);
@@ -114,13 +133,154 @@ export class CartVm extends ChangeNotifier {
     }
     this.notifyListeners();
   }
-  async settle() {
-    const n = this.checkedCount;
-    if ((n === 0)) {
-      await AppNavigator.toast("请先选择要结算的商品");
+  get deliveryText() {
+    return ((this.deliveryMode === 0) ? "即时配送" : "到店自取");
+  }
+  get etaText() {
+    return ((this.deliveryMode === 0) ? "预计 12:45 送达" : "预计 12:50 可取");
+  }
+  get checkedStores() {
+    const out = [];
+    for (let i = 0; (i < this.stores.length); (i++)) {
+      const store = this.stores[i];
+      const lines = store["lines"];
+      const picked = [];
+      for (let j = 0; (j < lines.length); (j++)) {
+        if ((lines[j]["checked"] === true)) {
+          picked.add(lines[j]);
+        }
+      }
+      if (picked.isNotEmpty) {
+        out.add(new CheckoutStore({
+          "name": "" + store["name"],
+          "tag": "" + store["tag"],
+          "lines": picked
+        }));
+      }
+    }
+    return out;
+  }
+  get goodsAmount() {
+    let sum = 0;
+    const list = this.checkedStores;
+    for (let i = 0; (i < list.length); (i++)) {
+      const lines = list[i].lines;
+      for (let j = 0; (j < lines.length); (j++)) {
+        if ((lines[j]["checked"] === true)) {
+          sum = (sum + (lines[j]["price"] * lines[j]["count"]));
+        }
+      }
+    }
+    return sum;
+  }
+  get checkedQty() {
+    let n = 0;
+    const list = this.checkedStores;
+    for (let i = 0; (i < list.length); (i++)) {
+      const lines = list[i].lines;
+      for (let j = 0; (j < lines.length); (j++)) {
+        if ((lines[j]["checked"] === true)) {
+          const c = lines[j]["count"];
+          n = (n + c);
+        }
+      }
+    }
+    return n;
+  }
+  get storeCount() {
+    return this.checkedStores.length;
+  }
+  get payAmount() {
+    let v = ((this.goodsAmount + this.packFee) - this.couponCut);
+    if ((v < 0)) {
+      v = 0;
+    }
+    return v;
+  }
+  get goodsText() {
+    return "¥" + this.goodsAmount.toStringAsFixed(2);
+  }
+  get packText() {
+    return "¥" + this.packFee.toStringAsFixed(2);
+  }
+  get couponText() {
+    return "-¥" + this.couponCut.toStringAsFixed(2);
+  }
+  get payText() {
+    return "¥" + this.payAmount.toStringAsFixed(2);
+  }
+  get paidText() {
+    return "¥" + this.paidAmount.toStringAsFixed(2);
+  }
+  get payMethodName() {
+    if ((this.payMethod === 1)) {
+      return "支付宝";
+    }
+    if ((this.payMethod === 2)) {
+      return "银行卡";
+    }
+    return "微信支付";
+  }
+  pickDelivery(mode) {
+    this.deliveryMode = mode;
+    this.notifyListeners();
+  }
+  pickPay(mode) {
+    this.payMethod = mode;
+    this.notifyListeners();
+  }
+  settle() {
+    if ((this.checkedCount === 0)) {
+      AppNavigator.toast("请先选择要结算的商品");
       return;
     }
-    await AppNavigator.toast("已选 " + n + " 件，合计 ¥" + this.totalText);
+    this.deliveryMode = 0;
+    AppNavigator.openPage(MpRoutes.cartConfirm);
+  }
+  submitOrder() {
+    this._orderSeq = (this._orderSeq + 1);
+    const seq = this._orderSeq;
+    this.orderNo = "XC261128000" + seq;
+    this.paid = false;
+    AppNavigator.openPage(MpRoutes.cartPay);
+  }
+  pay() {
+    this.paidAmount = this.payAmount;
+    this.paidQty = this.checkedQty;
+    this.paid = true;
+    const list = this.checkedStores;
+    for (let i = 0; (i < list.length); (i++)) {
+      const lines = list[i].lines;
+      for (let j = 0; (j < lines.length); (j++)) {
+        lines[j]["checked"] = false;
+      }
+    }
+    this.notifyListeners();
+    AppNavigator.openPage(MpRoutes.cartDone);
   }
 }
+
+// 模型 CheckoutStore
+export class CheckoutStore {
+  constructor(args) {
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.name = (args && args.name !== undefined) ? args.name : '';
+    this.tag = (args && args.tag !== undefined) ? args.tag : '';
+    this.lines = (args && args.lines !== undefined) ? args.lines : [];
+  }
+}
+
+// 模型 CartStore
+export class CartStore {
+  constructor() {
+  }
+  // 命名构造 CartStore._
+  static _(args) {
+    const __o = new CartStore(args);
+    return __o;
+  }
+}
+CartStore.vm = (() => { const _t = new CartVm(); _t.load(); return _t; })();
 

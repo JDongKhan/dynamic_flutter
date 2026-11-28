@@ -1,7 +1,7 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.3",
-  "buildTime": "2026-11-28T16:33:09.212897",
+  "buildTime": "2026-11-28T17:15:07.295261",
   "resources": {
     "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
     "packages/provider.js": "998f91ba6314dff5b811a88baacffdb07a6b35f0901eb5a04e5e8f1d65d93414",
@@ -11,7 +11,7 @@
     "meituan_app/viewmodels/flash_vm.js": "c2d7dfdfc88e90c4f03d86f09e88b4c930d6c00c38561ebb2d22be688ba2a582",
     "meituan_app/viewmodels/paotui_vm.js": "46115e3dfd7132b38d3e90babb9b93a5838975f79a130eb45c3f36302b404f06",
     "meituan_app/viewmodels/home_vm.js": "b15825112ddc8314a4fd5bd9346a183e10807977d907efe8ae6237d7b20788fb",
-    "meituan_app/viewmodels/cart_vm.js": "9bce977d37faed786585e3d520a3b9f0aa91b362268a6b9d0eed3990de6c48a2",
+    "meituan_app/viewmodels/cart_vm.js": "f94eee6ee85dd6420960930618d4526e9ec6aaf3641b382734c5a87847290086",
     "meituan_app/viewmodels/tuangou_vm.js": "8baadbab32fc6410b580174a06f57f1c4ac63dc112a3eca92c54fdf31a621277",
     "meituan_app/viewmodels/message_vm.js": "6ba2e269933489a89ca35ac6c65ea11dea93691a2141622f4efd4c52c7754983",
     "meituan_app/viewmodels/market_vm.js": "2370b33eab5cddd816500fbd2f1068541b1b5885c6421f4a8c4fba5853a00ac3",
@@ -22,7 +22,7 @@
     "meituan_app/viewmodels/movie_vm.js": "dac2b192c34aeae5a577970fe22c6ea97580e56857613b8234b8602c6f0f6139",
     "meituan_app/viewmodels/video_vm.js": "36d6ae3d64bfedebd0d6b55ec08821b90dd5b32fa5af8f329bbeb077cfe90a0b",
     "meituan_app/pages/market_page.js": "78afece32f238428165ab3a67cdbab386ca164fe100acbedd707bb5d4382d797",
-    "meituan_app/pages/cart_page.js": "6bc0c2892e08a643271f54200d3c9acc02f5bcb5d30a18b2801b3465106bc47c",
+    "meituan_app/pages/cart_page.js": "ea8d1c8a9f1fbf186ad6a46c397739d0b489dc9bff5a13c95dbd697dd65048e8",
     "meituan_app/pages/address_sheet.js": "8e24dd519b5beb29223ce5fdca8e79c3c7b4a70455651a19f10107f90c2ae1d0",
     "meituan_app/pages/waimai_page.js": "50b30574efebf73b949891bea1be1c59ca50b3b9cbfcf775622cbd54a46d84a7",
     "meituan_app/pages/message_page.js": "1479e0b8f379906d3c50fdc2f8da882176241ac94bfd4d80b2a4e1e31da2f07b",
@@ -42,7 +42,7 @@
     "meituan_app/pages/mine_page.js": "ff94282ec18c5aae3a6a529b56ef89be1d1e32917766d496b1bbb7381133b1b8",
     "meituan_app/base/mp_video.js": "6dbe95f226795a977380fa07d2bf42f1935d6954bcbaab6e183b9237d0f8017e",
     "meituan_app/base/mp_tab_host.js": "84df8aa73eddb0bcbb9e1043020021c2335b9001b29de2cb87a563332f11b114",
-    "meituan_app/base/app_navigator.js": "d0799f644d5c86b2d32002bc01d9926c9cf3354c49f6093a6e0760d924ded67f",
+    "meituan_app/base/app_navigator.js": "064e6f6993cc53713889a7283d58641377770bafcda1fece253e81a943b5fea5",
     "meituan_app/base/api_client.js": "774274b9cf22e2a6ec158aa9b1d6c899d4f64ee212142ff008bb883640a1306a",
     "meituan_app/widgets/mp_ui.js": "bd589c632a667cb3cf75215ef2a93a30cca7c50449c5f80f30bde119b1e881b8",
     "meituan_app/widgets/mp_tab_bar.js": "f6e8647cd414ecab1eeec498cc2dafa8bc3c3beb75f1a3c45d816a2b06f24682",
@@ -97,6 +97,21 @@
     "meituan_app/widgets/medicine/medicine_red_packet.js": "1bac376321de6f149bd804a6bfbe9b824d9473540784f018910b7635934310c6",
     "meituan_app/widgets/medicine/medicine_drug_card.js": "fea64505f39945738975e5bfbbdf5432ef9beac947a1c70f94638807d4d41d49",
     "meituan_app/widgets/massage/store_deals.js": "32e75706f5c9dc19a141454ea41702e6d77db71fc4efc33abefa13bfe7db5c1f",
-    "meituan_app/widgets/massage/store_hero.js": "43f9652c4ae63fb90854860eca74f43e1d0cd858de7db9e1ad9cf7ce65c23aae"
+    "meituan_app/widgets/massage/store_hero.js": "43f9652c4ae63fb90854860eca74f43e1d0cd858de7db9e1ad9cf7ce65c23aae",
+    "meituan_app/pages/cart_pay_page.js": "0b59ef2eea4adc1d51b185fbf545f4347ffce8d15c24175dda31a3e4e199ebb8",
+    "meituan_app/pages/cart_confirm_page.js": "0bac43efefd444f7b562d3271d1648bc583f6efde4b9166dea5f674cf6c722f0",
+    "meituan_app/pages/cart_done_page.js": "e2b101c62f2ead6c9fefd7e65dc3ed332bb0a4022769202e515336db58a43789",
+    "meituan_app/widgets/cart_checkout/checkout_store_block.js": "e63598c9e06fdfb4a0314ec93d565937792bb55521dea9dc7b053b66625748e7",
+    "meituan_app/widgets/cart_checkout/checkout_amount.js": "34dc38c247a09d838558f57162e5ab2bfd8bfe383ec312c57a81bfa61d575dbf",
+    "meituan_app/widgets/cart_checkout/checkout_address.js": "e65361be2f68a68e23e6a13e941c2a39afad4ef7ba39a402504798b7ff13ae20",
+    "meituan_app/widgets/cart_checkout/pay_amount_card.js": "ea3dcfd00ba41922a7d3c53c5166b7411b114abc12a6f00f0353221de8b94cae",
+    "meituan_app/widgets/cart_checkout/pay_methods.js": "8ad8f029166cbe6e9be9e9711c6c0c08b8dbe289831315fbcb8045bdeb9dbed7",
+    "meituan_app/widgets/cart_checkout/checkout_service_note.js": "8dd331912b147a243f4f1b6ca5131e7786f03cdf8662c9169265ce5c0a81957e",
+    "meituan_app/widgets/cart_checkout/done_order_info.js": "0e3b542cf24d85efa3b8ad93e408dafc18196e87fbf296055693adca99bac321",
+    "meituan_app/widgets/cart_checkout/checkout_footer.js": "43107fd50c8676795feb3bec04390c9b5422ada244f6bd3a6c9a2a9dceef170c",
+    "meituan_app/widgets/cart_checkout/checkout_delivery.js": "ecd2668c65b4576ee47768401ce656fb111ba2258a6e2f706b725e9414f4afd2",
+    "meituan_app/widgets/cart_checkout/pay_footer.js": "c15a54b21fa6f1553a6a595af08e32e7e861b3770201afe306995aa55364371f",
+    "meituan_app/widgets/cart_checkout/done_summary.js": "3db5ca0940e3a209db1926d87862e72769f215b9fc2577b599667299c496161a",
+    "meituan_app/widgets/cart_checkout/checkout_top_bar.js": "785db65eb2714fb84422bf8abfb88c63e9be647e4a03f51a99efe54ed30a0cfe"
   }
 }

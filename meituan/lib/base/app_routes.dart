@@ -13,6 +13,9 @@ import '../pages/flash_page.dart';
 import '../pages/flash_store_page.dart';
 import '../pages/leisure_page.dart';
 import 'shell_host.dart';
+import '../pages/cart_confirm_page.dart';
+import '../pages/cart_done_page.dart';
+import '../pages/cart_pay_page.dart';
 import '../pages/market_page.dart';
 import '../pages/massage_done_page.dart';
 import '../pages/massage_store_page.dart';
@@ -146,6 +149,12 @@ Widget _nativePage(String route, Map<String, String> query) {
       return const TuangouPayPage();
     case MpRoutes.tuangouDone:
       return const TuangouDonePage();
+    case MpRoutes.cartConfirm:
+      return const CartConfirmPage();
+    case MpRoutes.cartPay:
+      return const CartPayPage();
+    case MpRoutes.cartDone:
+      return const CartDonePage();
     case MpRoutes.travel:
       return TravelPage(tab: _intArg(query, 'tab', 0));
     case MpRoutes.travelHotelList:

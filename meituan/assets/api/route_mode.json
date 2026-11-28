@@ -42,7 +42,10 @@
     "/movie/cinema",
     "/movie/done",
     "/flash/category",
-    "/flash/cart"
+    "/flash/cart",
+    "/cart/confirm",
+    "/cart/pay",
+    "/cart/done"
   ],
   "routes": {
     "/": "js",
@@ -86,6 +89,9 @@
     "/movie/cinema": "js",
     "/movie/done": "js",
     "/flash/category": "js",
-    "/flash/cart": "js"
+    "/flash/cart": "js",
+    "/cart/confirm": "js",
+    "/cart/pay": "js",
+    "/cart/done": "js"
   }
 }

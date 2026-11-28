@@ -3,6 +3,7 @@
 // 重新生成：dart run build_runner build
 
 import { CartVm } from '../viewmodels/cart_vm.js';
+import { CartStore } from '../viewmodels/cart_vm.js';
 import { Alignment, Border, BorderRadius, BorderSide, BoxDecoration, BoxFit, BoxShape, Center, ClipRRect, Color, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, Icons, Image, InkWell, ListView, Padding, Row, SafeArea, Scaffold, SizedBox, Spacer, StatelessWidget, Text, TextDecoration, TextOverflow, TextStyle } from '../../flutter.js';
 import { ChangeNotifierProvider } from '../../packages/provider.js';
 
@@ -13,7 +14,7 @@ export class CartPage extends StatelessWidget {
   }
   build(context) {
     return new ChangeNotifierProvider({
-      "create": (_) => { return (() => { const _t = new CartVm(); _t.load(); return _t; })(); },
+      "create": (_) => { return CartStore.vm; },
       "child": (this.__k0 || (this.__k0 = new _CartView({}))),
       "typeArguments": {"T": "CartVm"}
     });
