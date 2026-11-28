@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App 案例截屏 · dynamic_flutter</title>
+<meta name="description" content="美团示例 App 的真实页面截屏：首页、商品详情、购物车、消息、订单与个人中心。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M18 4 7 19h8l-1 9 11-15h-8l1-9z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../blog.css">
+<style>
+  .shots{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(196px,1fr));
+    gap:18px;
+    margin:24px 0 10px;
+  }
+  .shot{
+    margin:0;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    cursor:zoom-in;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .shot:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(16,24,40,.12)}
+  .shot-link{display:block}
+  .shot img{display:block;width:100%;height:auto;background:var(--surface-2)}
+  .shot figcaption{padding:10px 12px 12px;border-top:1px solid var(--line)}
+  .shot .name{display:block;font-size:13px;font-weight:600;color:var(--ink)}
+  .shot .note{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+  .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(10,12,18,.82);z-index:50}
+  .lightbox.on{display:flex}
+  .lightbox img{max-width:min(92vw,560px);max-height:88vh;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .lightbox .hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:#c9cfdb}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">JS</span>
+    <span>dynamic_flutter<small>Docs</small></span>
+  </a>
+  <nav class="topnav" aria-label="站内导航">
+    <a href="../index.html">文档中心</a>
+    <a href="../getting-started.html">使用教程</a>
+    <a href="../custom-components.html">自定义组件</a>
+    <a href="../third-party.html">接入三方库</a>
+    <a href="../tech-blog.html">技术博客</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <main>
+    <p class="kicker">案例截屏</p>
+    <h1>App 案例截屏</h1>
+    <p class="lead">
+      下面是美团示例 App（<code>meituan</code>）在 macOS 桌面端实机运行的页面截屏。页面组件全部由 Dart 源码翻译成 JS 协议产物、再由运行时渲染，
+      下面的交互链路（点进商品详情、加入购物车、进消息详情、进订单列表）都是在真机上实际点出来的。点任意一张图可以放大查看。
+    </p>
+
+    <section class="shots">
+      <figure class="shot">
+        <a class="shot-link" href="01-home.png" target="_blank" rel="noopener">
+        <img src="01-home.png" alt="首页：金刚区、推荐流与底部标签栏" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="name">首页</span>
+          <span class="note">金刚区 15 个入口 + 推荐流双列卡片，卡片可点进商品详情</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-link" href="02-goods.png" target="_blank" rel="noopener">
+        <img src="02-goods.png" alt="商品详情：头图、价格、店铺、套餐规格与加购" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="name">商品详情</span>
+          <span class="note">头图、价格卡、店铺卡、套餐规格、服务保障与图文详情，底部可加入购物车</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-link" href="03-cart.png" target="_blank" rel="noopener">
+        <img src="03-cart.png" alt="购物车：分组、勾选、数量与结算" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="name">购物车</span>
+          <span class="note">按商家分组，勾选与数量联动，底部合计与结算条</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-link" href="04-message.png" target="_blank" rel="noopener">
+        <img src="04-message.png" alt="消息页：快捷卡与消息列表" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="name">消息</span>
+          <span class="note">订单动态 / 服务提醒 / 粉丝福利三张快捷卡，加按时间分组的消息列表</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-link" href="05-message-detail.png" target="_blank" rel="noopener">
+        <img src="05-message-detail.png" alt="消息详情：商家头、气泡对话与订单入口" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="name">消息详情</span>
+          <span class="note">左右气泡对话、订单类消息带「查看订单」，底部回复栏</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-link" href="06-mine.png" target="_blank" rel="noopener">
+        <img src="06-mine.png" alt="我的：会员金卡、订单入口、钱包与工具" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="name">我的</span>
+          <span class="note">会员金卡、神券行、订单四入口、钱包与工具八宫格，各入口均已接线</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-link" href="07-profile.png" target="_blank" rel="noopener">
+        <img src="07-profile.png" alt="个人中心：资料头、资产、常用服务与会员权益" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="name">个人中心</span>
+          <span class="note">头像资料与成长值、红包优惠券美团币三格、服务八格与会员权益</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-link" href="08-orders.png" target="_blank" rel="noopener">
+        <img src="08-orders.png" alt="我的订单：状态筛选与订单卡片" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="name">我的订单</span>
+          <span class="note">全部 / 待付款 / 待收货 / 待评价 / 退款售后五档筛选与订单卡</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-link" href="09-order-detail.png" target="_blank" rel="noopener">
+        <img src="09-order-detail.png" alt="订单详情：状态、商品、金额、单号与售后" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="name">订单详情</span>
+          <span class="note">状态卡、商品、金额明细、订单号复制，底部联系商家 / 申请退款 / 再来一单</span>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <img id="lightbox-img" alt="放大预览">
+  <p class="hint">点击任意位置关闭 · Esc 也可以</p>
+</div>
+
+<script>
+  (function () {
+    var box = document.getElementById('lightbox');
+    var big = document.getElementById('lightbox-img');
+    document.querySelectorAll('.shot img').forEach(function (img) {
+      img.addEventListener('click', function (e) {
+        e.preventDefault();
+        big.src = img.currentSrc || img.src;
+        box.classList.add('on');
+      });
+    });
+    box.addEventListener('click', function () { box.classList.remove('on'); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') box.classList.remove('on');
+    });
+  })();
+</script>
+</body>
+</html>
