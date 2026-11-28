@@ -1,0 +1,28 @@
+meituan/lib/base/address_sheet_route.dart
+  h_7886559d21515a 30
+meituan/lib/base/app_routes.dart
+  h_7886559d21515a 64
+meituan/lib/base/mp_tab_host_impl.dart
+  h_7886559d21515a 28
+meituan/lib/base/patch_config.dart
+  h_7886559d21515a 8-10,13-21
+meituan/lib/base/shell_host.dart
+  h_7886559d21515a 74
+packages/dynamic_flutter/CHANGELOG.md
+  h_7886559d21515a 5-9
+packages/dynamic_flutter/lib/src/js_ui/js_ui_widget.dart
+  h_7886559d21515a 22-26,56,80-87,205-208,396-412
+packages/dynamic_flutter/lib/src/utils/remote_asset_loader.dart
+  h_7886559d21515a 11-29,230,232-238,240-242,244-342,445-454
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "29eae0bb626bf0e1e7da83eafd32bca09c4946b0",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
