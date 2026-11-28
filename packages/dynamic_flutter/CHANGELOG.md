@@ -2,6 +2,11 @@
 
 ## 未发布
 
+**`RemoteAssetLoader` 新增可选补丁加载策略（`fresh` / `nextLaunch` / `autoRefresh`），后台刷新按 URL 进程内去重；无协议变更。**
+
+- 之前每次进入 JS 页面都必须等一次网络协商（本地有缓存也要等到 304 或超时），弱网下启动黑屏久，主壳与首页还会对同一个 zip 各请求一次。`load()` 新增可选参数 `policy` 与 `onRefreshed`：`fresh`（默认，行为与旧实现逐字一致）每次阻塞拿最新；`nextLaunch` 有缓存先渲染、后台更新只留到下次启动生效；`autoRefresh` 先渲染旧包，后台下到新包后回调 `onRefreshed`（stale-while-revalidate）。
+- 后台校验按 URL 在当前进程内只跑一次，多页面共用同一 Future、不再重复协商；只有真换到新包（`fresh == true`）才回调，304 / 失败降级不触发刷新。`JsUiWidget` 新增 `patchPolicy`（默认 `fresh`），并在 `autoRefresh` 下收到新包时走既有的页面级重载（版本没变则跳过）。
+
 **修复补丁走 asset 时入口路径多出尾部 `?`（`Unable to load asset: "patch/pages/x.js?"`）；无协议变更。**
 
 - `JsUiWidget` 剥离 query 用 `Uri.replace(queryParameters: {})`，结果会保留一个空 `?`。网络补丁只看 `isRemote` 不受影响，但本地 asset 补丁会因文件名对不上直接加载失败。`js_ui_widget.dart` 的 `_boot` 现在显式去掉尾部问号，网络与本地两种补丁源共用同一条路径。

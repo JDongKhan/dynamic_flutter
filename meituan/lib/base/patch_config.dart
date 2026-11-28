@@ -5,7 +5,19 @@
 /// 只允许宿主侧文件引用；页面（会参与翻译）不要 import 本文件。
 library;
 
+import 'package:dynamic_flutter/dynamic_flutter.dart' show RemotePatchPolicy;
+import 'package:flutter/foundation.dart';
+
 import 'dev_server.dart';
+
+/// 补丁加载策略（所有 `JsUiWidget` 统一传这个，别各写一套）：
+/// - debug 走 [RemotePatchPolicy.fresh]：每次进页面都等网络拿最新包，
+///   改完补丁重启即可看到，方便开发；
+/// - release 走 [RemotePatchPolicy.autoRefresh]：先用本地旧包秒开，后台下到
+///   新包后刷新当前页；更新失败 / 断网只影响「更新」本身，页面照旧能进。
+///   首次安装本地无缓存，仍要等一次下载。
+RemotePatchPolicy get patchPolicy =>
+    kReleaseMode ? RemotePatchPolicy.autoRefresh : RemotePatchPolicy.fresh;
 
 /// 本 App 的补丁模块目录名（= 宿主 pubspec 的 `name`）。
 ///

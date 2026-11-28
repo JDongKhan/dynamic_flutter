@@ -71,6 +71,7 @@ class _ShellHostState extends State<ShellHost> {
             jsAsset: patchUrl('MainShell', 'pages/main_shell.js'),
             params: {'active': _active},
             showBuildTime: true,
+            patchPolicy: patchPolicy,
           );
         }
         return MainShell(active: _active);

@@ -8,6 +8,25 @@ import 'package:path_provider/path_provider.dart';
 
 import 'dynamic_flutter_log.dart';
 
+/// 网络补丁的加载策略（[RemoteAssetLoader.load] 的 `policy`）。
+///
+/// 只作用于「本地已有可用缓存」的情况；首次启动（无缓存）三种策略都要等
+/// 网络下载，否则没有任何可显示的内容。
+enum RemotePatchPolicy {
+  /// 每次都等网络协商结束再进入页面（304 复用本地、200 换新包）。
+  /// 开发调试用：改完补丁重启即可看到最新效果。
+  fresh,
+
+  /// 有缓存先渲染旧包，网络校验放到后台：**更新只在下次启动生效**，
+  /// 当前页面不闪、不丢交互状态。
+  nextLaunch,
+
+  /// 有缓存先渲染旧包，后台下载完成后回调 `onRefreshed`，由调用方刷新当前
+  /// 页面（stale-while-revalidate）。发布环境用这条：旧包先顶上不黑屏，
+  /// 新包到了再热切。
+  autoRefresh,
+}
+
 /// 网络补丁包加载结果。
 ///
 /// [entryJsAsset]：[component] 所在的 `.js` 的相对路径（虚拟路径，
@@ -208,20 +227,119 @@ class RemoteAssetLoader {
     }
   }
 
-  /// 加载网络补丁包。
+  /// 加载网络补丁包，按 [policy] 决定「等网络」还是「先给旧包」。
   ///
-  /// [entryPath]：zip 内入口 .js 的相对路径（如
-  /// `components/hello_component.js`）。指定时直接用它，
-  /// 不指定则按 [component] 反查声明它的 .js。
-  /// 失败（非 200 / 非 zip / 解压异常 / 包内无该组件或路径）返回 null。
+  /// - [RemotePatchPolicy.fresh]（默认，行为与旧版完全一致）：每次都阻塞到
+  ///   协商/下载结束，返回新包 / 304 缓存 / 失败降级缓存；
+  /// - [RemotePatchPolicy.nextLaunch] / [RemotePatchPolicy.autoRefresh]：本地
+  ///   已有可用缓存时**立即返回缓存**（`fresh == false`），同一 URL 的网络
+  ///   校验在后台合并成一次，进程内只跑一遍；`autoRefresh` 在后台真正换包后
+  ///   回调 [onRefreshed]，由调用方决定是否刷新当前页面。首次无缓存时仍走
+  ///   阻塞下载（没有可显示的内容）。
   ///
-  /// 缓存策略（HTTP 标准协商缓存）：记录上次响应的 `Last-Modified`，
-  /// 下次请求带 `If-Modified-Since`——服务端返回 304 则复用本地解压产物；
-  /// 返回 200 则下载到同级临时目录，校验通过（zip 魔数 + 入口存在）后
-  /// rename 原子替换旧目录——任何一步失败旧缓存完好，可降级回退。通用，
-  /// 任意 zip 包都适用。
+  /// [entryPath]：zip 内入口 .js 的相对路径。指定时直接用它，不指定则按
+  /// [component] 反查声明它的 .js。失败（非 200 / 非 zip / 解压异常 / 包内
+  /// 无该组件或路径）返回 null。
   static Future<RemoteAssetBundle?> load(String url,
-      {String? component, String? entryPath}) async {
+      {String? component,
+      String? entryPath,
+      RemotePatchPolicy policy = RemotePatchPolicy.fresh,
+      void Function(RemoteAssetBundle bundle)? onRefreshed}) async {
+    if (!_bootScanDone) {
+      _bootScanDone = true;
+      try {
+        await _applyStagedBundles();
+      } catch (e) {
+        JsLog.warn('应用上次启动暂存的补丁失败：$e');
+      }
+    }
+    if (policy == RemotePatchPolicy.fresh) {
+      return _download(url, component: component, entryPath: entryPath);
+    }
+    // 有完整缓存 → 先把它交给页面，网络校验挪到后台。
+    try {
+      final root = await localRootFor(url);
+      final existing = _resolveEntry(root, component, entryPath);
+      final cached = existing == null ? null : _cachedBundle(root, existing);
+      if (cached != null) {
+        JsLog.log(
+            'remote bundle served from cache (${policy.name}): $url -> $existing');
+        _refreshInBackground(url, policy, component, entryPath, onRefreshed);
+        return cached;
+      }
+    } catch (e) {
+      JsLog.debug('remote asset cache probe failed: $url -> $e');
+    }
+    return _download(url, component: component, entryPath: entryPath);
+  }
+
+  /// 后台刷新去重：同一 URL 在当前进程内只跑一次网络校验，多页面 / 重复调用
+  /// 共用这个 Future；跑过就记进 [_refreshedInSession]，后续不再重复协商。
+  static final Map<String, Future<RemoteAssetBundle?>> _refreshing = {};
+  static final Set<String> _refreshedInSession = {};
+
+  /// 本进程是否已扫描过「上次启动暂存的补丁」。
+  static bool _bootScanDone = false;
+
+  /// 应用上次启动时后台下好的补丁（`<root>.pending` → `<root>`）。
+  ///
+  /// 只在进程内第一次 `load` 时执行：这是「下次启动更新」真正生效的时刻，
+  /// 本次启动全程都用旧包，不会因为后台换包导致已加载页面来回重载。
+  static Future<void> _applyStagedBundles() async {
+    final doc = await getApplicationDocumentsDirectory();
+    final base = Directory('${doc.path}/dynamic_flutter');
+    if (!base.existsSync()) return;
+    for (final e in base.listSync()) {
+      if (e is! Directory || !e.path.endsWith('.pending')) continue;
+      final root = e.path.substring(0, e.path.length - '.pending'.length);
+      final old = Directory('$root.old');
+      try {
+        if (old.existsSync()) old.deleteSync(recursive: true);
+        final current = Directory(root);
+        if (current.existsSync()) current.renameSync(old.path);
+        e.renameSync(root);
+        if (old.existsSync()) old.deleteSync(recursive: true);
+        JsLog.log('已应用上次启动下载的补丁：$root');
+      } catch (err) {
+        JsLog.warn('应用暂存补丁失败：$root -> $err');
+      }
+    }
+  }
+
+  static void _refreshInBackground(String url, RemotePatchPolicy policy,
+      String? component, String? entryPath,
+      void Function(RemoteAssetBundle)? onRefreshed) {
+    if (_refreshedInSession.contains(url)) return;
+    final pending = _refreshing[url] ??=
+        _download(url,
+                component: component,
+                entryPath: entryPath,
+                // 「下次启动更新」只落到暂存目录，本进程不换包。
+                stageOnly: policy == RemotePatchPolicy.nextLaunch)
+            .whenComplete(() {
+      _refreshing.remove(url);
+      _refreshedInSession.add(url);
+    });
+    if (policy != RemotePatchPolicy.autoRefresh || onRefreshed == null) return;
+    // 只有真换到新包（fresh）才回调：304 / 失败降级都说明当前页不用刷新。
+    pending.then((bundle) {
+      if (bundle == null || !bundle.fresh) return;
+      try {
+        onRefreshed(bundle);
+      } catch (e) {
+        JsLog.warn('remote bundle refresh callback failed: $url -> $e');
+      }
+    }, onError: (Object _) {});
+  }
+
+  /// 阻塞式下载/协商（`fresh` 策略与「首次无缓存」共用；失败回退旧缓存）。
+  ///
+  /// 缓存策略（HTTP 标准协商缓存）：记录上次响应的 `Last-Modified`，下次请求
+  /// 带 `If-Modified-Since`——服务端返回 304 则复用本地解压产物；返回 200 则
+  /// 下载到同级临时目录，校验通过（zip 魔数 + 入口存在 + 条目安全 + 大小上限）
+  /// 后 rename 原子替换旧目录——任何一步失败旧缓存完好，可降级回退。
+  static Future<RemoteAssetBundle?> _download(String url,
+      {String? component, String? entryPath, bool stageOnly = false}) async {
     try {
       final root = await localRootFor(url);
       final lmFile = File('$root/_last_modified.txt');
@@ -324,6 +442,16 @@ class RemoteAssetLoader {
             File('${tmp.path}/_last_modified.txt').writeAsStringSync(lm);
           }
           // 原子替换：root → root.old，tmp → root，再清理 root.old。
+          if (stageOnly) {
+            // 「下次启动更新」：先落到同级 `<root>.pending`，本进程正在用的目录
+            // 一动不动（否则后进入的页面会读到新包、触发运行时版本来回切换）。
+            // 下次启动第一次 load 时由 _applyStagedBundles 原子换上。
+            final staged = Directory('$root.pending');
+            if (staged.existsSync()) staged.deleteSync(recursive: true);
+            tmp.renameSync(staged.path);
+            JsLog.log('remote bundle staged for next launch: $url -> $entry');
+            return _bundle(entry, staged.path, fresh: true);
+          }
           final old = Directory('$root.old');
           if (old.existsSync()) old.deleteSync(recursive: true);
           final current = Directory(root);

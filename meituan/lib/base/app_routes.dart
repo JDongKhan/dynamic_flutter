@@ -61,6 +61,7 @@ Route<dynamic>? appOnGenerateRoute(RouteSettings settings) {
         jsAsset: patchUrl(spec.component, spec.entry),
         params: _jsParams(query),
         showBuildTime: true,
+        patchPolicy: patchPolicy,
       ),
     );
   }

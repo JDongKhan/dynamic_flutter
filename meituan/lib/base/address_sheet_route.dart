@@ -27,6 +27,7 @@ Future<int?> openAddressSheetRoute(dynamic addresses, int selected) async {
         child: JsUiWidget(
           jsAsset: patchUrl('AddressSheet', 'pages/address_sheet.js'),
           params: {'addresses': addresses, 'selected': selected},
+          patchPolicy: patchPolicy,
         ),
       ),
     ),

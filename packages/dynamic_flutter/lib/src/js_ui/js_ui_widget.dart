@@ -19,6 +19,11 @@ import 'js_widget_registry.dart';
 import 'runtime_switch_coordinator.dart';
 import 'ui_fallback.dart';
 
+// 补丁加载策略（[JsUiWidget.patchPolicy] 的类型）随本文件一起对外暴露：
+// 调用方通常只 import dynamic_flutter.dart，不必再单独引 utils 路径。
+export '../utils/remote_asset_loader.dart'
+    show RemotePatchPolicy, RemoteAssetBundle;
+
 /// JS-UI 页面的宿主入口。
 ///
 /// 职责边界（刻意压到最小）：
@@ -48,6 +53,7 @@ class JsUiWidget extends StatefulWidget {
     required this.jsAsset,
     this.params = const {},
     this.showBuildTime = false,
+    this.patchPolicy = RemotePatchPolicy.fresh,
   });
 
   /// 补丁入口 JS（asset 路径或 http(s):// zip 网络补丁）。
@@ -70,6 +76,14 @@ class JsUiWidget extends StatefulWidget {
   /// 角标自身 [IgnorePointer] 包裹，只做展示、**不参与命中测试**，不影响任何
   /// 手势/点击；无清单（如本地 asset 场景或旧包）时自动隐藏。
   final bool showBuildTime;
+
+  /// 网络补丁的加载策略（仅对 `http(s)://` zip 源生效，asset 场景忽略）。
+  ///
+  /// 默认 [RemotePatchPolicy.fresh]——与旧版行为逐字一致：每次进入页面都阻塞
+  /// 到网络协商/下载结束。发布包建议传 [RemotePatchPolicy.autoRefresh]：先用
+  /// 本地旧包渲染，后台下到新包后自动刷新本页；调试时用 `fresh` 或
+  /// [RemotePatchPolicy.nextLaunch]（旧包先上、更新下次启动生效）。
+  final RemotePatchPolicy patchPolicy;
 
   @override
   State<JsUiWidget> createState() => JsUiWidgetState();
@@ -188,6 +202,10 @@ class JsUiWidgetState extends State<JsUiWidget> {
           realAsset,
           component: component,
           entryPath: entryPath,
+          policy: widget.patchPolicy,
+          onRefreshed: widget.patchPolicy == RemotePatchPolicy.autoRefresh
+              ? _onPatchRefreshed
+              : null,
         );
         if (_bootSuperseded(token)) return;
         if (bundle == null) {
@@ -373,6 +391,23 @@ class JsUiWidgetState extends State<JsUiWidget> {
     // 页面名登记随之注销（与 jsUiPageStores 的按页清理同款）——放在 reportLeaks
     // 之后，保证本页最后一条日志仍然显示组件类名；不注销该表会无界增长。
     LeakStats.unregisterPage(_pageKey);
+  }
+
+  /// [RemotePatchPolicy.autoRefresh] 的回调：后台真换到新包后刷新本页。
+  ///
+  /// 版本没变说明只是同一份 zip 被重写（manifest 未更新），无需重载；版本变了
+  /// 则走页面级重载，并允许切换运行时版本（其余已挂载页面由
+  /// [JsRuntimeSwitchCoordinator] 统一标记 stale 后各自重载）。
+  void _onPatchRefreshed(RemoteAssetBundle bundle) {
+    if (!mounted) return;
+    if (bundle.version == _manager.loadedBundleVersion) {
+      JsLog.log('补丁已后台更新但版本未变化，跳过刷新：${bundle.version}');
+      return;
+    }
+    _reloadFromScratch(
+      reason: '补丁已后台更新（${bundle.version ?? 'unknown'}）',
+      allowBundleSwitch: true,
+    );
   }
 
   /// 页面级重载：补丁版本切换 / 首次加载失败重试时，整页重建 JS root 与 store，
