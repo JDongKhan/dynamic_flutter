@@ -11,12 +11,15 @@ import '../widgets/mp_ui.dart';
 /// **MVVM**：页面数据由 [TravelVm] 提供，页面只是 View。
 @PatchEntry()
 class TravelPage extends StatelessWidget {
-  const TravelPage({super.key});
+  const TravelPage({super.key, this.tab = 0});
+
+  /// 进入页面时选中的页签（0 酒店民宿 / 1 机票火车票 / 2 景点游玩 / 3 旅游度假）。
+  final int tab;
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<TravelVm>(
-      create: (_) => TravelVm(),
+      create: (_) => TravelVm(initialTab: tab),
       child: const _TravelView(),
     );
   }

@@ -18,6 +18,11 @@ import '../base/api_client.dart';
 import '../base/app_navigator.dart';
 
 class TravelVm extends ChangeNotifier {
+  /// [initialTab] 由入口路由决定（`/travel?tab=`），页面内切换只改内存。
+  TravelVm({int initialTab = 0}) {
+    tab = initialTab;
+  }
+
   // =========================================================================
   // 数据加载
   // =========================================================================
@@ -471,5 +476,5 @@ class TravelStore {
   const TravelStore._();
 
   /// 首次被任一酒店旅行页面访问时（模块只求值一次）就拉取数据。
-  static final TravelVm vm = TravelVm()..load();
+  static final TravelVm vm = TravelVm(initialTab: 0)..load();
 }

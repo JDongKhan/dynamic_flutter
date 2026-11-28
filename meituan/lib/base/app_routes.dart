@@ -60,10 +60,16 @@ const Set<String> _tabRoutes = {
 
 Route<dynamic>? appOnGenerateRoute(RouteSettings settings) {
   // MaterialApp 对 initialRoute: '/home' 会先请求 '/'，统一按首页处理。
-  final route =
+  final rawName =
       (settings.name == null || settings.name == '/' || settings.name!.isEmpty)
       ? MpRoutes.home
       : settings.name!;
+  // 路由名可带查询串（如 `/travel?tab=1`）：表只认 path，query 转为页面入参。
+  final int qIndex = rawName.indexOf('?');
+  final String route = qIndex >= 0 ? rawName.substring(0, qIndex) : rawName;
+  final Map<String, String> query = qIndex >= 0
+      ? Uri.splitQueryString(rawName.substring(qIndex + 1))
+      : const <String, String>{};
   final info = mpRouteInfoOf(route);
   if (info == null) {
     debugPrint('未知路由：$route');
@@ -88,6 +94,7 @@ Route<dynamic>? appOnGenerateRoute(RouteSettings settings) {
       settings: settings,
       builder: (_) => JsUiWidget(
         jsAsset: patchUrl(info.component, info.entry),
+        params: _jsParams(query),
         showBuildTime: true,
       ),
     );
@@ -96,11 +103,28 @@ Route<dynamic>? appOnGenerateRoute(RouteSettings settings) {
   debugPrint('[route] $route -> native');
   return MaterialPageRoute<void>(
     settings: settings,
-    builder: (_) => _nativePage(route),
+    builder: (_) => _nativePage(route, query),
   );
 }
 
-Widget _nativePage(String route) {
+/// query → JS 组件 props：纯数字转 int（页面里按 int 比较，避免字符串 `'1'` 匹配不到 tab）。
+Map<String, dynamic> _jsParams(Map<String, String> query) {
+  final Map<String, dynamic> out = <String, dynamic>{};
+  for (final entry in query.entries) {
+    final int? num = int.tryParse(entry.value);
+    out[entry.key] = num ?? entry.value;
+  }
+  return out;
+}
+
+/// 取 query 里的整数参数（非法或缺失回退 [fallback]）。
+int _intArg(Map<String, String> query, String key, int fallback) {
+  final String raw = query[key] ?? '';
+  final int? num = int.tryParse(raw);
+  return num ?? fallback;
+}
+
+Widget _nativePage(String route, Map<String, String> query) {
   switch (route) {
     case MpRoutes.waimai:
       return const WaimaiPage();
@@ -123,7 +147,7 @@ Widget _nativePage(String route) {
     case MpRoutes.tuangouDone:
       return const TuangouDonePage();
     case MpRoutes.travel:
-      return const TravelPage();
+      return TravelPage(tab: _intArg(query, 'tab', 0));
     case MpRoutes.travelHotelList:
       return const TravelHotelListPage();
     case MpRoutes.travelTrainList:

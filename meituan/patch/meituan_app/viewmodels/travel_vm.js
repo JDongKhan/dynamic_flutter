@@ -11,6 +11,7 @@ import { ChangeNotifier } from '../../flutter.js';
 export class TravelVm extends ChangeNotifier {
   constructor(args) {
     super(args);
+    const initialTab = args.initialTab !== undefined ? args.initialTab : 0;
     this.hotelsDoc = null;
     this.hotelDoc = null;
     this.trainsDoc = null;
@@ -49,6 +50,7 @@ export class TravelVm extends ChangeNotifier {
     this.tourRoutes = [new Map([["image", "assets/poster1.jpg"], ["title", "故宫博物院·逛胡同听京剧"], ["sub", "5天4晚"], ["price", "1035"], ["corner", "北京"]]), new Map([["image", "assets/lake.jpg"], ["title", "奔赴帕米尔·邂逅白沙湖"], ["sub", "3天2晚"], ["price", "1001"], ["corner", "喀什"]])];
     this.tourImages = [new Map([["image", "assets/lake.jpg"], ["cap", "小团游 · 美团好品"]]), new Map([["image", "assets/poster2.jpg"], ["cap", "经典大团 · 故宫深度游"]])];
     this.tourLines = [new Map([["image", "assets/lake.jpg"], ["title", "绍兴·鲁迅故里+东湖 2日1晚跟团游"], ["sub", "纯玩0购物 精选酒店"], ["price", "468"]]), new Map([["image", "assets/guesthouse.jpg"], ["title", "绍兴·安昌古镇+柯岩 1日游"], ["sub", "含门票 当地向导"], ["price", "199"]])];
+    this.tab = initialTab;
   }
   get ready() {
     return ((__nn(this.hotelsDoc) != null) && (__nn(this.trainsDoc) != null));
@@ -324,5 +326,5 @@ export class TravelStore {
     return __o;
   }
 }
-TravelStore.vm = (() => { const _t = new TravelVm(); _t.load(); return _t; })();
+TravelStore.vm = (() => { const _t = new TravelVm({initialTab: 0}); _t.load(); return _t; })();
 

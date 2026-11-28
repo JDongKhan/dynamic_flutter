@@ -43,10 +43,14 @@ export class _TabSilhouettePainter extends CustomPainter {
 export class TravelPage extends StatelessWidget {
   constructor(args) {
     super(args);
+    this.__applyProps(args);
+  }
+  __applyProps(args) {
+    this.tab = (args && args.tab !== undefined) ? args.tab : 0;
   }
   build(context) {
     return new ChangeNotifierProvider({
-      "create": (_) => { return new TravelVm(); },
+      "create": (_) => { return new TravelVm({initialTab: this.tab}); },
       "child": (this.__k0 || (this.__k0 = new _TravelView({}))),
       "typeArguments": {"T": "TravelVm"}
     });

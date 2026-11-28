@@ -16,7 +16,7 @@
     {
       "emoji": "🏨",
       "label": "酒店民宿",
-      "route": "/travel",
+      "route": "/travel?tab=0",
       "badge": ""
     },
     {
@@ -52,7 +52,7 @@
     {
       "emoji": "🏛️",
       "label": "景点游玩",
-      "route": "/travel",
+      "route": "/travel?tab=2",
       "badge": "神券"
     },
     {
@@ -70,7 +70,7 @@
     {
       "emoji": "✈️",
       "label": "机票火车票",
-      "route": "/travel",
+      "route": "/travel?tab=1",
       "badge": ""
     },
     {
@@ -88,13 +88,13 @@
     {
       "emoji": "🏖️",
       "label": "旅游度假",
-      "route": "/travel",
+      "route": "/travel?tab=3",
       "badge": ""
     },
     {
       "emoji": "🚄",
       "label": "火车票",
-      "route": "/travel",
+      "route": "/travel?tab=1",
       "badge": ""
     },
     {
