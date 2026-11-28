@@ -1,0 +1,174 @@
+meituan/assets/api/home/cats.json
+  h_7886559d21515a 4-183,185
+meituan/assets/api/route_mode.json
+  h_7886559d21515a 34-45,78-89
+meituan/lib/base/app_navigator.dart
+  h_7886559d21515a 49-54,59-63,65-74
+meituan/lib/base/app_routes.dart
+  h_7886559d21515a 17-27,155-176
+meituan/lib/base/route_registry.dart
+  h_7886559d21515a 280-367
+meituan/lib/pages/flash_cart_page.dart
+  h_7886559d21515a 1-60
+meituan/lib/pages/flash_category_page.dart
+  h_7886559d21515a 1-49
+meituan/lib/pages/leisure_page.dart
+  h_7886559d21515a 7,263-272,275-283
+meituan/lib/pages/market_page.dart
+  h_7886559d21515a 6,275-290
+meituan/lib/pages/massage_done_page.dart
+  h_7886559d21515a 1-142
+meituan/lib/pages/massage_store_page.dart
+  h_7886559d21515a 1-49
+meituan/lib/pages/medicine_detail_page.dart
+  h_7886559d21515a 1-165
+meituan/lib/pages/medicine_done_page.dart
+  h_7886559d21515a 1-130
+meituan/lib/pages/medicine_list_page.dart
+  h_7886559d21515a 1-66
+meituan/lib/pages/medicine_page.dart
+  h_7886559d21515a 1-57
+meituan/lib/pages/movie_cinema_page.dart
+  h_7886559d21515a 1-42
+meituan/lib/pages/movie_detail_page.dart
+  h_7886559d21515a 1-42
+meituan/lib/pages/movie_done_page.dart
+  h_7886559d21515a 1-143
+meituan/lib/pages/movie_page.dart
+  h_7886559d21515a 6,284-285,303,306,314-316,348
+meituan/lib/viewmodels/flash_store_vm.dart
+  h_7886559d21515a 61-65,267-273,358-544,555-562,564,566-567,574-601
+meituan/lib/viewmodels/massage_vm.dart
+  h_7886559d21515a 1-145
+meituan/lib/viewmodels/medicine_vm.dart
+  h_7886559d21515a 1-234
+meituan/lib/viewmodels/movie_show_vm.dart
+  h_7886559d21515a 1-192
+meituan/lib/widgets/flash_market/cart_header.dart
+  h_7886559d21515a 1-238
+meituan/lib/widgets/flash_market/cart_lines.dart
+  h_7886559d21515a 1-227
+meituan/lib/widgets/flash_market/market_list.dart
+  h_7886559d21515a 1-245
+meituan/lib/widgets/flash_market/market_nav.dart
+  h_7886559d21515a 1-70
+meituan/lib/widgets/flash_market/market_top_bar.dart
+  h_7886559d21515a 1-148
+meituan/lib/widgets/flash_store/store_bottom_bar.dart
+  h_7886559d21515a 25-33
+meituan/lib/widgets/massage/store_deals.dart
+  h_7886559d21515a 1-270
+meituan/lib/widgets/massage/store_hero.dart
+  h_7886559d21515a 1-258
+meituan/lib/widgets/medicine/medicine_bottom_nav.dart
+  h_7886559d21515a 1-66
+meituan/lib/widgets/medicine/medicine_deal_row.dart
+  h_7886559d21515a 1-121
+meituan/lib/widgets/medicine/medicine_doctor_row.dart
+  h_7886559d21515a 1-57
+meituan/lib/widgets/medicine/medicine_drug_card.dart
+  h_7886559d21515a 1-82
+meituan/lib/widgets/medicine/medicine_red_packet.dart
+  h_7886559d21515a 1-46
+meituan/lib/widgets/medicine/medicine_service_card.dart
+  h_7886559d21515a 1-113
+meituan/lib/widgets/medicine/medicine_top_bar.dart
+  h_7886559d21515a 1-118
+meituan/lib/widgets/movie_show/cinema_header.dart
+  h_7886559d21515a 1-220
+meituan/lib/widgets/movie_show/movie_cinema_list.dart
+  h_7886559d21515a 1-163
+meituan/lib/widgets/movie_show/movie_film_header.dart
+  h_7886559d21515a 1-165
+meituan/lib/widgets/movie_show/showtime_list.dart
+  h_7886559d21515a 1-150
+meituan/patch/manifest.json
+  h_7886559d21515a 4,24,38,40,45,60,63,68-100
+meituan/patch/meituan_app/base/app_navigator.js
+  h_7886559d21515a 42-44,49-50,52-57
+meituan/patch/meituan_app/pages/flash_cart_page.js
+  h_7886559d21515a 1-80
+meituan/patch/meituan_app/pages/flash_category_page.js
+  h_7886559d21515a 1-63
+meituan/patch/meituan_app/pages/leisure_page.js
+  h_7886559d21515a 7,11,621-633,635-646,649-655
+meituan/patch/meituan_app/pages/market_page.js
+  h_7886559d21515a 7,12,429-447,449-458,460,462-463
+meituan/patch/meituan_app/pages/massage_done_page.js
+  h_7886559d21515a 1-311
+meituan/patch/meituan_app/pages/massage_store_page.js
+  h_7886559d21515a 1-64
+meituan/patch/meituan_app/pages/medicine_detail_page.js
+  h_7886559d21515a 1-402
+meituan/patch/meituan_app/pages/medicine_done_page.js
+  h_7886559d21515a 1-272
+meituan/patch/meituan_app/pages/medicine_list_page.js
+  h_7886559d21515a 1-126
+meituan/patch/meituan_app/pages/medicine_page.js
+  h_7886559d21515a 1-79
+meituan/patch/meituan_app/pages/movie_cinema_page.js
+  h_7886559d21515a 1-54
+meituan/patch/meituan_app/pages/movie_detail_page.js
+  h_7886559d21515a 1-54
+meituan/patch/meituan_app/pages/movie_done_page.js
+  h_7886559d21515a 1-312
+meituan/patch/meituan_app/pages/movie_page.js
+  h_7886559d21515a 8,12,338,341-342,369,376-400,402-415,419,422-439,441-458,460-473
+meituan/patch/meituan_app/viewmodels/flash_store_vm.js
+  h_7886559d21515a 48-60,64-68,75-95,189-311,320-330,337,344-375
+meituan/patch/meituan_app/viewmodels/massage_vm.js
+  h_7886559d21515a 1-112
+meituan/patch/meituan_app/viewmodels/medicine_vm.js
+  h_7886559d21515a 1-292
+meituan/patch/meituan_app/viewmodels/movie_show_vm.js
+  h_7886559d21515a 1-133
+meituan/patch/meituan_app/widgets/flash_market/cart_header.js
+  h_7886559d21515a 1-670
+meituan/patch/meituan_app/widgets/flash_market/cart_lines.js
+  h_7886559d21515a 1-558
+meituan/patch/meituan_app/widgets/flash_market/market_list.js
+  h_7886559d21515a 1-549
+meituan/patch/meituan_app/widgets/flash_market/market_nav.js
+  h_7886559d21515a 1-118
+meituan/patch/meituan_app/widgets/flash_market/market_top_bar.js
+  h_7886559d21515a 1-297
+meituan/patch/meituan_app/widgets/flash_store/store_bottom_bar.js
+  h_7886559d21515a 7,41-57,70
+meituan/patch/meituan_app/widgets/massage/store_deals.js
+  h_7886559d21515a 1-639
+meituan/patch/meituan_app/widgets/massage/store_hero.js
+  h_7886559d21515a 1-635
+meituan/patch/meituan_app/widgets/medicine/medicine_bottom_nav.js
+  h_7886559d21515a 1-91
+meituan/patch/meituan_app/widgets/medicine/medicine_deal_row.js
+  h_7886559d21515a 1-268
+meituan/patch/meituan_app/widgets/medicine/medicine_doctor_row.js
+  h_7886559d21515a 1-138
+meituan/patch/meituan_app/widgets/medicine/medicine_drug_card.js
+  h_7886559d21515a 1-202
+meituan/patch/meituan_app/widgets/medicine/medicine_red_packet.js
+  h_7886559d21515a 1-105
+meituan/patch/meituan_app/widgets/medicine/medicine_service_card.js
+  h_7886559d21515a 1-242
+meituan/patch/meituan_app/widgets/medicine/medicine_top_bar.js
+  h_7886559d21515a 1-279
+meituan/patch/meituan_app/widgets/movie_show/cinema_header.js
+  h_7886559d21515a 1-492
+meituan/patch/meituan_app/widgets/movie_show/movie_cinema_list.js
+  h_7886559d21515a 1-381
+meituan/patch/meituan_app/widgets/movie_show/movie_film_header.js
+  h_7886559d21515a 1-386
+meituan/patch/meituan_app/widgets/movie_show/showtime_list.js
+  h_7886559d21515a 1-375
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "c3732d34f2dd2f27f374904961b23a8058252ac8",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
