@@ -1,0 +1,14 @@
+docs/blog/截屏/index.html
+  h_7886559d21515a 51-62,91,176-189
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "9ef3ad51da7aa8f780d79befb963ffe71fb08ae8",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
