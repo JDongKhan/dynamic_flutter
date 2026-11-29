@@ -450,14 +450,16 @@ class JsUiWidgetState extends State<JsUiWidget> {
 
   /// 「发现补丁更新」对话框：true = 立即刷新，false / 关闭 = 稍后。
   Future<bool?> _askPatchUpdate(RemoteAssetBundle bundle) {
+    String stamp(String? raw) =>
+        raw == null ? '未知' : _formatBuildTime(raw);
     return showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('发现补丁更新'),
         content: Text(
           '已下载新版本补丁：\n'
-          '当前运行 ${_buildTime ?? '未知'}\n'
-          '新版本 ${bundle.buildTime ?? bundle.version ?? '未知'}\n\n'
+          '当前运行 ${stamp(_buildTime)}\n'
+          '新版本 ${stamp(bundle.buildTime)}\n\n'
           '「立即刷新」会重建当前页面；「稍后」会在下次启动时自动生效。',
         ),
         actions: [
