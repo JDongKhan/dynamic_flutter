@@ -4,6 +4,7 @@
 
 import { MineVm } from '../viewmodels/mine_vm.js';
 import { AppNavigator } from '../base/app_navigator.js';
+import { MpRoutes } from '../base/app_navigator.js';
 import { MessageDetailStore } from '../viewmodels/message_detail_vm.js';
 import { OrderStore } from '../viewmodels/orders_vm.js';
 import { SimpleStore } from '../viewmodels/simple_vm.js';
@@ -25,7 +26,7 @@ const _openOrders = (label) => { let chip = 0;
 const _tapHeader = (label) => { if ((label === "客服")) {
     MessageDetailStore.vm.open("美团客服", "您好，我是美团客服，请问有什么可以帮您？", "刚刚", "chat");
   } else {
-    AppNavigator.openPage("/profile");
+    AppNavigator.openSettings();
   } };
 
 // 组件 MinePage
@@ -264,9 +265,10 @@ export class _WalletPanel extends StatelessWidget {
             "children": [
               new Expanded({
                 "child": new Column({
-                  "crossAxisAlignment": CrossAxisAlignment.start,
+                  "crossAxisAlignment": CrossAxisAlignment.center,
                   "children": [
                     new Row({
+                      "mainAxisAlignment": MainAxisAlignment.center,
                       "children": [
                         new Text({
                           "style": (this.__k7 || (this.__k7 = new TextStyle({
@@ -284,6 +286,7 @@ export class _WalletPanel extends StatelessWidget {
                       "height": 7
                     }))),
                     new Row({
+                      "mainAxisAlignment": MainAxisAlignment.center,
                       "crossAxisAlignment": CrossAxisAlignment.end,
                       "children": [
                         new Text({
@@ -322,52 +325,48 @@ export class _WalletPanel extends StatelessWidget {
                 })))
               }),
               new Expanded({
-                "child": new Padding({
-                  "padding": (this.__k15 || (this.__k15 = EdgeInsets.only({
-                    "left": 14
-                  }))),
-                  "child": new Column({
-                    "crossAxisAlignment": CrossAxisAlignment.start,
-                    "children": [
-                      new Text({
-                        "style": (this.__k7 || (this.__k7 = new TextStyle({
-                          "fontSize": 12.5
-                        }))),
-                        "data": rightTitle
-                      }),
-                      (this.__k10 || (this.__k10 = new SizedBox({
-                        "height": 7
+                "child": new Column({
+                  "crossAxisAlignment": CrossAxisAlignment.center,
+                  "children": [
+                    new Text({
+                      "style": (this.__k7 || (this.__k7 = new TextStyle({
+                        "fontSize": 12.5
                       }))),
-                      new Row({
-                        "crossAxisAlignment": CrossAxisAlignment.end,
-                        "children": [
-                          new Text({
-                            "style": (this.__k11 || (this.__k11 = new TextStyle({
-                              "fontSize": 22,
-                              "fontWeight": FontWeight.w700
-                            }))),
-                            "data": rightAmount
-                          }),
-                          new Text({
-                            "style": (this.__k12 || (this.__k12 = new TextStyle({
-                              "fontSize": 11
-                            }))),
-                            "data": rightUnit
-                          })
-                        ]
-                      }),
-                      (this.__k13 || (this.__k13 = new SizedBox({
-                        "height": 4
-                      }))),
-                      new Text({
-                        "style": new TextStyle({
-                          "fontSize": 9.5,
-                          "color": rightDescColor
+                      "data": rightTitle
+                    }),
+                    (this.__k10 || (this.__k10 = new SizedBox({
+                      "height": 7
+                    }))),
+                    new Row({
+                      "mainAxisAlignment": MainAxisAlignment.center,
+                      "crossAxisAlignment": CrossAxisAlignment.end,
+                      "children": [
+                        new Text({
+                          "style": (this.__k11 || (this.__k11 = new TextStyle({
+                            "fontSize": 22,
+                            "fontWeight": FontWeight.w700
+                          }))),
+                          "data": rightAmount
                         }),
-                        "data": rightDesc
-                      })
-                    ]
-                  })
+                        new Text({
+                          "style": (this.__k12 || (this.__k12 = new TextStyle({
+                            "fontSize": 11
+                          }))),
+                          "data": rightUnit
+                        })
+                      ]
+                    }),
+                    (this.__k13 || (this.__k13 = new SizedBox({
+                      "height": 4
+                    }))),
+                    new Text({
+                      "style": new TextStyle({
+                        "fontSize": 9.5,
+                        "color": rightDescColor
+                      }),
+                      "data": rightDesc
+                    })
+                  ]
                 })
               })
             ]
@@ -682,22 +681,28 @@ export class _MineHeader extends StatelessWidget {
   }
   _titleRow() {
     const out = [];
-    out.add(new Container({
-      "width": 54,
-      "height": 54,
-      "decoration": (this.__k0 || (this.__k0 = new BoxDecoration({
-        "color": new Color({
-          "value": 0xFFFFFFFF
-        }),
-        "shape": BoxShape.circle
-      }))),
-      "alignment": Alignment.center,
-      "child": (this.__k1 || (this.__k1 = new Text({
-        "data": "🐨",
-        "style": new TextStyle({
-          "fontSize": 30
-        })
-      })))
+    out.add(new InkWell({
+      "onTap": () => AppNavigator.openPage(MpRoutes.profile),
+      "borderRadius": BorderRadius.circular({
+        "radius": 27
+      }),
+      "child": new Container({
+        "width": 54,
+        "height": 54,
+        "decoration": (this.__k0 || (this.__k0 = new BoxDecoration({
+          "color": new Color({
+            "value": 0xFFFFFFFF
+          }),
+          "shape": BoxShape.circle
+        }))),
+        "alignment": Alignment.center,
+        "child": (this.__k1 || (this.__k1 = new Text({
+          "data": "🐨",
+          "style": new TextStyle({
+            "fontSize": 30
+          })
+        })))
+      })
     }));
     out.add((this.__k2 || (this.__k2 = new SizedBox({
       "width": 10

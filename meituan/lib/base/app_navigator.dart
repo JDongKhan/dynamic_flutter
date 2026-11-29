@@ -8,6 +8,7 @@ library;
 import 'package:dynamic_flutter/dynamic_flutter.dart';
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 /// 全部命名路由名（与 `base/app_routes.dart` 的宿主路由表一一对应）。
 class MpRoutes {
@@ -77,6 +78,12 @@ class MpRoutes {
   /// 按摩足疗：店铺列表 → 店铺详情（团购） → 购买成功。
   static const String massageStore = '/massage/store';
   static const String massageDone = '/massage/done';
+
+  /// 个人中心与设置相关页面。
+  static const String profile = '/profile';
+  static const String settings = '/settings';
+  static const String settingsPermissions = '/settings/permissions';
+  static const String settingsAbout = '/settings/about';
 }
 
 class AppNavigator {
@@ -114,6 +121,36 @@ class AppNavigator {
   @HostInjected()
   static void back() {
     _navigator?.maybePop();
+  }
+
+  /// 打开设置页。
+  @HostInjected()
+  static void openSettings() {
+    _navigator?.pushNamed(MpRoutes.settings);
+  }
+
+  /// 打开权限设置页。
+  @HostInjected()
+  static void openPermissionSettings() {
+    _navigator?.pushNamed(MpRoutes.settingsPermissions);
+  }
+
+  /// 打开关于我们页。
+  @HostInjected()
+  static void openAbout() {
+    _navigator?.pushNamed(MpRoutes.settingsAbout);
+  }
+
+  /// App 版本号，形如 `1.0.0+12`（version + buildNumber）；读取失败返回空串。
+  @HostInjected()
+  static Future<String> appVersion() async {
+    try {
+      final PackageInfo info = await PackageInfo.fromPlatform();
+      return '${info.version}+${info.buildNumber}';
+    } catch (e) {
+      debugPrint('[app] 读取版本号失败：$e');
+      return '';
+    }
   }
 
   /// 回到指定路由：关掉它上面的所有二级页（如支付完回外卖首页）。

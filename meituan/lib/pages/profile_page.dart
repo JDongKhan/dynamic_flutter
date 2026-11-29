@@ -2,6 +2,7 @@ import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../base/app_navigator.dart';
 import '../viewmodels/message_detail_vm.dart';
 import '../viewmodels/simple_vm.dart';
 import '../widgets/mp_ui.dart';
@@ -29,6 +30,21 @@ void _open(String title, String subtitle, String body, String cta) {
   } else {
     SimpleStore.vm.open(title, subtitle, body, cta);
   }
+}
+
+/// 常用服务格子的入口：设置进独立的设置页，其余仍走说明页 / 客服会话。
+void _tapService(
+  String label,
+  String title,
+  String subtitle,
+  String body,
+  String cta,
+) {
+  if (label == '设置') {
+    AppNavigator.openSettings();
+    return;
+  }
+  _open(title, subtitle, body == '' ? '客服会话可直接进入消息详情。' : body, cta);
 }
 
 class _ProfileView extends StatelessWidget {
@@ -235,7 +251,7 @@ class _ServiceGrid extends StatelessWidget {
   Widget _item(String emoji, String label, String title, String subtitle, String body, String cta) {
     return Expanded(
       child: InkWell(
-        onTap: () => _open(title, subtitle, body == '' ? '客服会话可直接进入消息详情。' : body, cta),
+        onTap: () => _tapService(label, title, subtitle, body, cta),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Column(

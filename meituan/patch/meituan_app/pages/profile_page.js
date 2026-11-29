@@ -7,6 +7,7 @@ import { MpColors } from '../widgets/mp_ui.js';
 import { MpSubHeader } from '../widgets/mp_ui.js';
 import { MpSection } from '../widgets/mp_ui.js';
 import { MpTag } from '../widgets/mp_ui.js';
+import { AppNavigator } from '../base/app_navigator.js';
 import { MessageDetailStore } from '../viewmodels/message_detail_vm.js';
 import { SimpleStore } from '../viewmodels/simple_vm.js';
 import { Alignment, Border, BorderRadius, BoxDecoration, BoxShape, Color, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, FractionallySizedBox, Icon, Icons, InkWell, LinearGradient, ListView, Padding, Row, Scaffold, SizedBox, Spacer, StatelessWidget, Text, TextStyle } from '../../flutter.js';
@@ -17,6 +18,11 @@ const _open = (title, subtitle, body, cta) => { if ((cta === "联系客服")) {
   } else {
     SimpleStore.vm.open(title, subtitle, body, cta);
   } };
+const _tapService = (label, title, subtitle, body, cta) => { if ((label === "设置")) {
+    AppNavigator.openSettings();
+    return;
+  }
+  _open(title, subtitle, ((body === "") ? "客服会话可直接进入消息详情。" : body), cta); };
 
 // 组件 ProfilePage
 export class ProfilePage extends StatelessWidget {
@@ -255,7 +261,7 @@ export class _ServiceGrid extends StatelessWidget {
   _item(emoji, label, title, subtitle, body, cta) {
     return new Expanded({
       "child": new InkWell({
-        "onTap": () => { return _open(title, subtitle, ((body === "") ? "客服会话可直接进入消息详情。" : body), cta); },
+        "onTap": () => { return _tapService(label, title, subtitle, body, cta); },
         "child": new Padding({
           "padding": (this.__k7 || (this.__k7 = EdgeInsets.symmetric({
             "vertical": 8

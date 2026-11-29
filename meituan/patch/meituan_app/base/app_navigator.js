@@ -58,6 +58,10 @@ MpRoutes.medicineDetail = "/medicine/detail";
 MpRoutes.medicineDone = "/medicine/done";
 MpRoutes.massageStore = "/massage/store";
 MpRoutes.massageDone = "/massage/done";
+MpRoutes.profile = "/profile";
+MpRoutes.settings = "/settings";
+MpRoutes.settingsPermissions = "/settings/permissions";
+MpRoutes.settingsAbout = "/settings/about";
 
 // 模型 AppNavigator
 export class AppNavigator {
@@ -71,6 +75,18 @@ export class AppNavigator {
   }
   static back() {
     return _app_host_.invoke("back", Array.prototype.slice.call(arguments));
+  }
+  static openSettings() {
+    return _app_host_.invoke("openSettings", Array.prototype.slice.call(arguments));
+  }
+  static openPermissionSettings() {
+    return _app_host_.invoke("openPermissionSettings", Array.prototype.slice.call(arguments));
+  }
+  static openAbout() {
+    return _app_host_.invoke("openAbout", Array.prototype.slice.call(arguments));
+  }
+  static async appVersion() {
+    return _app_host_.invoke("appVersion", Array.prototype.slice.call(arguments));
   }
   static backTo(route) {
     return _app_host_.invoke("backTo", Array.prototype.slice.call(arguments));

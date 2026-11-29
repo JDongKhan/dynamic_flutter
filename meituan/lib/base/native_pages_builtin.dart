@@ -28,7 +28,10 @@ import '../pages/message_detail_page.dart';
 import '../pages/mine_page.dart';
 import '../pages/order_detail_page.dart';
 import '../pages/orders_page.dart';
+import '../pages/about_page.dart';
+import '../pages/permission_settings_page.dart';
 import '../pages/profile_page.dart';
+import '../pages/settings_page.dart';
 import '../pages/simple_page.dart';
 import '../pages/movie_cinema_page.dart';
 import '../pages/movie_detail_page.dart';
@@ -120,6 +123,9 @@ void registerBuiltinNativePages() {
   registerNativePage('orders', (_) => const OrdersPage());
   registerNativePage('orderDetail', (_) => const OrderDetailPage());
   registerNativePage('profile', (_) => const ProfilePage());
+  registerNativePage('settings', (_) => const SettingsPage());
+  registerNativePage('permissionSettings', (_) => const PermissionSettingsPage());
+  registerNativePage('about', (_) => const AboutPage());
   registerNativePage('simplePage', (_) => const SimplePage());
 
   // 电影演出

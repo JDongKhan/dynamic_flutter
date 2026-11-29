@@ -401,6 +401,33 @@
       "component": "ProfilePage",
       "entry": "pages/profile_page.js"
     },
+    "/settings": {
+      "label": "设置",
+      "group": "设置",
+      "kind": "page",
+      "native": "settings",
+      "component": "SettingsPage",
+      "entry": "pages/settings_page.js",
+      "mode": "js"
+    },
+    "/settings/permissions": {
+      "label": "权限设置",
+      "group": "设置",
+      "kind": "page",
+      "native": "permissionSettings",
+      "component": "PermissionSettingsPage",
+      "entry": "pages/permission_settings_page.js",
+      "mode": "js"
+    },
+    "/settings/about": {
+      "label": "关于我们",
+      "group": "设置",
+      "kind": "page",
+      "native": "about",
+      "component": "AboutPage",
+      "entry": "pages/about_page.js",
+      "mode": "js"
+    },
     "/simple": {
       "label": "通用说明页",
       "group": "通用",

@@ -27,12 +27,12 @@ void _openOrders(String label) {
   OrderStore.vm.openList(chip);
 }
 
-/// 头部圆按钮：客服进会话，设置进个人中心。
+/// 头部圆按钮：客服进会话，设置进设置页。
 void _tapHeader(String label) {
   if (label == '客服') {
     MessageDetailStore.vm.open('美团客服', '您好，我是美团客服，请问有什么可以帮您？', '刚刚', 'chat');
   } else {
-    AppNavigator.openPage('/profile');
+    AppNavigator.openSettings();
   }
 }
 
@@ -96,15 +96,19 @@ class _MineHeader extends StatelessWidget {
   List<Widget> _titleRow() {
     final List<Widget> out = [];
     out.add(
-      Container(
-        width: 54,
-        height: 54,
-        decoration: const BoxDecoration(
-          color: Color(0xFFFFFFFF),
-          shape: BoxShape.circle,
+      InkWell(
+        onTap: () => AppNavigator.openPage(MpRoutes.profile),
+        borderRadius: BorderRadius.circular(27),
+        child: Container(
+          width: 54,
+          height: 54,
+          decoration: const BoxDecoration(
+            color: Color(0xFFFFFFFF),
+            shape: BoxShape.circle,
+          ),
+          alignment: Alignment.center,
+          child: const Text('🐨', style: TextStyle(fontSize: 30)),
         ),
-        alignment: Alignment.center,
-        child: const Text('🐨', style: TextStyle(fontSize: 30)),
       ),
     );
     out.add(const SizedBox(width: 10));
@@ -606,9 +610,10 @@ class _WalletPanel extends StatelessWidget {
             children: [
               Expanded(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(leftTitle, style: const TextStyle(fontSize: 12.5)),
                         const SizedBox(width: 4),
@@ -617,6 +622,7 @@ class _WalletPanel extends StatelessWidget {
                     ),
                     const SizedBox(height: 7),
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(leftAmount, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
@@ -637,27 +643,25 @@ class _WalletPanel extends StatelessWidget {
                 color: const Color(0xFFF0F0F0),
               ),
               Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(rightTitle, style: const TextStyle(fontSize: 12.5)),
-                      const SizedBox(height: 7),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(rightAmount, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
-                          Text(rightUnit, style: const TextStyle(fontSize: 11)),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        rightDesc,
-                        style: TextStyle(fontSize: 9.5, color: rightDescColor),
-                      ),
-                    ],
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(rightTitle, style: const TextStyle(fontSize: 12.5)),
+                    const SizedBox(height: 7),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(rightAmount, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                        Text(rightUnit, style: const TextStyle(fontSize: 11)),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      rightDesc,
+                      style: TextStyle(fontSize: 9.5, color: rightDescColor),
+                    ),
+                  ],
                 ),
               ),
             ],

@@ -27,6 +27,10 @@
 #   bash tool/package_apps.sh --release v0.15.0
 #       打包并把 docs/blog/index.html 的下载地址切到
 #       https://github.com/JDongKhan/dynamic_flutter/releases/download/<tag>/
+#
+# 版本号：每次真正构建 apk / macos（含默认 all）时，会把 meituan/pubspec.yaml 的
+#   buildNumber 自动 +1（如 1.0.0+12 → 1.0.0+13）；`--skip-build` 与 `zips` 不改版本。
+#   一次调用只加一次（android / macos / all 共用同一个 buildNumber）。
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -76,6 +80,29 @@ while [ $# -gt 0 ]; do
 done
 
 mkdir -p "$DL" "$BLOG"
+
+# 真正构建 apk / macos 前把 meituan/pubspec.yaml 的 buildNumber +1。
+# 一次调用只执行一次：android / macos / all 共用同一个版本号。
+bump_build_number() {
+  python3 - "$MT/pubspec.yaml" <<'PY'
+import re
+import sys
+
+path = sys.argv[1]
+with open(path, encoding='utf-8') as fh:
+    text = fh.read()
+pattern = re.compile(r'^version:[ \t]*(\d+)\.(\d+)\.(\d+)\+(\d+)[ \t]*$', re.MULTILINE)
+match = pattern.search(text)
+if match is None:
+    raise SystemExit('[version] %s 中找不到形如 version: x.y.z+N 的单行版本号' % path)
+major, minor, patch, build = match.groups()
+old = '%s.%s.%s+%s' % (major, minor, patch, build)
+new = '%s.%s.%s+%d' % (major, minor, patch, int(build) + 1)
+with open(path, 'w', encoding='utf-8') as fh:
+    fh.write(text[:match.start()] + 'version: ' + new + text[match.end():])
+print('[version] %s → %s' % (old, new))
+PY
+}
 
 # 补丁产物（patch/<name>.zip）由 build_runner 产出；blog 里那份直接从 patch/ 拷，
 # 所以每次打包先跑一次增量构建，保证 zip 与当前源码一致。
@@ -201,6 +228,11 @@ open(path, 'w').write(new)
 print('[release] blog 下载基址 → releases/download/%s/' % tag)
 PY
 }
+
+# --skip-build 复用已有产物、zips 只打包源码/补丁，都不构建 → 不动版本号。
+if [ "$SKIP_BUILD" = "no" ] && [ "$TARGET" != "zips" ]; then
+  bump_build_number
+fi
 
 package_patch
 
