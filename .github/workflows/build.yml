@@ -37,14 +37,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-env
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
       - name: 打包 zip
         run: bash tool/package_apps.sh zips
       - name: 上传产物
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: patch-zips
           retention-days: 14
@@ -60,8 +60,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
@@ -76,7 +76,7 @@ jobs:
           BUILD_NUMBER: ${{ github.run_number }}
         run: bash tool/package_apps.sh android
       - name: 上传产物
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: meituan-apk
           retention-days: 14
@@ -94,14 +94,14 @@ jobs:
     runs-on: ${{ vars.MACOS_RUNNER }}
     timeout-minutes: 50
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-env
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
       - name: 构建 macOS 包
         run: bash tool/package_apps.sh macos
       - name: 上传产物
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: meituan-macos
           retention-days: 14
@@ -119,11 +119,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # artifact 解出来的目录结构取决于 upload 时传了几个路径（单文件落在根、
       # 多路径按公共祖先），所以下面按**文件名**找，不假设层级。
       - name: 取回站点产物
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           path: .ci-out
           merge-multiple: true
@@ -132,7 +132,7 @@ jobs:
         # 用 if 而不是 continue-on-error：工件不存在时 download-artifact 会打
         # ::error:: 标注，job 虽然是绿的，运行摘要里仍会出现一条红色 error。
         if: vars.MACOS_RUNNER != ''
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: meituan-macos
           path: .ci-out
