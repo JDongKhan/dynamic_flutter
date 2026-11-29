@@ -50,16 +50,12 @@ class RouteConfig {
   const RouteConfig({
     required this.specs,
     required this.defaultMode,
-    required this.remoteUrl,
   });
 
   final List<RouteSpec> specs;
 
   /// 全局默认模式（`native` / `js`）。
   final String defaultMode;
-
-  /// 可选：远程配置地址（拉到就用远程，拉不到回落到本地 asset）。
-  final String remoteUrl;
 
   RouteSpec? specOf(String route) {
     for (final RouteSpec spec in specs) {
@@ -99,7 +95,6 @@ class RouteConfig {
     return RouteConfig(
       specs: specs,
       defaultMode: (data['default'] as String?) == 'native' ? 'native' : 'js',
-      remoteUrl: (data['remote'] as String?) ?? '',
     );
   }
 }

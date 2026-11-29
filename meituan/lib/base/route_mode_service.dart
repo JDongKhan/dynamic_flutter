@@ -1,20 +1,18 @@
 /// 路由配置与模式的唯一来源（宿主侧，不参与翻译）。
 ///
-/// 配置是 `assets/api/route_mode.json`：每条路由带展示名 / 分组 / 形态
-/// （tab 或 page）/ 原生注册键 / JS 组件与产物路径。配置里可声明 `remote`，
-/// 启动时优先拉远程版本，拉不到就回落本地 asset——所以改配置不用重新编译。
+/// 配置就是 `assets/api/route_mode.json`：每条路由带展示名 / 分组 / 形态
+/// （tab 或 page）/ 原生注册键 / JS 组件与产物路径。**只读包内这一份**，
+/// 不从网络拉、也不做远端探活——启动路径上没有任何网络等待；远端只用于
+/// 补丁 zip（见 `patchZipSourceUrl`）。
 ///
 /// 面板里的「原生 / JS」开关只改内存（不写文件、不发请求）。
 library;
 
 import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-import 'dev_server.dart';
 import 'route_config.dart';
 
 class RouteModeService {
@@ -32,7 +30,6 @@ class RouteModeService {
   RouteConfig _config = const RouteConfig(
     specs: <RouteSpec>[],
     defaultMode: modeJs,
-    remoteUrl: '',
   );
   final Map<String, String> _modes = <String, String>{};
 
@@ -63,16 +60,16 @@ class RouteModeService {
     return _modes[route] ?? spec.mode ?? _config.defaultMode;
   }
 
-  /// 读配置：本地 asset 打底，配置里声明了 `remote` 就再试一次远程覆盖。
+  /// 读配置：只用包内 `assets/api/route_mode.json`。
+  ///
+  /// 不做远程覆盖、不做远端探活——路由表随包走，启动不花任何网络时间。
+  /// 补丁 JS 不可达时由 `JsUiWidget` 自己显示加载 / 错误态，不在这里改模式。
   Future<void> load() async {
     final String before = _signature();
-    RouteConfig? next;
-    String source = _source;
-
     try {
       final String body = await rootBundle.loadString(assetPath);
-      next = RouteConfig.parse(body);
-      source = '本地配置';
+      _config = RouteConfig.parse(body);
+      _source = '本地配置';
       error = null;
       loaded = true;
     } catch (e) {
@@ -80,66 +77,7 @@ class RouteModeService {
       loaded = false;
       debugPrint('[route-config] $error');
     }
-
-    final String remoteUrl = next?.remoteUrl ?? _config.remoteUrl;
-    if (remoteUrl.isNotEmpty) {
-      final String? body = await _fetch(remoteUrl);
-      if (body != null) {
-        try {
-          final RouteConfig remote = RouteConfig.parse(body);
-          next = RouteConfig(
-            specs: remote.specs,
-            defaultMode: remote.defaultMode,
-            remoteUrl: remote.remoteUrl.isEmpty ? remoteUrl : remote.remoteUrl,
-          );
-          source = '远程配置';
-          loaded = true;
-          error = null;
-        } catch (e) {
-          debugPrint('[route-config] 远程配置解析失败，沿用本地：$e');
-        }
-      }
-    }
-
-    if (next != null) _config = next;
-    _source = source;
-
-    // release：默认走 JS（从 GitHub 拉补丁）。远端补丁不可达时直接降级原生，
-    // 避免下载安装包后一开就黑屏——探活只发一次 GET，失败不影响启动。
-    if (kReleaseMode && _config.defaultMode == modeJs) {
-      final bool reachable = await _probe(patchZipSourceUrl);
-      if (!reachable) {
-        debugPrint('[route-config] 远端补丁不可达，release 降级为原生：$patchZipSourceUrl');
-        _config = RouteConfig(
-          specs: _config.specs,
-          defaultMode: modeNative,
-          remoteUrl: _config.remoteUrl,
-        );
-        _modes.clear();
-      }
-    }
-
     if (_signature() != before) revision.value++;
-  }
-
-  /// 远端补丁是否可下载（3 秒超时，只看状态码，不读包体）。
-  Future<bool> _probe(String url) async {
-    HttpClient? client;
-    try {
-      client = HttpClient()
-        ..connectionTimeout = const Duration(seconds: 3);
-      final HttpClientRequest request = await client.getUrl(Uri.parse(url));
-      final HttpClientResponse response = await request.close().timeout(
-        const Duration(seconds: 8),
-      );
-      await response.drain<void>();
-      return response.statusCode == HttpStatus.ok;
-    } catch (e) {
-      debugPrint('[route-config] 补丁探活失败（$url）：$e');
-      return false;
-    } finally {
-      client?.close(force: true);
-    }
   }
 
   /// 切换只影响当前进程内存；不写文件、不发请求。
@@ -167,26 +105,4 @@ class RouteModeService {
     return '${_config.defaultMode}|$specs|$modes|$_source';
   }
 
-  Future<String?> _fetch(String url) async {
-    HttpClient? client;
-    try {
-      client = HttpClient()
-        ..connectionTimeout = const Duration(seconds: 3);
-      final HttpClientRequest request = await client.getUrl(Uri.parse(url));
-      final HttpClientResponse response = await request.close().timeout(
-        const Duration(seconds: 8),
-      );
-      if (response.statusCode != HttpStatus.ok) {
-        await response.drain<void>();
-        debugPrint('[route-config] 远程配置返回 ${response.statusCode}：$url');
-        return null;
-      }
-      return await response.transform(utf8.decoder).join();
-    } catch (e) {
-      debugPrint('[route-config] 远程配置不可用（$url）：$e');
-      return null;
-    } finally {
-      client?.close(force: true);
-    }
-  }
 }

@@ -9,9 +9,8 @@
 #   meituan 的页面默认走 JS，补丁地址分两套（见 lib/base/dev_server.dart）：
 #   debug 只拉本地 127.0.0.1:8766，release 拉 GitHub Pages 的
 #   https://jdongkhan.github.io/dynamic_flutter/blog/meituan_app.zip。
-#   assets/api/route_mode.json 里的 remote 只用于开发期远程改路由，发布包一律
-#   清空，路由表用安装包内自带的那份；构建完（成功或失败）自动还原仓库配置。
-#   补丁拉不到时 App 会自动降级成原生页面，不会黑屏。
+#   路由表（assets/api/route_mode.json）只读包内那一份，打包不做任何改写；
+#   补丁 zip 拉不到时页面自己显示加载 / 错误态（不做原生降级）。
 #
 # macOS 为什么必须重签：
 #   `flutter build macos` 产物是 ad-hoc 签名，构建过程会改写 Frameworks 里的
@@ -44,17 +43,11 @@ PATCH_OUT="$BLOG/meituan_app.zip"
 APK_SRC="$MT/build/app/outputs/flutter-apk/app-release.apk"
 MAC_SRC="$MT/build/macos/Build/Products/Release/meituan_app.app"
 PATCH_SRC="$MT/patch/meituan_app.zip"
-ROUTE_JSON="$MT/assets/api/route_mode.json"
 
 STAGE="$(mktemp -d)"
-ROUTE_BAK=""
 
 restore() {
-  if [ -n "$ROUTE_BAK" ] && [ -f "$ROUTE_BAK" ]; then
-    cp "$ROUTE_BAK" "$ROUTE_JSON"
-  fi
   rm -rf "$STAGE"
-  [ -n "$ROUTE_BAK" ] && rm -f "$ROUTE_BAK"
   return 0
 }
 trap restore EXIT
@@ -83,24 +76,6 @@ while [ $# -gt 0 ]; do
 done
 
 mkdir -p "$DL" "$BLOG"
-
-# 发布包自洽：路由表用安装包内自带的那份，不去请求本地补丁服务。
-# （补丁 JS 仍从 GitHub Pages 的 docs/blog/<name>.zip 拉，见 lib/base/dev_server.dart）
-prepare_release_asset() {
-  if [ "$SKIP_BUILD" = "yes" ]; then
-    return 0
-  fi
-  ROUTE_BAK="$(mktemp)"
-  cp "$ROUTE_JSON" "$ROUTE_BAK"
-  python3 - "$ROUTE_JSON" <<'PY'
-import json, sys
-path = sys.argv[1]
-cfg = json.load(open(path))
-cfg['remote'] = ''
-json.dump(cfg, open(path, 'w'), ensure_ascii=False, indent=2)
-print('[package] release 配置：remote 清空，路由表走安装包内 asset')
-PY
-}
 
 package_android() {
   if [ "$SKIP_BUILD" = "no" ]; then
@@ -218,18 +193,15 @@ PY
 
 case "$TARGET" in
   android)
-    prepare_release_asset
     package_android
     ;;
   macos)
-    prepare_release_asset
     package_macos
     ;;
   zips)
     package_zips
     ;;
   all)
-    prepare_release_asset
     package_android
     package_macos
     package_zips

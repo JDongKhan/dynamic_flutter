@@ -2,8 +2,8 @@
 ///
 /// debug：本地 `meituan/server_main.dart` 暴露 `meituan/patch/`（端口 8766）；
 /// release：GitHub Pages 上的 `docs/blog/`（和 example 同一个站点，打包脚本把
-/// 补丁 zip 与 route_config.json 发到这里），所以下载安装包后也能拉到最新 JS，
-/// 而不是指向 127.0.0.1。
+/// 补丁 zip 发到这里），所以下载安装包后也能拉到最新 JS，而不是指向 127.0.0.1。
+/// 路由配置不在这里发：一律读包内 asset，不走网络。
 ///
 /// 只允许宿主侧文件引用；页面（会参与翻译）不要 import 本文件。
 library;
