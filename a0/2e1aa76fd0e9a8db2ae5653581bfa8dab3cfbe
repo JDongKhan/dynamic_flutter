@@ -1,0 +1,20 @@
+meituan/patch/manifest.json
+  h_7886559d21515a 4
+packages/dynamic_flutter/CHANGELOG.md
+  h_7886559d21515a 10-13
+packages/dynamic_flutter/lib/src/js_ui/js_ui_widget.dart
+  h_7886559d21515a 421-432,462-466
+packages/dynamic_flutter/lib/src/utils/remote_asset_loader.dart
+  h_7886559d21515a 377-381
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "a02e1aa76fd0e9a8db2ae5653581bfa8dab3cfbe",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
