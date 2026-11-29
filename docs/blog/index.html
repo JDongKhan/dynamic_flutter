@@ -78,7 +78,7 @@
     <h2>美团示例，装上看效果</h2>
     <p>release 包默认走原生页面、内置 mock 数据，不依赖本地补丁服务；补丁包就是运行时请求的那个 zip。</p>
     <div class="download-actions">
-      <a class="btn primary" href="../downloads/meituan-android.apk" data-path="downloads/meituan-android.apk" data-asset="meituan-android.apk" download>
+      <a class="btn primary" href="../downloads/meituan-android.apk" data-path="downloads/meituan-android.apk" data-asset="meituan-android.apk" data-version-json="../downloads/meituan-android.version.json" download>
         下载 APK <span>Android · release · arm64 · 43 MB · 调试签名</span>
       </a>
       <a class="btn" href="../downloads/meituan-macos.zip" data-path="downloads/meituan-macos.zip" data-asset="meituan-macos.zip" download>
@@ -137,6 +137,24 @@
 </main>
 <script>
   // 下载地址：页面本身就在 GitHub Pages 的 docs/ 下，相邻文件用相对路径即可；
+  // APK 按钮上的版本号：同目录的 meituan-android.version.json 由打包脚本产出、
+  // CI 发布时一起提交，这里读出来补齐「版本 / 大小」，读不到就保留静态文案。
+  (function () {
+    var a = document.querySelector('a[data-version-json]');
+    if (!a || !window.fetch) return;
+    fetch(a.dataset.versionJson)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        var span = a.querySelector('span');
+        if (!span) return;
+        var mb = d.sizeBytes ? (d.sizeBytes / 1048576).toFixed(1) + ' MB · ' : '';
+        span.textContent = 'Android · release · arm64 · ' + mb + 'versionCode ' + d.versionCode + ' · 调试签名';
+        a.title = 'versionName ' + d.versionName + ' · 构建于 ' + d.builtAt;
+      })
+      .catch(function () {});
+  })();
+
   // 只有打 tag 发布到 GitHub Releases 时，才由
   // `bash tool/package_apps.sh --release vX.Y.Z` 写入 tag，把链接切到 Releases 资产。
   var RELEASE_TAG = '';

@@ -75,13 +75,23 @@ jobs:
         env:
           BUILD_NUMBER: ${{ github.run_number }}
         run: bash tool/package_apps.sh android
+      # 版本信息由打包脚本写进 docs/downloads/（.version.json / .version.md），
+      # 这里直接贴到运行摘要，打开 run 页面第一眼就能看到这次的 versionCode。
+      - name: 写入运行摘要
+        if: always()
+        run: |
+          f=docs/downloads/meituan-android.version.md
+          if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; else echo "本次没有产出 APK" >> "$GITHUB_STEP_SUMMARY"; fi
       - name: 上传产物
         uses: actions/upload-artifact@v7
         with:
-          name: meituan-apk
+          name: meituan-apk-v${{ github.run_number }}
           retention-days: 14
           if-no-files-found: error
-          path: docs/downloads/meituan-android.apk
+          path: |
+            docs/downloads/meituan-android.apk
+            docs/downloads/meituan-android.version.json
+            docs/downloads/meituan-android.version.md
 
   # macOS 包：平台把这个标签展开成 'macos-14-arm64-us-default'，会直接报
   # "The configuration 'macos-14-arm64-us-default' is not supported"（1 秒失败）。
@@ -157,9 +167,16 @@ jobs:
           copy_one meituan_app.zip docs/blog/
           copy_one meituan_example.zip docs/blog/
           copy_one meituan-android.apk docs/downloads/
+          copy_one meituan-android.version.json docs/downloads/
+          copy_one meituan-android.version.md docs/downloads/
           copy_one meituan-macos.zip docs/downloads/ no
           rm -rf .ci-out
           git status --short
+      - name: 写入运行摘要
+        if: always()
+        run: |
+          f=docs/downloads/meituan-android.version.md
+          if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; fi
       - name: 提交并推送
         run: |
           set -euo pipefail

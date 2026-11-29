@@ -144,6 +144,54 @@ package_patch() {
   ( cd "$MT" && fvm dart run build_runner build --delete-conflicting-outputs )
 }
 
+# APK 版本信息：pubspec 的 version 是 `<name>+<build>`；BUILD_NUMBER 非空时用它覆盖
+# build 段（CI 传 run_number，见 workflow 的 apk job）。产物旁边落两份文件：
+#   meituan-android.version.json  机器可读（站点页面 / 脚本核对）
+#   meituan-android.version.md    人读（CI 直接 cat 进 $GITHUB_STEP_SUMMARY）
+# 版本一律取自「本次产物对应的值」，不做任何推导，看不清就回 pubspec 和 BUILD_NUMBER。
+write_apk_version() {
+  local apk="$1"
+  local base="${apk%.apk}"
+  local ver name code mb
+  ver="$(awk '/^version:/{print $2; exit}' "$MT/pubspec.yaml")"
+  name="${ver%%+*}"
+  code="${ver##*+}"
+  local source="pubspec"
+  if [ -n "${BUILD_NUMBER:-}" ]; then
+    code="$BUILD_NUMBER"
+    source="BUILD_NUMBER"
+  fi
+  local size commit built
+  size="$(wc -c < "$apk" | tr -d ' ')"
+  commit="$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+  built="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  mb="$(awk -v b="$size" 'BEGIN{printf "%.1f", b/1048576}')"
+
+  cat > "${base}.version.json" <<JSON
+{
+  "versionName": "${name}",
+  "versionCode": "${code}",
+  "fileName": "$(basename "$apk")",
+  "sizeBytes": ${size},
+  "builtAt": "${built}",
+  "commit": "${commit}",
+  "versionCodeFrom": "${source}"
+}
+JSON
+
+  cat > "${base}.version.md" <<MD
+### Android APK
+
+- versionName：${name}
+- versionCode：${code}（来源：${source}）
+- 大小：${mb} MB
+- 构建时间（UTC）：${built}
+- 提交：${commit}
+MD
+
+  echo "[android] 版本：${name}+${code}（versionCode=${code}，来源 ${source}）"
+}
+
 package_android() {
   if [ "$SKIP_BUILD" = "no" ]; then
     # BUILD_NUMBER（CI 传 run_number）→ versionCode；不传则用 pubspec 里的 +N。
@@ -160,6 +208,7 @@ package_android() {
     return 1
   fi
   cp "$APK_SRC" "$APK_OUT"
+  write_apk_version "$APK_OUT"
   echo "[android] 已产出：${APK_OUT#$ROOT/}（$(du -h "$APK_OUT" | cut -f1)）"
 }
 
