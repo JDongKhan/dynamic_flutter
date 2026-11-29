@@ -19,7 +19,7 @@
 #   变为「无法验证开发者」，右键打开或点「打开.command」即可。
 #
 # 用法：
-#   bash tool/package_apps.sh                  # apk + macos + 两个 zip
+#   bash tool/package_apps.sh                  # 一键：build_runner + apk + macos + 两个 zip
 #   bash tool/package_apps.sh android          # 只打 apk
 #   bash tool/package_apps.sh macos            # 只打 macos
 #   bash tool/package_apps.sh zips             # 只产出 blog 的两个 zip
@@ -76,6 +76,16 @@ while [ $# -gt 0 ]; do
 done
 
 mkdir -p "$DL" "$BLOG"
+
+# 补丁产物（patch/<name>.zip）由 build_runner 产出；blog 里那份直接从 patch/ 拷，
+# 所以每次打包先跑一次增量构建，保证 zip 与当前源码一致。
+package_patch() {
+  if [ "$SKIP_BUILD" = "yes" ]; then
+    return 0
+  fi
+  echo "[package] 生成补丁产物（build_runner，增量）..."
+  ( cd "$ROOT" && fvm dart run build_runner build --delete-conflicting-outputs )
+}
 
 package_android() {
   if [ "$SKIP_BUILD" = "no" ]; then
@@ -190,6 +200,8 @@ open(path, 'w').write(new)
 print('[release] blog 下载基址 → releases/download/%s/' % tag)
 PY
 }
+
+package_patch
 
 case "$TARGET" in
   android)
