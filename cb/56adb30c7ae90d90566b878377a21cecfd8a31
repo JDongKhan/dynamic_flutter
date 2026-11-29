@@ -1,0 +1,14 @@
+packages/dynamic_flutter/CHANGELOG.md
+  h_7886559d21515a 10-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "cb56adb30c7ae90d90566b878377a21cecfd8a31",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
