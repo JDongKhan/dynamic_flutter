@@ -50,6 +50,16 @@ fvm flutter run -d macos
 底部 Tab 点击统一走 `AppNavigator.openTab` 回到宿主切换，因此整壳在原生 / JS 之间切换时
 Tab 状态不丢；已打开过的 Tab 用 `Visibility(maintainState)` 保活。
 
+## 打包与签名
+
+- `bash tool/package_apps.sh android|macos|all` 构建前会把 `pubspec.yaml` 的
+  `version: x.y.z+N` 里的 build number 自动 +1（`zips` 和 `--skip-build` 不自增，
+  一次调用只加一次）。
+- release 使用固定证书 `android/keystore/meituan-release.jks`（`android/key.properties`
+  提供别名与密码），本地和 CI 打出的 APK 签名一致，可以互相覆盖安装。
+  这是 demo 仓库的刻意做法；正式项目应改为从 CI Secrets 注入签名信息，并把证书移出版本库。
+- 从旧的 debug 签名切换过来时，手机上已安装的包必须先卸载一次，之后都能直接覆盖安装。
+
 ## 验证
 
 ```bash

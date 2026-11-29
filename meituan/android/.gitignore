@@ -12,3 +12,9 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# 本仓库是 demo：release 签名刻意随代码提交，保证本地、CI、不同机器打出的
+# APK 使用同一张证书、可以互相覆盖安装（见 meituan/README.md）。
+# 真实项目请删掉下面两条例外，改为从 CI Secrets / 环境变量注入签名信息。
+!key.properties
+!keystore/meituan-release.jks
