@@ -696,6 +696,28 @@ class ComponentBuilder implements Builder {
     for (final e in extensions) {
       _mergeUsedWidgets(extraUsedWidgets, e.usedWidgetPackages);
     }
+    // 顶层常量 / 顶层函数体里引用的三方符号：它们不经过类翻译（没有 ClassInfo
+    // 可收集 import），这里按「本文件 import 的包 → 宿主 JS 模块」补进 import 表，
+    // 否则产物里 `new StateProvider(...)` 缺 import（运行期未定义）。
+    final emittedConstNames = <String>{
+      for (final e in constResolver.sameFile.entries)
+        if (neededConsts == null ||
+            neededConsts.contains(e.key) ||
+            (constResolver.functionNames.contains(e.key) &&
+                neededFunctions.contains(e.key)))
+          e.key,
+    };
+    final constRefs = <String>{
+      ...constRefNamesIn(libraryUnits.map((e) => e.$2), emittedConstNames),
+      ...topLevelFunctionRefNamesIn(
+        libraryUnits.map((e) => e.$2),
+        neededFunctions,
+      ),
+    };
+    for (final name in constRefs) {
+      final pkg = resolvedThirdPartyPackageOf(name, inputId.path);
+      if (pkg != null) (extraUsedWidgets[pkg] ??= <String>{}).add(name);
+    }
     // import 前缀 → 模块产物的登记：产物头部据此补 `import * as p from '<产物>'`
     // （Dart 前缀消解同名类，JS 侧由模块命名空间承接）。
     final namespaceImports = <String, String>{};

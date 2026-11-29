@@ -2,6 +2,13 @@
 
 ## 未发布
 
+**修复：三方同名符号的 JS 模块归属与泛型形参命名解耦（产物形态无变化，既有页面零漂移）。**
+
+- 同名符号被多个三方库声明时（`provider` 与 `flutter_riverpod` 都有 `Consumer` / `Provider` / `ChangeNotifierProvider`），`js_class_defs.dart` 新增 `resolvedThirdPartyPackageOf`：先按 `importedOwnerPackageOf`（声明所在包 ∩ 本文件 import 的包；无命中时取「已 import 且宿主模块实际导出该符号」的包）消歧，`thirdPartyPackageOf` 仅作回退；`element2js._registerWidgetImport`、`analyze_dart_class.collectThirdPartyValues`、`component_builder` 顶层常量 / 顶层函数补 import 统一走它，同名符号不再被导到错误模块。
+- 顶层常量 / 顶层函数里引用的三方符号（如 `final p = StateProvider(...)`）此前不进 import 表（运行期未定义）；`component_builder.dart` 现按同一归属规则补 `packages/<pkg>.js` import。
+- 泛型形参命名与 import 归属解耦：`ctor_signatures.dart` 的 `of` / `typeParamsOf` 支持 `sourcePath`，候选声明经 `_orderedCandidates`（本文件自身声明 > 本文件 import 的包 > 索引顺序）排序后取首个；`typeArguments` 键名不再随新增依赖的类索引顺序漂移（既有 provider 页面仍为 `{"T": …}`）。
+- 手册同步：第 13 章「同名符号被多个三方库声明」行。
+
 **产物布局调整：按宿主 pubspec name 建模块目录、归档改名；无运行时协议变更。**
 
 - 本项目产物由 `patch/<lib 相对路径>.js` 改为 `patch/<宿主 pubspec name>/<lib 相对路径>.js`（如 `patch/meituan_app/pages/home_page.js`）：`paths.dart` 新增 `projectProductsRoot()`，`ComponentBuilder.buildExtensions` 与 `productPath` 同源使用。

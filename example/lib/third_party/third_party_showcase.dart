@@ -2,18 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:dynamic_flutter/dynamic_flutter.dart';
 
 import '../base/patch_config.dart';
+import '../components/bloc_component.dart';
 import '../components/compare_pane.dart';
 import '../components/construct_only_card.dart';
 import '../components/dio_card.dart';
 import '../components/getx_component.dart';
 import '../components/note_object_card.dart';
 import '../components/provider_component.dart';
+import '../components/riverpod_component.dart';
 import '../components/third_party_tools_card.dart';
 
 /// 三方库导航列表页（普通页面，无 @PatchEntry 注解）：
 /// 按「能不能封装成工具类」分三组，点击条目进入原生 vs JS 热更对比页。
 ///
-/// - 状态管理：provider / GetX —— 语义在 JS 侧整套实现（js/provider.js、js/get.js）；
+/// - 状态管理：provider / GetX / bloc / Riverpod —— 语义在 JS 侧整套实现
+///   （js/provider.js、js/get.js、js/bloc.js + js/flutter_bloc.js、
+///   js/riverpod.js + js/flutter_riverpod.js）；
 /// - 工具类：path_provider / package_info_plus / permission_handler —— 收口到
 ///   [PlatformTools] 的 `@HostInjected` 静态方法，JS 侧不翻译这些库；
 /// - 必须构造的类：uuid / dio —— JS 侧提供同名类（js/uuid.js、js/dio.js）。
@@ -37,6 +41,22 @@ class ThirdPartyShowcase extends StatelessWidget {
         GetXCard(),
         'GetXCard',
         'components/getx_component.js',
+      ),
+      _Entry(
+        'bloc',
+        'Cubit.emit + BlocProvider.value + BlocBuilder/BlocListener：'
+            '状态订阅与局部重建',
+        BlocCard(),
+        'BlocCard',
+        'components/bloc_component.js',
+      ),
+      _Entry(
+        'Riverpod',
+        'ProviderScope + StateProvider.notifier + Provider 派生 + Consumer：'
+            'ref.watch 订阅 / ref.read 取值',
+        RiverpodCard(),
+        'RiverpodCard',
+        'components/riverpod_component.js',
       ),
     ]),
     _Group('常用库 · 工具类封装（@HostInjected）', [

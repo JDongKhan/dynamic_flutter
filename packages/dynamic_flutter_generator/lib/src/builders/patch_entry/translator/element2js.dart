@@ -661,8 +661,23 @@ class ElementTranslateContext implements ExprRenderer {
     // `import * as p from '<产物>'`，不能再按名字补一条命名 import。
     if (token != name) return;
     if (importResolver?.call(name) != null) return;
-    if (jsClassFileOf(name) == null) return;
-    (usedWidgetPackages[widgetPackageOf(name)] ??= <String>{}).add(name);
+    final file = jsClassFileOf(name);
+    if (file == null) return;
+    // 类定义已落在某个三方包模块（`patch/packages/<pkg>.js`）时，直接按**产物
+    // 路径**确定所属包：同名符号可能被多个三方库声明（provider 与
+    // flutter_riverpod 都有 `Consumer`），`jsClassFileOf` 已按源码 import 消歧，
+    // 这里若再按名字探测会退回 flutter 并导错模块。
+    var pkg;
+    final prefix = '$thirdPartyJsProductsRoot/';
+    final rest = file.startsWith(prefix) && file.endsWith('.js')
+        ? file.substring(prefix.length, file.length - '.js'.length)
+        : null;
+    if (rest == null || rest.contains('/')) {
+      pkg = widgetPackageOf(name);
+    } else {
+      pkg = rest;
+    }
+    (usedWidgetPackages[pkg] ??= <String>{}).add(name);
   }
 
   /// 结点 `type` 字面量 → JS 类型引用 token。

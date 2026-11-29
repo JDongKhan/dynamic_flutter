@@ -1079,6 +1079,7 @@ String? valueCtorJs(
     cls,
     ctorName: ctorName,
     positionalCount: posCount,
+    sourcePath: scope.sourcePath,
   );
   // 项目类的命名构造：类表里已按同一份源码 AST 收集了构造形参名，签名索引在
   // 当前构建上下文不可得时用它兜底——两条来源都是「源码事实」，不维护白名单。
@@ -1127,7 +1128,9 @@ String? valueCtorJs(
   // 的类型键），翻译层不做类型判断、不维护名单。
   final typeArgs = typeArgsOf(
     e,
-    declared: sig?.typeParams ?? signatures?.typeParamsOf(cls) ?? const [],
+    declared: sig?.typeParams ??
+        signatures?.typeParamsOf(cls, sourcePath: scope.sourcePath) ??
+        const [],
   );
   if (typeArgs.isNotEmpty) {
     entries.add('typeArguments: ${typeArgsMapJs(typeArgs)}');

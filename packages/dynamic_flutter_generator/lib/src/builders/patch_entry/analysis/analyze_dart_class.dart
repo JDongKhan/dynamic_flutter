@@ -1137,7 +1137,9 @@ ClassInfo translateClass(
   final thirdPartyRefs = <String, Set<String>>{};
   void collectThirdPartyValues(AstNode node) {
     for (final name in referencedValueNames(node)) {
-      final pkg = thirdPartyPackageOf(name);
+      // 同名符号可能被多个三方库声明（provider 与 flutter_riverpod 都有
+      // `Consumer` / `ChangeNotifierProvider`）：按本文件实际 import 的包消歧。
+      final pkg = resolvedThirdPartyPackageOf(name, sourcePath);
       if (pkg != null) (thirdPartyRefs[pkg] ??= <String>{}).add(name);
     }
   }

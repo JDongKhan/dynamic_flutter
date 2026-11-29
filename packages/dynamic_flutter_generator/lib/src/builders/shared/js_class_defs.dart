@@ -259,6 +259,19 @@ String? importedOwnerPackageOf(
   if (candidates.isEmpty) return null;
   final hits = candidates.where(imported.contains).toSet();
   if (hits.length == 1) return hits.first;
+  if (hits.isEmpty) {
+    // 符号声明在 A 包，但业务 `import` 的是 re-export 它的 B 包（barrel）：
+    // 以 **JS 侧实际导出该符号的已 import 包** 为准。例如 riverpod 的 `Provider`
+    // 与 provider 的 `Provider` 同名，声明包探测会歧义，而业务只 import 了
+    // flutter_riverpod（其宿主模块 re-export 了 Provider）。
+    final viaExports = <String>{
+      for (final p in imported)
+        if (thirdPartyJsPackages.contains(p) &&
+            thirdPartyJsExports(p).contains(name))
+          p,
+    };
+    if (viaExports.length == 1) return viaExports.first;
+  }
   if (hits.length > 1 && _ambiguousOwners.add('$name@$sourcePath')) {
     // ignore: avoid_print - 构建期日志
     print('[dynamic_flutter_generator] 符号 $name 同时声明在多个已 import 的包 '
@@ -269,6 +282,17 @@ String? importedOwnerPackageOf(
 }
 
 final Set<String> _ambiguousOwners = {};
+
+/// 三方符号 → 宿主 JS 模块所属包（null = 不是「有三方 JS 模块的包」的符号）。
+///
+/// 先按**本文件 import 的包**消歧（[importedOwnerPackageOf]），无法判定时回退
+/// 声明包探测（[thirdPartyPackageOf]）。同名符号被多个三方库声明时（provider
+/// 与 flutter_riverpod 都有 `Consumer` / `Provider`），只有前者能给出正确模块。
+String? resolvedThirdPartyPackageOf(String name, String sourcePath) {
+  final owner = importedOwnerPackageOf(name, sourcePath);
+  if (owner != null && thirdPartyJsPackages.contains(owner)) return owner;
+  return thirdPartyPackageOf(name);
+}
 
 /// 顶层变量 → 持有其 JS 值的三方包（null = 不是「有三方 JS 模块的包」的顶层值）。
 ///

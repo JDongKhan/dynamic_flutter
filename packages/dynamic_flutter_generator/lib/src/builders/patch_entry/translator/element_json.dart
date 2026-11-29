@@ -115,6 +115,8 @@ Map<String, dynamic> elementToJson(ElementNode node, ElementTranslateContext ctx
     final names = positionalArgNames(
       ElementTranslateContext.bareTypeName(node.type),
       factory,
+      positionalCount: _positionalArgCount(node),
+      sourcePath: ctx.sourcePath,
     );
     if (names != null && names.length >= positional.length) {
       for (var i = 0; i < positional.length; i++) {
@@ -136,8 +138,10 @@ Map<String, dynamic> elementToJson(ElementNode node, ElementTranslateContext ctx
   // 类），翻译层不做类型判断、不发明语义化键名。
   final typeArgs = typeArgsOf(
     node.expr,
-    declared: CtorSignatures.instance
-            ?.typeParamsOf(ElementTranslateContext.bareTypeName(node.type)) ??
+    declared: CtorSignatures.instance?.typeParamsOf(
+          ElementTranslateContext.bareTypeName(node.type),
+          sourcePath: ctx.sourcePath,
+        ) ??
         const [],
   );
   if (typeArgs.isNotEmpty) {
@@ -205,9 +209,19 @@ String? factoryNameOf(
 ///
 /// 不维护任何类型/构造名表——项目类、SDK、依赖包用同一条路径；SDK 新增带位置
 /// 实参的组件后重构建即生效。签名查不到时返回 null，调用方告警。
-List<String>? positionalArgNames(String type, String? factory) {
+List<String>? positionalArgNames(
+  String type,
+  String? factory, {
+  int positionalCount = 0,
+  String? sourcePath,
+}) {
   return CtorSignatures.instance
-      ?.of(type, ctorName: factory)
+      ?.of(
+        type,
+        ctorName: factory,
+        positionalCount: positionalCount,
+        sourcePath: sourcePath,
+      )
       ?.positional;
 }
 
@@ -229,6 +243,7 @@ bool _functionTypedParam(ElementNode node, String name, ElementTranslateContext 
     ElementTranslateContext.bareTypeName(node.type),
     ctorName: factoryNameOf(node.expr, isPrefix: ctx.isImportPrefix),
     positionalCount: _positionalArgCount(node),
+    sourcePath: ctx.sourcePath,
   );
   return sig != null && sig.functionParams.contains(name);
 }

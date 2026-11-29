@@ -126,11 +126,21 @@ class CtorSignatures {
   /// 从而不需要维护任何包/类白名单。
   ///
   /// 源码里找不到该类时返回 null（调用方兜底并告警）。
-  CtorSignature? of(String className, {String? ctorName, int positionalCount = 0}) {
-    final key = '$className#${ctorName ?? ''}#$positionalCount';
+  ///
+  /// [sourcePath] 是该调用点所在的 Dart 源文件：同名类被多个包声明时（如 provider
+  /// 与 flutter_riverpod 都有 `ChangeNotifierProvider` / `Consumer`），优先取
+  /// **本文件实际 import 的包**里的声明，避免依赖索引顺序导致泛型形参名 / 签名漂移。
+  CtorSignature? of(
+    String className, {
+    String? ctorName,
+    int positionalCount = 0,
+    String? sourcePath,
+  }) {
+    final key =
+        '$className#${ctorName ?? ''}#$positionalCount@${sourcePath ?? ''}';
     if (_cache.containsKey(key)) return _cache[key];
-    final files = _ensureIndex()[className];
-    if (files == null || files.isEmpty) return _cache[key] = null;
+    final files = _orderedCandidates(_ensureIndex()[className], sourcePath);
+    if (files.isEmpty) return _cache[key] = null;
     CtorSignature? fallback;
     for (final file in files) {
       final unit = _units.containsKey(file) ? _units[file] : _units[file] = parseUnitFile(file);
@@ -328,8 +338,12 @@ class CtorSignatures {
   }
 
   /// 类声明的类型参数名（`class Provider<T>` → `['T']`）；查不到返回空。
-  List<String> typeParamsOf(String className) {
-    for (final file in _ensureIndex()[className] ?? const <String>[]) {
+  /// 类声明的类型参数名（`class Provider<T>` → `['T']`）；查不到返回空。
+  ///
+  /// [sourcePath] 口径同 [of]：同名类多包声明时优先本文件 import 的包。
+  List<String> typeParamsOf(String className, {String? sourcePath}) {
+    for (final file in _orderedCandidates(
+        _ensureIndex()[className], sourcePath)) {
       final unit = _units.containsKey(file)
           ? _units[file]
           : _units[file] = parseUnitFile(file);
@@ -341,6 +355,30 @@ class CtorSignatures {
       }
     }
     return const [];
+  }
+
+  /// 候选声明文件按「本文件 import 的包优先」重排（其余保持索引顺序）。
+  ///
+  /// 只影响**同名符号的消歧**，不改变单一声明时的顺序；包归属全部来自源码事实
+  /// （声明文件 → 包、import 指令 → 包），不维护任何名字白名单。
+  List<String> _orderedCandidates(List<String>? files, String? sourcePath) {
+    final list = files ?? const <String>[];
+    if (sourcePath == null || list.length < 2) return list;
+    final imported = importedPackagesOf(sourcePath);
+    final unit = parseUnitFile(sourcePath);
+    final root = unit == null ? sourcePath : libraryRootPathOf(unit, sourcePath);
+    final selfPath = sourceFileOf(root) ?? root;
+    final preferred = <String>[];
+    final rest = <String>[];
+    for (final file in list) {
+      // 本文件自己声明的类优先（`User` 与依赖包 `User` 同名时不能被抢走）；
+      // 其次是本文件实际 import 的包；其余保持索引顺序。
+      final pkg = _sources?.packageOfFile(file);
+      final isSelf = file == selfPath || file == root;
+      (isSelf || (pkg != null && imported.contains(pkg)) ? preferred : rest)
+          .add(file);
+    }
+    return preferred.isEmpty ? list : [...preferred, ...rest];
   }
 
   /// 类上**静态方法**的类型参数名（`static T parse<T>(...)` → `['T']`）。
