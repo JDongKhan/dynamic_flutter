@@ -9,7 +9,12 @@
 
 **修复「发现补丁更新」弹框可能叠出两个、点「立即刷新」后还留一个；无协议变更。**
 
-- 后台校验并发去重时，后来 join 到同一次下载的页面也会各自拿到 `onRefreshed` 回调（慢网下主壳与首页几乎同时 load 就会命中），于是两个页面各弹一个一模一样的框：第一个「立即刷新」换包并重载，第二个还留在最上层，再点一次只是关掉（此时版本已一致，日志 `版本未变化，跳过刷新`）。现在 `_refreshInBackground` 只给**发起**这次下载的调用方回调；`JsUiWidget` 再用 `_promptingPatchVersions` 保证同一版本同时只有一个框在问（双保险）。
+- 后台校验并发去重时，后来 join 到同一次下载的页面也会各自拿到 `onRefreshed` 回调（慢网下主壳与首页几乎同时 load 就会命中），于是两个页面各弹一个一模一样的框：第一个「立即刷新」换包并重载，第二个还留在最上层，再点一次只是关掉（此时版本已一致，日志 `版本未变化，跳过刷新`）。现在 `_refreshInBackground` 只给**发起**这次下载的调用方回调；询问框本身收进 `PatchUpdatePrompt`（`lib/src/js_ui/patch_update_prompt.dart`，已从 `dynamic_flutter.dart` 导出）：同一版本已在显示直接返回 `PatchUpdateChoice.suppressed`，同版本 30s 内刚问过也不再弹，`JsUiWidget` 只处理 `refreshNow` / `later` / `suppressed` 三种结果。
+
+**新增 `PatchUpdatePrompt`：补丁更新询问框的唯一入口（同版本单弹框 + 冷却去重）；无协议变更。**
+
+- 之前「是不是已经在弹」「刚才是不是问过」的判断散在 `JsUiWidget` 里，每个调用点都要自己记得加锁。现在统一收进 `PatchUpdatePrompt.instance.ask(context, version:, currentBuildTime:, nextBuildTime:)`：同一版本已有框在显示 → `suppressed`；该版本 `repeatWindow`（30s，比后台校验的 15s 冷却略长）内问过 → `suppressed`；否则真弹框并返回 `refreshNow` / `later`。另带 `isShowing`、`isInCooldown()`、`reset()` 与陈旧状态兜底（框所在页面被销毁导致 Future 不返回时，5 分钟后自动失效，不会永久抑制该版本）。
+- manifest 的 ISO 时间格式化也一并收进同一文件（`formatPatchBuildTime`），角标与弹框共用一份，不再各写一遍。
 
 **修复「发现补丁更新」弹框把 manifest 的 ISO 时间原样贴出来（`2026-11-29T19:10:00.000000`，T 与微秒对用户没有意义）；无协议变更。**
 

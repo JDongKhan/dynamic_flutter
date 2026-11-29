@@ -34,6 +34,8 @@ export 'src/utils/dynamic_flutter_log.dart';
 export 'src/js_ui/capabilities/dialog/dialog_api.dart';
 export 'src/js_ui/js_ui_widget.dart';
 export 'src/js_ui/js_widget_registry.dart';
+// 补丁更新询问框的唯一入口（同版本单弹框 + 冷却去重），自定义 loading 流程可直用。
+export 'src/js_ui/patch_update_prompt.dart';
 // 全局宿主 widget 注册表：外部自定义组件（含保留具体类型名的纯原生结点）
 // 在 main() 里 `jsWidgetRegistry.register(type, build)` 即可，与内建能力同表。
 export 'src/js_ui/capabilities/js_ui_capabilities.dart' show jsWidgetRegistry;

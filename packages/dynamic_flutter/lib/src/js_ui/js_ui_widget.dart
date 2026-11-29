@@ -15,6 +15,7 @@ import 'capabilities/key/key_bridge.dart';
 import 'leak/js_leak_snapshot.dart';
 import 'leak/leak_stats.dart';
 import 'js_ui_store.dart';
+import 'patch_update_prompt.dart';
 import 'js_widget_registry.dart';
 import 'runtime_switch_coordinator.dart';
 import 'ui_fallback.dart';
@@ -416,25 +417,25 @@ class JsUiWidgetState extends State<JsUiWidget> {
         JsLog.log('补丁已后台更新但版本未变化，跳过刷新：${bundle.version}');
         return;
       }
-      // 询问式：用户点「稍后」就不换，暂存包留到下次启动（= nextLaunch）。
+      // 询问式：是否真弹框、同版本是否正在问 / 刚问过，都由 PatchUpdatePrompt
+      // 统一判断；这里只处理结果。
       if (widget.confirmPatchUpdate) {
-        final String promptKey = bundle.version ?? '';
-        // 同一版本已经在别的页面弹框问了 → 让那个弹框的结果决定，本页不重复问。
-        if (!_promptingPatchVersions.add(promptKey)) {
-          JsLog.debug('同版本已在询问，跳过重复弹框：$promptKey');
-          return;
-        }
-        bool? ok;
-        try {
-          ok = await _askPatchUpdate(bundle);
-        } finally {
-          _promptingPatchVersions.remove(promptKey);
-        }
+        final choice = await PatchUpdatePrompt.instance.ask(
+          context,
+          version: bundle.version ?? '',
+          currentBuildTime: _buildTime,
+          nextBuildTime: bundle.buildTime,
+        );
         if (!mounted) return;
-        if (ok != true) {
-          RemoteAssetLoader.declineStaged(_patchUrl ?? '', bundle.version);
-          JsLog.log('用户选择稍后刷新，补丁留到下次启动：${bundle.version}');
-          return;
+        switch (choice) {
+          case PatchUpdateChoice.suppressed:
+            return;
+          case PatchUpdateChoice.later:
+            RemoteAssetLoader.declineStaged(_patchUrl ?? '', bundle.version);
+            JsLog.log('用户选择稍后刷新，补丁留到下次启动：${bundle.version}');
+            return;
+          case PatchUpdateChoice.refreshNow:
+            break;
         }
       }
       final String? url = _patchUrl;
@@ -457,39 +458,6 @@ class JsUiWidgetState extends State<JsUiWidget> {
     } catch (e) {
       JsLog.warn('补丁更新处理失败：$e');
     }
-  }
-
-  /// 正在询问的补丁版本：同一版本只弹一个框。慢网下「主壳 + 首页」会先后挂到
-  /// 同一次后台下载，两个页面各拿一次回调；不挡住就会叠两个一模一样的弹框——
-  /// 点「立即刷新」页面刷新了，下面那个还在，再点一次才消失。
-  static final Set<String> _promptingPatchVersions = {};
-
-  /// 「发现补丁更新」对话框：true = 立即刷新，false / 关闭 = 稍后。
-  Future<bool?> _askPatchUpdate(RemoteAssetBundle bundle) {
-    String stamp(String? raw) =>
-        raw == null ? '未知' : _formatBuildTime(raw);
-    return showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('发现补丁更新'),
-        content: Text(
-          '已下载新版本补丁：\n'
-          '当前运行 ${stamp(_buildTime)}\n'
-          '新版本 ${stamp(bundle.buildTime)}\n\n'
-          '「立即刷新」会重建当前页面；「稍后」会在下次启动时自动生效。',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('稍后'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('立即刷新'),
-          ),
-        ],
-      ),
-    );
   }
 
   /// 页面级重载：补丁版本切换 / 首次加载失败重试时，整页重建 JS root 与 store，
@@ -555,19 +523,10 @@ class JsUiWidgetState extends State<JsUiWidget> {
         Positioned(
           top: 4,
           right: 4,
-          child: _BuildTimeBadge(label: _formatBuildTime(buildTime)),
+          child: _BuildTimeBadge(label: formatPatchBuildTime(buildTime)),
         ),
       ],
     );
-  }
-
-  /// ISO-8601 打包时间 → `YYYY-MM-DD HH:mm:ss`；解析失败原样返回。
-  static String _formatBuildTime(String raw) {
-    final t = DateTime.tryParse(raw);
-    if (t == null) return raw;
-    String p(int n) => n.toString().padLeft(2, '0');
-    return '${t.year}-${p(t.month)}-${p(t.day)} '
-        '${p(t.hour)}:${p(t.minute)}:${p(t.second)}';
   }
 
   /// 失败后整页重来：模块加载按文件幂等，但可能已有半挂载状态，统一切干净再 boot。
