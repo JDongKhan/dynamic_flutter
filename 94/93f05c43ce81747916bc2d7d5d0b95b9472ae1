@@ -1,0 +1,58 @@
+meituan/assets/api/route_mode.json
+  h_7886559d21515a 404-430
+meituan/lib/base/app_navigator.dart
+  h_7886559d21515a 11,81-86,126-155
+meituan/lib/base/native_pages_builtin.dart
+  h_7886559d21515a 31-32,34,126-128
+meituan/lib/generated/host_methods.dart
+  h_7886559d21515a 18,22,25,27
+meituan/lib/pages/about_page.dart
+  h_7886559d21515a 1-105
+meituan/lib/pages/mine_page.dart
+  h_7886559d21515a 30,35,99-110,613,616,625,646-664
+meituan/lib/pages/permission_settings_page.dart
+  h_7886559d21515a 1-127
+meituan/lib/pages/profile_page.dart
+  h_7886559d21515a 5,35-49,254
+meituan/lib/pages/settings_page.dart
+  h_7886559d21515a 1-265
+meituan/lib/viewmodels/about_vm.dart
+  h_7886559d21515a 1-43
+meituan/lib/viewmodels/permission_settings_vm.dart
+  h_7886559d21515a 1-53
+meituan/macos/Flutter/GeneratedPluginRegistrant.swift
+  h_7886559d21515a 10,17
+meituan/patch/manifest.json
+  h_7886559d21515a 4,19,24,66,78,82,84,87,91
+meituan/patch/meituan_app/base/app_navigator.js
+  h_7886559d21515a 61-64,79-90
+meituan/patch/meituan_app/pages/about_page.js
+  h_7886559d21515a 1-151
+meituan/patch/meituan_app/pages/mine_page.js
+  h_7886559d21515a 7,29,268,271,289,328-333,335-349,351-369,684-705
+meituan/patch/meituan_app/pages/permission_settings_page.js
+  h_7886559d21515a 1-182
+meituan/patch/meituan_app/pages/profile_page.js
+  h_7886559d21515a 10,21-25,264
+meituan/patch/meituan_app/pages/settings_page.js
+  h_7886559d21515a 1-337
+meituan/patch/meituan_app/viewmodels/about_vm.js
+  h_7886559d21515a 1-49
+meituan/patch/meituan_app/viewmodels/permission_settings_vm.js
+  h_7886559d21515a 1-24
+meituan/pubspec.yaml
+  h_7886559d21515a 19
+tool/package_apps.sh
+  h_7886559d21515a 30-33,84-106,232-236
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "9493f05c43ce81747916bc2d7d5d0b95b9472ae1",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
