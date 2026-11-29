@@ -6,19 +6,17 @@
 library;
 
 import 'package:dynamic_flutter/dynamic_flutter.dart' show RemotePatchPolicy;
-import 'package:flutter/foundation.dart';
 
 import 'dev_server.dart';
 
 /// 补丁加载策略（所有 `JsUiWidget` 统一传这个，别各写一套）：
-/// - debug 走 [RemotePatchPolicy.fresh]：每次进页面都等网络拿最新包，
-///   改完补丁重启即可看到，方便开发；
-/// - release 走 [RemotePatchPolicy.autoRefresh]：先用本地旧包秒开，后台下到
-///   新包后弹框询问（见 `confirmPatchUpdate`）——「立即刷新」才换，「稍后」
-///   留到下次启动；更新失败 / 断网只影响「更新」本身，页面照旧能进。
-///   首次安装本地无缓存，页面内显示加载中，等一次下载即可。
-RemotePatchPolicy get patchPolicy =>
-    kReleaseMode ? RemotePatchPolicy.autoRefresh : RemotePatchPolicy.fresh;
+/// 调试与发布统一 [RemotePatchPolicy.autoRefresh]：先用本地旧包秒开，后台下到
+/// 新包后弹框询问（见 `confirmPatchUpdate`）——「立即刷新」才换，「稍后」
+/// 留到下次启动；更新失败 / 断网只影响「更新」本身，页面照旧能进。
+/// 首次安装本地无缓存，页面内显示加载中，等一次下载即可。
+///
+/// 不做 debug 特例：两套加载时序会让「调试正常、发布异常」的差异被掩盖。
+RemotePatchPolicy get patchPolicy => RemotePatchPolicy.autoRefresh;
 
 /// 本 App 的补丁模块目录名（= 宿主 pubspec 的 `name`）。
 ///

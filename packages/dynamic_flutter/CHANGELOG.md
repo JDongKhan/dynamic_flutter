@@ -2,6 +2,11 @@
 
 ## 未发布
 
+**移除补丁版本切换时不可达的「组件已更新」原生弹框，版本切换统一为静默页面级重载；无协议变更。**
+
+- `JsRuntimeSwitchCoordinator` 的弹框要求「除触发页外还有另一个处于当前可见路由的旧代次页面」，但每个路由只挂一个 `JsUiWidget`，其余页面都在 Navigator 栈下方（`ModalRoute.isCurrent == false`），条件永远不成立。删除 `contextOf` / `_isVisible` / `_showReloadDialog` / `_dialogShowing`，版本切换后所有旧代次页面在下一帧统一静默重载（与之前的实际效果一致）。
+- 更新提示只保留下载阶段：`autoRefresh` + `confirmPatchUpdate` 的「发现补丁更新」。
+
 **`RemoteAssetLoader` 新增可选补丁加载策略（`fresh` / `nextLaunch` / `autoRefresh`），后台刷新按 URL 进程内去重；无协议变更。**
 
 - 之前每次进入 JS 页面都必须等一次网络协商（本地有缓存也要等到 304 或超时），弱网下启动黑屏久，主壳与首页还会对同一个 zip 各请求一次。`load()` 新增可选参数 `policy` 与 `onRefreshed`：`fresh`（默认，行为与旧实现逐字一致）每次阻塞拿最新；`nextLaunch` 有缓存先渲染、后台更新只留到下次启动生效；`autoRefresh` 先渲染旧包，后台下到新包后回调 `onRefreshed`（stale-while-revalidate）。

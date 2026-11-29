@@ -1690,8 +1690,8 @@ bash start_patch_server.sh
         </div>
         <div class="tl-item">
           <span class="tl-time">STEP 03</span>
-          <b>可见页确认，离屏页静默</b>
-          <p>可见页弹一次原生 dialog；确认后全部执行页面级重载（重建 <code>JsUiStore</code> 与 JS root，保留 Flutter 路由与页面本身）。离屏页不弹窗，直接静默重载。</p>
+          <b>统一静默重载</b>
+          <p>所有旧代次页面在下一帧统一执行页面级重载（重建 <code>JsUiStore</code> 与 JS root，保留 Flutter 路由与页面本身）。不弹原生 dialog：当前可见页本身就是即将重载的触发页，其余页面都在栈下方不可见；更新询问由 <code>autoRefresh</code> + <code>confirmPatchUpdate</code> 在下载阶段完成。</p>
         </div>
         <div class="tl-item">
           <span class="tl-time">STEP 04</span>

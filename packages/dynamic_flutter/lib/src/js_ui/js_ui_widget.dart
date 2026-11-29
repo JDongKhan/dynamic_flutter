@@ -169,10 +169,9 @@ class JsUiWidgetState extends State<JsUiWidget> {
     // 显示成组件类名，而不是人类看不懂的 id。
     LeakStats.registerPage(_pageKey, _pageName);
     // 活跃页注册表：版本切换时据此找到所有需要重载的页面（含 Navigator 栈下方
-    // 仍 mounted 的离屏路由）。调度与提示逻辑在 runtime_switch_coordinator.dart。
+    // 仍 mounted 的离屏路由）。调度逻辑在 runtime_switch_coordinator.dart。
     JsRuntimeSwitchCoordinator.instance.registerPage(
       pageKey: _pageKey,
-      contextOf: () => context,
       isMounted: () => mounted,
       reload: (reason) => _reloadFromScratch(reason: reason),
     );
