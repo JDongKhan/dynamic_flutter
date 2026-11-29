@@ -1,0 +1,16 @@
+.github/workflows/build.yml
+  h_7886559d21515a 71-75
+tool/package_apps.sh
+  h_7886559d21515a 149-154,156,268
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "37681b91088e0ac9d30a3d7f69355e20d1771ff8",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
