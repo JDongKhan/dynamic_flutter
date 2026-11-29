@@ -418,7 +418,18 @@ class JsUiWidgetState extends State<JsUiWidget> {
       }
       // 询问式：用户点「稍后」就不换，暂存包留到下次启动（= nextLaunch）。
       if (widget.confirmPatchUpdate) {
-        final bool? ok = await _askPatchUpdate(bundle);
+        final String promptKey = bundle.version ?? '';
+        // 同一版本已经在别的页面弹框问了 → 让那个弹框的结果决定，本页不重复问。
+        if (!_promptingPatchVersions.add(promptKey)) {
+          JsLog.debug('同版本已在询问，跳过重复弹框：$promptKey');
+          return;
+        }
+        bool? ok;
+        try {
+          ok = await _askPatchUpdate(bundle);
+        } finally {
+          _promptingPatchVersions.remove(promptKey);
+        }
         if (!mounted) return;
         if (ok != true) {
           RemoteAssetLoader.declineStaged(_patchUrl ?? '', bundle.version);
@@ -447,6 +458,11 @@ class JsUiWidgetState extends State<JsUiWidget> {
       JsLog.warn('补丁更新处理失败：$e');
     }
   }
+
+  /// 正在询问的补丁版本：同一版本只弹一个框。慢网下「主壳 + 首页」会先后挂到
+  /// 同一次后台下载，两个页面各拿一次回调；不挡住就会叠两个一模一样的弹框——
+  /// 点「立即刷新」页面刷新了，下面那个还在，再点一次才消失。
+  static final Set<String> _promptingPatchVersions = {};
 
   /// 「发现补丁更新」对话框：true = 立即刷新，false / 关闭 = 稍后。
   Future<bool?> _askPatchUpdate(RemoteAssetBundle bundle) {

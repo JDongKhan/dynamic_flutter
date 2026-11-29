@@ -374,7 +374,11 @@ class RemoteAssetLoader {
       _refreshing.remove(url);
       _lastCheckAt[url] = DateTime.now();
     });
-    if (policy != RemotePatchPolicy.autoRefresh || onRefreshed == null) return;
+    // 只有**发起**这次下载的调用方才拿回调：慢网下后续页面会挂在同一 Future 上
+    // （上面跳过冷却），若每个调用方都回调，就会叠出多个一样的「发现补丁更新」。
+    if (busy || policy != RemotePatchPolicy.autoRefresh || onRefreshed == null) {
+      return;
+    }
     // 只有真换到新包（fresh）才回调：304 / 失败降级都说明当前页不用刷新。
     pending.then((bundle) {
       if (bundle == null || !bundle.fresh) return;
