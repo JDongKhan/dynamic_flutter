@@ -9,11 +9,23 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M18 4 7 19h8l-1 9 11-15h-8l1-9z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../blog.css">
 <style>
+  /* 本页没有左侧目录：共享样式里的 .wrap 是「232px 目录 + 内容」两列网格，
+     只放一个 main 会被压进第一列（宽屏下右侧整片空白、标题被折成两行），
+     这里改单列，并让内容随屏宽铺开。 */
+  .wrap{
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    max-width:1320px;
+  }
+  h1{font-size:clamp(32px,4.2vw,52px);white-space:nowrap}
+  @media (max-width:520px){h1{white-space:normal}}
+  .lead{max-width:76ch}
+
   .shots{
     display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(196px,1fr));
-    gap:18px;
-    margin:24px 0 10px;
+    grid-template-columns:repeat(auto-fill,minmax(208px,1fr));
+    gap:20px;
+    margin:28px 0 10px;
   }
   .shot{
     margin:0;
@@ -28,12 +40,12 @@
   .shot:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(16,24,40,.12)}
   .shot-link{display:block}
   .shot img{display:block;width:100%;height:auto;background:var(--surface-2)}
-  .shot figcaption{padding:10px 12px 12px;border-top:1px solid var(--line)}
+  .shot figcaption{padding:11px 13px 13px;border-top:1px solid var(--line)}
   .shot .name{display:block;font-size:13px;font-weight:600;color:var(--ink)}
-  .shot .note{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:var(--muted)}
+  .shot .note{display:block;margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--muted)}
   .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(10,12,18,.82);z-index:50}
   .lightbox.on{display:flex}
-  .lightbox img{max-width:min(92vw,560px);max-height:88vh;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .lightbox img{max-width:min(92vw,640px);max-height:88vh;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
   .lightbox .hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:#c9cfdb}
 </style>
 </head>
