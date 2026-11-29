@@ -1,0 +1,14 @@
+tool/package_apps.sh
+  h_7886559d21515a 27-28,68,74,91-103,157,213,235,239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "60787054a9015c58db5c2160d5c589e33c7c98a4",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
