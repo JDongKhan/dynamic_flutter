@@ -2,8 +2,9 @@ name: build
 
 # 代码推送到 main 后自动打包（也可在 Actions 页面手动触发）：
 #   - APK：meituan release（arm64，debug 签名，见 tool/package_apps.sh）
-#   - macOS：meituan release（ad-hoc 深度重签，按 runner 架构）
 #   - 补丁资源：meituan / example 的 patch zip + blog 示例源码 zip
+#   - macOS：需要 macOS runner，默认不跑（当前平台没有，见 macos job 注释），
+#     平时在本机 `bash tool/package_apps.sh macos` 产出并提交 docs/downloads。
 #
 # 打包逻辑一律复用 tool/package_apps.sh，CI 不维护第二套命令。
 on:
@@ -71,9 +72,15 @@ jobs:
           if-no-files-found: error
           path: docs/downloads/meituan-android.apk
 
+  # macOS 包：平台把这个标签展开成 'macos-14-arm64-us-default'，会直接报
+  # "The configuration 'macos-14-arm64-us-default' is not supported"（1 秒失败）。
+  # 所以默认跳过；将来接了 macOS runner 后，在仓库 Settings → Variables 里加一个
+  # MACOS_RUNNER（值就是可用的标签，如 macos-14 / macos-15）即可自动启用，
+  # 不用改本文件。没有该变量时这个 job 不出现，APK / zip 不受影响。
   macos:
     name: macOS 包
-    runs-on: macos-14
+    if: vars.MACOS_RUNNER != ''
+    runs-on: ${{ vars.MACOS_RUNNER }}
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
