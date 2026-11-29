@@ -46,8 +46,11 @@ jobs:
           name: patch-zips
           retention-days: 14
           if-no-files-found: error
+          # 站点真正下载的补丁包是 docs/blog/meituan_app.zip，必须一起带走，
+          # 否则 publish 只更新了 patch/ 下的副本，Pages 上还是旧包。
           path: |
             meituan/patch/meituan_app.zip
+            docs/blog/meituan_app.zip
             example/patch/flutter_hot_example.zip
             docs/blog/meituan_example.zip
 
