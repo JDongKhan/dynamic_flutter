@@ -1,0 +1,14 @@
+meituan/lib/base/mp_error_view.dart
+  h_7886559d21515a 2,7-12,17-24,26-51,56-91,93-99,101-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "b70689f36da281fe7bb426edfa6645a1837a76f3",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
