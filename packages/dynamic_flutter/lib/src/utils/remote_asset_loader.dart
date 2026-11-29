@@ -217,6 +217,10 @@ class RemoteAssetLoader {
   /// 调试用：清掉后本地无缓存 → 下次加载不带 `If-Modified-Since` 直接重新
   /// 下载 zip（服务端 200 → fresh 更新），从而强制拉到最新产物。
   static Future<void> clearCache() async {
+    _declinedVersion.clear();
+    _lastCheckAt.clear();
+    _refreshing.clear();
+    _bootScanDone = false;
     final doc = await getApplicationDocumentsDirectory();
     final dir = Directory('${doc.path}/dynamic_flutter');
     if (dir.existsSync()) {
@@ -298,14 +302,27 @@ class RemoteAssetLoader {
     if (current.existsSync()) current.renameSync(old.path);
     staged.renameSync(root);
     if (old.existsSync()) old.deleteSync(recursive: true);
+    _declinedVersion.remove(url);
     JsLog.log('补丁已应用（用户确认刷新）：$url -> $entry');
     return _bundle(entry, root, fresh: true);
   }
 
-  /// 后台刷新去重：同一 URL 在当前进程内只跑一次网络校验，多页面 / 重复调用
-  /// 共用这个 Future；跑过就记进 [_refreshedInSession]，后续不再重复协商。
+  /// 后台刷新的并发去重：同一 URL 同时只跑一次网络校验，多页面共用这个 Future。
   static final Map<String, Future<RemoteAssetBundle?>> _refreshing = {};
-  static final Set<String> _refreshedInSession = {};
+
+  /// 上次完成校验的时间（按 URL）：冷却期内的重复进入直接跳过，避免每翻一页
+  /// 都协商一次（本地开发服务不支持 304，每次都是整包下载）。冷却期过后再进入
+  /// 页面会重新校验——所以开发时重新打了 zip，切个页面就能发现新版本。
+  static final Map<String, DateTime> _lastCheckAt = {};
+  static const Duration _recheckCooldown = Duration(seconds: 15);
+
+  /// 用户已经点过「稍后」的版本：同一版本不再重复弹框（暂存包留着下次启动用）。
+  static final Map<String, String?> _declinedVersion = {};
+
+  /// 记录用户对 [version] 选择了「稍后」，后续同一版本不再询问。
+  static void declineStaged(String url, String? version) {
+    _declinedVersion[url] = version;
+  }
 
   /// 本进程是否已扫描过「上次启动暂存的补丁」。
   static bool _bootScanDone = false;
@@ -338,7 +355,13 @@ class RemoteAssetLoader {
   static void _refreshInBackground(String url, RemotePatchPolicy policy,
       String? component, String? entryPath,
       void Function(RemoteAssetBundle)? onRefreshed) {
-    if (_refreshedInSession.contains(url)) return;
+    final bool busy = _refreshing.containsKey(url);
+    final DateTime? last = _lastCheckAt[url];
+    if (!busy &&
+        last != null &&
+        DateTime.now().difference(last) < _recheckCooldown) {
+      return;
+    }
     final pending = _refreshing[url] ??=
         _download(url,
                 component: component,
@@ -349,12 +372,17 @@ class RemoteAssetLoader {
                 stageOnly: true)
             .whenComplete(() {
       _refreshing.remove(url);
-      _refreshedInSession.add(url);
+      _lastCheckAt[url] = DateTime.now();
     });
     if (policy != RemotePatchPolicy.autoRefresh || onRefreshed == null) return;
     // 只有真换到新包（fresh）才回调：304 / 失败降级都说明当前页不用刷新。
     pending.then((bundle) {
       if (bundle == null || !bundle.fresh) return;
+      // 同一版本用户已经说过「稍后」→ 不再打扰。
+      if (_declinedVersion.containsKey(url) &&
+          _declinedVersion[url] == bundle.version) {
+        return;
+      }
       try {
         onRefreshed(bundle);
       } catch (e) {

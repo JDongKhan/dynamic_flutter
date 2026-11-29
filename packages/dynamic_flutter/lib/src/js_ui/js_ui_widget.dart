@@ -421,6 +421,7 @@ class JsUiWidgetState extends State<JsUiWidget> {
         final bool? ok = await _askPatchUpdate(bundle);
         if (!mounted) return;
         if (ok != true) {
+          RemoteAssetLoader.declineStaged(_patchUrl ?? '', bundle.version);
           JsLog.log('用户选择稍后刷新，补丁留到下次启动：${bundle.version}');
           return;
         }
