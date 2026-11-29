@@ -1,0 +1,14 @@
+.github/workflows/build.yml
+  h_7886559d21515a 40,47,63-64,79,97,104,122,126,135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "fd7a55aa61da104f03e19656bab38f24f45df60c",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
