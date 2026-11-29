@@ -84,7 +84,8 @@ package_patch() {
     return 0
   fi
   echo "[package] 生成补丁产物（build_runner，增量）..."
-  ( cd "$ROOT" && fvm dart run build_runner build --delete-conflicting-outputs )
+  # 补丁产物属于 meituan 这个独立包（不在根 workspace 里），必须在它下面跑。
+  ( cd "$MT" && fvm dart run build_runner build --delete-conflicting-outputs )
 }
 
 package_android() {
