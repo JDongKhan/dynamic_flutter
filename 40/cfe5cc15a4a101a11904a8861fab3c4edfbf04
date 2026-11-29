@@ -1,0 +1,60 @@
+dart2js-syntax-reference/Dart转JS语法翻译手册.html
+  h_7886559d21515a 677
+example/js/bloc.js
+  h_7886559d21515a 1-61
+example/js/flutter_bloc.js
+  h_7886559d21515a 1-205
+example/js/flutter_riverpod.js
+  h_7886559d21515a 1-107
+example/js/riverpod.js
+  h_7886559d21515a 1-139
+example/lib/components/bloc_component.dart
+  h_7886559d21515a 1-124
+example/lib/components/riverpod_component.dart
+  h_7886559d21515a 1-104
+example/lib/third_party/third_party_showcase.dart
+  h_7886559d21515a 5,12,18-20,45-60
+example/patch/flutter_hot_example/components/bloc_component.js
+  h_7886559d21515a 1-116
+example/patch/flutter_hot_example/components/riverpod_component.js
+  h_7886559d21515a 1-102
+example/patch/manifest.json
+  h_7886559d21515a 4,8,11-12,15,142,146
+example/patch/packages/bloc.js
+  h_7886559d21515a 1-61
+example/patch/packages/flutter_bloc.js
+  h_7886559d21515a 1-205
+example/patch/packages/flutter_riverpod.js
+  h_7886559d21515a 1-107
+example/patch/packages/riverpod.js
+  h_7886559d21515a 1-139
+example/pubspec.yaml
+  h_7886559d21515a 45-50
+packages/dynamic_flutter_generator/CHANGELOG.md
+  h_7886559d21515a 5-11
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/analysis/analyze_dart_class.dart
+  h_7886559d21515a 1140-1142
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/component_builder.dart
+  h_7886559d21515a 699-720
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/element2js.dart
+  h_7886559d21515a 664-680
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/element_json.dart
+  h_7886559d21515a 118-119,141-144,212-217,219-224,246
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/js_translator.dart
+  h_7886559d21515a 1082,1131-1133
+packages/dynamic_flutter_generator/lib/src/builders/shared/ctor_signatures.dart
+  h_7886559d21515a 129-140,142-143,341-346,360-383
+packages/dynamic_flutter_generator/lib/src/builders/shared/js_class_defs.dart
+  h_7886559d21515a 262-274,286-296
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "40cfe5cc15a4a101a11904a8861fab3c4edfbf04",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
