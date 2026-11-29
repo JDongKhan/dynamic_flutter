@@ -1,0 +1,18 @@
+.github/workflows/build.yml
+  h_7886559d21515a 8-11,51-52,108-110,120-122,126,134,137-155,161,163,168
+example/.gitignore
+  h_7886559d21515a 1
+meituan/.gitignore
+  h_7886559d21515a 47-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "21ef3f044a8c3f5a8e6b72ce988193c030582164",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
