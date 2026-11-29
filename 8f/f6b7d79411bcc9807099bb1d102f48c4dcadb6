@@ -1,0 +1,18 @@
+meituan/lib/widgets/medicine/medicine_top_bar.dart
+  h_7886559d21515a 25-28,36-39,49-51,73-82,84-180,185
+meituan/patch/manifest.json
+  h_7886559d21515a 4,122
+meituan/patch/meituan_app/widgets/medicine/medicine_top_bar.js
+  h_7886559d21515a 7,106,108-116,118-175,179-182,184-185,187-200,203-269,271-273,275-280,282,284
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "8ff6b7d79411bcc9807099bb1d102f48c4dcadb6",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
