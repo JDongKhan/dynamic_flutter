@@ -1,0 +1,26 @@
+docs/blog/tech-blog.html
+  h_7886559d21515a 1693-1694
+docs/使用手册.md
+  h_7886559d21515a 296-299
+docs/项目架构文档.md
+  h_7886559d21515a 249-250
+meituan/lib/base/patch_config.dart
+  h_7886559d21515a 13-19
+packages/dynamic_flutter/CHANGELOG.md
+  h_7886559d21515a 5-9
+packages/dynamic_flutter/lib/src/js_ui/js_ui_widget.dart
+  h_7886559d21515a 172
+packages/dynamic_flutter/lib/src/js_ui/runtime_switch_coordinator.dart
+  h_7886559d21515a 7,10-11,13-16,18,36,98-101,105,107,109,112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "3ae9bf52d8513e9a1a6cca6e0720c0b1f91337e9",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
