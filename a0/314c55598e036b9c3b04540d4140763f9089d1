@@ -1,0 +1,22 @@
+packages/dynamic_flutter/CHANGELOG.md
+  h_7886559d21515a 12-17
+packages/dynamic_flutter/lib/dynamic_flutter.dart
+  h_7886559d21515a 37-38
+packages/dynamic_flutter/lib/src/js_ui/js_ui_widget.dart
+  h_7886559d21515a 18,420-421,423-428,430-438,526
+packages/dynamic_flutter/lib/src/js_ui/patch_update_prompt.dart
+  h_7886559d21515a 1-141
+packages/dynamic_flutter/lib/src/js_ui/runtime_switch_coordinator.dart
+  h_7886559d21515a 15-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "a0314c55598e036b9c3b04540d4140763f9089d1",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
