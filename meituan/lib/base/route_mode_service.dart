@@ -42,7 +42,7 @@ class RouteModeService {
 
   String get defaultMode => _config.defaultMode;
 
-  /// 当前配置来源：远程配置 / 本地配置 / 内置默认。
+  /// 当前配置来源：本地配置 / 内置默认。
   String get sourceLabel => _source;
 
   String? get lastError => error;
