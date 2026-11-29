@@ -48,6 +48,18 @@
   .shot figcaption{padding:11px 13px 13px;border-top:1px solid var(--line)}
   .shot .name{display:block;font-size:13px;font-weight:600;color:var(--ink)}
   .shot .note{display:block;margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  /* 补丁更新弹窗不是「页面」，单独做一张跨三列的横向卡，避免把 3×3 图墙打散成 3+3+3+1。 */
+  .shot.feature{grid-column:1/-1}
+  .feature-body{display:flex;gap:26px;align-items:center;padding:20px 22px}
+  .feature-body .shot-link{flex:0 0 auto;cursor:zoom-in}
+  .feature-body img{display:block;width:min(300px,52vw);height:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+  .feature-text{display:block;max-width:560px}
+  .feature-text .name{font-size:15px}
+  .feature-text .note{margin-top:6px;font-size:13px;line-height:1.65}
+  @media (max-width:620px){
+    .feature-body{flex-direction:column;align-items:flex-start;gap:16px}
+    .feature-body img{width:min(100%,300px)}
+  }
   .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(10,12,18,.82);z-index:50}
   .lightbox.on{display:flex}
   .lightbox img{max-width:min(92vw,640px);max-height:88vh;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
@@ -76,7 +88,7 @@
     <h1>App 案例截屏</h1>
     <p class="lead">
       下面是美团示例 App（<code>meituan</code>）在 macOS 桌面端实机运行的页面截屏。页面组件全部由 Dart 源码翻译成 JS 协议产物、再由运行时渲染，
-      下面的交互链路（点进商品详情、加入购物车、进消息详情、进订单列表）都是在真机上实际点出来的。点任意一张图可以放大查看。
+      下面的交互链路（点进商品详情、加入购物车、进消息详情、进订单列表）都是在真机上实际点出来的，最后一张是补丁热更新的更新弹窗。点任意一张图可以放大查看。
     </p>
 
     <section class="shots">
@@ -160,6 +172,20 @@
           <span class="name">订单详情</span>
           <span class="note">状态卡、商品、金额明细、订单号复制，底部联系商家 / 申请退款 / 再来一单</span>
         </figcaption>
+      </figure>
+      <figure class="shot feature">
+        <div class="feature-body">
+          <a class="shot-link" href="update.png" target="_blank" rel="noopener">
+          <img src="update.png" alt="补丁热更新弹窗：显示当前运行版本与新版本，可选稍后或立即刷新" loading="lazy">
+          </a>
+          <span class="feature-text">
+            <span class="name">补丁热更新</span>
+            <span class="note">
+              发布后页面以 JS 补丁包分发：启动先用本地缓存秒开，后台下到新版本后弹这个框（左上角角标是当前补丁的打包时间）。
+              点「立即刷新」当场换上并重载页面；点「稍后」保留暂存包，下次启动自动生效，不打断正在看的内容。
+            </span>
+          </span>
+        </div>
       </figure>
     </section>
   </main>
