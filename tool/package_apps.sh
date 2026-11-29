@@ -146,8 +146,14 @@ package_patch() {
 
 package_android() {
   if [ "$SKIP_BUILD" = "no" ]; then
+    # BUILD_NUMBER（CI 传 run_number）→ versionCode；不传则用 pubspec 里的 +N。
+    local build_arg=""
+    if [ -n "${BUILD_NUMBER:-}" ]; then
+      build_arg="--build-number=$BUILD_NUMBER"
+      echo "[android] versionCode 取 BUILD_NUMBER=${BUILD_NUMBER}（不改 pubspec）"
+    fi
     echo "[android] 构建 release APK ..."
-    ( cd "$MT" && ONLY_ARM64=true fvm flutter build apk --release --no-tree-shake-icons --target-platform android-arm64 )
+    ( cd "$MT" && ONLY_ARM64=true fvm flutter build apk --release --no-tree-shake-icons --target-platform android-arm64 $build_arg )
   fi
   if [ ! -f "$APK_SRC" ]; then
     echo "[android] 未找到 ${APK_SRC#$ROOT/}，先去掉 --skip-build 构建"
@@ -259,7 +265,7 @@ PY
 }
 
 # --skip-build 复用已有产物、zips 只打包源码/补丁，都不构建 → 不动版本号。
-if [ "$SKIP_BUILD" = "no" ] && [ "$TARGET" != "zips" ]; then
+if [ "$SKIP_BUILD" = "no" ] && [ "$TARGET" != "zips" ] && [ -z "${BUILD_NUMBER:-}" ]; then
   bump_build_number
 fi
 

@@ -68,6 +68,11 @@ jobs:
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
       - name: 构建 APK
+        # versionCode 用 workflow 自己的 run_number（1,2,3… 每次 run 递增），
+        # 通过 `flutter build apk --build-number` 注入，不去改 pubspec.yaml；
+        # 仓库里的版本号保持人工维护。versionName 仍是 pubspec 的 1.0.0。
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
         run: bash tool/package_apps.sh android
       - name: 上传产物
         uses: actions/upload-artifact@v4
