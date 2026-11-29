@@ -1,0 +1,18 @@
+.github/actions/setup-env/action.yml
+  h_7886559d21515a 1-35
+.github/ci/fvm
+  h_7886559d21515a 1-18
+.github/workflows/build.yml
+  h_7886559d21515a 1-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "fad45b9db3120557fcea98840ee47364b440308c",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
