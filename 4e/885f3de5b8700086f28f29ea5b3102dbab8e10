@@ -1,0 +1,34 @@
+meituan/lib/pages/waimai_shop_page.dart
+  h_7886559d21515a 34,54,59-60,63-69,101-103,105,111
+meituan/lib/widgets/flash_market/cart_header.dart
+  h_7886559d21515a 73-75,238
+meituan/lib/widgets/flash_market/market_top_bar.dart
+  h_7886559d21515a 69-73,150
+meituan/lib/widgets/movie_show/cinema_header.dart
+  h_7886559d21515a 57-59,220
+meituan/lib/widgets/movie_show/movie_film_header.dart
+  h_7886559d21515a 25-27,165
+meituan/patch/manifest.json
+  h_7886559d21515a 4,58,94,96,118,121
+meituan/patch/meituan_app/pages/waimai_shop_page.js
+  h_7886559d21515a 11,37,61,66,71-77,116-117,119,136
+meituan/patch/meituan_app/widgets/flash_market/cart_header.js
+  h_7886559d21515a 8,130-151,153-156,158-161,164-178,180-181,184-195,197-207,209-221,225-245,247,249-255,257-268,270-280,282-312,315-319,322-354,356-370,372-383,385-387,389,391,393-395,398-412,414,417-449,451-479,482-486,488,490-494,498-518,521-525,527-542,544-572,574-590,592-616,618-619,621,624-628,630-631,633-644,646-654,656-660,662-665,667-668
+meituan/patch/meituan_app/widgets/flash_market/market_top_bar.js
+  h_7886559d21515a 8,121-133,137-154,156-169,171-184,187-203,207-208,210-214,216,218,220-244,246,249-250,252-294,296-297
+meituan/patch/meituan_app/widgets/movie_show/cinema_header.js
+  h_7886559d21515a 8,82-129,133-142,144,146-148,150-167,170-175,177-180,183,185,187-188,191-203,205,207-215,217-218,221,224-247,249-267,269-296,298-304,308-332,335-398,400-417,420-446,448-459,461-467,469-473,475-487,489-490
+meituan/patch/meituan_app/widgets/movie_show/movie_film_header.js
+  h_7886559d21515a 7,54-59,61-70,74-117,119-158,160-189,191-238,240-241,248-251,253,259,261,263-264,266-269,271-279,281-294,296-309,311-317,320-326,328-355,358-359,361-376,378-379,381-384
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "4e885f3de5b8700086f28f29ea5b3102dbab8e10",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
