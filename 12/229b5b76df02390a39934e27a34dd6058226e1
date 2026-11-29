@@ -1,0 +1,28 @@
+meituan/.gitignore
+  h_7886559d21515a 51
+meituan/lib/base/api_asset.dart
+  h_7886559d21515a 3-6,11,17
+meituan/lib/base/route_mode_service.dart
+  h_7886559d21515a 4-7,14,65,67-71,76-87,98-121
+meituan/lib/main.dart
+  h_7886559d21515a 61-64
+meituan/patch/manifest.json
+  h_7886559d21515a 4
+packages/dynamic_flutter/CHANGELOG.md
+  h_7886559d21515a 5-9
+packages/dynamic_flutter/lib/src/utils/dynamic_flutter_assets.dart
+  h_7886559d21515a 21-25,30,35-37,57
+tool/package_apps.sh
+  h_7886559d21515a 51-55,118-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "12229b5b76df02390a39934e27a34dd6058226e1",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
