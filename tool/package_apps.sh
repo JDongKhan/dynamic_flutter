@@ -24,6 +24,8 @@
 #   bash tool/package_apps.sh macos            # 只打 macos
 #   bash tool/package_apps.sh zips             # 只产出 blog 的两个 zip
 #   bash tool/package_apps.sh --skip-build     # 复用已有 release 产物，只签名/拷贝
+#   bash tool/package_apps.sh all --no-publish # 本地验证：产物写到 meituan/build/dist/，
+#                                              # 不改 docs/（站点产物只由 CI 提交）
 #   bash tool/package_apps.sh --release v0.15.0
 #       打包并把 docs/blog/index.html 的下载地址切到
 #       https://github.com/JDongKhan/dynamic_flutter/releases/download/<tag>/
@@ -63,11 +65,13 @@ trap restore EXIT
 
 TARGET="all"
 SKIP_BUILD="no"
+PUBLISH="yes"
 RELEASE_TAG=""
 while [ $# -gt 0 ]; do
   case "$1" in
     android | macos | zips | all) TARGET="$1" ;;
     --skip-build) SKIP_BUILD="yes" ;;
+    --no-publish) PUBLISH="no" ;;
     --release)
       shift
       RELEASE_TAG="${1:-}"
@@ -83,6 +87,19 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+
+# 本地模式（--no-publish）：产物落 meituan/build/dist/，docs/ 一个字都不动。
+# 站点上的 apk / zip 一律由 GitHub Actions 构建后提交，本地不需要也**不应该**
+# 再提交这些二进制（否则每次本地打包都产生 diff）。
+if [ "$PUBLISH" = "no" ]; then
+  DL="$MT/build/dist/downloads"
+  BLOG="$MT/build/dist/blog"
+  APK_OUT="$DL/meituan-android.apk"
+  MAC_OUT="$DL/meituan-macos.zip"
+  SRC_OUT="$BLOG/meituan_example.zip"
+  PATCH_OUT="$BLOG/meituan_app.zip"
+  echo "[package] 本地模式：产物写到 meituan/build/dist/（docs/ 不动，站点由 CI 发布）"
+fi
 
 mkdir -p "$DL" "$BLOG"
 
@@ -137,7 +154,7 @@ package_android() {
     return 1
   fi
   cp "$APK_SRC" "$APK_OUT"
-  echo "[android] 已发布：docs/downloads/meituan-android.apk（$(du -h "$APK_OUT" | cut -f1)）"
+  echo "[android] 已产出：${APK_OUT#$ROOT/}（$(du -h "$APK_OUT" | cut -f1)）"
 }
 
 package_macos() {
@@ -193,7 +210,7 @@ TXT
 
   rm -f "$MAC_OUT"
   ( cd "$STAGE" && ditto -c -k --sequesterRsrc --keepParent meituan "$MAC_OUT" )
-  echo "[mac] 已发布：docs/downloads/meituan-macos.zip（$(du -h "$MAC_OUT" | cut -f1)）"
+  echo "[mac] 已产出：${MAC_OUT#$ROOT/}（$(du -h "$MAC_OUT" | cut -f1)）"
 }
 
 package_zips() {
@@ -215,11 +232,11 @@ package_zips() {
     --exclude 'local.properties' \
     "$MT/" "$STAGE/meituan_app/"
   ( cd "$STAGE" && zip -qry "$SRC_OUT" meituan_app )
-  echo "[zip] 已发布：docs/blog/meituan_example.zip（$(du -h "$SRC_OUT" | cut -f1)）"
+  echo "[zip] 已产出：${SRC_OUT#$ROOT/}（$(du -h "$SRC_OUT" | cut -f1)）"
 
   if [ -f "$PATCH_SRC" ]; then
     cp "$PATCH_SRC" "$PATCH_OUT"
-    echo "[zip] 已发布：docs/blog/meituan_app.zip（$(du -h "$PATCH_OUT" | cut -f1)）"
+    echo "[zip] 已产出：${PATCH_OUT#$ROOT/}（$(du -h "$PATCH_OUT" | cut -f1)）"
   else
     echo "[zip] 缺少 meituan/patch/meituan_app.zip：先在 meituan 里跑 build_runner"
   fi
