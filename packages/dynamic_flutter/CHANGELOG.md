@@ -7,6 +7,10 @@
 - `JsRuntimeSwitchCoordinator` 的弹框要求「除触发页外还有另一个处于当前可见路由的旧代次页面」，但每个路由只挂一个 `JsUiWidget`，其余页面都在 Navigator 栈下方（`ModalRoute.isCurrent == false`），条件永远不成立。删除 `contextOf` / `_isVisible` / `_showReloadDialog` / `_dialogShowing`，版本切换后所有旧代次页面在下一帧统一静默重载（与之前的实际效果一致）。
 - 更新提示只保留下载阶段：`autoRefresh` + `confirmPatchUpdate` 的「发现补丁更新」。
 
+**修复「发现补丁更新」弹框把 manifest 的 ISO 时间原样贴出来（`2026-11-29T19:10:00.000000`，T 与微秒对用户没有意义）；无协议变更。**
+
+- 弹框的「当前运行 / 新版本」改用右上角角标同一个 `_formatBuildTime`（ISO-8601 → `YYYY-MM-DD HH:mm:ss`，解析失败回退原文），两处时间口径一致。
+
 **补丁后台校验从「进程内只查一次」改为「15 秒冷却后可重查」，同版本拒绝后不再重复弹框；无协议变更。**
 
 - 后台校验原先用 `_refreshedInSession` 集合按 URL 去重，一旦跑过本进程就再也不查——「重新打了 zip 再进页面」永远看不到新版本，只能重启 App。现在改为 `_lastCheckAt` + `_recheckCooldown`（15s）：并发仍共用同一 Future，冷却期内的页面切换不协商，冷却之后重新校验，所以开发时重打 zip、切个页面就能发现更新（本地服务不支持 304，整包下载不宜过频，故设冷却）。
