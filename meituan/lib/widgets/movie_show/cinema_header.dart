@@ -54,7 +54,9 @@ class CinemaHeader extends StatelessWidget {
     final MovieFilm film = vm.films[vm.filmIndex];
     return Container(
       color: Colors.white,
-      child: Column(
+      child: SafeArea(
+        bottom: false,
+        child: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
@@ -214,6 +216,7 @@ class CinemaHeader extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

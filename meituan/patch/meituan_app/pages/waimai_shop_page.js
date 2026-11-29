@@ -8,7 +8,7 @@ import { MpColors } from '../widgets/mp_ui.js';
 import { AppNavigator } from '../base/app_navigator.js';
 import { MpThumb } from '../widgets/mp_ui.js';
 import { MpTag } from '../widgets/mp_ui.js';
-import { Alignment, Axis, Border, BorderRadius, BorderSide, BoxConstraints, BoxDecoration, BoxFit, BoxShape, Clip, ClipRRect, Color, Colors, Column, ConstrainedBox, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, GestureDetector, HitTestBehavior, Icon, IconButton, Icons, Image, InkWell, ListView, MainAxisSize, Material, Padding, Positioned, Radius, Row, SafeArea, Scaffold, SingleChildScrollView, SizedBox, Spacer, Stack, StatelessWidget, Text, TextDecoration, TextOverflow, TextSpan, TextStyle, Wrap } from '../../flutter.js';
+import { Alignment, Axis, Border, BorderRadius, BorderSide, BoxConstraints, BoxDecoration, BoxFit, BoxShape, Clip, ClipRRect, Color, Colors, Column, ConstrainedBox, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, GestureDetector, HitTestBehavior, Icon, IconButton, Icons, Image, InkWell, ListView, MainAxisSize, Material, MediaQuery, Padding, Positioned, Radius, Row, SafeArea, Scaffold, SingleChildScrollView, SizedBox, Spacer, Stack, StatelessWidget, Text, TextDecoration, TextOverflow, TextSpan, TextStyle, Wrap } from '../../flutter.js';
 import { ChangeNotifierProvider } from '../../packages/provider.js';
 
 // 组件 WaimaiShopPage
@@ -34,7 +34,7 @@ export class _ShopView extends StatelessWidget {
     const vm = context.watch({ typeArguments: {"T": "WaimaiVm"} });
     return new Stack({
       "children": [
-        this._shop(vm),
+        this._shop(context, vm),
         ...(vm.sheetOpen ? [Positioned.fill({
             "child": new GestureDetector({
               "onTap": () => { return vm.closeSheet(); },
@@ -58,26 +58,23 @@ export class _ShopView extends StatelessWidget {
       ]
     });
   }
-  _shop(vm) {
+  _shop(context, vm) {
     return new Scaffold({
       "backgroundColor": MpColors.bg,
       "body": new Column({
         "children": [
+          this._shopHero(context, vm),
           new Container({
             "color": (this.__k1 || (this.__k1 = new Color({
               "value": 0xFFFFFFFF
             }))),
-            "child": new SafeArea({
-              "bottom": false,
-              "child": new Column({
-                "children": [
-                  this._shopHero(vm),
-                  this._shopInfo(vm),
-                  this._shopMode(vm),
-                  this._shopCoupons(vm),
-                  this._shopTabs()
-                ]
-              })
+            "child": new Column({
+              "children": [
+                this._shopInfo(vm),
+                this._shopMode(vm),
+                this._shopCoupons(vm),
+                this._shopTabs()
+              ]
             })
           }),
           new Expanded({
@@ -116,9 +113,10 @@ export class _ShopView extends StatelessWidget {
       })
     });
   }
-  _shopHero(vm) {
+  _shopHero(context, vm) {
+    const topPadding = MediaQuery.paddingOf(context).top;
     return new SizedBox({
-      "height": 96,
+      "height": (96 + topPadding),
       "child": new Stack({
         "children": [
           Positioned.fill({
@@ -135,7 +133,7 @@ export class _ShopView extends StatelessWidget {
             })
           }),
           new Positioned({
-            "top": 0,
+            "top": topPadding,
             "left": 0,
             "right": 0,
             "height": 48,

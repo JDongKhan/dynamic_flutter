@@ -31,7 +31,7 @@ class _ShopView extends StatelessWidget {
     final vm = context.watch<WaimaiVm>();
     return Stack(
       children: [
-        _shop(vm),
+        _shop(context, vm),
         if (vm.sheetOpen)
           Positioned.fill(
             child: GestureDetector(
@@ -51,24 +51,22 @@ class _ShopView extends StatelessWidget {
     );
   }
 
-  Widget _shop(WaimaiVm vm) {
+  Widget _shop(BuildContext context, WaimaiVm vm) {
     return Scaffold(
       backgroundColor: MpColors.bg,
       body: Column(
         children: [
+          // 店招图要铺到状态栏下面（沉浸式），安全区只作用在顶部的返回/操作行。
+          _shopHero(context, vm),
           Container(
             color: const Color(0xFFFFFFFF),
-            child: SafeArea(
-              bottom: false,
-              child: Column(
-                children: [
-                  _shopHero(vm),
-                  _shopInfo(vm),
-                  _shopMode(vm),
-                  _shopCoupons(vm),
-                  _shopTabs(),
-                ],
-              ),
+            child: Column(
+              children: [
+                _shopInfo(vm),
+                _shopMode(vm),
+                _shopCoupons(vm),
+                _shopTabs(),
+              ],
             ),
           ),
           Expanded(
@@ -100,15 +98,17 @@ class _ShopView extends StatelessWidget {
     );
   }
 
-  Widget _shopHero(WaimaiVm vm) {
+  Widget _shopHero(BuildContext context, WaimaiVm vm) {
+    // 图片铺满含状态栏的整个头部，操作行随安全区下移。
+    final double topPadding = MediaQuery.paddingOf(context).top;
     return SizedBox(
-      height: 96,
+      height: 96 + topPadding,
       child: Stack(
         children: [
           Positioned.fill(child: Image.asset(vm.storeLogo, fit: BoxFit.cover)),
           Positioned.fill(child: Container(color: const Color(0x99000000))),
           Positioned(
-            top: 0,
+            top: topPadding,
             left: 0,
             right: 0,
             height: 48,

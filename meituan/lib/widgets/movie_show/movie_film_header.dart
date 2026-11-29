@@ -22,7 +22,9 @@ class MovieFilmHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(10, 6, 10, 12),
-      child: Column(
+      child: SafeArea(
+        bottom: false,
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -159,6 +161,7 @@ class MovieFilmHeader extends StatelessWidget {
             ],
           ),
         ],
+      ),
       ),
     );
   }

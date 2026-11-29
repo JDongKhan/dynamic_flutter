@@ -70,7 +70,9 @@ class CartHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: Colors.white,
-      child: Column(
+      child: SafeArea(
+        bottom: false,
+        child: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
@@ -232,6 +234,7 @@ class CartHeader extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

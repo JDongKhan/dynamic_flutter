@@ -66,7 +66,11 @@ class MarketTopBar extends StatelessWidget {
         ),
       ),
       padding: const EdgeInsets.fromLTRB(10, 6, 8, 6),
-      child: Column(
+      child: SafeArea(
+        bottom: false,
+        left: false,
+        right: false,
+        child: Column(
         children: [
           Row(
             children: [
@@ -142,6 +146,7 @@ class MarketTopBar extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }
