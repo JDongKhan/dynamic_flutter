@@ -18,15 +18,23 @@ class JsAssets {
   /// 当前补丁包对应的 bundle；无远程补丁包时全部回退 Flutter assets。
   static AssetBundle get bundle => _bundle;
 
+  /// 补丁包切换（启用 / 更换 / 退出）后的回调，宿主可挂载用来重新读取
+  /// 「跟随补丁走的配置」（如路由表）：切换前读的是包内 assets，切换后要按
+  /// 补丁内的同名文件重读一遍，否则补丁里的新入口要等下次启动才生效。
+  static void Function(String? localRoot)? onActivated;
+
   /// 切换到 [localRoot] 对应的补丁包；同一根复用实例（保持图片缓存 key 稳定）。
   static void activate(String? localRoot) {
     if (localRoot == null || localRoot == _bundle.localRoot) return;
     _bundle = JsAssetBundle(localRoot);
+    onActivated?.call(localRoot);
   }
 
   /// 回到纯 Flutter assets（运行时切换为无包版本时）。
   static void reset() {
-    if (_bundle.localRoot != null) _bundle = JsAssetBundle(null);
+    if (_bundle.localRoot == null) return;
+    _bundle = JsAssetBundle(null);
+    onActivated?.call(null);
   }
 }
 
@@ -46,6 +54,7 @@ class JsAssetBundle extends CachingAssetBundle {
     if (root != null) {
       final file = _patchFile(root, key);
       if (file != null) {
+        JsLog.debug('补丁资源命中：$key');
         try {
           return ByteData.sublistView(await file.readAsBytes());
         } catch (e, s) {

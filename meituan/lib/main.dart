@@ -58,6 +58,10 @@ Future<void> main() async {
   // AppNavigator（含 JS 侧路由回调）依赖这个 Navigator。
   JsRuntimeManager.navigatorKey = appNavigatorKey;
 
+  // 补丁包启用 / 切换后，路由表与数据都改读补丁内的同名 assets：
+  // 这里重读一次，补丁里新增的入口不用等下次启动就能跳转。
+  JsAssets.onActivated = (_) => RouteModeService.instance.load();
+
   // 启动时拉取路由模式；失败不影响启动（默认原生）。
   await RouteModeService.instance.load();
 

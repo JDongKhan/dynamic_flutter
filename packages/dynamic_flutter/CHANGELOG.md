@@ -2,6 +2,11 @@
 
 ## 未发布
 
+**资源读取统一「补丁内优先、缺失回退包内」，并新增 `JsAssets.onActivated` 供宿主在换包后重读配置；无协议变更。**
+
+- 补丁包里可以放与 Flutter assets 同路径的静态文件（如 `assets/api/**`），`JsAssets.bundle` 命中就读补丁、否则回退 `rootBundle`——原来这条规则只作用于图片，现在宿主数据读取也走同一个 bundle，改入口 / 数据只发补丁即可生效。
+- 新增 `JsAssets.onActivated`：补丁包启用 / 更换 / 退出时回调，宿主据此重读跟随补丁走的配置（路由表）。此前路由表在启动时读一次包内 assets，补丁里的新路由要等下次启动才认。
+
 **移除补丁版本切换时不可达的「组件已更新」原生弹框，版本切换统一为静默页面级重载；无协议变更。**
 
 - `JsRuntimeSwitchCoordinator` 的弹框要求「除触发页外还有另一个处于当前可见路由的旧代次页面」，但每个路由只挂一个 `JsUiWidget`，其余页面都在 Navigator 栈下方（`ModalRoute.isCurrent == false`），条件永远不成立。删除 `contextOf` / `_isVisible` / `_showReloadDialog` / `_dialogShowing`，版本切换后所有旧代次页面在下一帧统一静默重载（与之前的实际效果一致）。
