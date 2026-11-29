@@ -2,7 +2,8 @@
   "floors": [
     {
       "id": "elephant",
-      "type": "elephant"
+      "type": "elephant",
+      "route": "/market"
     },
     {
       "id": "live-1",
@@ -10,14 +11,16 @@
       "image": "assets/skewers.jpg",
       "tag": "团购",
       "title": "宝记烧烤…【吃肉吃到爽】",
-      "audience": "23.65万观看"
+      "audience": "23.65万观看",
+      "route": "/shop"
     },
     {
       "id": "activity-1",
       "type": "activity",
       "image": "assets/buffet.jpg",
       "title": "神券节 · 大牌自助 5 折起",
-      "subtitle": "每天 10 点开抢"
+      "subtitle": "每天 10 点开抢",
+      "route": "/coupon"
     }
   ]
 }

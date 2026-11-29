@@ -82,9 +82,12 @@ export class _HomeView extends StatelessWidget {
   }
   _floorCard(floor) {
     const type = "" + floor["type"];
-    if ((type === "elephant")) {
+    const routeRaw = floor["route"];
+    const route = ((__nn(routeRaw) == null) ? "" : "" + routeRaw);
+    if (((type === "elephant") || (route !== ""))) {
+      const target = ((route === "") ? "/market" : route);
       return new InkWell({
-        "onTap": () => AppNavigator.openPage("/market"),
+        "onTap": () => AppNavigator.openPage(target),
         "child": new _Floor({
           "data": floor
         })

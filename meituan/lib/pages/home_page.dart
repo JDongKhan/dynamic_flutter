@@ -64,12 +64,16 @@ class _HomeView extends StatelessWidget {
     );
   }
 
-  /// 楼层卡：小象超市直接进超市页，其余进商品详情。
+  /// 楼层卡：有 `route` 就跳对应落地页（小象超市 / 宝记烧烤 / 神券节），
+  /// 没有 route 的（纯商品活动），选中商品后进商品详情。
   Widget _floorCard(dynamic floor) {
     final String type = '${floor['type']}';
-    if (type == 'elephant') {
+    final dynamic routeRaw = floor['route'];
+    final String route = routeRaw == null ? '' : '$routeRaw';
+    if (type == 'elephant' || route != '') {
+      final String target = route == '' ? '/market' : route;
       return InkWell(
-        onTap: () => AppNavigator.openPage('/market'),
+        onTap: () => AppNavigator.openPage(target),
         child: _Floor(data: floor),
       );
     }
@@ -129,38 +133,38 @@ class _HomeView extends StatelessWidget {
       backgroundColor: const Color(0xFFF5F5F5),
       body: CustomScrollView(
         slivers: [
-              SliverToBoxAdapter(
-                child: _HomeHeader(
-                  addressName: vm.addressName,
-                  onTapAddress: () => vm.openAddressSheet(),
-                  onTapScan: () => vm.scan(),
-                  cats: vm.catItems,
-                  pageSize: vm.catPageSize,
-                ),
+          SliverToBoxAdapter(
+            child: _HomeHeader(
+              addressName: vm.addressName,
+              onTapAddress: () => vm.openAddressSheet(),
+              onTapScan: () => vm.scan(),
+              cats: vm.catItems,
+              pageSize: vm.catPageSize,
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: _HomeFilters(
+              labels: vm.filterLabels,
+              active: vm.filter,
+              onTap: (i) => vm.selectFilter(i),
+            ),
+          ),
+          for (var i = 0; i < floors.length; i++)
+            SliverToBoxAdapter(child: _floorCard(floors[i])),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: Column(children: left)),
+                  const SizedBox(width: 8),
+                  Expanded(child: Column(children: right)),
+                ],
               ),
-              SliverToBoxAdapter(
-                child: _HomeFilters(
-                  labels: vm.filterLabels,
-                  active: vm.filter,
-                  onTap: (i) => vm.selectFilter(i),
-                ),
-              ),
-              for (var i = 0; i < floors.length; i++)
-                SliverToBoxAdapter(child: _floorCard(floors[i])),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(child: Column(children: left)),
-                      const SizedBox(width: 8),
-                      Expanded(child: Column(children: right)),
-                    ],
-                  ),
-                ),
-              ),
-              const SliverToBoxAdapter(child: SizedBox(height: 12)),
+            ),
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 12)),
         ],
       ),
     );
@@ -214,13 +218,24 @@ class _HomeHeader extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.location_on, size: 16, color: Color(0xFF333333)),
+                          const Icon(
+                            Icons.location_on,
+                            size: 16,
+                            color: Color(0xFF333333),
+                          ),
                           const SizedBox(width: 3),
                           Text(
                             addressName,
-                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                          const Icon(Icons.chevron_right, size: 18, color: Color(0xFF333333)),
+                          const Icon(
+                            Icons.chevron_right,
+                            size: 18,
+                            color: Color(0xFF333333),
+                          ),
                         ],
                       ),
                     ),
@@ -245,7 +260,10 @@ class _HomeHeader extends StatelessWidget {
                           const Expanded(
                             child: Text(
                               '欢乐牧场自助餐厅',
-                              style: TextStyle(fontSize: 13.5, color: Color(0xFF9A9A9A)),
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                color: Color(0xFF9A9A9A),
+                              ),
                             ),
                           ),
                           Container(
@@ -275,7 +293,11 @@ class _HomeHeader extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                     child: const Padding(
                       padding: EdgeInsets.all(2),
-                      child: Icon(Icons.qr_code_scanner_rounded, size: 24, color: Color(0xFF222222)),
+                      child: Icon(
+                        Icons.qr_code_scanner_rounded,
+                        size: 24,
+                        color: Color(0xFF222222),
+                      ),
                     ),
                   ),
                 ],
@@ -324,11 +346,7 @@ class _CatsPagerState extends State<_CatsPager> {
               onPageChanged: (i) => setState(() => _page = i),
               children: [
                 for (var p = 0; p < pages; p++)
-                  _CatPage(
-                    items: widget.items,
-                    start: p * size,
-                    count: size,
-                  ),
+                  _CatPage(items: widget.items, start: p * size, count: size),
               ],
             ),
           ),
@@ -341,7 +359,9 @@ class _CatsPagerState extends State<_CatsPager> {
                   height: 3,
                   margin: const EdgeInsets.symmetric(horizontal: 2),
                   decoration: BoxDecoration(
-                    color: _page == p ? const Color(0xFF8A7A2E) : const Color(0xFFE3D8A8),
+                    color: _page == p
+                        ? const Color(0xFF8A7A2E)
+                        : const Color(0xFFE3D8A8),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -376,9 +396,7 @@ class _CatPage extends StatelessWidget {
               child: Row(
                 children: [
                   for (var c = 0; c < 5; c++)
-                    Expanded(
-                      child: _catCell(r * 5 + c),
-                    ),
+                    Expanded(child: _catCell(r * 5 + c)),
                 ],
               ),
             ),
@@ -476,7 +494,10 @@ class _HomeCat extends StatelessWidget {
                     top: -7,
                     right: 2,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 1,
+                      ),
                       decoration: const BoxDecoration(
                         color: Color(0xFFFF4B2B),
                         borderRadius: BorderRadius.only(
@@ -487,7 +508,10 @@ class _HomeCat extends StatelessWidget {
                       ),
                       child: Text(
                         badge,
-                        style: const TextStyle(fontSize: 8.5, color: Color(0xFFFFFFFF)),
+                        style: const TextStyle(
+                          fontSize: 8.5,
+                          color: Color(0xFFFFFFFF),
+                        ),
                       ),
                     ),
                   ),
@@ -571,7 +595,12 @@ class _WideFloor extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
-            child: Image.asset(image, width: double.infinity, height: 118, fit: BoxFit.cover),
+            child: Image.asset(
+              image,
+              width: double.infinity,
+              height: 118,
+              fit: BoxFit.cover,
+            ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(9, 7, 9, 10),
@@ -584,12 +613,18 @@ class _WideFloor extends StatelessWidget {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 Text(
                   subtitle,
-                  style: const TextStyle(fontSize: 9.5, color: Color(0xFF999999)),
+                  style: const TextStyle(
+                    fontSize: 9.5,
+                    color: Color(0xFF999999),
+                  ),
                 ),
               ],
             ),
@@ -624,17 +659,26 @@ class _HomeFilters extends StatelessWidget {
                 onTap: () => onTap(i),
                 borderRadius: BorderRadius.circular(14),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
-                    color: i == active ? const Color(0xFFFFD400) : const Color(0xFFFFFFFF),
+                    color: i == active
+                        ? const Color(0xFFFFD400)
+                        : const Color(0xFFFFFFFF),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Text(
                     '${labels[i]}',
                     style: TextStyle(
                       fontSize: 12,
-                      fontWeight: i == active ? FontWeight.w700 : FontWeight.w400,
-                      color: i == active ? const Color(0xFF3D2F00) : const Color(0xFF666666),
+                      fontWeight: i == active
+                          ? FontWeight.w700
+                          : FontWeight.w400,
+                      color: i == active
+                          ? const Color(0xFF3D2F00)
+                          : const Color(0xFF666666),
                     ),
                   ),
                 ),
@@ -655,7 +699,10 @@ class _HomeFilters extends StatelessWidget {
                 children: [
                   Icon(Icons.tune_rounded, size: 12, color: Color(0xFF666666)),
                   SizedBox(width: 3),
-                  Text('路由模式', style: TextStyle(fontSize: 10, color: Color(0xFF666666))),
+                  Text(
+                    '路由模式',
+                    style: TextStyle(fontSize: 10, color: Color(0xFF666666)),
+                  ),
                 ],
               ),
             ),
@@ -701,18 +748,29 @@ class _ElephantCard extends StatelessWidget {
                 const SizedBox(height: 3),
                 const Text(
                   '美 团 自 营 · 最快30分钟达',
-                  style: TextStyle(fontSize: 10, letterSpacing: 1, color: Color(0xE6FFFFFF)),
+                  style: TextStyle(
+                    fontSize: 10,
+                    letterSpacing: 1,
+                    color: Color(0xE6FFFFFF),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFFFFFF),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Text(
                     '生鲜零食百货一站购 ›',
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF0B9A58)),
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF0B9A58),
+                    ),
                   ),
                 ),
               ],
@@ -765,27 +823,44 @@ class _LiveCard extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(9, 9, 9, 4),
             child: Row(
               children: [
-                const Text('美团直播', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                const Text(
+                  '美团直播',
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                ),
                 const SizedBox(width: 4),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 1,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFF2D55),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: const Text('LIVE', style: TextStyle(fontSize: 8, color: Color(0xFFFFFFFF))),
+                  child: const Text(
+                    'LIVE',
+                    style: TextStyle(fontSize: 8, color: Color(0xFFFFFFFF)),
+                  ),
                 ),
                 const Spacer(),
                 Text(
                   '${data['audience']}',
-                  style: const TextStyle(fontSize: 9.5, color: Color(0xFF999999)),
+                  style: const TextStyle(
+                    fontSize: 9.5,
+                    color: Color(0xFF999999),
+                  ),
                 ),
               ],
             ),
           ),
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: Image.asset(data['image'], width: double.infinity, height: 128, fit: BoxFit.cover),
+            child: Image.asset(
+              data['image'],
+              width: double.infinity,
+              height: 128,
+              fit: BoxFit.cover,
+            ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(9, 6, 9, 10),
@@ -798,7 +873,10 @@ class _LiveCard extends StatelessWidget {
                   '${data['title']}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ],
             ),
@@ -826,7 +904,12 @@ class _FoodCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image.asset(data['image'], width: double.infinity, height: 128, fit: BoxFit.cover),
+          Image.asset(
+            data['image'],
+            width: double.infinity,
+            height: 128,
+            fit: BoxFit.cover,
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(9, 8, 9, 10),
             child: Column(
@@ -838,7 +921,10 @@ class _FoodCard extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       '${data['distance']}',
-                      style: const TextStyle(fontSize: 10, color: Color(0xFF888888)),
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: Color(0xFF888888),
+                      ),
                     ),
                   ],
                 ),
@@ -847,14 +933,21 @@ class _FoodCard extends StatelessWidget {
                   '${data['title']}',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, height: 1.3),
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    height: 1.3,
+                  ),
                 ),
                 const SizedBox(height: 3),
                 Text(
                   '${data['desc']}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 10, color: Color(0xFF999999)),
+                  style: const TextStyle(
+                    fontSize: 10,
+                    color: Color(0xFF999999),
+                  ),
                 ),
                 const SizedBox(height: 5),
                 Row(
@@ -862,11 +955,19 @@ class _FoodCard extends StatelessWidget {
                   children: [
                     const Text(
                       '¥',
-                      style: TextStyle(fontSize: 11, color: Color(0xFFFF3B2F), fontWeight: FontWeight.w700),
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: Color(0xFFFF3B2F),
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     Text(
                       '${data['price']}',
-                      style: const TextStyle(fontSize: 18, color: Color(0xFFFF3B2F), fontWeight: FontWeight.w700),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        color: Color(0xFFFF3B2F),
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(width: 4),
                     Flexible(
@@ -874,7 +975,10 @@ class _FoodCard extends StatelessWidget {
                         '${data['cut']}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 10, color: Color(0xFFFF8A00)),
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: Color(0xFFFF8A00),
+                        ),
                       ),
                     ),
                   ],
@@ -905,7 +1009,12 @@ class _CutCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image.asset(data['image'], width: double.infinity, height: 120, fit: BoxFit.cover),
+          Image.asset(
+            data['image'],
+            width: double.infinity,
+            height: 120,
+            fit: BoxFit.cover,
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(9, 8, 9, 10),
             child: Column(
@@ -923,7 +1032,10 @@ class _CutCard extends StatelessWidget {
                 const SizedBox(height: 5),
                 Text(
                   '${data['subtitle']}',
-                  style: const TextStyle(fontSize: 10, color: Color(0xFFFF8A00)),
+                  style: const TextStyle(
+                    fontSize: 10,
+                    color: Color(0xFFFF8A00),
+                  ),
                 ),
               ],
             ),

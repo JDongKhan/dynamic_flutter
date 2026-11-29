@@ -32,6 +32,10 @@ class _TravelView extends StatelessWidget {
   Widget build(BuildContext context) {
     final vm = context.watch<TravelVm>();
     final tab = vm.tab;
+    // 首/尾 tab 选中时，内容面靠屏幕那一侧的圆角会让蓝底从角上漏出来，
+    // 与选中页签的白色对不上。把这一个角改成直角，白色就能沿屏幕边缘连成一体。
+    final Radius panelTopLeft = Radius.circular(tab == 0 ? 0 : 18);
+    final Radius panelTopRight = Radius.circular(tab == 3 ? 0 : 18);
     return Scaffold(
       backgroundColor: const Color(0xFFFFFFFF),
       body: Column(
@@ -54,7 +58,10 @@ class _TravelView extends StatelessWidget {
                 ),
                 Positioned.fill(
                   child: ClipRRect(
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+                    borderRadius: BorderRadius.only(
+                      topLeft: panelTopLeft,
+                      topRight: panelTopRight,
+                    ),
                     child: Container(
               color: const Color(0xFFFFFFFF),
               child: Column(

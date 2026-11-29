@@ -1,7 +1,7 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.3",
-  "buildTime": "2026-11-29T21:33:26.606336",
+  "buildTime": "2026-11-29T22:06:03.267760",
   "resources": {
     "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
     "packages/provider.js": "998f91ba6314dff5b811a88baacffdb07a6b35f0901eb5a04e5e8f1d65d93414",
@@ -66,7 +66,7 @@
     "meituan_app/pages/permission_settings_page.js": "69ee6bbac876248ac21ce6e2bb380bb1de80e8f12102fb58008ddd5e5b947319",
     "meituan_app/pages/movie_done_page.js": "c737bada2dff2f37306c5dad52680d2c53e8f8e9961f9ce2ed8b26832477dcaf",
     "meituan_app/pages/video_page.js": "3c377c3c0b311b4a90cb644a4757eaf30f28d60f9aadbc78daf40e7eb89fec9c",
-    "meituan_app/pages/home_page.js": "72d68ba32f01d6062c13c6c785cc03f33ee26253ea50fa4fbb846650a6c3aef1",
+    "meituan_app/pages/home_page.js": "0e57294af4e7a08157e33e0bd888ee53552ac2bedf0e383c1c29a4c66a751c75",
     "meituan_app/pages/waimai_done_page.js": "7ac40dbd400a3272aac8427b1a76a362961f16048bdb2796e8fb10a1c7179a24",
     "meituan_app/pages/movie_page.js": "ca42e3b22a1e3ee2490212da6dcfd0cd8444a618bc044ae03b90f4c422f1ccfd",
     "meituan_app/pages/travel_hotel_page.js": "c04ded6f3db93fbbb68fecf4de3a94c6b5d09bdda7a7150a4f18c1c5cc6d46a0",
@@ -77,7 +77,7 @@
     "meituan_app/pages/flash_page.js": "fb11d198fbe90b90b7e5b257a4d2db56a13ab5af69220f9b5ba811bde13b9e16",
     "meituan_app/pages/about_page.js": "970917d5d884acba2015883c4e1e8cdd26738273c50e6fe95b16643e91ce5d20",
     "meituan_app/pages/leisure_page.js": "e9f5e5f6381e1abc1b549e6310748eaeed95a8ea6b4a3eac6bf21db30b8b1fd6",
-    "meituan_app/pages/travel_page.js": "ce1fdabd96e087a7efc682a4ce61414e0439c7a062755c2ff43aeccbe216ca78",
+    "meituan_app/pages/travel_page.js": "4f576bfedead6c82e59edec60b8f4e1df800de0f697fe1507feccbf481466b47",
     "meituan_app/pages/movie_cinema_page.js": "3c526e700cd1e1e27d56635e27ce8bb78276828d3556bd29757b92760fba1fea",
     "meituan_app/pages/settings_page.js": "bbe3f096df698a017136ed15226f47b6bc08be444ebcb0c8a7cf470b2140e0e4",
     "meituan_app/pages/goods_detail_page.js": "c1e6d3db6adde6145d37ae868e04a3597d4bbb0b8cebde2a8ea787353fe5dda8",
@@ -88,7 +88,7 @@
     "meituan_app/pages/medicine_done_page.js": "a4e68b111bfac82a78bb04f6419cb6858fc181aa4123db06587b0526134ad501",
     "meituan_app/base/mp_video.js": "6dbe95f226795a977380fa07d2bf42f1935d6954bcbaab6e183b9237d0f8017e",
     "meituan_app/base/mp_tab_host.js": "84df8aa73eddb0bcbb9e1043020021c2335b9001b29de2cb87a563332f11b114",
-    "meituan_app/base/app_navigator.js": "4448bb2dd76647ddfe6fd10352b15f690ac175511865f66dbf9f14736df74fe8",
+    "meituan_app/base/app_navigator.js": "0af2222c09bce8d7fd41fb88ef819411876da92b8be595c1190dc87550ff1f8a",
     "meituan_app/base/api_client.js": "8f0d8c58ad54d389499f67e69b9f9bd2404427ea8de8cbab545b0ce7d4ef4d67",
     "meituan_app/widgets/flash_market/market_nav.js": "d1f062cf104ab10b8441847f9e1ae0a1633c3e1f7371b940d2ff4b0b4d9a6d5a",
     "meituan_app/widgets/flash_market/cart_header.js": "7bfbe82a5d94819c85b829ac041758acadeb74590c7e51af52a725f11affca52",
@@ -127,6 +127,9 @@
     "meituan_app/widgets/medicine/medicine_red_packet.js": "1bac376321de6f149bd804a6bfbe9b824d9473540784f018910b7635934310c6",
     "meituan_app/widgets/medicine/medicine_drug_card.js": "fea64505f39945738975e5bfbbdf5432ef9beac947a1c70f94638807d4d41d49",
     "meituan_app/widgets/massage/store_deals.js": "32e75706f5c9dc19a141454ea41702e6d77db71fc4efc33abefa13bfe7db5c1f",
-    "meituan_app/widgets/massage/store_hero.js": "43f9652c4ae63fb90854860eca74f43e1d0cd858de7db9e1ad9cf7ce65c23aae"
+    "meituan_app/widgets/massage/store_hero.js": "43f9652c4ae63fb90854860eca74f43e1d0cd858de7db9e1ad9cf7ce65c23aae",
+    "meituan_app/pages/fruit_page.js": "443cc14de206346d302286b522fb0d92e1cbb6cfdc516d72c61aea17d224341d",
+    "meituan_app/pages/coupon_page.js": "6b3857b7d0e99f75c064ac33feebae7d71727426942d94efe6074de48d16b037",
+    "meituan_app/pages/shop_page.js": "87dd04a6d64a9d3374473e95ce913752cbe383456fbe1e40a86e3fc6e54f0bc9"
   }
 }

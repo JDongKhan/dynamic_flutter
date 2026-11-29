@@ -11,8 +11,10 @@ import '../pages/cart_pay_page.dart';
 import '../pages/flash_cart_page.dart';
 import '../pages/flash_category_page.dart';
 import '../pages/flash_done_page.dart';
+import '../pages/coupon_page.dart';
 import '../pages/flash_page.dart';
 import '../pages/flash_store_page.dart';
+import '../pages/fruit_page.dart';
 import '../pages/goods_detail_page.dart';
 import '../pages/home_page.dart';
 import '../pages/leisure_page.dart';
@@ -32,6 +34,7 @@ import '../pages/about_page.dart';
 import '../pages/permission_settings_page.dart';
 import '../pages/profile_page.dart';
 import '../pages/settings_page.dart';
+import '../pages/shop_page.dart';
 import '../pages/simple_page.dart';
 import '../pages/movie_cinema_page.dart';
 import '../pages/movie_detail_page.dart';
@@ -124,9 +127,17 @@ void registerBuiltinNativePages() {
   registerNativePage('orderDetail', (_) => const OrderDetailPage());
   registerNativePage('profile', (_) => const ProfilePage());
   registerNativePage('settings', (_) => const SettingsPage());
-  registerNativePage('permissionSettings', (_) => const PermissionSettingsPage());
+  registerNativePage(
+    'permissionSettings',
+    (_) => const PermissionSettingsPage(),
+  );
   registerNativePage('about', (_) => const AboutPage());
   registerNativePage('simplePage', (_) => const SimplePage());
+
+  // 首页活动落地页
+  registerNativePage('fruitPage', (_) => const FruitPage());
+  registerNativePage('shopPage', (_) => const ShopPage());
+  registerNativePage('couponPage', (_) => const CouponPage());
 
   // 电影演出
   registerNativePage('movie', (_) => const MoviePage());

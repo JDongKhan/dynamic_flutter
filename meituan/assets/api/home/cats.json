@@ -82,7 +82,7 @@
     {
       "emoji": "🍎",
       "label": "免费水果",
-      "route": "",
+      "route": "/fruit",
       "badge": ""
     },
     {

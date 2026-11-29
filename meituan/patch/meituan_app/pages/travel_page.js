@@ -65,6 +65,8 @@ export class _TravelView extends StatelessWidget {
   build(context) {
     const vm = context.watch({ typeArguments: {"T": "TravelVm"} });
     const tab = vm.tab;
+    const panelTopLeft = Radius.circular({radius: ((tab === 0) ? 0 : 18)});
+    const panelTopRight = Radius.circular({radius: ((tab === 3) ? 0 : 18)});
     return new Scaffold({
       "backgroundColor": (this.__k0 || (this.__k0 = new Color({
         "value": 0xFFFFFFFF
@@ -98,11 +100,10 @@ export class _TravelView extends StatelessWidget {
                 }))),
                 Positioned.fill({
                   "child": new ClipRRect({
-                    "borderRadius": (this.__k2 || (this.__k2 = BorderRadius.vertical({
-                      "top": Radius.circular({
-                        "radius": 18
-                      })
-                    }))),
+                    "borderRadius": BorderRadius.only({
+                      "topLeft": panelTopLeft,
+                      "topRight": panelTopRight
+                    }),
                     "child": new Container({
                       "color": (this.__k0 || (this.__k0 = new Color({
                         "value": 0xFFFFFFFF
@@ -117,7 +118,7 @@ export class _TravelView extends StatelessWidget {
                           }),
                           new Expanded({
                             "child": new ListView({
-                              "padding": (this.__k3 || (this.__k3 = EdgeInsets.only({
+                              "padding": (this.__k2 || (this.__k2 = EdgeInsets.only({
                                 "bottom": 10
                               }))),
                               "children": [
@@ -146,7 +147,7 @@ export class _TravelView extends StatelessWidget {
                                       "images": vm.tourImages
                                     });
                                   } })(),
-                                (this.__k4 || (this.__k4 = new SizedBox({
+                                (this.__k3 || (this.__k3 = new SizedBox({
                                   "height": 8
                                 })))
                               ]
@@ -160,7 +161,7 @@ export class _TravelView extends StatelessWidget {
               ]
             })
           }),
-          (this.__k5 || (this.__k5 = new MpSubNav({
+          (this.__k4 || (this.__k4 = new MpSubNav({
             "active": 0,
             "items": [
               "🏨|酒店旅行",

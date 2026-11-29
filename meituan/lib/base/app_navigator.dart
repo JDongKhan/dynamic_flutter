@@ -75,6 +75,11 @@ class MpRoutes {
   static const String medicineDetail = '/medicine/detail';
   static const String medicineDone = '/medicine/done';
 
+  /// 首页入口落地页：免费水果 / 宝记烧烤店铺 / 神券节。
+  static const String fruit = '/fruit';
+  static const String shop = '/shop';
+  static const String coupon = '/coupon';
+
   /// 按摩足疗：店铺列表 → 店铺详情（团购） → 购买成功。
   static const String massageStore = '/massage/store';
   static const String massageDone = '/massage/done';

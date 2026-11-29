@@ -435,6 +435,30 @@
       "native": "simplePage",
       "component": "SimplePage",
       "entry": "pages/simple_page.js"
+    },
+    "/fruit": {
+      "label": "免费水果",
+      "group": "首页活动",
+      "kind": "page",
+      "native": "fruitPage",
+      "component": "FruitPage",
+      "entry": "pages/fruit_page.js"
+    },
+    "/shop": {
+      "label": "宝记烧烤店铺",
+      "group": "首页活动",
+      "kind": "page",
+      "native": "shopPage",
+      "component": "ShopPage",
+      "entry": "pages/shop_page.js"
+    },
+    "/coupon": {
+      "label": "神券节",
+      "group": "首页活动",
+      "kind": "page",
+      "native": "couponPage",
+      "component": "CouponPage",
+      "entry": "pages/coupon_page.js"
     }
   }
 }
