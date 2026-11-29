@@ -22,7 +22,10 @@ class MedicineTopBar extends StatelessWidget {
             margin: const EdgeInsets.only(right: 8),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
             decoration: on
-                ? BoxDecoration(color: const Color(0xFFFFFFFF), borderRadius: BorderRadius.circular(16))
+                ? BoxDecoration(
+                    color: const Color(0xFFFFFFFF),
+                    borderRadius: BorderRadius.circular(16),
+                  )
                 : null,
             child: Row(
               children: [
@@ -30,7 +33,10 @@ class MedicineTopBar extends StatelessWidget {
                   Container(
                     width: 16,
                     height: 16,
-                    decoration: const BoxDecoration(color: Color(0xFFFFC93C), shape: BoxShape.circle),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFFFC93C),
+                      shape: BoxShape.circle,
+                    ),
                     alignment: Alignment.center,
                     child: const Text('😊', style: TextStyle(fontSize: 9)),
                   ),
@@ -40,7 +46,9 @@ class MedicineTopBar extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: on ? FontWeight.w700 : FontWeight.w500,
-                    color: on ? const Color(0xFF222222) : const Color(0xFF6B5A20),
+                    color: on
+                        ? const Color(0xFF222222)
+                        : const Color(0xFF6B5A20),
                   ),
                 ),
               ],
@@ -62,56 +70,119 @@ class MedicineTopBar extends StatelessWidget {
           colors: [Color(0xFFFFE257), Color(0xFFFFF3C4), Color(0xFFFDF8E3)],
         ),
       ),
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-      child: Column(
-        children: [
-          Row(
+      // 渐变要一直铺到状态栏下面，内容再按安全区下移：只包内容、不包 Container，
+      // 刘海屏上标题和搜索框才不会被状态栏压住。
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+      child: SafeArea(
+        bottom: false,
+        left: false,
+        right: false,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Column(
             children: [
-              InkWell(
-                onTap: () => AppNavigator.back(),
-                child: const Padding(
-                  padding: EdgeInsets.all(2),
-                  child: Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: Color(0xFF222222)),
+              Row(
+                children: [
+                  InkWell(
+                    onTap: () => AppNavigator.back(),
+                    child: const Padding(
+                      padding: EdgeInsets.all(2),
+                      child: Icon(
+                        Icons.arrow_back_ios_new_rounded,
+                        size: 20,
+                        color: Color(0xFF222222),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  const Text(
+                    '看病买药',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFF1F1F1F),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  const Icon(
+                    Icons.location_on_outlined,
+                    size: 13,
+                    color: Color(0xFF4A4A4A),
+                  ),
+                  const Text(
+                    '跃新园小区',
+                    style: TextStyle(fontSize: 12, color: Color(0xFF4A4A4A)),
+                  ),
+                  const Icon(
+                    Icons.chevron_right,
+                    size: 13,
+                    color: Color(0xFF4A4A4A),
+                  ),
+                  const Spacer(),
+                  const Icon(
+                    Icons.shopping_cart_outlined,
+                    size: 22,
+                    color: Color(0xFF222222),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Container(
+                height: 40,
+                padding: const EdgeInsets.fromLTRB(12, 0, 6, 0),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFFFFF),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.search,
+                      size: 16,
+                      color: Color(0xFF9B9B9B),
+                    ),
+                    const SizedBox(width: 6),
+                    const Text(
+                      '布洛芬',
+                      style: TextStyle(fontSize: 14, color: Color(0xFF9B9B9B)),
+                    ),
+                    const SizedBox(width: 4),
+                    const Text('🔥', style: TextStyle(fontSize: 12)),
+                    const Spacer(),
+                    const Icon(
+                      Icons.photo_camera_outlined,
+                      size: 18,
+                      color: Color(0xFF6F6F6F),
+                    ),
+                    const SizedBox(width: 8),
+                    const Text(
+                      '|',
+                      style: TextStyle(fontSize: 12, color: Color(0xFFD5D5D5)),
+                    ),
+                    const SizedBox(width: 8),
+                    const Text(
+                      '搜索',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF222222),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                  ],
                 ),
               ),
-              const SizedBox(width: 4),
-              const Text('看病买药', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFF1F1F1F))),
-              const SizedBox(width: 6),
-              const Icon(Icons.location_on_outlined, size: 13, color: Color(0xFF4A4A4A)),
-              const Text('跃新园小区', style: TextStyle(fontSize: 12, color: Color(0xFF4A4A4A))),
-              const Icon(Icons.chevron_right, size: 13, color: Color(0xFF4A4A4A)),
-              const Spacer(),
-              const Icon(Icons.shopping_cart_outlined, size: 22, color: Color(0xFF222222)),
+              const SizedBox(height: 10),
+              SizedBox(
+                height: 28,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: _tabs(vm),
+                ),
+              ),
             ],
           ),
-          const SizedBox(height: 8),
-          Container(
-            height: 40,
-            padding: const EdgeInsets.fromLTRB(12, 0, 6, 0),
-            decoration: BoxDecoration(color: const Color(0xFFFFFFFF), borderRadius: BorderRadius.circular(20)),
-            child: Row(
-              children: [
-                const Icon(Icons.search, size: 16, color: Color(0xFF9B9B9B)),
-                const SizedBox(width: 6),
-                const Text('布洛芬', style: TextStyle(fontSize: 14, color: Color(0xFF9B9B9B))),
-                const SizedBox(width: 4),
-                const Text('🔥', style: TextStyle(fontSize: 12)),
-                const Spacer(),
-                const Icon(Icons.photo_camera_outlined, size: 18, color: Color(0xFF6F6F6F)),
-                const SizedBox(width: 8),
-                const Text('|', style: TextStyle(fontSize: 12, color: Color(0xFFD5D5D5))),
-                const SizedBox(width: 8),
-                const Text('搜索', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF222222))),
-                const SizedBox(width: 4),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10),
-          SizedBox(
-            height: 28,
-            child: ListView(scrollDirection: Axis.horizontal, children: _tabs(vm)),
-          ),
-        ],
+        ),
       ),
     );
   }

@@ -1,7 +1,7 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.3",
-  "buildTime": "2026-11-29T20:28:32.625452",
+  "buildTime": "2026-11-29T21:33:26.606336",
   "resources": {
     "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
     "packages/provider.js": "998f91ba6314dff5b811a88baacffdb07a6b35f0901eb5a04e5e8f1d65d93414",
@@ -119,7 +119,7 @@
     "meituan_app/widgets/movie_show/showtime_list.js": "62d1a8b5bf759184ee269c107b76ff58c20582ca35f46038eb377aa4eebbe94a",
     "meituan_app/widgets/movie_show/movie_cinema_list.js": "5bfeb19e1a1fdf935418764421d570eabe9d471e1ab0ac4583bf8f2ec12a81b1",
     "meituan_app/widgets/movie_show/movie_film_header.js": "ec5a31d1b526a35e3596961b94748cca1fd69a2546f3de2139da4b79612d3945",
-    "meituan_app/widgets/medicine/medicine_top_bar.js": "c949f559ac239b495fc7fb3341126277988ee7ef8827f219cf78f04df613597a",
+    "meituan_app/widgets/medicine/medicine_top_bar.js": "3e0ba617a80fad7f5576cf67dddba9a6f9b8a30a34a22d58830e11ea976fd830",
     "meituan_app/widgets/medicine/medicine_service_card.js": "8aa20e8fb40a49f0a42759191501251567d582090f5e1cc597e88531db8ab132",
     "meituan_app/widgets/medicine/medicine_bottom_nav.js": "84557ef14cad39dcb0b6b9da36d6109f1b34e7a111684c2fd02856cb33b4ef56",
     "meituan_app/widgets/medicine/medicine_doctor_row.js": "d44aafcb2a2911e5861a15983d9178c4e6816378075c90068550dac1574a941f",
