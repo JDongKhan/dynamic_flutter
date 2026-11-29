@@ -273,6 +273,35 @@ class RemoteAssetLoader {
     return _download(url, component: component, entryPath: entryPath);
   }
 
+  /// 把暂存的新补丁（`<root>.pending`）立即换上并返回新 bundle。
+  ///
+  /// `autoRefresh` 后台只会下载到暂存目录，是否换由调用方决定：用户确认
+  /// 「立即刷新」时调这里，然后重载页面；拒绝则什么都不做，暂存包留到下次
+  /// 启动由 [_applyStagedBundles] 应用（等价 `nextLaunch`）。
+  static Future<RemoteAssetBundle?> applyStaged(String url,
+      {String? component, String? entryPath}) async {
+    final root = await localRootFor(url);
+    final staged = Directory('$root.pending');
+    if (!staged.existsSync()) {
+      JsLog.debug('没有待应用的补丁：$url');
+      return null;
+    }
+    final entry = _resolveEntry(staged.path, component, entryPath);
+    if (entry == null) {
+      JsLog.warn('待应用补丁的入口缺失，丢弃：$url');
+      staged.deleteSync(recursive: true);
+      return null;
+    }
+    final old = Directory('$root.old');
+    if (old.existsSync()) old.deleteSync(recursive: true);
+    final current = Directory(root);
+    if (current.existsSync()) current.renameSync(old.path);
+    staged.renameSync(root);
+    if (old.existsSync()) old.deleteSync(recursive: true);
+    JsLog.log('补丁已应用（用户确认刷新）：$url -> $entry');
+    return _bundle(entry, root, fresh: true);
+  }
+
   /// 后台刷新去重：同一 URL 在当前进程内只跑一次网络校验，多页面 / 重复调用
   /// 共用这个 Future；跑过就记进 [_refreshedInSession]，后续不再重复协商。
   static final Map<String, Future<RemoteAssetBundle?>> _refreshing = {};
@@ -314,8 +343,10 @@ class RemoteAssetLoader {
         _download(url,
                 component: component,
                 entryPath: entryPath,
-                // 「下次启动更新」只落到暂存目录，本进程不换包。
-                stageOnly: policy == RemotePatchPolicy.nextLaunch)
+                // nextLaunch / autoRefresh 都只落到暂存目录：本进程不换包，
+                // nextLaunch 直接等下次启动应用，autoRefresh 等调用方确认后再
+                // 调 applyStaged 换上（拒绝 = 等同 nextLaunch）。
+                stageOnly: true)
             .whenComplete(() {
       _refreshing.remove(url);
       _refreshedInSession.add(url);
@@ -449,8 +480,26 @@ class RemoteAssetLoader {
             final staged = Directory('$root.pending');
             if (staged.existsSync()) staged.deleteSync(recursive: true);
             tmp.renameSync(staged.path);
-            JsLog.log('remote bundle staged for next launch: $url -> $entry');
-            return _bundle(entry, staged.path, fresh: true);
+            final stagedBundle =
+                _bundle(entry, staged.path, fresh: true);
+            if (stagedBundle == null) {
+              staged.deleteSync(recursive: true);
+              JsLog.warn('暂存补丁协议不兼容，丢弃：$url');
+              return _fallback(root, url, entry, 'staged protocol mismatch');
+            }
+            // 下到的和正在用的一样（服务端每次 200 但内容没变）→ 丢掉暂存、
+            // 返回当前缓存（fresh=false），调用方就不会弹出「发现更新」。
+            final currentEntry = _resolveEntry(root, component, entryPath);
+            final current = currentEntry == null
+                ? null
+                : _cachedBundle(root, currentEntry);
+            if (current != null && current.version == stagedBundle.version) {
+              staged.deleteSync(recursive: true);
+              JsLog.log('暂存补丁与当前版本一致，丢弃：$url');
+              return current;
+            }
+            JsLog.log('remote bundle staged: $url -> $entry');
+            return stagedBundle;
           }
           final old = Directory('$root.old');
           if (old.existsSync()) old.deleteSync(recursive: true);

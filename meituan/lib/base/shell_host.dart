@@ -72,6 +72,7 @@ class _ShellHostState extends State<ShellHost> {
             params: {'active': _active},
             showBuildTime: true,
             patchPolicy: patchPolicy,
+            confirmPatchUpdate: true,
           );
         }
         return MainShell(active: _active);

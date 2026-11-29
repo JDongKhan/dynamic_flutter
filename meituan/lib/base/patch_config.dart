@@ -14,8 +14,9 @@ import 'dev_server.dart';
 /// - debug 走 [RemotePatchPolicy.fresh]：每次进页面都等网络拿最新包，
 ///   改完补丁重启即可看到，方便开发；
 /// - release 走 [RemotePatchPolicy.autoRefresh]：先用本地旧包秒开，后台下到
-///   新包后刷新当前页；更新失败 / 断网只影响「更新」本身，页面照旧能进。
-///   首次安装本地无缓存，仍要等一次下载。
+///   新包后弹框询问（见 `confirmPatchUpdate`）——「立即刷新」才换，「稍后」
+///   留到下次启动；更新失败 / 断网只影响「更新」本身，页面照旧能进。
+///   首次安装本地无缓存，页面内显示加载中，等一次下载即可。
 RemotePatchPolicy get patchPolicy =>
     kReleaseMode ? RemotePatchPolicy.autoRefresh : RemotePatchPolicy.fresh;
 

@@ -26,6 +26,7 @@ Widget buildTabHost(String route) {
       jsAsset: patchUrl(spec.component, spec.entry),
       showBuildTime: true,
       patchPolicy: patchPolicy,
+      confirmPatchUpdate: true,
     );
   }
   final Widget? page = buildNativePage(

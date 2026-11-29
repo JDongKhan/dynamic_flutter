@@ -54,6 +54,7 @@ class JsUiWidget extends StatefulWidget {
     this.params = const {},
     this.showBuildTime = false,
     this.patchPolicy = RemotePatchPolicy.fresh,
+    this.confirmPatchUpdate = false,
   });
 
   /// 补丁入口 JS（asset 路径或 http(s):// zip 网络补丁）。
@@ -85,6 +86,13 @@ class JsUiWidget extends StatefulWidget {
   /// [RemotePatchPolicy.nextLaunch]（旧包先上、更新下次启动生效）。
   final RemotePatchPolicy patchPolicy;
 
+  /// [RemotePatchPolicy.autoRefresh] 下后台下到新包时，是否先弹框询问再刷新。
+  ///
+  /// true：弹「发现补丁更新」，用户点「立即刷新」才换上并重载当前页；点
+  /// 「稍后」则暂存包留到下次启动（等价 [RemotePatchPolicy.nextLaunch]）。
+  /// false：下载完直接刷新（旧行为）。发布包建议 true。
+  final bool confirmPatchUpdate;
+
   @override
   State<JsUiWidget> createState() => JsUiWidgetState();
 }
@@ -108,6 +116,9 @@ class JsUiWidgetState extends State<JsUiWidget> {
 
   /// 实际加载的入口模块（网络补丁解压后为 zip 内虚拟路径）。
   late String _entryJsAsset;
+
+  /// 剥离 query 后的补丁源地址（暂存包应用 / 重载时复用）。
+  String? _patchUrl;
 
   String? _rootId;
   String? _error;
@@ -240,6 +251,7 @@ class JsUiWidgetState extends State<JsUiWidget> {
         }
         // 记录该包的打包时间（调试展示用，见 showBuildTime）。
         _buildTime = bundle.buildTime;
+        _patchUrl = realAsset;
         entry = bundle.entryJsAsset;
         localRoot = bundle.localRoot;
       }
@@ -398,15 +410,67 @@ class JsUiWidgetState extends State<JsUiWidget> {
   /// 版本没变说明只是同一份 zip 被重写（manifest 未更新），无需重载；版本变了
   /// 则走页面级重载，并允许切换运行时版本（其余已挂载页面由
   /// [JsRuntimeSwitchCoordinator] 统一标记 stale 后各自重载）。
-  void _onPatchRefreshed(RemoteAssetBundle bundle) {
-    if (!mounted) return;
-    if (bundle.version == _manager.loadedBundleVersion) {
-      JsLog.log('补丁已后台更新但版本未变化，跳过刷新：${bundle.version}');
-      return;
+  Future<void> _onPatchRefreshed(RemoteAssetBundle bundle) async {
+    try {
+      if (!mounted) return;
+      if (bundle.version == _manager.loadedBundleVersion) {
+        JsLog.log('补丁已后台更新但版本未变化，跳过刷新：${bundle.version}');
+        return;
+      }
+      // 询问式：用户点「稍后」就不换，暂存包留到下次启动（= nextLaunch）。
+      if (widget.confirmPatchUpdate) {
+        final bool? ok = await _askPatchUpdate(bundle);
+        if (!mounted) return;
+        if (ok != true) {
+          JsLog.log('用户选择稍后刷新，补丁留到下次启动：${bundle.version}');
+          return;
+        }
+      }
+      final String? url = _patchUrl;
+      if (url == null) return;
+      final Uri uri = Uri.parse(widget.jsAsset);
+      final RemoteAssetBundle? applied = await RemoteAssetLoader.applyStaged(
+        url,
+        component: uri.queryParameters['component'],
+        entryPath: uri.queryParameters['entry'],
+      );
+      if (!mounted) return;
+      if (applied == null) {
+        JsLog.warn('暂存补丁应用失败，保持当前页面：${bundle.version}');
+        return;
+      }
+      _reloadFromScratch(
+        reason: '补丁已更新（${applied.version ?? 'unknown'}）',
+        allowBundleSwitch: true,
+      );
+    } catch (e) {
+      JsLog.warn('补丁更新处理失败：$e');
     }
-    _reloadFromScratch(
-      reason: '补丁已后台更新（${bundle.version ?? 'unknown'}）',
-      allowBundleSwitch: true,
+  }
+
+  /// 「发现补丁更新」对话框：true = 立即刷新，false / 关闭 = 稍后。
+  Future<bool?> _askPatchUpdate(RemoteAssetBundle bundle) {
+    return showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('发现补丁更新'),
+        content: Text(
+          '已下载新版本补丁：\n'
+          '当前运行 ${_buildTime ?? '未知'}\n'
+          '新版本 ${bundle.buildTime ?? bundle.version ?? '未知'}\n\n'
+          '「立即刷新」会重建当前页面；「稍后」会在下次启动时自动生效。',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('稍后'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('立即刷新'),
+          ),
+        ],
+      ),
     );
   }
 

@@ -62,6 +62,7 @@ Route<dynamic>? appOnGenerateRoute(RouteSettings settings) {
         params: _jsParams(query),
         showBuildTime: true,
         patchPolicy: patchPolicy,
+        confirmPatchUpdate: true,
       ),
     );
   }

@@ -28,6 +28,7 @@ Future<int?> openAddressSheetRoute(dynamic addresses, int selected) async {
           jsAsset: patchUrl('AddressSheet', 'pages/address_sheet.js'),
           params: {'addresses': addresses, 'selected': selected},
           patchPolicy: patchPolicy,
+          confirmPatchUpdate: true,
         ),
       ),
     ),
