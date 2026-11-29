@@ -1,0 +1,24 @@
+meituan/README.md
+  h_7886559d21515a 53-62
+meituan/android/.gitignore
+  h_7886559d21515a 15-20
+meituan/android/app/build.gradle.kts
+  h_7886559d21515a 1-2,17-26,32-40,77-79
+meituan/android/key.properties
+  h_7886559d21515a 1-6
+meituan/patch/manifest.json
+  h_7886559d21515a 4
+meituan/pubspec.yaml
+  h_7886559d21515a 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "c98cc33b4959d41e93a031e4efa9e7533df2ea12",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
