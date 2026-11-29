@@ -44,3 +44,7 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 img
+
+# 补丁归档（patch/*.zip）是构建产物：build_runner 生成，发布用的是 docs/blog 里那份，
+# 仓库不跟踪它——否则每次本地/CI 构建都会产生 diff，互相覆盖冲突。
+/patch/*.zip

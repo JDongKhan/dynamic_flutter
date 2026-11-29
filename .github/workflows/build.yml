@@ -5,8 +5,10 @@ name: build
 #   - 补丁资源：meituan / example 的 patch zip + blog 示例源码 zip
 #   - macOS：需要 macOS runner，默认不跑（当前平台没有，见 macos job 注释），
 #     平时在本机 `bash tool/package_apps.sh macos` 产出并提交 docs/downloads。
-#   - 发布：上面几个 job 的产物汇总后**提交回 main 的 docs/**，GitHub Pages
-#     （main + /docs）随即更新，网站上的下载文件永远是最新一次构建。
+#   - 发布：上面几个 job 的产物汇总后**只提交回 main 的 docs/**（docs/blog 与
+#     docs/downloads），GitHub Pages（main + /docs）随即更新，网站上的下载文件
+#     永远是最新一次构建。patch/ 下的 zip 是中间产物，不进仓库（见
+#     meituan/.gitignore），避免每次构建都和本地/他人改动互相覆盖。
 #
 # 打包逻辑一律复用 tool/package_apps.sh，CI 不维护第二套命令。
 on:
@@ -46,12 +48,10 @@ jobs:
           name: patch-zips
           retention-days: 14
           if-no-files-found: error
-          # 站点真正下载的补丁包是 docs/blog/meituan_app.zip，必须一起带走，
-          # 否则 publish 只更新了 patch/ 下的副本，Pages 上还是旧包。
+          # 只发布站点真正下载的这两份；patch/ 下的 zip 是构建中间产物，
+          # 仓库不跟踪（见 meituan/.gitignore），避免每次构建都产生 diff。
           path: |
-            meituan/patch/meituan_app.zip
             docs/blog/meituan_app.zip
-            example/patch/flutter_hot_example.zip
             docs/blog/meituan_example.zip
 
   apk:
@@ -105,6 +105,9 @@ jobs:
   # 产物汇总后直接提交回仓库：GitHub Pages 是「main 分支 + /docs 目录」的静态站点，
   # 只有 docs/ 里的文件变了，页面上的下载链接才会指向新包。
   # 这里只覆盖本次真跑出来的文件（macOS 没跑就保持原样），不删除任何既有产物。
+  # 产物汇总后直接提交回仓库：GitHub Pages 是「main 分支 + /docs 目录」的静态站点，
+  # 只有 docs/ 里的文件变了，页面上的下载链接才会指向新包。
+  # 这里只写 docs/blog 与 docs/downloads（站点下载区），不碰 patch/ 等源码目录。
   publish:
     name: 提交产物（Pages 更新）
     needs: [patch-zips, apk]
@@ -114,18 +117,13 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      # 三个 artifact 内部都保留了仓库相对路径（upload 时多个路径取公共祖先），
-      # 统一解到 .ci-out/ 下就能直接按原位置拷回仓库。
-      - name: 取回补丁 / 源码 zip
+      # artifact 解出来的目录结构取决于 upload 时传了几个路径（单文件落在根、
+      # 多路径按公共祖先），所以下面按**文件名**找，不假设层级。
+      - name: 取回站点产物
         uses: actions/download-artifact@v4
         with:
-          name: patch-zips
           path: .ci-out
-      - name: 取回 APK
-        uses: actions/download-artifact@v4
-        with:
-          name: meituan-apk
-          path: .ci-out
+          merge-multiple: true
       # macOS 包只在配了 MACOS_RUNNER 时才存在，没跑就跳过（保留仓库里已有的那份）。
       - name: 取回 macOS 包（可选）
         continue-on-error: true
@@ -133,27 +131,40 @@ jobs:
         with:
           name: meituan-macos
           path: .ci-out
-      - name: 覆盖到仓库
+      - name: 覆盖到 docs
         run: |
           set -euo pipefail
-          mkdir -p meituan/patch example/patch docs/blog docs/downloads
-          cp -f .ci-out/meituan/patch/*.zip meituan/patch/ 2>/dev/null || true
-          cp -f .ci-out/example/patch/*.zip example/patch/ 2>/dev/null || true
-          cp -f .ci-out/docs/blog/*.zip docs/blog/ 2>/dev/null || true
-          cp -f .ci-out/docs/downloads/* docs/downloads/ 2>/dev/null || true
+          copy_one() {
+            name="$1"; dest="$2"; required="${3:-yes}"
+            src="$(find .ci-out -type f -name "$name" | head -1)"
+            if [ -z "$src" ]; then
+              if [ "$required" = "yes" ]; then
+                echo "::error::缺少产物 $name"
+                exit 1
+              fi
+              echo "跳过（可选）：$name"
+              return 0
+            fi
+            cp -f "$src" "$dest"
+            echo "更新 ${dest}${name}（$(du -h "$dest$name" | cut -f1)）"
+          }
+          mkdir -p docs/blog docs/downloads
+          copy_one meituan_app.zip docs/blog/
+          copy_one meituan_example.zip docs/blog/
+          copy_one meituan-android.apk docs/downloads/
+          copy_one meituan-macos.zip docs/downloads/ no
           rm -rf .ci-out
-          ls -l meituan/patch/*.zip docs/downloads/
           git status --short
       - name: 提交并推送
         run: |
           set -euo pipefail
-          git add -A meituan/patch example/patch docs/downloads docs/blog
+          git add -A docs
           if git diff --cached --quiet; then
-            echo "产物与仓库一致，无需提交"
+            echo "docs 产物与仓库一致，无需提交"
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "ci: 更新打包产物（${GITHUB_SHA::7}）"
+          git commit -m "ci: 更新站点产物（${GITHUB_SHA::7}）"
           # 构建期间 main 可能已经前进（自己或别人的提交），重试一次 rebase 再推。
           git push || { git pull --rebase --autostash && git push; }
