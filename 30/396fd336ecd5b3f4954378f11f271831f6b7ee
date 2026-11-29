@@ -1,0 +1,14 @@
+meituan/patch/manifest.json
+  h_7886559d21515a 4,9,11-12,14,18-19,30-31,33-34,36,39-44,46,48-52,54,57-59,61-62,64,69-73,77-78,80-83,88-92,94-105,125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "30396fd336ecd5b3f4954378f11f271831f6b7ee",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
