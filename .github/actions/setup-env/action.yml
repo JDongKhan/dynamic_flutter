@@ -1,0 +1,35 @@
+name: 准备 Flutter 环境
+description: 安装固定版本 Flutter、放置 fvm 垫片并解析依赖（打包逻辑复用本地脚本）
+
+inputs:
+  flutter-version:
+    description: Flutter SDK 版本（与本地 fvm 保持一致）
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: 安装 Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: ${{ inputs.flutter-version }}
+        channel: stable
+        cache: true
+
+    - name: 安装 fvm 垫片
+      shell: bash
+      run: |
+        chmod +x "$GITHUB_WORKSPACE/.github/ci/fvm"
+        echo "$GITHUB_WORKSPACE/.github/ci" >> "$GITHUB_PATH"
+
+    - name: 解析依赖
+      shell: bash
+      run: |
+        flutter pub get
+        ( cd "$GITHUB_WORKSPACE/meituan" && flutter pub get )
+
+    - name: 环境诊断
+      shell: bash
+      # 缺 Android 许可 / 缺 Xcode 组件时 doctor 会返回非零，但不影响构建尝试，
+      # 日志用于定位 runner 环境问题。
+      run: flutter doctor -v || true

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# CI 专用的 fvm 垫片。
+#
+# 仓库里的打包脚本（tool/package_apps.sh）统一写的是 `fvm flutter ...` /
+# `fvm dart ...`。CI 中 Flutter 由 subosito/flutter-action 安装并直接放在
+# PATH 上，为了不额外下载一份 SDK，这里把 fvm 的这两个入口透传给同名命令。
+set -euo pipefail
+
+cmd="${1:-}"
+if [ $# -gt 0 ]; then shift; fi
+
+case "$cmd" in
+  flutter | dart) exec "$cmd" "$@" ;;
+  *)
+    echo "fvm shim: CI 只支持 flutter / dart（收到 '$cmd'）" >&2
+    exit 1
+    ;;
+esac
