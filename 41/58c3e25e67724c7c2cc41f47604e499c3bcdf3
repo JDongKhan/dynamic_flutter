@@ -1,0 +1,28 @@
+meituan/lib/base/app_navigator.dart
+  h_7886559d21515a 161-185
+meituan/lib/generated/host_methods.dart
+  h_7886559d21515a 21,30
+meituan/lib/pages/profile_page.dart
+  h_7886559d21515a 240
+meituan/lib/pages/settings_page.dart
+  h_7886559d21515a 25-26,42-64,130-131
+meituan/patch/manifest.json
+  h_7886559d21515a 4,82,87,91
+meituan/patch/meituan_app/base/app_navigator.js
+  h_7886559d21515a 94-99
+meituan/patch/meituan_app/pages/profile_page.js
+  h_7886559d21515a 249
+meituan/patch/meituan_app/pages/settings_page.js
+  h_7886559d21515a 27-28,42-58,132-133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "4158c3e25e67724c7c2cc41f47604e499c3bcdf3",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
