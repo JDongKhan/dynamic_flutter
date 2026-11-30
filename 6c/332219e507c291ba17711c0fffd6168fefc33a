@@ -1,0 +1,16 @@
+meituan/lib/app.dart
+  h_7886559d21515a 22-29
+meituan/lib/base/address_sheet_route.dart
+  h_7886559d21515a 21-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "6c332219e507c291ba17711c0fffd6168fefc33a",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
