@@ -16,6 +16,7 @@ import 'src/builders/patch_entry/component_builder.dart';
 import 'src/builders/patch_entry/project_module_builder.dart';
 import 'src/builders/ui_host_register/host_register_builder.dart';
 import 'src/builders/ui_patch_archive/patch_archive_builder.dart';
+import 'src/builders/ui_patch_assets/patch_assets_builder.dart';
 import 'src/builders/ui_patch_manifest/patch_manifest_builder.dart';
 import 'src/builders/ui_third_party_js/third_party_js_builder.dart';
 import 'src/builders/ui_widget/widget_module_builder.dart';
@@ -92,6 +93,14 @@ Builder patchManifestBuilder(BuilderOptions options) {
     version: version is String && version.isNotEmpty ? version : null,
   );
 }
+
+/// patch 资源 builder 工厂：`ui_patch_assets`。
+///
+/// 把项目根 `dynamic.yaml` 里 `assets` 命中的文件按项目相对路径拷贝到
+/// `patch/<相对路径>`（如 `assets/img/a.png` → `patch/assets/img/a.png`）。
+/// zip 条目与补丁解压根同路径，运行时 `JsAssets` 按原 key 直接命中。
+/// 未配置 / `assets` 为空时零产物；本 builder 不读任何 options。
+Builder patchAssetsBuilder(BuilderOptions _) => const PatchAssetsBuilder();
 
 /// patch 归档 builder 工厂：`ui_patch_archive`。
 ///

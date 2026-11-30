@@ -12,6 +12,7 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:build/build.dart' show log;
 
 import 'package_sources.dart';
+import 'dynamic_config.dart';
 import 'source_location.dart';
 
 /// 源文件身份的两种形态：
@@ -240,12 +241,13 @@ List<(MixinDeclRef, String)> resolveMixinDeclRefs(
   ];
 }
 
-/// 宿主工程的三方 JS 目录（项目根下）：`js/<package>.js`。
+/// 宿主工程的三方 JS 目录（相对项目根）：默认 `js/<package>.js`，可由项目根
+/// `dynamic.yaml` 的 `jsDir` 改写。
 ///
 /// 三方库的 JS 由宿主自己维护（不在生成器 / 运行时包内），文件名即对应的
 /// Dart 包名；构建时由 `ui_third_party_js` 原样拷贝到
 /// `patch/packages/<package>.js`，业务产物按相对路径 import 该模块。
-const String thirdPartyJsRoot = 'js';
+String get thirdPartyJsRoot => DynamicConfig.instance.jsDir;
 
 /// 三方 JS 模块产物根目录：`packages/` 只留给宿主维护的三方 JS（项目自有模块
 /// 平铺在 `patch/<包名>/`，见 `paths.dart` 的 [projectProductsRoot]）。

@@ -50,11 +50,6 @@ APK_SRC="$MT/build/app/outputs/flutter-apk/app-release.apk"
 MAC_SRC="$MT/build/macos/Build/Products/Release/meituan_app.app"
 PATCH_SRC="$MT/patch/meituan_app.zip"
 
-# 随补丁下发的 assets（相对 meituan/ 的目录，空格分隔）：运行时这些资源
-# 「补丁内同名文件优先，缺失回退包内 assets」（见 JsAssets）。只放数据类资源，
-# 图片仍随 APK，避免每次热更都拖十几 M。
-PATCH_ASSET_DIRS="assets/api"
-
 STAGE="$(mktemp -d)"
 
 restore() {
@@ -128,17 +123,12 @@ PY
 
 # 补丁产物（patch/<name>.zip）由 build_runner 产出；blog 里那份直接从 patch/ 拷，
 # 所以每次打包先跑一次增量构建，保证 zip 与当前源码一致。
+# 随补丁下发的资源由项目根 dynamic.yaml 的 assets 声明（见生成器 README），
+# 归档 builder 会一并打进 zip，这里不再手工镜像 patch/assets。
 package_patch() {
   if [ "$SKIP_BUILD" = "yes" ]; then
     return 0
   fi
-  echo "[package] 同步随补丁下发的 assets（${PATCH_ASSET_DIRS}）..."
-  # 归档 builder 会把 patch/ 下的静态文件一起打进 zip：先把数据资源镜像进来，
-  # 这样改首页入口 / 路由表只发补丁就能生效，不用重装 APK。
-  for dir in $PATCH_ASSET_DIRS; do
-    mkdir -p "$MT/patch/$dir"
-    rsync -a --delete "$MT/$dir/" "$MT/patch/$dir/"
-  done
   echo "[package] 生成补丁产物（build_runner，增量）..."
   # 补丁产物属于 meituan 这个独立包（不在根 workspace 里），必须在它下面跑。
   ( cd "$MT" && fvm dart run build_runner build --delete-conflicting-outputs )

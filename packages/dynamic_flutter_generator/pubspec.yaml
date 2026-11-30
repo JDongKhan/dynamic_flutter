@@ -18,6 +18,8 @@ dependencies:
   crypto: ^3.0.0
   # 扫全包 dart 源（BuildStep.findAssets）需要 Glob
   glob: ^2.1.2
+  # 读取项目根可选的 dynamic.yaml（assets / jsDir）
+  yaml: ^3.1.4
 
 dev_dependencies:
   # 与根 workspace 内的 flutter_lints ^6.0.0（传递依赖 lints ^6.0.0）保持一致，

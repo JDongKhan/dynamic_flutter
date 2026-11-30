@@ -7,9 +7,10 @@
 ///   - **构建图资产**：各 builder 生成的 JS 与 `patch/manifest.json`。它们在本阶段
 ///     尚未落盘，只能经 [BuildStep] 读（`findAssets(Glob('patch/**'))`），读取同时
 ///     登记输入依赖——任一产物变化都会让归档重跑；
-///   - **静态资源**：手工放在 `patch/` 下的文件（如 `patch/assets/...`）。它们不是
-///     构建图资产（build_runner 默认 sources 不含 `patch/`），`findAssets` 列不到，
-///     因此直接按包根读磁盘。
+///   - **静态资源**：`patch/` 下不在构建图里的文件。它们不是构建图资产
+///     （build_runner 默认 sources 不含 `patch/`），`findAssets` 列不到，因此
+///     直接按包根读磁盘。注意 `patch/assets/` 由 `ui_patch_assets` 独占：配置
+///     为空时该目录会在建图阶段被清空，不能作为手工放资源的位置。
 ///
 /// # 为什么排在最后
 ///
@@ -23,6 +24,7 @@ import 'package:archive/archive.dart';
 import 'package:build/build.dart';
 import 'package:glob/glob.dart';
 
+import '../shared/dynamic_config.dart';
 import '../shared/package_sources.dart';
 
 /// patch 归档 builder。
@@ -58,6 +60,8 @@ class PatchArchiveBuilder implements Builder {
 
   @override
   Future<void> build(BuildStep buildStep) async {
+    // 告警在建图阶段（buildExtensions）已输出；这里再调一次是幂等兜底。
+    DynamicConfig.instance.reportWarnings();
     final entries = <String, List<int>>{};
     // 1) 构建图资产：生成的产物以构建图内容为准（磁盘上可能还是上一次的）。
     await for (final id in buildStep.findAssets(_patchAssets)) {

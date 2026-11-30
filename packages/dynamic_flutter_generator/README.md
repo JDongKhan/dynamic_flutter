@@ -82,6 +82,32 @@ targets:
           version: 1.2.3
 ```
 
+Project-level assets and the third-party JS directory are configured in an optional
+`dynamic.yaml` at the **project root** (not in `build.yaml`):
+
+```yaml
+# Assets to ship in the patch bundle (project-relative, glob: * / ** / ?).
+# Default: empty → no assets are packaged.
+assets:
+  - assets/img/*
+  - assets/api/**
+# Directory of host-maintained third-party JS sources (default: js).
+jsDir: js
+```
+
+Matched files are copied by `ui_patch_assets` to `patch/<project-relative path>`
+(e.g. `assets/img/a.png` → `patch/assets/img/a.png`); zip entries keep the same
+path, so the runtime `JsAssets` lookup by the original key hits the patch copy.
+Every entry must be a project-relative path starting with `assets/` (`patch/assets/`
+is owned exclusively by the resource builder). Directories matched by a glob are
+skipped, duplicate hits are de-duplicated and sorted, and unmatched / invalid
+patterns emit a build warning. `patch/assets/` is reconciled on every build:
+files not matched by the current config (and empty directories) are deleted, and
+the archive zip is invalidated/rebuilt when anything was removed. `jsDir` only
+changes where `ui_third_party_js` scans; the output layout
+(`patch/packages/<package>.js`) is unchanged and the default `js` keeps existing
+behavior.
+
 ### Translation design principles
 
 The output must correspond to the Dart source **one-to-one**; this is the core constraint of the framework:

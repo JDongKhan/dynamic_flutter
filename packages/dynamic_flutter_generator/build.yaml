@@ -108,6 +108,19 @@ builders:
     auto_apply: dependents
     build_to: source
 
+  # 项目资源 builder：项目根 `dynamic.yaml` 的 `assets` glob 命中文件 → 按项目
+  # 相对路径原样拷贝到 patch/<相对路径>（如 assets/img/a.png →
+  # patch/assets/img/a.png）。zip 条目 / 补丁解压根与 Flutter 资源 key 同路径，
+  # 运行时 JsAssets 直接命中。输出清单由配置静态推导（与 ui_third_party_js
+  # 同款：输入包根伪资产 `$package$`）；未配置或 assets 为空时零产物。
+  ui_patch_assets:
+    import: "package:dynamic_flutter_generator/dynamic_flutter_generator.dart"
+    builder_factories: ["patchAssetsBuilder"]
+    build_extensions:
+      "$package$": []
+    auto_apply: dependents
+    build_to: source
+
   # patch 清单 builder：每次 build 产出一份 patch/manifest.json（基本信息 +
   # 打包时间 + 各 JS 资源的内容 hash）。挂在包根伪资产 $package$ 下，产物路径
   # 静态、无需种子文件。清单始终在 patch 根（不随模块目录走），运行时按 zip 根

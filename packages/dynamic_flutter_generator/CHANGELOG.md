@@ -2,6 +2,15 @@
 
 ## 未发布
 
+**新增：项目根 `dynamic.yaml`（资源随补丁下发 + 三方 JS 目录可配置）。只做加法，无协议 / 产物形态变化。**
+
+- 新增 `ui_patch_assets`（`patch_assets_builder.dart` + `shared/dynamic_config.dart`）：按项目根可选的 `dynamic.yaml` 的 `assets` glob（`*` / `**` / `?`）把命中文件按**项目相对路径**拷贝到 `patch/<相对路径>`（如 `assets/img/a.png` → `patch/assets/img/a.png`），zip 条目同名，运行时 `JsAssets` 按原 key 直接命中；文件不存在 / `assets` 为空时零产物，默认行为不变。
+- 解析严格：路径必须是项目内相对路径（拒绝绝对路径 / `..`）；命中目录跳过；多 pattern 命中同一文件去重、按路径排序；未命中的 pattern 在构建期告警（`buildExtensions` 阶段不在 logger zone，告警在 `build()` 里输出，归档 builder 兜底）。
+- 配置严格化：`assets` 每一项必须以 `assets/` 开头（相对项目根，`patch/assets/` 为资源 builder 独占目录），否则构建期告警并跳过。
+- 自愈清理（不依赖历史清单）：每次构建的建图阶段扫描 `patch/assets/`，删除本次未命中的文件与空目录；配置为空则整棵清空。有删除时同时使归档 zip 失效并重建，杜绝「patch 已删、zip 里还在」。
+- `jsDir` 替换硬编码 `js`：`source_index.dart` 的 `thirdPartyJsRoot` 改为读 `DynamicConfig.instance.jsDir`，`ui_third_party_js` 与全部「宿主是否有 `<pkg>.js`」判定同源；默认 `js` 时行为逐字不变。`tool/package_apps.sh` / `tool/minify_patch.sh` 无需改动。
+- 文档：`docs/使用手册.md` 新增「用 dynamic.yaml 声明随补丁下发的资源」章节与产物布局表行；`meituan/dynamic.yaml` 提供带注释示例（`assets` 留空、`jsDir: js`）。
+
 **修复：三方同名符号的 JS 模块归属与泛型形参命名解耦（产物形态无变化，既有页面零漂移）。**
 
 - 同名符号被多个三方库声明时（`provider` 与 `flutter_riverpod` 都有 `Consumer` / `Provider` / `ChangeNotifierProvider`），`js_class_defs.dart` 新增 `resolvedThirdPartyPackageOf`：先按 `importedOwnerPackageOf`（声明所在包 ∩ 本文件 import 的包；无命中时取「已 import 且宿主模块实际导出该符号」的包）消歧，`thirdPartyPackageOf` 仅作回退；`element2js._registerWidgetImport`、`analyze_dart_class.collectThirdPartyValues`、`component_builder` 顶层常量 / 顶层函数补 import 统一走它，同名符号不再被导到错误模块。
