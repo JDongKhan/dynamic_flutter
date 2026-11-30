@@ -91,6 +91,12 @@ export class AppNavigator {
   static async appVersion() {
     return _app_host_.invoke("appVersion", Array.prototype.slice.call(arguments));
   }
+  static async patchCacheBytes() {
+    return _app_host_.invoke("patchCacheBytes", Array.prototype.slice.call(arguments));
+  }
+  static async clearPatchCache() {
+    return _app_host_.invoke("clearPatchCache", Array.prototype.slice.call(arguments));
+  }
   static backTo(route) {
     return _app_host_.invoke("backTo", Array.prototype.slice.call(arguments));
   }

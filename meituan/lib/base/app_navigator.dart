@@ -158,6 +158,31 @@ class AppNavigator {
     }
   }
 
+  /// 本地补丁缓存（解压产物 + 协商缓存记录）占用字节数；无缓存返回 0。
+  ///
+  /// 设置页「清除缓存资源」用它显示真实大小，不做假数据。
+  @HostInjected()
+  static Future<int> patchCacheBytes() async {
+    try {
+      return await jsPatchCacheBytes();
+    } catch (e) {
+      debugPrint('[patch] 统计补丁缓存失败：$e');
+      return 0;
+    }
+  }
+
+  /// 清除本地补丁缓存（调试用）：下次进入页面会重新下载最新补丁与资源。
+  ///
+  /// 同时清掉 Flutter 图片缓存——补丁里的图片按路径缓存，换包后路径不变，
+  /// 不清会继续显示旧图。
+  @HostInjected()
+  static Future<void> clearPatchCache() async {
+    await jsClearPatchCache();
+    PaintingBinding.instance.imageCache
+      ..clear()
+      ..clearLiveImages();
+  }
+
   /// 回到指定路由：关掉它上面的所有二级页（如支付完回外卖首页）。
   @HostInjected()
   static void backTo(String route) {

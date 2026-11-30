@@ -22,8 +22,8 @@ void _tapSetting(String title) {
     AppNavigator.openPermissionSettings();
     return;
   }
-  if (title == '清理缓存') {
-    AppNavigator.toast('已清理 12.6MB 缓存');
+  if (title == '清除缓存资源') {
+    _clearPatchCache();
     return;
   }
   if (title == '关于我们') {
@@ -37,6 +37,29 @@ void _tapSetting(String title) {
   if (title == '用户协议') {
     AppNavigator.toast('用户协议：本 App 仅用于 dynamic_flutter 演示');
   }
+}
+
+/// 字节数的可读体积：`0 B` / `326 KB` / `12.4 MB`。
+String _formatBytes(int bytes) {
+  if (bytes <= 0) return '0 B';
+  if (bytes < 1024) return '$bytes B';
+  if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(0)} KB';
+  return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+}
+
+/// 清除缓存资源（调试用）：真删本地补丁缓存 + 图片缓存。
+///
+/// 流程：先问出真实占用 → 二次确认 → 清除 → 轻提示。清完当前页面不受影响
+/// （JS 已在内存里），重新进入页面才会重新下载最新补丁与资源。
+Future<void> _clearPatchCache() async {
+  final int bytes = await AppNavigator.patchCacheBytes();
+  final int? pick = await AppNavigator.showOptionSheet(
+    '当前补丁缓存 ${_formatBytes(bytes)}，清除后重新进入页面将重新下载最新补丁与资源',
+    ['取消', '清除'],
+  );
+  if (pick != 1) return;
+  await AppNavigator.clearPatchCache();
+  await AppNavigator.toast('补丁缓存已清除，重新进入页面即可拉取最新资源');
 }
 
 /// 退出登录：弹层二次确认，确认后再给轻提示。
@@ -104,8 +127,8 @@ class SettingsPage extends StatelessWidget {
                       _SettingDivider(),
                       _SettingRow(
                         emoji: '🧹',
-                        title: '清理缓存',
-                        subtitle: '当前占用 12.6MB',
+                        title: '清除缓存资源',
+                        subtitle: '补丁包与页面资源，重新下载最新版',
                       ),
                     ],
                   ),

@@ -24,8 +24,8 @@ const _tapSetting = (title) => { if ((title === "账号资料")) {
     AppNavigator.openPermissionSettings();
     return;
   }
-  if ((title === "清理缓存")) {
-    AppNavigator.toast("已清理 12.6MB 缓存");
+  if ((title === "清除缓存资源")) {
+    _clearPatchCache();
     return;
   }
   if ((title === "关于我们")) {
@@ -39,6 +39,23 @@ const _tapSetting = (title) => { if ((title === "账号资料")) {
   if ((title === "用户协议")) {
     AppNavigator.toast("用户协议：本 App 仅用于 dynamic_flutter 演示");
   } };
+const _formatBytes = (bytes) => { if ((bytes <= 0)) {
+    return "0 B";
+  }
+  if ((bytes < 1024)) {
+    return bytes + " B";
+  }
+  if ((bytes < (1024 * 1024))) {
+    return ((bytes / 1024)).toStringAsFixed(0) + " KB";
+  }
+  return ((bytes / ((1024 * 1024)))).toStringAsFixed(1) + " MB"; };
+const _clearPatchCache = async () => { const bytes = await AppNavigator.patchCacheBytes();
+  const pick = await AppNavigator.showOptionSheet("当前补丁缓存 " + _formatBytes(bytes) + "，清除后重新进入页面将重新下载最新补丁与资源", ["取消", "清除"]);
+  if ((pick !== 1)) {
+    return;
+  }
+  await AppNavigator.clearPatchCache();
+  await AppNavigator.toast("补丁缓存已清除，重新进入页面即可拉取最新资源"); };
 const _confirmLogout = async () => { const pick = await AppNavigator.showOptionSheet("确定要退出当前账号吗？", ["取消", "退出登录"]);
   if ((pick === 1)) {
     await AppNavigator.toast("已退出登录");
@@ -112,8 +129,8 @@ export class SettingsPage extends StatelessWidget {
                       new _SettingDivider({}),
                       new _SettingRow({
                         "emoji": "🧹",
-                        "title": "清理缓存",
-                        "subtitle": "当前占用 12.6MB"
+                        "title": "清除缓存资源",
+                        "subtitle": "补丁包与页面资源，重新下载最新版"
                       })
                     ]
                   }),
