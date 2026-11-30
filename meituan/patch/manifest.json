@@ -1,7 +1,7 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.3",
-  "buildTime": "2026-11-30T21:12:25.245844",
+  "buildTime": "2026-11-30T22:27:15.921421",
   "resources": {
     "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
     "packages/provider.js": "998f91ba6314dff5b811a88baacffdb07a6b35f0901eb5a04e5e8f1d65d93414",
@@ -111,7 +111,7 @@
     "meituan_app/widgets/cart_checkout/pay_footer.js": "c15a54b21fa6f1553a6a595af08e32e7e861b3770201afe306995aa55364371f",
     "meituan_app/widgets/cart_checkout/done_summary.js": "3db5ca0940e3a209db1926d87862e72769f215b9fc2577b599667299c496161a",
     "meituan_app/widgets/cart_checkout/checkout_top_bar.js": "785db65eb2714fb84422bf8abfb88c63e9be647e4a03f51a99efe54ed30a0cfe",
-    "meituan_app/widgets/mp_tab_bar.js": "f6e8647cd414ecab1eeec498cc2dafa8bc3c3beb75f1a3c45d816a2b06f24682",
+    "meituan_app/widgets/mp_tab_bar.js": "46bf54775a5d7cf1ef6249bacddfd655b248980963e5076094e60a2cfb32287f",
     "meituan_app/widgets/flash_store/store_bottom_bar.js": "21b4ae4edd44a1880c9c87de4049d4505f59e33acaf793f869687bce258cee6a",
     "meituan_app/widgets/flash_store/store_header.js": "2b6eb2dd126e9db623806ed1ad7801b53eb2bc97381ccf7adae0ea392476f711",
     "meituan_app/widgets/flash_store/store_nav.js": "bf4a7295ceac2d938937184790879bcbb42a87c027c66b976e145660ffe2e67f",

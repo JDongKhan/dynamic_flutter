@@ -4,7 +4,7 @@
 
 import { AppNavigator } from '../base/app_navigator.js';
 import { MpRoutes } from '../base/app_navigator.js';
-import { Alignment, BorderRadius, BoxDecoration, Clip, Color, Column, Container, EdgeInsets, Expanded, FontWeight, Icon, Icons, InkWell, MainAxisSize, Positioned, Row, SizedBox, Stack, StatelessWidget, Text, TextStyle } from '../../flutter.js';
+import { Alignment, BorderRadius, BoxDecoration, Clip, Color, Column, Container, EdgeInsets, Expanded, FontWeight, Icon, Icons, InkWell, MainAxisSize, Padding, Positioned, Row, SafeArea, SizedBox, Stack, StatelessWidget, Text, TextStyle } from '../../flutter.js';
 
 // 组件 MpTabBar
 export class MpTabBar extends StatelessWidget {
@@ -23,51 +23,59 @@ export class MpTabBar extends StatelessWidget {
       }))) : (this.__k1 || (this.__k1 = new Color({
         "value": 0xFFFFFFFF
       }))),
-      "padding": (this.__k2 || (this.__k2 = EdgeInsets.fromLTRB({
-        "bottom": 8,
-        "left": 4,
-        "right": 4,
-        "top": 6
-      }))),
-      "child": new Row({
-        "children": [
-          new _TabItem({
-            "route": MpRoutes.home,
-            "label": "推荐",
-            "icon": Icons.home_rounded,
-            "active": (this.active === MpRoutes.home),
-            "dark": this.dark
-          }),
-          new _TabItem({
-            "route": MpRoutes.video,
-            "label": "视频",
-            "icon": Icons.play_circle_outline_rounded,
-            "active": (this.active === MpRoutes.video),
-            "dark": this.dark,
-            "badge": "1"
-          }),
-          new _TabItem({
-            "route": MpRoutes.message,
-            "label": "消息",
-            "icon": Icons.chat_bubble_outline_rounded,
-            "active": (this.active === MpRoutes.message),
-            "dark": this.dark
-          }),
-          new _TabItem({
-            "route": MpRoutes.cart,
-            "label": "购物车",
-            "icon": Icons.shopping_cart_outlined,
-            "active": (this.active === MpRoutes.cart),
-            "dark": this.dark
-          }),
-          new _TabItem({
-            "route": MpRoutes.mine,
-            "label": "我的",
-            "icon": Icons.person_outline_rounded,
-            "active": (this.active === MpRoutes.mine),
-            "dark": this.dark
+      "child": new SafeArea({
+        "top": false,
+        "minimum": (this.__k2 || (this.__k2 = EdgeInsets.only({
+          "bottom": 8
+        }))),
+        "child": new Padding({
+          "padding": (this.__k3 || (this.__k3 = EdgeInsets.fromLTRB({
+            "bottom": 0,
+            "left": 4,
+            "right": 4,
+            "top": 6
+          }))),
+          "child": new Row({
+            "children": [
+              new _TabItem({
+                "route": MpRoutes.home,
+                "label": "推荐",
+                "icon": Icons.home_rounded,
+                "active": (this.active === MpRoutes.home),
+                "dark": this.dark
+              }),
+              new _TabItem({
+                "route": MpRoutes.video,
+                "label": "视频",
+                "icon": Icons.play_circle_outline_rounded,
+                "active": (this.active === MpRoutes.video),
+                "dark": this.dark,
+                "badge": "1"
+              }),
+              new _TabItem({
+                "route": MpRoutes.message,
+                "label": "消息",
+                "icon": Icons.chat_bubble_outline_rounded,
+                "active": (this.active === MpRoutes.message),
+                "dark": this.dark
+              }),
+              new _TabItem({
+                "route": MpRoutes.cart,
+                "label": "购物车",
+                "icon": Icons.shopping_cart_outlined,
+                "active": (this.active === MpRoutes.cart),
+                "dark": this.dark
+              }),
+              new _TabItem({
+                "route": MpRoutes.mine,
+                "label": "我的",
+                "icon": Icons.person_outline_rounded,
+                "active": (this.active === MpRoutes.mine),
+                "dark": this.dark
+              })
+            ]
           })
-        ]
+        })
       })
     });
   }

@@ -16,48 +16,58 @@ class MpTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 背景铺到屏幕最底（Container 在外层，SafeArea 只负责内容内边距），
+    // 否则手势条区域会露出页面底色。
     return Container(
       color: dark ? const Color(0xF2141414) : const Color(0xFFFFFFFF),
-      padding: const EdgeInsets.fromLTRB(4, 6, 4, 8),
-      child: Row(
-        children: [
-          _TabItem(
-            route: MpRoutes.home,
-            label: '推荐',
-            icon: Icons.home_rounded,
-            active: active == MpRoutes.home,
-            dark: dark,
+      child: SafeArea(
+        top: false,
+        // 有 home indicator 用系统 padding（刘海屏 34），没有时（macOS / 安卓
+        // 三键导航）退回原来的 8，两种平台都保持 6/8 的上下呼吸感。
+        minimum: const EdgeInsets.only(bottom: 8),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(4, 6, 4, 0),
+          child: Row(
+            children: [
+              _TabItem(
+                route: MpRoutes.home,
+                label: '推荐',
+                icon: Icons.home_rounded,
+                active: active == MpRoutes.home,
+                dark: dark,
+              ),
+              _TabItem(
+                route: MpRoutes.video,
+                label: '视频',
+                icon: Icons.play_circle_outline_rounded,
+                active: active == MpRoutes.video,
+                dark: dark,
+                badge: '1',
+              ),
+              _TabItem(
+                route: MpRoutes.message,
+                label: '消息',
+                icon: Icons.chat_bubble_outline_rounded,
+                active: active == MpRoutes.message,
+                dark: dark,
+              ),
+              _TabItem(
+                route: MpRoutes.cart,
+                label: '购物车',
+                icon: Icons.shopping_cart_outlined,
+                active: active == MpRoutes.cart,
+                dark: dark,
+              ),
+              _TabItem(
+                route: MpRoutes.mine,
+                label: '我的',
+                icon: Icons.person_outline_rounded,
+                active: active == MpRoutes.mine,
+                dark: dark,
+              ),
+            ],
           ),
-          _TabItem(
-            route: MpRoutes.video,
-            label: '视频',
-            icon: Icons.play_circle_outline_rounded,
-            active: active == MpRoutes.video,
-            dark: dark,
-            badge: '1',
-          ),
-          _TabItem(
-            route: MpRoutes.message,
-            label: '消息',
-            icon: Icons.chat_bubble_outline_rounded,
-            active: active == MpRoutes.message,
-            dark: dark,
-          ),
-          _TabItem(
-            route: MpRoutes.cart,
-            label: '购物车',
-            icon: Icons.shopping_cart_outlined,
-            active: active == MpRoutes.cart,
-            dark: dark,
-          ),
-          _TabItem(
-            route: MpRoutes.mine,
-            label: '我的',
-            icon: Icons.person_outline_rounded,
-            active: active == MpRoutes.mine,
-            dark: dark,
-          ),
-        ],
+        ),
       ),
     );
   }
