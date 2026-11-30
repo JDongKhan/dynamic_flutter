@@ -1,0 +1,18 @@
+meituan/lib/widgets/mp_tab_bar.dart
+  h_7886559d21515a 19-20,23-68,70
+meituan/patch/manifest.json
+  h_7886559d21515a 4,114
+meituan/patch/meituan_app/widgets/mp_tab_bar.js
+  h_7886559d21515a 7,26-76,78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "82ddeaa652091a48946ae371e34edfa83d01fe47",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
