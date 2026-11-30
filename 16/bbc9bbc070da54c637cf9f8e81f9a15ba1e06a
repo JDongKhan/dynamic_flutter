@@ -1,0 +1,48 @@
+meituan/lib/pages/flash_page.dart
+  h_7886559d21515a 58-63
+meituan/lib/pages/leisure_page.dart
+  h_7886559d21515a 53-64
+meituan/lib/pages/market_page.dart
+  h_7886559d21515a 49-54
+meituan/lib/pages/movie_page.dart
+  h_7886559d21515a 56-61
+meituan/lib/pages/paotui_page.dart
+  h_7886559d21515a 53-57
+meituan/lib/pages/travel_page.dart
+  h_7886559d21515a 115-120
+meituan/lib/pages/waimai_page.dart
+  h_7886559d21515a 73-78
+meituan/lib/widgets/mp_ui.dart
+  h_7886559d21515a 4,175-183,185-188,190-195,201-233,253-266,268-275,277-278
+meituan/patch/manifest.json
+  h_7886559d21515a 4,35,41,51,73,80,82-83,101
+meituan/patch/meituan_app/pages/flash_page.js
+  h_7886559d21515a 81-87
+meituan/patch/meituan_app/pages/leisure_page.js
+  h_7886559d21515a 62-69
+meituan/patch/meituan_app/pages/market_page.js
+  h_7886559d21515a 71-78
+meituan/patch/meituan_app/pages/movie_page.js
+  h_7886559d21515a 83-88
+meituan/patch/meituan_app/pages/paotui_page.js
+  h_7886559d21515a 73-77
+meituan/patch/meituan_app/pages/travel_page.js
+  h_7886559d21515a 172-178
+meituan/patch/meituan_app/pages/waimai_page.js
+  h_7886559d21515a 101-107
+meituan/patch/meituan_app/widgets/mp_ui.js
+  h_7886559d21515a 6-7,10-11,206-230,257-278,281-294,296-297
+meituan/test/sub_nav_test.dart
+  h_7886559d21515a 1-98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "16bbc9bbc070da54c637cf9f8e81f9a15ba1e06a",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
