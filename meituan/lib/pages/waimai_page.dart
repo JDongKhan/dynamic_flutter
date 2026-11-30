@@ -70,7 +70,12 @@ class _WaimaiView extends StatelessWidget {
               children: _floors(vm),
             ),
           ),
-          MpSubNav(items: vm.subNav, active: 0),
+          MpSubNav(
+            items: vm.subNav,
+            active: 0,
+            // 外卖 / 神券 / 订单 / 我的
+            targets: const ['/waimai', '/coupon', '/orders', '/mine'],
+          ),
         ],
       ),
     );

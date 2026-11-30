@@ -68,7 +68,14 @@ export class _MarketView extends StatelessWidget {
           }),
           new MpSubNav({
             "items": vm.navItems,
-            "active": vm.navActive
+            "active": vm.navActive,
+            "targets": [
+              "/market",
+              "",
+              "",
+              "/cart",
+              "/mine"
+            ]
           })
         ]
       })

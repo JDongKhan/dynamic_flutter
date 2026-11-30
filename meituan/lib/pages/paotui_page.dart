@@ -50,7 +50,11 @@ class _PaotuiView extends StatelessWidget {
               children: _children(vm),
             ),
           ),
-          const MpSubNav(items: ['🏃|跑腿', '📋|订单', '🙂|我的'], active: 0),
+          const MpSubNav(
+            items: ['🏃|跑腿', '📋|订单', '🙂|我的'],
+            active: 0,
+            targets: ['/paotui', '/orders', '/mine'],
+          ),
         ],
       ),
     );

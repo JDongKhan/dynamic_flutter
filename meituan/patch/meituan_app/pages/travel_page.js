@@ -169,6 +169,13 @@ export class _TravelView extends StatelessWidget {
               "✦|旅行助手",
               "📋|行程订单",
               "🙂|我的"
+            ],
+            "targets": [
+              "/travel",
+              "",
+              "",
+              "/orders",
+              "/mine"
             ]
           })))
         ]

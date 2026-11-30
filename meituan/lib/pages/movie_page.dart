@@ -53,7 +53,12 @@ class _MovieView extends StatelessWidget {
               children: _children(vm),
             ),
           ),
-          const MpSubNav(items: ['🎬|首页', '📽️|电影/影院', '🎤|演出', '🙂|我的'], active: 0),
+          const MpSubNav(
+            items: ['🎬|首页', '📽️|电影/影院', '🎤|演出', '🙂|我的'],
+            active: 0,
+            // 演出暂无页面（空串 → 轻提示）
+            targets: ['/movie', '/movie', '', '/mine'],
+          ),
         ],
       ),
     );

@@ -3,7 +3,11 @@
 // 重新生成：dart run build_runner build
 
 import { AppNavigator } from '../base/app_navigator.js';
+import { SimpleStore } from '../viewmodels/simple_vm.js';
+import { MpRoutes } from '../base/app_navigator.js';
 import { Alignment, Axis, Border, BorderRadius, BoxDecoration, BoxFit, ClipRRect, Color, Column, Container, EdgeInsets, Expanded, FontWeight, Icon, IconButton, Icons, Image, InkWell, MainAxisSize, Padding, Row, SafeArea, SingleChildScrollView, SizedBox, Spacer, StatelessWidget, Text, TextStyle } from '../../flutter.js';
+
+const _kMainTabRoutes = [MpRoutes.home, MpRoutes.video, MpRoutes.message, MpRoutes.cart, MpRoutes.mine];
 
 // 模型 MpColors
 export class MpColors {
@@ -199,6 +203,31 @@ export class MpSubNav extends StatelessWidget {
   __applyProps(args) {
     this.items = (args && args.items !== undefined) ? args.items : [];
     this.active = (args && args.active !== undefined) ? args.active : 0;
+    this.targets = (args && args.targets !== undefined) ? args.targets : null;
+  }
+  _labelOf(index) {
+    const parts = this.items[index].split("|");
+    return ((parts.length > 1) ? parts[1] : ((parts.isEmpty ? "" : parts[0])));
+  }
+  _go(index) {
+    const routes = this.targets;
+    if (((__nn(routes) == null) || (index >= routes.length))) {
+      return;
+    }
+    const route = routes[index];
+    if (route.isEmpty) {
+      const label = this._labelOf(index);
+      SimpleStore.vm.open(label, label, "「" + label + "」入口已接入路由，演示版本用说明页承接，方便演示点击链路。", "返回");
+      return;
+    }
+    if ((index === this.active)) {
+      return;
+    }
+    if (_kMainTabRoutes.contains(route)) {
+      AppNavigator.openTab(route);
+      return;
+    }
+    AppNavigator.openPage(route);
   }
   build(context) {
     return new Container({
@@ -225,44 +254,47 @@ export class MpSubNav extends StatelessWidget {
     const icon = (parts.isNotEmpty ? parts[0] : "⦿");
     const label = ((parts.length > 1) ? parts[1] : "");
     const on = (index === this.active);
-    return new Column({
-      "mainAxisSize": MainAxisSize.min,
-      "children": [
-        new Container({
-          "width": 30,
-          "height": 26,
-          "decoration": new BoxDecoration({
-            "color": on ? MpColors.yellow : (this.__k2 || (this.__k2 = new Color({
-              "value": 0x00000000
-            }))),
-            "borderRadius": BorderRadius.circular({
-              "radius": 13
+    return new InkWell({
+      "onTap": () => { return this._go(index); },
+      "child": new Column({
+        "mainAxisSize": MainAxisSize.min,
+        "children": [
+          new Container({
+            "width": 30,
+            "height": 26,
+            "decoration": new BoxDecoration({
+              "color": on ? MpColors.yellow : (this.__k2 || (this.__k2 = new Color({
+                "value": 0x00000000
+              }))),
+              "borderRadius": BorderRadius.circular({
+                "radius": 13
+              })
+            }),
+            "alignment": Alignment.center,
+            "child": new Text({
+              "style": (this.__k3 || (this.__k3 = new TextStyle({
+                "fontSize": 16
+              }))),
+              "data": icon
             })
           }),
-          "alignment": Alignment.center,
-          "child": new Text({
-            "style": (this.__k3 || (this.__k3 = new TextStyle({
-              "fontSize": 16
-            }))),
-            "data": icon
+          (this.__k4 || (this.__k4 = new SizedBox({
+            "height": 3
+          }))),
+          new Text({
+            "style": new TextStyle({
+              "fontSize": 10,
+              "color": on ? (this.__k5 || (this.__k5 = new Color({
+                "value": 0xFF111111
+              }))) : (this.__k6 || (this.__k6 = new Color({
+                "value": 0xFF666666
+              }))),
+              "fontWeight": on ? FontWeight.w600 : FontWeight.w400
+            }),
+            "data": label
           })
-        }),
-        (this.__k4 || (this.__k4 = new SizedBox({
-          "height": 3
-        }))),
-        new Text({
-          "style": new TextStyle({
-            "fontSize": 10,
-            "color": on ? (this.__k5 || (this.__k5 = new Color({
-              "value": 0xFF111111
-            }))) : (this.__k6 || (this.__k6 = new Color({
-              "value": 0xFF666666
-            }))),
-            "fontWeight": on ? FontWeight.w600 : FontWeight.w400
-          }),
-          "data": label
-        })
-      ]
+        ]
+      })
     });
   }
 }

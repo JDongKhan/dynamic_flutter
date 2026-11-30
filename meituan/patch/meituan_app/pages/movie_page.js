@@ -80,6 +80,12 @@ export class _MovieView extends StatelessWidget {
               "📽️|电影/影院",
               "🎤|演出",
               "🙂|我的"
+            ],
+            "targets": [
+              "/movie",
+              "/movie",
+              "",
+              "/mine"
             ]
           })))
         ]

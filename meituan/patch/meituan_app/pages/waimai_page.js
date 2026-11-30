@@ -98,7 +98,13 @@ export class _WaimaiView extends StatelessWidget {
           }),
           new MpSubNav({
             "items": vm.subNav,
-            "active": 0
+            "active": 0,
+            "targets": [
+              "/waimai",
+              "/coupon",
+              "/orders",
+              "/mine"
+            ]
           })
         ]
       })

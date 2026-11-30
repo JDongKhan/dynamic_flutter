@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../base/app_navigator.dart';
+import '../viewmodels/simple_vm.dart';
 
 /// 全局配色（与 HTML 原型一致）。
 class MpColors {
@@ -171,13 +172,64 @@ class MpSubHeader extends StatelessWidget {
   }
 }
 
+/// 主 tab 路由集合：这些地址走 `openTab`（原位切主壳 tab），其余走 `openPage`。
+const List<String> _kMainTabRoutes = <String>[
+  MpRoutes.home,
+  MpRoutes.video,
+  MpRoutes.message,
+  MpRoutes.cart,
+  MpRoutes.mine,
+];
+
 /// 场景页底部导航（原生与 JS 共用）。
+///
+/// [targets] 与 [items] 一一对应：主 tab 路由（`/home` `/mine` 等）原地切 tab，
+/// 其余路由 `pushNamed` 进页面；空串 = 该分类暂无页面，点了给轻提示。
+/// 不传 [targets] 时与旧行为一致（纯展示）。
 class MpSubNav extends StatelessWidget {
-  const MpSubNav({super.key, required this.items, required this.active});
+  const MpSubNav({
+    super.key,
+    required this.items,
+    required this.active,
+    this.targets,
+  });
 
   /// 形如「🥡|外卖」的字符串列表。
   final List<String> items;
   final int active;
+
+  /// 每项点击后去的路由（长度与 [items] 对齐，空串表示没有对应页面）。
+  final List<String>? targets;
+
+  /// `🥡|外卖` → `外卖`（没有 `|` 时整串就是文案）。
+  String _labelOf(int index) {
+    final List<String> parts = items[index].split('|');
+    return parts.length > 1 ? parts[1] : (parts.isEmpty ? '' : parts[0]);
+  }
+
+  void _go(int index) {
+    final List<String>? routes = targets;
+    if (routes == null || index >= routes.length) return;
+    final String route = routes[index];
+    if (route.isEmpty) {
+      // 没有独立页面的分类统一落到通用说明页，与「我的」页的承接方式一致：
+      // 点得进去、能看到入口说明，而不是点了没反应。
+      final String label = _labelOf(index);
+      SimpleStore.vm.open(
+        label,
+        label,
+        '「$label」入口已接入路由，演示版本用说明页承接，方便演示点击链路。',
+        '返回',
+      );
+      return;
+    }
+    if (index == active) return;
+    if (_kMainTabRoutes.contains(route)) {
+      AppNavigator.openTab(route);
+      return;
+    }
+    AppNavigator.openPage(route);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -198,29 +250,32 @@ class MpSubNav extends StatelessWidget {
     final icon = parts.isNotEmpty ? parts[0] : '⦿';
     final label = parts.length > 1 ? parts[1] : '';
     final bool on = index == active;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 30,
-          height: 26,
-          decoration: BoxDecoration(
-            color: on ? MpColors.yellow : const Color(0x00000000),
-            borderRadius: BorderRadius.circular(13),
+    return InkWell(
+      onTap: () => _go(index),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 30,
+            height: 26,
+            decoration: BoxDecoration(
+              color: on ? MpColors.yellow : const Color(0x00000000),
+              borderRadius: BorderRadius.circular(13),
+            ),
+            alignment: Alignment.center,
+            child: Text(icon, style: const TextStyle(fontSize: 16)),
           ),
-          alignment: Alignment.center,
-          child: Text(icon, style: const TextStyle(fontSize: 16)),
-        ),
-        const SizedBox(height: 3),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 10,
-            color: on ? const Color(0xFF111111) : const Color(0xFF666666),
-            fontWeight: on ? FontWeight.w600 : FontWeight.w400,
+          const SizedBox(height: 3),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 10,
+              color: on ? const Color(0xFF111111) : const Color(0xFF666666),
+              fontWeight: on ? FontWeight.w600 : FontWeight.w400,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

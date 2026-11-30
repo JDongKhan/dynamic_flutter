@@ -112,7 +112,12 @@ class _TravelView extends StatelessWidget {
               ],
             ),
           ),
-          const MpSubNav(items: ['🏨|酒店旅行', '⭐|收藏浏览', '✦|旅行助手', '📋|行程订单', '🙂|我的'], active: 0),
+          const MpSubNav(
+            items: ['🏨|酒店旅行', '⭐|收藏浏览', '✦|旅行助手', '📋|行程订单', '🙂|我的'],
+            active: 0,
+            // 收藏浏览 / 旅行助手暂无页面；行程订单复用订单页
+            targets: ['/travel', '', '', '/orders', '/mine'],
+          ),
         ],
       ),
     );

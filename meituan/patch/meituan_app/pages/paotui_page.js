@@ -70,6 +70,11 @@ export class _PaotuiView extends StatelessWidget {
               "🏃|跑腿",
               "📋|订单",
               "🙂|我的"
+            ],
+            "targets": [
+              "/paotui",
+              "/orders",
+              "/mine"
             ]
           })))
         ]

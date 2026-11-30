@@ -59,7 +59,14 @@ export class _LeisureView extends StatelessWidget {
               }),
               new MpSubNav({
                 "items": vm.navItems,
-                "active": vm.navActive
+                "active": vm.navActive,
+                "targets": [
+                  "/leisure",
+                  "/coupon",
+                  "/tuangou",
+                  "",
+                  "/orders"
+                ]
               })
             ]
           }),

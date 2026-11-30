@@ -78,6 +78,13 @@ export class _FlashView extends StatelessWidget {
                   "🎟️|神券",
                   "🏠|宅家",
                   "📋|订单"
+                ],
+                "targets": [
+                  "/flash",
+                  "",
+                  "/coupon",
+                  "",
+                  "/orders"
                 ]
               })))
             ]

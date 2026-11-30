@@ -50,7 +50,18 @@ class _LeisureView extends StatelessWidget {
                   ],
                 ),
               ),
-              MpSubNav(items: vm.navItems, active: vm.navActive),
+              MpSubNav(
+                items: vm.navItems,
+                active: vm.navActive,
+                // 休闲玩乐 / 优惠 / 小团 / 附近活动 / 订单
+                targets: const [
+                  '/leisure',
+                  '/coupon',
+                  '/tuangou',
+                  '',
+                  '/orders',
+                ],
+              ),
             ],
           ),
           const Positioned(right: 12, bottom: 96, child: _FloatRank()),

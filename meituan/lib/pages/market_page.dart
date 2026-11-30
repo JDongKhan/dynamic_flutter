@@ -46,7 +46,12 @@ class _MarketView extends StatelessWidget {
               ],
             ),
           ),
-          MpSubNav(items: vm.navItems, active: vm.navActive),
+          MpSubNav(
+            items: vm.navItems,
+            active: vm.navActive,
+            // 推荐 / 分类 / 不回本包退 / 购物车 / 我的
+            targets: const ['/market', '', '', '/cart', '/mine'],
+          ),
         ],
       ),
     );

@@ -55,7 +55,12 @@ class _FlashView extends StatelessWidget {
                   children: _children(vm),
                 ),
               ),
-              const MpSubNav(items: ['⚡|闪购', '🧧|奥雪生日会', '🎟️|神券', '🏠|宅家', '📋|订单'], active: 0),
+              const MpSubNav(
+                items: ['⚡|闪购', '🧧|奥雪生日会', '🎟️|神券', '🏠|宅家', '📋|订单'],
+                active: 0,
+                // 奥雪生日会 / 宅家暂无页面
+                targets: ['/flash', '', '/coupon', '', '/orders'],
+              ),
             ],
           ),
           const Positioned(right: 14, bottom: 96, child: _CartFab()),
