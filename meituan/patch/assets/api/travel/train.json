@@ -1,0 +1,102 @@
+{
+  "dateHead": "11月27日 今天出发",
+  "notice": "购票须知",
+  "depart": "22:26",
+  "fromStation": "南京南站",
+  "arrive": "05:34",
+  "arriveNext": "+1",
+  "toStation": "绍兴站",
+  "duration": "全程7小时8分钟",
+  "transfer": "马鞍山东|芜湖",
+  "transferTime": "换乘2时25分",
+  "warning": "余票紧张 仅剩 1 张，建议尽快下单",
+  "legs": [
+    {
+      "index": 1,
+      "dateText": "11月27日 今天",
+      "code": "C3657",
+      "badge": "静",
+      "departTime": "22:26",
+      "arriveTime": "22:42",
+      "from": "南京南",
+      "to": "马鞍山东",
+      "seats": [
+        {
+          "id": "s11",
+          "name": "二等座",
+          "price": "17",
+          "stock": "有票",
+          "priceNum": 17
+        },
+        {
+          "id": "s12",
+          "name": "一等座",
+          "price": "27",
+          "stock": "有票",
+          "priceNum": 27
+        },
+        {
+          "id": "s13",
+          "name": "无座",
+          "price": "17",
+          "stock": "有票",
+          "priceNum": 17
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "dateText": "11月28日 明天",
+      "code": "V3403",
+      "badge": "",
+      "departTime": "01:07",
+      "arriveTime": "05:34",
+      "from": "芜湖",
+      "to": "绍兴",
+      "seats": [
+        {
+          "id": "s21",
+          "name": "硬座",
+          "price": "53.5",
+          "stock": "1张",
+          "priceNum": 53.5
+        },
+        {
+          "id": "s22",
+          "name": "硬卧",
+          "price": "99.5",
+          "stock": "1张",
+          "priceNum": 99.5
+        },
+        {
+          "id": "s23",
+          "name": "软卧换座",
+          "price": "138",
+          "stock": "6张",
+          "priceNum": 138
+        },
+        {
+          "id": "s24",
+          "name": "软座",
+          "price": "152.5",
+          "stock": "7张",
+          "priceNum": 152.5
+        }
+      ]
+    }
+  ],
+  "transferNote": "异站换乘 请在 2时25分 内完成换乘",
+  "transferHelp": "如何换乘?",
+  "loginTip": "登录12306账号 出票快，成功率高",
+  "loginBtn": "去登录",
+  "passengerTitle": "请选择乘车人",
+  "passengerTip": "填好乘车人信息后即可提交订单",
+  "addPassenger": "添加/修改乘车人（成人/学生/儿童）",
+  "passengerChoices": [
+    "王金东（成人）",
+    "李小雨（成人）",
+    "王恩泽（儿童）"
+  ],
+  "phone": "185 5182 3061",
+  "agreement": "点击提交订单表示已阅读并同意《预订须知》《服务协议》《个人信息授权声明》"
+}

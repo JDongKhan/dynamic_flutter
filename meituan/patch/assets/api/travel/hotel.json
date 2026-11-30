@@ -1,0 +1,161 @@
+{
+  "gallery": [
+    {
+      "image": "assets/hotel_ext.jpg",
+      "tab": "封面"
+    },
+    {
+      "image": "assets/hotel_king.jpg",
+      "tab": "房间"
+    },
+    {
+      "image": "assets/buffet.jpg",
+      "tab": "餐饮"
+    },
+    {
+      "image": "assets/hotel_twin.jpg",
+      "tab": "商务"
+    },
+    {
+      "image": "assets/lake.jpg",
+      "tab": "相册"
+    }
+  ],
+  "live": true,
+  "name": "锦江之星(绍兴柯桥万达广场会展中心店)",
+  "type": "经济型",
+  "opened": "2013年开业",
+  "brand": "锦江旗下",
+  "crown": true,
+  "sales": "3万+",
+  "salesLabel": "销量",
+  "latest": "7分钟前",
+  "latestLabel": "最新预订",
+  "amenities": [
+    {
+      "icon": "🛏",
+      "label": "品牌床垫"
+    },
+    {
+      "icon": "🅿️",
+      "label": "免费停车场"
+    },
+    {
+      "icon": "♿",
+      "label": "无障碍客房"
+    }
+  ],
+  "rating": "4.7",
+  "ratingWord": "棒",
+  "reviews": "5285条",
+  "quote": "“机器人送货超有特色”",
+  "distance": "距明珠广场地铁站驾车1.6公里，约6分钟",
+  "address": "柯桥地区·金柯桥大道1388...",
+  "coupons": [
+    "支付红包5",
+    "支付红包10",
+    "支付红包5",
+    "支付红包"
+  ],
+  "tabs": [
+    "预订",
+    "评价",
+    "设施",
+    "周边"
+  ],
+  "date": {
+    "checkIn": "11月27日",
+    "inLabel": "今天",
+    "nights": "1晚",
+    "checkOut": "11月28日",
+    "outLabel": "明天",
+    "rooms": "1间 · 1人"
+  },
+  "quickChips": [
+    "黄金会员",
+    "今夜特价",
+    "大床房",
+    "双床房"
+  ],
+  "rooms": [
+    {
+      "id": "r1",
+      "name": "高级大床",
+      "hint": "柔光窗帘映衬宁静舒适大床",
+      "image": "assets/hotel_king.jpg",
+      "desc": "1张1.8米大床 | 16-20m² | 2人入住",
+      "policy": "无早餐 | 不可取消",
+      "tags": [
+        "住就送·20元券包",
+        "部分无窗",
+        "确认较快"
+      ],
+      "price": 119,
+      "left": 2,
+      "breakfast": "无早餐",
+      "window": "窗户较小",
+      "smoke": "禁烟",
+      "cancel": "不可取消",
+      "confirm": "预计5分钟确认"
+    },
+    {
+      "id": "r2",
+      "name": "标准双床房",
+      "hint": "双床独立，朋友结伴更从容",
+      "image": "assets/hotel_twin.jpg",
+      "desc": "2张1.2米单人床 | 18-22m² | 2人入住",
+      "policy": "无早餐 | 不可取消",
+      "tags": [
+        "住就送·20元券包",
+        "确认较快"
+      ],
+      "price": 139,
+      "left": 3,
+      "breakfast": "无早餐",
+      "window": "有窗",
+      "smoke": "禁烟",
+      "cancel": "不可取消",
+      "confirm": "预计5分钟确认"
+    },
+    {
+      "id": "r3",
+      "name": "商务大床房",
+      "hint": "含双人早餐，出差入住更省心",
+      "image": "assets/hotel_room.jpg",
+      "desc": "1张1.8米大床 | 20-24m² | 2人入住",
+      "policy": "含双早 | 可取消",
+      "tags": [
+        "住就送·20元券包",
+        "含早餐"
+      ],
+      "price": 179,
+      "left": 5,
+      "breakfast": "含双早",
+      "window": "有窗",
+      "smoke": "禁烟",
+      "cancel": "可取消",
+      "confirm": "预计5分钟确认"
+    }
+  ],
+  "member": {
+    "level": "黄金会员",
+    "stars": 4,
+    "noDiscount": "暂无可用优惠",
+    "benefits": [
+      {
+        "title": "延迟退房至14:00",
+        "sub": "安心离店不匆忙"
+      },
+      {
+        "title": "提前入住4小时",
+        "sub": "有空房先入住"
+      }
+    ]
+  },
+  "roomTip": "客房紧张 该客房仅剩最后1间，马上下单以免错失！",
+  "guest": {
+    "name": "王金东",
+    "phone": "185 5182 3061",
+    "arrive": "11月27日 21:00前"
+  }
+}

@@ -179,6 +179,9 @@ class DynamicConfig {
           if (entity is! File) continue;
           final rel = _relativeTo(root, entity.path);
           if (rel == null) continue;
+          // 隐藏文件/目录（.DS_Store、.git 等）不进补丁：归档同样会忽略它们，
+          // 收进来只会造成「patch 目录有、zip 里没有」的假不一致。
+          if (rel.split('/').any((s) => s.startsWith('.'))) continue;
           matched = true;
           hit.add(rel);
         }

@@ -1,0 +1,525 @@
+{
+  "menus": {
+    "lucai": {
+      "notice": "支持校园送，送到林大楼下，本店食品都可真空包装，代发全国快递",
+      "packFee": 1.9,
+      "deliveryFee": 3.4,
+      "eta": "20:11-20:21",
+      "avgEta": "平均15分钟",
+      "coupons": [
+        { "title": "神券", "amount": "¥11", "cond": "满32可用" },
+        { "title": "领", "amount": "¥2", "cond": "" }
+      ],
+      "promos": ["免配送费", "29减2", "49减4", "69减6", "89减8", "119减10", "有赠品"],
+      "categories": [
+        { "id": "rec", "name": "推荐", "emoji": "🍱" },
+        { "id": "new", "name": "爆款新品", "emoji": "🔥" },
+        { "id": "set", "name": "招牌套餐", "emoji": "🍚" },
+        { "id": "luya", "name": "特色卤鸭", "emoji": "🦆" },
+        { "id": "luwei", "name": "招牌卤味", "emoji": "🥘" },
+        { "id": "chicken", "name": "美味卤鸡", "emoji": "🍗" },
+        { "id": "duck", "name": "北京烤鸭", "emoji": "🦆" },
+        { "id": "cold", "name": "爽口凉菜", "emoji": "🥗" },
+        { "id": "drink", "name": "酒水饮料", "emoji": "🥤" }
+      ],
+      "dishes": [
+        {
+          "id": "d101",
+          "cat": "set",
+          "rec": true,
+          "name": "烤鸭饭(烤鸭+米饭+素拼+饮)",
+          "image": "assets/duck.jpg",
+          "sales": "月售5",
+          "price": 25.8,
+          "origin": 36.9,
+          "tags": ["招牌", "套餐"],
+          "desc": "精致香米饭1碗+素拼+脆皮烤鸭+冰红茶",
+          "button": "选套餐",
+          "combo": [
+            { "name": "精致香米饭1碗", "spec": "400克", "image": "assets/food_table.jpg" },
+            { "name": "素拼一份", "spec": "1碗", "image": "assets/food_table.jpg" },
+            { "name": "脆皮烤鸭。", "spec": "小份", "image": "assets/duck.jpg" },
+            { "name": "康师傅冰红茶一盒250ml", "spec": "250克", "image": "assets/cola.jpg" }
+          ]
+        },
+        {
+          "id": "d102",
+          "cat": "duck",
+          "rec": true,
+          "name": "脆皮烤鸭。",
+          "image": "assets/duck.jpg",
+          "sales": "月售15",
+          "price": 16.9,
+          "origin": 23.9,
+          "tags": ["招牌", "点评网友推荐"],
+          "desc": "肉质细嫩，上等果木",
+          "button": "选规格",
+          "specs": [
+            { "name": "小份", "desc": "约半斤", "price": 16.9, "origin": 23.9 },
+            { "name": "整只", "desc": "约两斤", "price": 32.9, "origin": 45.9 }
+          ]
+        },
+        {
+          "id": "d103",
+          "cat": "luya",
+          "rec": true,
+          "name": "招牌卤鸭腿",
+          "image": "assets/duck.jpg",
+          "sales": "月售28",
+          "price": 12.9,
+          "origin": 15.9,
+          "tags": ["热销"],
+          "desc": "老卤慢炖，入味不柴",
+          "button": ""
+        },
+        {
+          "id": "d104",
+          "cat": "luwei",
+          "rec": true,
+          "name": "卤味拼盘(鸭胗+鸭翅+豆干)",
+          "image": "assets/meat_platter.jpg",
+          "sales": "月售41",
+          "price": 22.9,
+          "origin": 28.9,
+          "tags": ["招牌"],
+          "desc": "三拼小份，下酒下饭",
+          "button": "选规格",
+          "specs": [
+            { "name": "小份", "desc": "2-3人", "price": 22.9, "origin": 28.9 },
+            { "name": "大份", "desc": "4-5人", "price": 39.9, "origin": 48.9 }
+          ]
+        },
+        {
+          "id": "d105",
+          "cat": "chicken",
+          "rec": false,
+          "name": "卤鸡爪(6只)",
+          "image": "assets/food_table.jpg",
+          "sales": "月售33",
+          "price": 9.9,
+          "origin": 12.9,
+          "tags": ["热销"],
+          "desc": "软糯脱骨，越啃越香",
+          "button": ""
+        },
+        {
+          "id": "d106",
+          "cat": "duck",
+          "rec": false,
+          "name": "北京烤鸭(半只)",
+          "image": "assets/duck.jpg",
+          "sales": "月售12",
+          "price": 39.9,
+          "origin": 49.9,
+          "tags": ["招牌", "堂食同款"],
+          "desc": "果木现烤，片皮上桌",
+          "button": "选规格",
+          "specs": [
+            { "name": "半只", "desc": "2-3人", "price": 39.9, "origin": 49.9 },
+            { "name": "整只", "desc": "4-6人", "price": 69.9, "origin": 88.9 }
+          ]
+        },
+        {
+          "id": "d107",
+          "cat": "cold",
+          "rec": false,
+          "name": "凉拌黄瓜",
+          "image": "assets/food_table.jpg",
+          "sales": "月售60",
+          "price": 6.9,
+          "origin": 8.9,
+          "tags": [],
+          "desc": "清爽解腻，蒜香开胃",
+          "button": ""
+        },
+        {
+          "id": "d108",
+          "cat": "cold",
+          "rec": false,
+          "name": "老醋花生",
+          "image": "assets/food_table.jpg",
+          "sales": "月售45",
+          "price": 8.9,
+          "origin": 10.9,
+          "tags": [],
+          "desc": "酸甜脆口，配酒一绝",
+          "button": ""
+        },
+        {
+          "id": "d109",
+          "cat": "drink",
+          "rec": false,
+          "name": "康师傅冰红茶 250ml",
+          "image": "assets/cola.jpg",
+          "sales": "月售120",
+          "price": 3,
+          "origin": 3.5,
+          "tags": [],
+          "desc": "冰爽解辣",
+          "button": ""
+        },
+        {
+          "id": "d110",
+          "cat": "set",
+          "rec": true,
+          "name": "卤味双人餐",
+          "image": "assets/meat_platter.jpg",
+          "sales": "月售9",
+          "price": 45.8,
+          "origin": 59.8,
+          "tags": ["套餐", "超值"],
+          "desc": "卤味拼盘+米饭2碗+冰红茶2盒",
+          "button": "选套餐",
+          "combo": [
+            { "name": "卤味拼盘(小份)", "spec": "1份", "image": "assets/meat_platter.jpg" },
+            { "name": "精致香米饭", "spec": "2碗", "image": "assets/food_table.jpg" },
+            { "name": "康师傅冰红茶", "spec": "2盒", "image": "assets/cola.jpg" }
+          ]
+        },
+        {
+          "id": "d111",
+          "cat": "new",
+          "rec": false,
+          "name": "新品·椒盐鸭架",
+          "image": "assets/duck.jpg",
+          "sales": "月售3",
+          "price": 13.9,
+          "origin": 16.9,
+          "tags": ["新品"],
+          "desc": "椒香酥脆，越嚼越香",
+          "button": ""
+        }
+      ]
+    },
+    "bbq": {
+      "notice": "夜宵档口现点现烤，出餐约20分钟，辣度可在备注里说明",
+      "packFee": 2,
+      "deliveryFee": 3,
+      "eta": "20:18-20:28",
+      "avgEta": "平均22分钟",
+      "coupons": [
+        { "title": "神券", "amount": "¥12", "cond": "满33可用" },
+        { "title": "领", "amount": "¥3", "cond": "" }
+      ],
+      "promos": ["免配送费", "满49减10", "满89减20", "新客减2"],
+      "categories": [
+        { "id": "rec", "name": "推荐", "emoji": "🔥" },
+        { "id": "chuan", "name": "招牌烤串", "emoji": "🍢" },
+        { "id": "kao", "name": "烤物大件", "emoji": "🍗" },
+        { "id": "su", "name": "素菜凉菜", "emoji": "🥬" },
+        { "id": "drink", "name": "酒水饮料", "emoji": "🍺" }
+      ],
+      "dishes": [
+        {
+          "id": "b201",
+          "cat": "chuan",
+          "rec": true,
+          "name": "羊肉串(10串)",
+          "image": "assets/skewers.jpg",
+          "sales": "月售800+",
+          "price": 26.9,
+          "origin": 32.9,
+          "tags": ["招牌", "现串"],
+          "desc": "现切现串，孜然飘香",
+          "button": ""
+        },
+        {
+          "id": "b202",
+          "cat": "chuan",
+          "rec": true,
+          "name": "烤鸡翅(2只)",
+          "image": "assets/skewers.jpg",
+          "sales": "月售420",
+          "price": 12.9,
+          "origin": 15.9,
+          "tags": ["热销"],
+          "desc": "外焦里嫩",
+          "button": ""
+        },
+        {
+          "id": "b203",
+          "cat": "kao",
+          "rec": true,
+          "name": "烤茄子(蒜蓉)",
+          "image": "assets/food_table.jpg",
+          "sales": "月售260",
+          "price": 9.9,
+          "origin": 12.9,
+          "tags": [],
+          "desc": "蒜蓉铺满，软糯多汁",
+          "button": ""
+        },
+        {
+          "id": "b204",
+          "cat": "kao",
+          "rec": false,
+          "name": "新疆大盘鸡",
+          "image": "assets/food_table.jpg",
+          "sales": "月售90",
+          "price": 48,
+          "origin": 58,
+          "tags": ["招牌"],
+          "desc": "土豆入味，皮带面管够",
+          "button": "选规格",
+          "specs": [
+            { "name": "中份", "desc": "2-3人", "price": 48, "origin": 58 },
+            { "name": "大份", "desc": "4-5人", "price": 78, "origin": 92 }
+          ]
+        },
+        {
+          "id": "b205",
+          "cat": "su",
+          "rec": false,
+          "name": "烤韭菜",
+          "image": "assets/food_table.jpg",
+          "sales": "月售310",
+          "price": 6.9,
+          "origin": 8.9,
+          "tags": [],
+          "desc": "一把十串",
+          "button": ""
+        },
+        {
+          "id": "b206",
+          "cat": "su",
+          "rec": false,
+          "name": "大拌菜",
+          "image": "assets/food_table.jpg",
+          "sales": "月售180",
+          "price": 12.9,
+          "origin": 15.9,
+          "tags": [],
+          "desc": "酸甜爽口，解腻",
+          "button": ""
+        },
+        {
+          "id": "b207",
+          "cat": "drink",
+          "rec": false,
+          "name": "乌苏啤酒 620ml",
+          "image": "assets/beer.jpg",
+          "sales": "月售520",
+          "price": 8,
+          "origin": 10,
+          "tags": [],
+          "desc": "冰镇更爽",
+          "button": ""
+        },
+        {
+          "id": "b208",
+          "cat": "chuan",
+          "rec": false,
+          "name": "烤玉米(整根)",
+          "image": "assets/food_table.jpg",
+          "sales": "月售150",
+          "price": 5.9,
+          "origin": 7.9,
+          "tags": [],
+          "desc": "甜糯多汁",
+          "button": ""
+        }
+      ]
+    },
+    "fast": {
+      "notice": "现做现炸，建议尽快食用；需要番茄酱请备注",
+      "packFee": 1.5,
+      "deliveryFee": 2.5,
+      "eta": "20:09-20:19",
+      "avgEta": "平均13分钟",
+      "coupons": [
+        { "title": "神券", "amount": "¥8", "cond": "满30可用" },
+        { "title": "领", "amount": "¥2", "cond": "" }
+      ],
+      "promos": ["免配送费", "0元起送", "满40减12", "有赠品"],
+      "categories": [
+        { "id": "rec", "name": "推荐", "emoji": "🍔" },
+        { "id": "burger", "name": "汉堡卷", "emoji": "🍔" },
+        { "id": "snack", "name": "小食", "emoji": "🍟" },
+        { "id": "drink", "name": "饮料", "emoji": "🥤" }
+      ],
+      "dishes": [
+        {
+          "id": "f301",
+          "cat": "rec",
+          "rec": true,
+          "name": "巨无霸套餐",
+          "image": "assets/burger.jpg",
+          "sales": "月售1200+",
+          "price": 29.9,
+          "origin": 39.9,
+          "tags": ["招牌", "套餐"],
+          "desc": "巨无霸+中薯条+中可乐",
+          "button": "选套餐",
+          "combo": [
+            { "name": "巨无霸", "spec": "1个", "image": "assets/burger.jpg" },
+            { "name": "中薯条", "spec": "1份", "image": "assets/food_table.jpg" },
+            { "name": "可口可乐(中)", "spec": "1杯", "image": "assets/cola.jpg" }
+          ]
+        },
+        {
+          "id": "f302",
+          "cat": "burger",
+          "rec": true,
+          "name": "麦辣鸡腿堡",
+          "image": "assets/burger.jpg",
+          "sales": "月售980",
+          "price": 18.9,
+          "origin": 24.9,
+          "tags": ["热销"],
+          "desc": "整块鸡腿肉，香辣过瘾",
+          "button": ""
+        },
+        {
+          "id": "f303",
+          "cat": "burger",
+          "rec": false,
+          "name": "双层吉士汉堡",
+          "image": "assets/burger.jpg",
+          "sales": "月售760",
+          "price": 22.9,
+          "origin": 28.9,
+          "tags": [],
+          "desc": "双层牛肉，芝士浓郁",
+          "button": ""
+        },
+        {
+          "id": "f304",
+          "cat": "snack",
+          "rec": true,
+          "name": "中薯条",
+          "image": "assets/food_table.jpg",
+          "sales": "月售1500+",
+          "price": 10.9,
+          "origin": 13.9,
+          "tags": ["热销"],
+          "desc": "外脆里糯",
+          "button": ""
+        },
+        {
+          "id": "f305",
+          "cat": "snack",
+          "rec": false,
+          "name": "麦乐鸡(5块)",
+          "image": "assets/food_table.jpg",
+          "sales": "月售880",
+          "price": 12.9,
+          "origin": 15.9,
+          "tags": [],
+          "desc": "配番茄酱",
+          "button": ""
+        },
+        {
+          "id": "f306",
+          "cat": "drink",
+          "rec": false,
+          "name": "可口可乐(中)",
+          "image": "assets/cola.jpg",
+          "sales": "月售1300+",
+          "price": 8.9,
+          "origin": 10.9,
+          "tags": [],
+          "desc": "加冰更爽",
+          "button": ""
+        }
+      ]
+    },
+    "drink": {
+      "notice": "现制饮品，建议尽快饮用；冰量/糖度请在备注里说明",
+      "packFee": 1,
+      "deliveryFee": 2,
+      "eta": "20:08-20:18",
+      "avgEta": "平均12分钟",
+      "coupons": [
+        { "title": "神券", "amount": "¥6", "cond": "满25可用" },
+        { "title": "领", "amount": "¥2", "cond": "" }
+      ],
+      "promos": ["免配送费", "第二杯半价", "满2件6折", "每日首单立减"],
+      "categories": [
+        { "id": "rec", "name": "推荐", "emoji": "☕" },
+        { "id": "coffee", "name": "咖啡", "emoji": "☕" },
+        { "id": "tea", "name": "果茶奶茶", "emoji": "🧋" },
+        { "id": "snack", "name": "小食", "emoji": "🥐" }
+      ],
+      "dishes": [
+        {
+          "id": "k401",
+          "cat": "coffee",
+          "rec": true,
+          "name": "生椰拿铁",
+          "image": "assets/latte.jpg",
+          "sales": "月售2100+",
+          "price": 13.9,
+          "origin": 19.9,
+          "tags": ["招牌", "热销"],
+          "desc": "椰香浓郁，冰爽顺滑",
+          "button": ""
+        },
+        {
+          "id": "k402",
+          "cat": "coffee",
+          "rec": true,
+          "name": "茉莉花香拿铁",
+          "image": "assets/latte.jpg",
+          "sales": "月售1600+",
+          "price": 12.9,
+          "origin": 18.9,
+          "tags": ["新品"],
+          "desc": "茉莉茶香撞上浓缩",
+          "button": ""
+        },
+        {
+          "id": "k403",
+          "cat": "tea",
+          "rec": true,
+          "name": "杨枝甘露",
+          "image": "assets/drinks_row.jpg",
+          "sales": "月售900",
+          "price": 15.9,
+          "origin": 21.9,
+          "tags": ["招牌"],
+          "desc": "芒果+西柚+西米",
+          "button": ""
+        },
+        {
+          "id": "k404",
+          "cat": "tea",
+          "rec": false,
+          "name": "柠檬茶",
+          "image": "assets/lemonade.jpg",
+          "sales": "月售750",
+          "price": 9.9,
+          "origin": 13.9,
+          "tags": [],
+          "desc": "手打柠檬，酸爽解渴",
+          "button": ""
+        },
+        {
+          "id": "k405",
+          "cat": "tea",
+          "rec": false,
+          "name": "珍珠奶茶",
+          "image": "assets/drinks_row.jpg",
+          "sales": "月售1100+",
+          "price": 12.9,
+          "origin": 16.9,
+          "tags": ["热销"],
+          "desc": "黑糖珍珠，奶香足",
+          "button": ""
+        },
+        {
+          "id": "k406",
+          "cat": "snack",
+          "rec": false,
+          "name": "现烤可颂",
+          "image": "assets/food_table.jpg",
+          "sales": "月售260",
+          "price": 8.9,
+          "origin": 11.9,
+          "tags": [],
+          "desc": "黄油香浓，配咖啡",
+          "button": ""
+        }
+      ]
+    }
+  }
+}

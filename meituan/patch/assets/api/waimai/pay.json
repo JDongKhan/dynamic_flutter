@@ -1,0 +1,42 @@
+{
+  "redPacket": { "amount": 3, "title": "美团红包", "desc": "新客无门槛红包" },
+  "invoice": "未选择",
+  "rights": ["号码保护", "放心吃", "青山公益"],
+  "groups": [
+    {
+      "title": "",
+      "rows": [
+        {
+          "id": "quick",
+          "tag": "⚡",
+          "title": "极速支付",
+          "desc": "享月付专属立减",
+          "cut": 0.02
+        },
+        {
+          "id": "monthly",
+          "tag": "月付",
+          "title": "美团月付（信贷服务）",
+          "desc": "先消费后还款",
+          "cut": 0.04
+        }
+      ]
+    },
+    {
+      "title": "美团支付",
+      "rows": [
+        { "id": "cmbCredit", "tag": "⚡", "title": "招商银行信用卡 (4551)", "desc": "", "cut": 0 },
+        { "id": "cmbDebit", "tag": "⚡", "title": "招商银行储蓄卡 (8183)", "desc": "", "cut": 0 }
+      ],
+      "more": "更多美团支付方式"
+    },
+    {
+      "title": "",
+      "rows": [
+        { "id": "wechat", "tag": "💚", "title": "微信支付", "desc": "", "cut": 0 },
+        { "id": "friend", "tag": "👥", "title": "找人代付", "desc": "", "cut": 0 }
+      ],
+      "more": "更多支付方式"
+    }
+  ]
+}

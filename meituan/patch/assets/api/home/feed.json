@@ -1,0 +1,105 @@
+{
+  "filters": ["推荐", "附近", "销量"],
+  "items": [
+    {
+      "type": "food",
+      "image": "assets/food_table.jpg",
+      "tag": "团购",
+      "distance": "· 2.1km",
+      "title": "神券 | 清味小厨3-4人餐",
+      "desc": "近期买过2次 100%好评",
+      "price": 139,
+      "cut": "已减281元",
+      "distanceKm": 2.1,
+      "sales": 2100
+    },
+    {
+      "type": "cut",
+      "image": "assets/meat_platter.jpg",
+      "title": "【5盒肉双原切】\n火锅大口吃肉不心疼3-4人餐",
+      "subtitle": "新客立减 · 免配送费",
+      "distanceKm": 3.2,
+      "sales": 860
+    },
+    {
+      "type": "food",
+      "image": "assets/burger.jpg",
+      "tag": "外卖",
+      "distance": "· 0.8km",
+      "title": "双层芝士牛肉堡 + 可乐",
+      "desc": "月售 3000+ 好评率 98%",
+      "price": 25.9,
+      "cut": "已减12元",
+      "distanceKm": 0.8,
+      "sales": 3200
+    },
+    {
+      "type": "cut",
+      "image": "assets/buffet.jpg",
+      "title": "【工作日午市】单人自助烤肉畅吃",
+      "subtitle": "到店免预约 · 随时退",
+      "distanceKm": 1.6,
+      "sales": 540
+    },
+    {
+      "type": "food",
+      "image": "assets/duck.jpg",
+      "tag": "团购",
+      "distance": "· 3.5km",
+      "title": "招牌北京烤鸭 2-3 人套餐",
+      "desc": "百年老字号 · 送鸭架",
+      "price": 128,
+      "cut": "已减120元",
+      "distanceKm": 3.5,
+      "sales": 760
+    },
+    {
+      "type": "cut",
+      "image": "assets/escape.jpg",
+      "title": "沉浸式密室逃脱 4 人通票",
+      "subtitle": "新客立减 30 元",
+      "distanceKm": 4.2,
+      "sales": 210
+    },
+    {
+      "type": "food",
+      "image": "assets/latte.jpg",
+      "tag": "外卖",
+      "distance": "· 0.5km",
+      "title": "生椰拿铁 2 杯特惠",
+      "desc": "30 分钟送达",
+      "price": 19.9,
+      "cut": "已减15元",
+      "distanceKm": 0.5,
+      "sales": 5100
+    },
+    {
+      "type": "cut",
+      "image": "assets/spa.jpg",
+      "title": "轻奢 SPA 全身舒缓 90 分钟",
+      "subtitle": "到店可约 · 不满意重做",
+      "distanceKm": 2.8,
+      "sales": 380
+    },
+    {
+      "type": "food",
+      "image": "assets/cherries.jpg",
+      "tag": "闪购",
+      "distance": "· 1.2km",
+      "title": "智利车厘子 2J 级 500g",
+      "desc": "当季现摘 · 坏果包赔",
+      "price": 49.9,
+      "cut": "已减20元",
+      "distanceKm": 1.2,
+      "sales": 1800
+    },
+    {
+      "type": "cut",
+      "image": "assets/veg.jpg",
+      "title": "有机蔬菜周卡 7 种时蔬",
+      "subtitle": "产地直发 · 次日达",
+      "distanceKm": 5.1,
+      "sales": 620
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "specials": [
+    {
+      "id": "mcd",
+      "image": "assets/burger.jpg",
+      "shop": "麦当劳",
+      "desc": "【升级加薯】随心配1",
+      "price": "13",
+      "tag": "已抢52%",
+      "corner": "特色堡4选1"
+    },
+    {
+      "id": "tasiting",
+      "image": "assets/burger.jpg",
+      "shop": "塔斯汀中国汉堡",
+      "desc": "【爆款汉堡】单堡4",
+      "price": "7",
+      "tag": "5.6折",
+      "corner": "特色堡4选1"
+    },
+    {
+      "id": "mixue",
+      "image": "assets/lemonade.jpg",
+      "shop": "蜜雪冰城",
+      "desc": "满杯百香果",
+      "price": "6",
+      "tag": "8.8折"
+    },
+    {
+      "id": "guoquan",
+      "image": "assets/meat_platter.jpg",
+      "shop": "锅圈食汇火锅",
+      "desc": "8选3火锅丸子",
+      "price": "9",
+      "tag": "6.6折",
+      "corner": "送3盒丸子"
+    }
+  ],
+  "cats": [
+    { "emoji": "🔥", "label": "推荐", "c1": 4294961609, "c2": 4294955146 },
+    { "emoji": "🍽️", "label": "美食", "c1": 4294960853, "c2": 4294951838 },
+    { "emoji": "🎡", "label": "休闲玩乐", "c1": 4294175231, "c2": 4292264703 },
+    { "emoji": "💇", "label": "丽人美发", "c1": 4294960368, "c2": 4294950873 },
+    { "emoji": "💆", "label": "按摩足疗", "c1": 4294961654, "c2": 4294951138 },
+    { "emoji": "🧋", "label": "奶茶咖啡", "c1": 4293457382, "c2": 4291029182 }
+  ],
+  "chips": ["附近", "排序", "1km内", "神券膨胀", "上新推荐", "高"],
+  "deals": [
+    {
+      "id": "qiucuihua",
+      "image": "assets/tuangou_deal.jpg",
+      "title": "【惠锅限量】单人牛肉无限续自助火锅（不含锅底/小料）",
+      "sub": "热卖1万+ | 含推荐菜雪花上脑、极上脆骨",
+      "rating": "4.4分",
+      "shop": "南京万寿店",
+      "distance": "4.2km",
+      "price": "58",
+      "discount": "2.2折",
+      "oldPrice": "¥276",
+      "tag": "特价团"
+    },
+    {
+      "id": "huanle",
+      "image": "assets/buffet.jpg",
+      "title": "欢乐牧场主题自助料理【双人畅吃】原切牛肉 + 烤生蚝 + 牛排",
+      "sub": "热卖1万+ | 含推荐菜红虾、烤生蚝",
+      "rating": "4.8分",
+      "shop": "山西路烤肉自助好评第1名",
+      "distance": "5.7km",
+      "price": "149",
+      "discount": "5.9折",
+      "oldPrice": "¥256",
+      "tag": "特价团"
+    },
+    {
+      "id": "guoquan",
+      "image": "assets/meat_platter.jpg",
+      "title": "锅圈食汇【8选3】火锅丸子组合 送3盒丸子 家庭囤货装",
+      "sub": "热卖8000+ | 含推荐菜撒尿牛丸、鱼豆腐",
+      "rating": "4.7分",
+      "shop": "锅圈食汇(月苑南路店)",
+      "distance": "1.3km",
+      "price": "9",
+      "discount": "6.6折",
+      "oldPrice": "¥14",
+      "tag": "特价团"
+    }
+  ]
+}

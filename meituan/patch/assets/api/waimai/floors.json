@@ -1,0 +1,15 @@
+{
+  "floors": [
+    { "id": "cats", "type": "cats", "file": "assets/api/waimai/cats.json" },
+    { "id": "promos", "type": "promos", "file": "assets/api/waimai/promos.json" },
+    { "id": "coffee", "type": "banner", "file": "assets/api/waimai/banner.json" },
+    {
+      "id": "nearby",
+      "type": "sectionTitle",
+      "title": "附近商家",
+      "subtitle": "特价外卖",
+      "badge": "一键下单"
+    },
+    { "id": "merchants", "type": "merchants", "file": "assets/api/waimai/merchants.json" }
+  ]
+}

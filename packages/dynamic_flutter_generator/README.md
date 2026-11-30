@@ -101,7 +101,8 @@ path, so the runtime `JsAssets` lookup by the original key hits the patch copy.
 Every entry must be a project-relative path starting with `assets/` (`patch/assets/`
 is owned exclusively by the resource builder). Directories matched by a glob are
 skipped, duplicate hits are de-duplicated and sorted, and unmatched / invalid
-patterns emit a build warning. `patch/assets/` is reconciled on every build:
+patterns emit a build warning. Hidden files and directories (any path segment
+starting with `.`, e.g. `.DS_Store`) are ignored. `patch/assets/` is reconciled on every build:
 files not matched by the current config (and empty directories) are deleted, and
 the archive zip is invalidated/rebuilt when anything was removed. `jsDir` only
 changes where `ui_third_party_js` scans; the output layout

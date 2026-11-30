@@ -1,0 +1,42 @@
+{
+  "tabs": ["畅听", "小说", "游戏", "短剧", "推荐"],
+  "activeTab": 4,
+  "items": [
+    {
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+      "cover": "assets/skewers.jpg",
+      "title": "误把神药当成登徒子",
+      "subtitle": "第1集 | 误把神药当成登徒子-第1集",
+      "author": "@短剧小剧场",
+      "likes": "12.3万",
+      "tags": ["现代", "爱情", "神医"]
+    },
+    {
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+      "cover": "assets/escape.jpg",
+      "title": "深夜食堂的隐藏菜单",
+      "subtitle": "第2集 | 深夜食堂-第2集",
+      "author": "@城市观察",
+      "likes": "8.6万",
+      "tags": ["美食", "治愈"]
+    },
+    {
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+      "cover": "assets/lake.jpg",
+      "title": "周末去湖边露营吧",
+      "subtitle": "第3集 | 湖边露营-第3集",
+      "author": "@户外日记",
+      "likes": "5.1万",
+      "tags": ["旅行", "露营"]
+    },
+    {
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+      "cover": "assets/spa.jpg",
+      "title": "90 分钟全身舒缓",
+      "subtitle": "第4集 | 轻奢 SPA-第4集",
+      "author": "@松弛指南",
+      "likes": "3.4万",
+      "tags": ["生活", "解压"]
+    }
+  ]
+}
