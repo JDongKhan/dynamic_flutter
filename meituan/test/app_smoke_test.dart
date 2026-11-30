@@ -5,8 +5,7 @@ import 'package:meituan_app/app.dart';
 import 'package:meituan_app/base/api_client.dart';
 import 'package:meituan_app/base/mp_tab_host.dart';
 import 'package:meituan_app/base/mp_tab_host_impl.dart';
-import 'package:meituan_app/base/route_mode_service.dart';
-import 'package:meituan_app/base/route_registry.dart';
+import 'support/native_routes.dart';
 
 /// 最小首页楼层数据（测试不依赖 asset 加载）。
 Future<Object?> _fakeFetch(String path) async {
@@ -132,9 +131,7 @@ void main() {
     MpApi.fetcher = _fakeFetch;
     // 主壳只通过注入的 builder 取 tab 内容（与 main() 的装配一致）。
     installTabHost();
-    for (final info in mpRouteInfos) {
-      await RouteModeService.instance.setMode(info.route, RouteModeService.modeNative);
-    }
+    await useNativeRoutes();
   });
 
   tearDown(() {

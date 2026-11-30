@@ -7,8 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:meituan_app/app.dart';
 import 'package:meituan_app/base/api_client.dart';
 import 'package:meituan_app/base/app_routes.dart';
-import 'package:meituan_app/base/route_mode_service.dart';
-import 'package:meituan_app/base/route_registry.dart';
+import 'support/native_routes.dart';
 import 'package:meituan_app/pages/tuangou_page.dart';
 import 'package:meituan_app/viewmodels/tuangou_vm.dart';
 
@@ -111,12 +110,7 @@ void main() {
     // 五屏共用单例 VM（模块只求值一次）：进测试前先加载好数据。
     await TuangouStore.vm.load();
     JsRuntimeManager.navigatorKey = appNavigatorKey;
-    for (final info in mpRouteInfos) {
-      await RouteModeService.instance.setMode(
-        info.route,
-        RouteModeService.modeNative,
-      );
-    }
+    await useNativeRoutes();
   });
 
   tearDown(() {

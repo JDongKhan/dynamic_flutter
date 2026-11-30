@@ -5,8 +5,7 @@ import 'package:meituan_app/app.dart';
 import 'package:meituan_app/base/api_client.dart';
 import 'package:meituan_app/base/mp_tab_host.dart';
 import 'package:meituan_app/base/mp_tab_host_impl.dart';
-import 'package:meituan_app/base/route_mode_service.dart';
-import 'package:meituan_app/base/route_registry.dart';
+import 'support/native_routes.dart';
 
 /// 酒店旅行两条链路用的最小假数据：首页入口 + 酒店 / 房型 / 火车方案 / 车次详情。
 Future<Object?> _fakeFetch(String path) async {
@@ -234,12 +233,7 @@ void main() {
   setUp(() async {
     MpApi.fetcher = _fakeFetch;
     installTabHost();
-    for (final info in mpRouteInfos) {
-      await RouteModeService.instance.setMode(
-        info.route,
-        RouteModeService.modeNative,
-      );
-    }
+    await useNativeRoutes();
   });
 
   tearDown(() {
