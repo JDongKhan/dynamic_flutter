@@ -1,14 +1,12 @@
 # 项目级动态配置（可选）。文件不存在时与下面「全部留空」等价：
 # 不打包任何资源、三方库 JS 源码目录为 js。
 
-# 需要随补丁包下发的资源（相对项目根，必须以 assets/ 开头，支持 glob：*、**、?）。
+# 需要随补丁包下发的资源（相对项目根，支持 glob：*、**、?；必须以 assets/ 开头）。
 # 命中文件会按原相对路径拷贝到 patch/<相对路径>，并随 <pubspec name>.zip 发布；
-# 补丁启用后运行时 JsAssets 按同 key 命中（如 assets/tuangou_hero.jpg）。
-# patch/assets/ 是资源 builder 独占目录：每次构建自动清理未命中的文件与空目录。
-#
-# assets:
-#   - assets/tuangou_hero.jpg
-#   - assets/api/**
+# 补丁启用后运行时 JsAssets 按同 key 命中（补丁内优先，缺失回退 APK 内置资源）。
+# 这里放开整个 assets/：数据 JSON 与图片都支持热更。
+assets:
+  - assets/**
 
 # 三方库 JS 源码目录（相对项目根），文件名即 Dart 包名（如 js/provider.js）。
 jsDir: js
