@@ -1,0 +1,62 @@
+docs/使用手册.md
+  h_7886559d21515a 152-153
+meituan/patch/assets/api/cart.json
+  h_7886559d21515a 1-60
+meituan/patch/assets/api/home/address.json
+  h_7886559d21515a 1-8
+meituan/patch/assets/api/home/cats.json
+  h_7886559d21515a 1-185
+meituan/patch/assets/api/home/feed.json
+  h_7886559d21515a 1-105
+meituan/patch/assets/api/home/floors.json
+  h_7886559d21515a 1-26
+meituan/patch/assets/api/route_mode.json
+  h_7886559d21515a 1-464
+meituan/patch/assets/api/travel/hotel.json
+  h_7886559d21515a 1-161
+meituan/patch/assets/api/travel/hotels.json
+  h_7886559d21515a 1-126
+meituan/patch/assets/api/travel/train.json
+  h_7886559d21515a 1-102
+meituan/patch/assets/api/travel/trains.json
+  h_7886559d21515a 1-223
+meituan/patch/assets/api/tuangou/detail.json
+  h_7886559d21515a 1-214
+meituan/patch/assets/api/tuangou/feed.json
+  h_7886559d21515a 1-89
+meituan/patch/assets/api/video/feed.json
+  h_7886559d21515a 1-42
+meituan/patch/assets/api/waimai/address.json
+  h_7886559d21515a 1-23
+meituan/patch/assets/api/waimai/banner.json
+  h_7886559d21515a 1-7
+meituan/patch/assets/api/waimai/cats.json
+  h_7886559d21515a 1-25
+meituan/patch/assets/api/waimai/floors.json
+  h_7886559d21515a 1-15
+meituan/patch/assets/api/waimai/merchants.json
+  h_7886559d21515a 1-211
+meituan/patch/assets/api/waimai/pay.json
+  h_7886559d21515a 1-42
+meituan/patch/assets/api/waimai/promos.json
+  h_7886559d21515a 1-46
+meituan/patch/assets/api/waimai/store.json
+  h_7886559d21515a 1-525
+meituan/patch/manifest.json
+  h_7886559d21515a 4
+packages/dynamic_flutter_generator/README.md
+  h_7886559d21515a 104-105
+packages/dynamic_flutter_generator/lib/src/builders/shared/dynamic_config.dart
+  h_7886559d21515a 182-184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "7fe8293c86f48742ae027e0cab4c0063e6dfbab7",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
