@@ -25,3 +25,5 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  # 测试里用临时目录冒充 <document>（patch_cache_test）。
+  path_provider_platform_interface: ^2.1.2

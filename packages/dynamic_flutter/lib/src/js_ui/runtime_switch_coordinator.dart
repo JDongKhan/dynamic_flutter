@@ -13,7 +13,7 @@
 // 不做原生 dialog 提示：能感知到切换的页面本身就是即将重载的当前页（被排除），
 // 其余页面都在 Navigator 栈下方（`ModalRoute.isCurrent == false`），弹框条件
 // 无法成立。更新询问统一放在下载阶段完成（见 `patch_update_prompt.dart` 的
-// `PatchUpdatePrompt`：`autoRefresh` + `confirmPatchUpdate`）。
+// `JsPatchUpdatePrompt`：`autoRefresh` + `confirmPatchUpdate`）。
 
 import 'package:flutter/widgets.dart';
 

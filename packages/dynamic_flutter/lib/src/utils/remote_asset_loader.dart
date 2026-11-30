@@ -14,7 +14,7 @@ import 'patch_update_strategy.dart';
 ///
 /// 只作用于「本地已有可用缓存」的情况；首次启动（无缓存）三种策略都要等
 /// 网络下载，否则没有任何可显示的内容。
-enum RemotePatchPolicy {
+enum JsPatchPolicy {
   /// 每次都等网络协商结束再进入页面（304 复用本地、200 换新包）。
   /// 开发调试用：改完补丁重启即可看到最新效果。
   fresh,
@@ -37,8 +37,8 @@ enum RemotePatchPolicy {
 /// [localRoot]：本包解压后的本地唯一根目录（`<document>/dynamic_flutter/<urlHash>/`）。
 /// 模块读取时用「localRoot + 虚拟路径」拼出本地文件路径，判断文件存在即读本地，
 /// 不存在回退内置 asset——**不需要任何虚拟路径映射表**，文件系统即索引。
-class RemoteAssetBundle {
-  const RemoteAssetBundle(this.entryJsAsset, this.localRoot,
+class JsPatchBundle {
+  const JsPatchBundle(this.entryJsAsset, this.localRoot,
       {this.fresh = false,
       this.buildTime,
       this.protocol,
@@ -91,11 +91,11 @@ class RemoteAssetLoader {
   ///
   /// 业务可在 `runApp` 前替换为接口策略或自定义实现：
   /// ```dart
-  /// RemoteAssetLoader.updateStrategy = ApiPatchUpdateStrategy(
+  /// RemoteAssetLoader.updateStrategy = JsApiPatchUpdateStrategy(
   ///   endpoint: Uri.parse('https://api.example.com/patch/check'),
   /// );
   /// ```
-  static PatchUpdateStrategy updateStrategy = const UrlPatchUpdateStrategy();
+  static JsPatchUpdateStrategy updateStrategy = const JsUrlPatchUpdateStrategy();
 
   /// 本进程是否已执行过启动预检查（避免每页重复请求接口）。
   static bool _precheckDone = false;
@@ -153,7 +153,7 @@ class RemoteAssetLoader {
   /// 同时校验 `protocol`：**主版本不一致就拒绝**（返回 null）。否则老 App 会
   /// 拿着不认识的新协议产物静默错乱，比直接失败更难排查。清单里没有该字段
   /// （历史产物）按兼容处理。
-  static RemoteAssetBundle? _bundle(String entry, String root,
+  static JsPatchBundle? _bundle(String entry, String root,
       {bool fresh = false, String? updateContent}) {
     final manifest = _readManifest(root);
     final protocol = _manifestString(manifest, 'protocol');
@@ -163,13 +163,13 @@ class RemoteAssetLoader {
       return null;
     }
     final buildTime = _manifestString(manifest, 'buildTime');
-    // 身份版本：清单里所有可用版本字段的组合（见 RemoteAssetBundle.version）。
+    // 身份版本：清单里所有可用版本字段的组合（见 JsPatchBundle.version）。
     final version = _identityVersion(
       version: _manifestString(manifest, 'version'),
       buildTime: buildTime,
       protocol: protocol,
     );
-    return RemoteAssetBundle(entry, root,
+    return JsPatchBundle(entry, root,
         fresh: fresh,
         buildTime: buildTime,
         protocol: protocol,
@@ -263,11 +263,28 @@ class RemoteAssetLoader {
     }
   }
 
+  /// 本地补丁缓存（`<document>/dynamic_flutter/` 整棵目录）占用的字节数。
+  ///
+  /// 目录不存在返回 0；单个文件统计失败按 0 计，不抛异常（仅用于展示）。
+  static Future<int> cacheBytes() async {
+    final doc = await getApplicationDocumentsDirectory();
+    final dir = Directory('${doc.path}/dynamic_flutter');
+    if (!dir.existsSync()) return 0;
+    int total = 0;
+    for (final e in dir.listSync(recursive: true)) {
+      if (e is! File) continue;
+      try {
+        total += e.lengthSync();
+      } catch (_) {}
+    }
+    return total;
+  }
+
   /// 加载网络补丁包，按 [policy] 决定「等网络」还是「先给旧包」。
   ///
-  /// - [RemotePatchPolicy.fresh]（默认，行为与旧版完全一致）：每次都阻塞到
+  /// - [JsPatchPolicy.fresh]（默认，行为与旧版完全一致）：每次都阻塞到
   ///   协商/下载结束，返回新包 / 304 缓存 / 失败降级缓存；
-  /// - [RemotePatchPolicy.nextLaunch] / [RemotePatchPolicy.autoRefresh]：本地
+  /// - [JsPatchPolicy.nextLaunch] / [JsPatchPolicy.autoRefresh]：本地
   ///   已有可用缓存时**立即返回缓存**（`fresh == false`），同一 URL 的网络
   ///   校验在后台合并成一次，进程内只跑一遍；`autoRefresh` 在后台真正换包后
   ///   回调 [onRefreshed]，由调用方决定是否刷新当前页面。首次无缓存时仍走
@@ -278,14 +295,14 @@ class RemoteAssetLoader {
   /// 无该组件或路径）返回 null。
   ///
   /// 「是否更新、从哪下载」由 [updateStrategy] 决定：默认
-  /// [UrlPatchUpdateStrategy] 走 HTTP 条件请求（历史行为）；换成
-  /// [ApiPatchUpdateStrategy] 时由业务接口返回版本 / 更新内容 / 下载地址；
+  /// [JsUrlPatchUpdateStrategy] 走 HTTP 条件请求（历史行为）；换成
+  /// [JsApiPatchUpdateStrategy] 时由业务接口返回版本 / 更新内容 / 下载地址；
   /// app 启动阶段可先调用 [precheckUpdate] 让接口只请求一次。
-  static Future<RemoteAssetBundle?> load(String url,
+  static Future<JsPatchBundle?> load(String url,
       {String? component,
       String? entryPath,
-      RemotePatchPolicy policy = RemotePatchPolicy.fresh,
-      void Function(RemoteAssetBundle bundle)? onRefreshed}) async {
+      JsPatchPolicy policy = JsPatchPolicy.fresh,
+      void Function(JsPatchBundle bundle)? onRefreshed}) async {
     if (!_bootScanDone) {
       _bootScanDone = true;
       try {
@@ -294,7 +311,7 @@ class RemoteAssetLoader {
         JsLog.warn('应用上次启动暂存的补丁失败：$e');
       }
     }
-    if (policy == RemotePatchPolicy.fresh) {
+    if (policy == JsPatchPolicy.fresh) {
       return _download(url, component: component, entryPath: entryPath);
     }
     // 有完整缓存 → 先把它交给页面，网络校验挪到后台。
@@ -319,7 +336,7 @@ class RemoteAssetLoader {
   /// `autoRefresh` 后台只会下载到暂存目录，是否换由调用方决定：用户确认
   /// 「立即刷新」时调这里，然后重载页面；拒绝则什么都不做，暂存包留到下次
   /// 启动由 [_applyStagedBundles] 应用（等价 `nextLaunch`）。
-  static Future<RemoteAssetBundle?> applyStaged(String url,
+  static Future<JsPatchBundle?> applyStaged(String url,
       {String? component, String? entryPath}) async {
     final root = await localRootFor(url);
     final staged = Directory('$root.pending');
@@ -345,7 +362,7 @@ class RemoteAssetLoader {
   }
 
   /// 后台刷新的并发去重：同一 URL 同时只跑一次网络校验，多页面共用这个 Future。
-  static final Map<String, Future<RemoteAssetBundle?>> _refreshing = {};
+  static final Map<String, Future<JsPatchBundle?>> _refreshing = {};
 
   /// 上次完成校验的时间（按 URL）：冷却期内的重复进入直接跳过，避免每翻一页
   /// 都协商一次（本地开发服务不支持 304，每次都是整包下载）。冷却期过后再进入
@@ -389,9 +406,9 @@ class RemoteAssetLoader {
     }
   }
 
-  static void _refreshInBackground(String url, RemotePatchPolicy policy,
+  static void _refreshInBackground(String url, JsPatchPolicy policy,
       String? component, String? entryPath,
-      void Function(RemoteAssetBundle)? onRefreshed) {
+      void Function(JsPatchBundle)? onRefreshed) {
     final bool busy = _refreshing.containsKey(url);
     final DateTime? last = _lastCheckAt[url];
     if (!busy &&
@@ -413,7 +430,7 @@ class RemoteAssetLoader {
     });
     // 只有**发起**这次下载的调用方才拿回调：慢网下后续页面会挂在同一 Future 上
     // （上面跳过冷却），若每个调用方都回调，就会叠出多个一样的「发现补丁更新」。
-    if (busy || policy != RemotePatchPolicy.autoRefresh || onRefreshed == null) {
+    if (busy || policy != JsPatchPolicy.autoRefresh || onRefreshed == null) {
       return;
     }
     // 只有真换到新包（fresh）才回调：304 / 失败降级都说明当前页不用刷新。
@@ -438,7 +455,7 @@ class RemoteAssetLoader {
   /// 策略地址下载的 zip）校验后落到同级临时目录，校验通过（zip 魔数 + 入口
   /// 存在 + 条目安全 + 大小上限）再 rename 原子替换旧目录——任何一步失败，
   /// 旧缓存完好无损，可降级回退。
-  static Future<RemoteAssetBundle?> _download(String url,
+  static Future<JsPatchBundle?> _download(String url,
       {String? component, String? entryPath, bool stageOnly = false}) async {
     try {
       final root = await localRootFor(url);
@@ -447,9 +464,9 @@ class RemoteAssetLoader {
       final cached = existing == null ? null : _cachedBundle(root, existing);
 
       // 1) 更新检测交给策略：URL 条件请求 / 业务接口 / 自定义实现。
-      PatchUpdateResult decision;
+      JsPatchUpdateResult decision;
       try {
-        decision = await updateStrategy.check(PatchUpdateRequest(
+        decision = await updateStrategy.check(JsPatchUpdateRequest(
           sourceUrl: url,
           component: component,
           entryPath: entryPath,
@@ -460,7 +477,7 @@ class RemoteAssetLoader {
       } catch (e) {
         // 检测失败不阻塞：有缓存继续用缓存，没有则尝试原始地址。
         JsLog.warn('补丁更新检测失败，按无更新处理：$url -> $e');
-        decision = const PatchUpdateResult.unchanged();
+        decision = const JsPatchUpdateResult.unchanged();
       }
 
       if (!decision.hasUpdate) {
@@ -470,7 +487,7 @@ class RemoteAssetLoader {
         }
         // 没有可用缓存时不能停在「无更新」，回退到原始补丁地址下载。
         JsLog.debug('本地无可用缓存，回退原始补丁地址：$url');
-        decision = PatchUpdateResult(hasUpdate: true, downloadUrl: url);
+        decision = JsPatchUpdateResult(hasUpdate: true, downloadUrl: url);
       }
 
       // 2) 取 zip 字节：策略已带（条件请求 200）直接复用，否则按下载地址请求。
@@ -593,7 +610,7 @@ class RemoteAssetLoader {
   }
 
   /// 本地缓存中的入口文件完整（存在且非空）时返回其 bundle，否则 null。
-  static RemoteAssetBundle? _cachedBundle(String root, String entry) {
+  static JsPatchBundle? _cachedBundle(String root, String entry) {
     final entryFile = File('$root/$entry');
     if (entryFile.existsSync() && entryFile.lengthSync() > 0) {
       return _bundle(entry, root);
@@ -607,7 +624,7 @@ class RemoteAssetLoader {
   }
 
   /// 失败降级：本地旧缓存完整则回退使用并留痕，否则 null。
-  static RemoteAssetBundle? _fallback(
+  static JsPatchBundle? _fallback(
       String root, String url, String? entry, String reason) {
     if (entry == null) {
       JsLog.debug('remote asset fallback unavailable ($reason): $url');

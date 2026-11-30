@@ -14,21 +14,21 @@
 /// - [url] 是整包 zip 地址；加载时会自动拼上当前页面的 `component` / `entry`
 ///   查询参数（业务接口只关心「哪个包」，不用关心每个页面）；
 /// - 接口在进程内只请求一次（启动预检查或首个页面加载），各页面复用结果；
-/// - 报文结构不同可传 [decode] 自定义解析，返回同样形态的 [PatchUpdateResult]。
+/// - 报文结构不同可传 [decode] 自定义解析，返回同样形态的 [JsPatchUpdateResult]。
 library;
 
 import 'dynamic_flutter_log.dart';
 import 'patch_http.dart';
 import 'patch_update_strategy.dart';
 
-/// 把接口 JSON 解析成 [PatchUpdateResult] 的回调（业务自定义报文时使用）。
-typedef PatchUpdateResponseDecoder = PatchUpdateResult Function(
+/// 把接口 JSON 解析成 [JsPatchUpdateResult] 的回调（业务自定义报文时使用）。
+typedef JsPatchUpdateResponseDecoder = JsPatchUpdateResult Function(
   Map<String, dynamic> json,
 );
 
 /// 接口更新策略。
-class ApiPatchUpdateStrategy extends PatchUpdateStrategy {
-  ApiPatchUpdateStrategy({
+class JsApiPatchUpdateStrategy extends JsPatchUpdateStrategy {
+  JsApiPatchUpdateStrategy({
     required this.endpoint,
     this.headers = const {},
     this.decode,
@@ -41,26 +41,26 @@ class ApiPatchUpdateStrategy extends PatchUpdateStrategy {
   final Map<String, String> headers;
 
   /// 自定义报文解析；为空时按默认平铺字段解析。
-  final PatchUpdateResponseDecoder? decode;
+  final JsPatchUpdateResponseDecoder? decode;
 
   /// 进程内唯一一次请求的结果（失败不缓存，后续页面可重试）。
-  Future<PatchUpdateResult?>? _pending;
+  Future<JsPatchUpdateResult?>? _pending;
 
   @override
-  Future<PatchUpdateResult?> precheck() => _check();
+  Future<JsPatchUpdateResult?> precheck() => _check();
 
   @override
-  Future<PatchUpdateResult> check(PatchUpdateRequest request) async {
+  Future<JsPatchUpdateResult> check(JsPatchUpdateRequest request) async {
     final result = await _check();
     if (result == null || !result.hasUpdate) {
-      return const PatchUpdateResult.unchanged();
+      return const JsPatchUpdateResult.unchanged();
     }
     final url = result.downloadUrl;
     if (url == null || url.isEmpty) {
       JsLog.warn('更新接口返回 hasUpdate=true 但 url 为空，按无更新处理');
-      return const PatchUpdateResult.unchanged();
+      return const JsPatchUpdateResult.unchanged();
     }
-    return PatchUpdateResult(
+    return JsPatchUpdateResult(
       hasUpdate: true,
       // 接口返回的是整包地址，按当前页面补齐 component / entry。
       downloadUrl: _appendPageQuery(url, request.component, request.entryPath),
@@ -76,7 +76,7 @@ class ApiPatchUpdateStrategy extends PatchUpdateStrategy {
   }
 
   /// 只请求一次：并发页面 / 预检查共用同一个 Future。
-  Future<PatchUpdateResult?> _check() {
+  Future<JsPatchUpdateResult?> _check() {
     final pending = _pending;
     if (pending != null) return pending;
     final future = _request();
@@ -88,7 +88,7 @@ class ApiPatchUpdateStrategy extends PatchUpdateStrategy {
     return future;
   }
 
-  Future<PatchUpdateResult?> _request() async {
+  Future<JsPatchUpdateResult?> _request() async {
     try {
       final json = await fetchJson(endpoint.toString(), headers: headers);
       final result = decode?.call(json) ?? _decodeDefault(json);
@@ -104,11 +104,11 @@ class ApiPatchUpdateStrategy extends PatchUpdateStrategy {
   }
 
   /// 默认报文解析：`{hasUpdate, version, url, content}`（字段平铺）。
-  PatchUpdateResult _decodeDefault(Map<String, dynamic> json) {
+  JsPatchUpdateResult _decodeDefault(Map<String, dynamic> json) {
     final flag = json['hasUpdate'];
     final hasUpdate = flag == true || flag == 1 || flag == 'true';
     final rawUrl = _stringOf(json['url']) ?? _stringOf(json['downloadUrl']);
-    return PatchUpdateResult(
+    return JsPatchUpdateResult(
       hasUpdate: hasUpdate && rawUrl != null && rawUrl.isNotEmpty,
       downloadUrl: rawUrl == null || rawUrl.isEmpty
           ? null

@@ -23,7 +23,7 @@ import 'ui_fallback.dart';
 // 补丁加载策略（[JsUiWidget.patchPolicy] 的类型）随本文件一起对外暴露：
 // 调用方通常只 import dynamic_flutter.dart，不必再单独引 utils 路径。
 export '../utils/remote_asset_loader.dart'
-    show RemotePatchPolicy, RemoteAssetBundle;
+    show JsPatchPolicy, JsPatchBundle;
 
 /// JS-UI 页面的宿主入口。
 ///
@@ -54,7 +54,7 @@ class JsUiWidget extends StatefulWidget {
     required this.jsAsset,
     this.params = const {},
     this.showBuildTime = false,
-    this.patchPolicy = RemotePatchPolicy.fresh,
+    this.patchPolicy = JsPatchPolicy.fresh,
     this.confirmPatchUpdate = false,
   });
 
@@ -81,16 +81,16 @@ class JsUiWidget extends StatefulWidget {
 
   /// 网络补丁的加载策略（仅对 `http(s)://` zip 源生效，asset 场景忽略）。
   ///
-  /// 默认 [RemotePatchPolicy.fresh]——与旧版行为逐字一致：每次进入页面都阻塞
-  /// 到网络协商/下载结束。发布包建议传 [RemotePatchPolicy.autoRefresh]：先用
+  /// 默认 [JsPatchPolicy.fresh]——与旧版行为逐字一致：每次进入页面都阻塞
+  /// 到网络协商/下载结束。发布包建议传 [JsPatchPolicy.autoRefresh]：先用
   /// 本地旧包渲染，后台下到新包后自动刷新本页；调试时用 `fresh` 或
-  /// [RemotePatchPolicy.nextLaunch]（旧包先上、更新下次启动生效）。
-  final RemotePatchPolicy patchPolicy;
+  /// [JsPatchPolicy.nextLaunch]（旧包先上、更新下次启动生效）。
+  final JsPatchPolicy patchPolicy;
 
-  /// [RemotePatchPolicy.autoRefresh] 下后台下到新包时，是否先弹框询问再刷新。
+  /// [JsPatchPolicy.autoRefresh] 下后台下到新包时，是否先弹框询问再刷新。
   ///
   /// true：弹「发现补丁更新」，用户点「立即刷新」才换上并重载当前页；点
-  /// 「稍后」则暂存包留到下次启动（等价 [RemotePatchPolicy.nextLaunch]）。
+  /// 「稍后」则暂存包留到下次启动（等价 [JsPatchPolicy.nextLaunch]）。
   /// false：下载完直接刷新（旧行为）。发布包建议 true。
   final bool confirmPatchUpdate;
 
@@ -214,7 +214,7 @@ class JsUiWidgetState extends State<JsUiWidget> {
           component: component,
           entryPath: entryPath,
           policy: widget.patchPolicy,
-          onRefreshed: widget.patchPolicy == RemotePatchPolicy.autoRefresh
+          onRefreshed: widget.patchPolicy == JsPatchPolicy.autoRefresh
               ? _onPatchRefreshed
               : null,
         );
@@ -405,22 +405,22 @@ class JsUiWidgetState extends State<JsUiWidget> {
     LeakStats.unregisterPage(_pageKey);
   }
 
-  /// [RemotePatchPolicy.autoRefresh] 的回调：后台真换到新包后刷新本页。
+  /// [JsPatchPolicy.autoRefresh] 的回调：后台真换到新包后刷新本页。
   ///
   /// 版本没变说明只是同一份 zip 被重写（manifest 未更新），无需重载；版本变了
   /// 则走页面级重载，并允许切换运行时版本（其余已挂载页面由
   /// [JsRuntimeSwitchCoordinator] 统一标记 stale 后各自重载）。
-  Future<void> _onPatchRefreshed(RemoteAssetBundle bundle) async {
+  Future<void> _onPatchRefreshed(JsPatchBundle bundle) async {
     try {
       if (!mounted) return;
       if (bundle.version == _manager.loadedBundleVersion) {
         JsLog.log('补丁已后台更新但版本未变化，跳过刷新：${bundle.version}');
         return;
       }
-      // 询问式：是否真弹框、同版本是否正在问 / 刚问过，都由 PatchUpdatePrompt
+      // 询问式：是否真弹框、同版本是否正在问 / 刚问过，都由 JsPatchUpdatePrompt
       // 统一判断；这里只处理结果。
       if (widget.confirmPatchUpdate) {
-        final choice = await PatchUpdatePrompt.instance.ask(
+        final choice = await JsPatchUpdatePrompt.instance.ask(
           context,
           version: bundle.version ?? '',
           currentBuildTime: _buildTime,
@@ -429,20 +429,20 @@ class JsUiWidgetState extends State<JsUiWidget> {
         );
         if (!mounted) return;
         switch (choice) {
-          case PatchUpdateChoice.suppressed:
+          case JsPatchUpdateChoice.suppressed:
             return;
-          case PatchUpdateChoice.later:
+          case JsPatchUpdateChoice.later:
             RemoteAssetLoader.declineStaged(_patchUrl ?? '', bundle.version);
             JsLog.log('用户选择稍后刷新，补丁留到下次启动：${bundle.version}');
             return;
-          case PatchUpdateChoice.refreshNow:
+          case JsPatchUpdateChoice.refreshNow:
             break;
         }
       }
       final String? url = _patchUrl;
       if (url == null) return;
       final Uri uri = Uri.parse(widget.jsAsset);
-      final RemoteAssetBundle? applied = await RemoteAssetLoader.applyStaged(
+      final JsPatchBundle? applied = await RemoteAssetLoader.applyStaged(
         url,
         component: uri.queryParameters['component'],
         entryPath: uri.queryParameters['entry'],

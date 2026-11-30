@@ -2,6 +2,14 @@
 
 ## 未发布
 
+**新增补丁缓存的公开清理 / 统计入口 `jsPatchCacheBytes()` / `jsClearPatchCache()`（`lib/src/utils/patch_cache.dart`）；无协议变更。**
+
+- 宿主要做「清除缓存资源」这类调试入口，不必再摸 `RemoteAssetLoader` 的内部路径：`jsPatchCacheBytes()` 返回 `<document>/dynamic_flutter/` 整棵目录的字节数，`jsClearPatchCache()` 删除该目录并重置进程内的「已拒绝版本 / 冷却时间」去重状态；清完本地无缓存，下次加载不带 `If-Modified-Since` 直接重新下载最新 zip。
+
+**公开类型命名对齐约定（`docs/项目架构文档.md` §5.1：`dynamic_flutter.dart` 只导出 `Js*` 类型）：`RemotePatchPolicy` → `JsPatchPolicy`、`RemoteAssetBundle` → `JsPatchBundle`、`PatchUpdate*` → `JsPatchUpdate*`、`ApiPatchUpdateStrategy` → `JsApiPatchUpdateStrategy`、`UrlPatchUpdateStrategy` → `JsUrlPatchUpdateStrategy`、`PatchUpdateResponseDecoder` → `JsPatchUpdateResponseDecoder`；破坏性改名，无协议变更。**
+
+- 只改公开类型名（`meituan` 的 `show JsPatchPolicy` 与全仓引用已同步），产物协议与运行时行为不变；业务自定义补丁策略的 `implements / extends` 类名需跟着改。
+
 **资源读取统一「补丁内优先、缺失回退包内」，并新增 `JsAssets.onActivated` 供宿主在换包后重读配置；无协议变更。**
 
 - 补丁包里可以放与 Flutter assets 同路径的静态文件（如 `assets/api/**`），`JsAssets.bundle` 命中就读补丁、否则回退 `rootBundle`——原来这条规则只作用于图片，现在宿主数据读取也走同一个 bundle，改入口 / 数据只发补丁即可生效。
@@ -14,11 +22,11 @@
 
 **修复「发现补丁更新」弹框可能叠出两个、点「立即刷新」后还留一个；无协议变更。**
 
-- 后台校验并发去重时，后来 join 到同一次下载的页面也会各自拿到 `onRefreshed` 回调（慢网下主壳与首页几乎同时 load 就会命中），于是两个页面各弹一个一模一样的框：第一个「立即刷新」换包并重载，第二个还留在最上层，再点一次只是关掉（此时版本已一致，日志 `版本未变化，跳过刷新`）。现在 `_refreshInBackground` 只给**发起**这次下载的调用方回调；询问框本身收进 `PatchUpdatePrompt`（`lib/src/js_ui/patch_update_prompt.dart`，已从 `dynamic_flutter.dart` 导出）：同一版本已在显示直接返回 `PatchUpdateChoice.suppressed`，同版本 30s 内刚问过也不再弹，`JsUiWidget` 只处理 `refreshNow` / `later` / `suppressed` 三种结果。
+- 后台校验并发去重时，后来 join 到同一次下载的页面也会各自拿到 `onRefreshed` 回调（慢网下主壳与首页几乎同时 load 就会命中），于是两个页面各弹一个一模一样的框：第一个「立即刷新」换包并重载，第二个还留在最上层，再点一次只是关掉（此时版本已一致，日志 `版本未变化，跳过刷新`）。现在 `_refreshInBackground` 只给**发起**这次下载的调用方回调；询问框本身收进 `JsPatchUpdatePrompt`（`lib/src/js_ui/patch_update_prompt.dart`，已从 `dynamic_flutter.dart` 导出）：同一版本已在显示直接返回 `JsPatchUpdateChoice.suppressed`，同版本 30s 内刚问过也不再弹，`JsUiWidget` 只处理 `refreshNow` / `later` / `suppressed` 三种结果。
 
-**新增 `PatchUpdatePrompt`：补丁更新询问框的唯一入口（同版本单弹框 + 冷却去重）；无协议变更。**
+**新增 `JsPatchUpdatePrompt`：补丁更新询问框的唯一入口（同版本单弹框 + 冷却去重）；无协议变更。**
 
-- 之前「是不是已经在弹」「刚才是不是问过」的判断散在 `JsUiWidget` 里，每个调用点都要自己记得加锁。现在统一收进 `PatchUpdatePrompt.instance.ask(context, version:, currentBuildTime:, nextBuildTime:)`：同一版本已有框在显示 → `suppressed`；该版本 `repeatWindow`（30s，比后台校验的 15s 冷却略长）内问过 → `suppressed`；否则真弹框并返回 `refreshNow` / `later`。另带 `isShowing`、`isInCooldown()`、`reset()` 与陈旧状态兜底（框所在页面被销毁导致 Future 不返回时，5 分钟后自动失效，不会永久抑制该版本）。
+- 之前「是不是已经在弹」「刚才是不是问过」的判断散在 `JsUiWidget` 里，每个调用点都要自己记得加锁。现在统一收进 `JsPatchUpdatePrompt.instance.ask(context, version:, currentBuildTime:, nextBuildTime:)`：同一版本已有框在显示 → `suppressed`；该版本 `repeatWindow`（30s，比后台校验的 15s 冷却略长）内问过 → `suppressed`；否则真弹框并返回 `refreshNow` / `later`。另带 `isShowing`、`isInCooldown()`、`reset()` 与陈旧状态兜底（框所在页面被销毁导致 Future 不返回时，5 分钟后自动失效，不会永久抑制该版本）。
 - manifest 的 ISO 时间格式化也一并收进同一文件（`formatPatchBuildTime`），角标与弹框共用一份，不再各写一遍。
 
 **修复「发现补丁更新」弹框把 manifest 的 ISO 时间原样贴出来（`2026-11-29T19:10:00.000000`，T 与微秒对用户没有意义）；无协议变更。**

@@ -29,6 +29,8 @@ library;
 
 export 'src/services/js_runtime_manager.dart';
 export 'src/utils/env_flags.dart';
+// 本地补丁缓存的统计 / 清理（宿主做「清除缓存资源」等调试入口用）。
+export 'src/utils/patch_cache.dart';
 // 补丁更新检测策略：默认 URL 条件请求、接口驱动，业务可自行实现替换。
 export 'src/utils/patch_update_strategy.dart';
 export 'src/utils/api_patch_update_strategy.dart';

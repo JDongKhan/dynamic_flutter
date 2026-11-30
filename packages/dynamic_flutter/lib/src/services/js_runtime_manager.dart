@@ -402,7 +402,7 @@ class JsRuntimeManager {
 
   bool _jsUiInited = false;
 
-  /// 内存中已加载的补丁包身份版本（见 `RemoteAssetBundle.version`）。
+  /// 内存中已加载的补丁包身份版本（见 `JsPatchBundle.version`）。
   ///
   /// 同一进程可能先后加载来自不同 URL / 不同批次打出的补丁包（页面 A、页面 B
   /// 各自指向不同 zip）。它们的模块路径（`components/x.js`）与运行时骨架不能

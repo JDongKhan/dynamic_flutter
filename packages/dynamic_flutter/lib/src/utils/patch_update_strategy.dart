@@ -1,12 +1,12 @@
 /// 补丁更新检测策略：把「是否需要更新、从哪个 zip 下载」从加载器里抽出来。
 ///
 /// 加载器只负责下载校验、解压、暂存 / 原子替换、版本身份与页面刷新回调；
-/// 判定逻辑由 [PatchUpdateStrategy] 实现：
-///   - [UrlPatchUpdateStrategy]（默认）：直接对补丁 zip 地址做 HTTP 条件请求，
+/// 判定逻辑由 [JsPatchUpdateStrategy] 实现：
+///   - [JsUrlPatchUpdateStrategy]（默认）：直接对补丁 zip 地址做 HTTP 条件请求，
 ///     304 复用本地缓存、200 下载新包——与历史行为一致；
-///   - `ApiPatchUpdateStrategy`：调用业务检测接口，由接口返回是否有更新、
+///   - `JsApiPatchUpdateStrategy`：调用业务检测接口，由接口返回是否有更新、
 ///     版本、更新内容与下载地址；
-///   - 业务自定义：实现 [PatchUpdateStrategy] 后在 runApp 前赋给
+///   - 业务自定义：实现 [JsPatchUpdateStrategy] 后在 runApp 前赋给
 ///     `RemoteAssetLoader.updateStrategy`。
 library;
 
@@ -16,8 +16,8 @@ import 'dart:typed_data';
 import 'patch_http.dart';
 
 /// 一次更新检测的上下文（由加载器填充，策略只读）。
-class PatchUpdateRequest {
-  const PatchUpdateRequest({
+class JsPatchUpdateRequest {
+  const JsPatchUpdateRequest({
     required this.sourceUrl,
     this.component,
     this.entryPath,
@@ -44,8 +44,8 @@ class PatchUpdateRequest {
 }
 
 /// 一次更新检测的结果。
-class PatchUpdateResult {
-  const PatchUpdateResult({
+class JsPatchUpdateResult {
+  const JsPatchUpdateResult({
     required this.hasUpdate,
     this.downloadUrl,
     this.payload,
@@ -56,7 +56,7 @@ class PatchUpdateResult {
   });
 
   /// 无更新：加载器直接复用本地缓存。
-  const PatchUpdateResult.unchanged()
+  const JsPatchUpdateResult.unchanged()
       : hasUpdate = false,
         downloadUrl = null,
         payload = null,
@@ -91,17 +91,17 @@ class PatchUpdateResult {
 }
 
 /// 补丁更新检测策略。
-abstract class PatchUpdateStrategy {
-  const PatchUpdateStrategy();
+abstract class JsPatchUpdateStrategy {
+  const JsPatchUpdateStrategy();
 
   /// 检测是否有更新；异常由加载器捕获并按「回退本地缓存」处理。
-  Future<PatchUpdateResult> check(PatchUpdateRequest request);
+  Future<JsPatchUpdateResult> check(JsPatchUpdateRequest request);
 
   /// app 启动预检查（可选）：默认什么都不做。
   ///
   /// 接口策略在这里发起唯一一次请求并缓存结果，后续页面的 [check] 直接复用；
   /// 未调用时首个页面的 [check] 会懒触发，效果一致。
-  Future<PatchUpdateResult?> precheck() async => null;
+  Future<JsPatchUpdateResult?> precheck() async => null;
 
   /// 清空策略内部缓存（加载器 `clearCache` / 切换策略时调用）。
   void reset() {}
@@ -112,11 +112,11 @@ abstract class PatchUpdateStrategy {
 /// - 304 且本地缓存完整 → 无更新；
 /// - 200 → 返回已下载的 zip 字节，加载器直接解压，不重复请求；
 /// - 其余状态 / 网络异常 → 抛出，由加载器回退本地缓存。
-class UrlPatchUpdateStrategy extends PatchUpdateStrategy {
-  const UrlPatchUpdateStrategy();
+class JsUrlPatchUpdateStrategy extends JsPatchUpdateStrategy {
+  const JsUrlPatchUpdateStrategy();
 
   @override
-  Future<PatchUpdateResult> check(PatchUpdateRequest request) async {
+  Future<JsPatchUpdateResult> check(JsPatchUpdateRequest request) async {
     final client = HttpClient();
     try {
       final uri = Uri.parse(request.sourceUrl);
@@ -139,7 +139,7 @@ class UrlPatchUpdateStrategy extends PatchUpdateStrategy {
       }
       final resp = await req.close().timeout(patchHttpTimeout);
       if (resp.statusCode == HttpStatus.notModified && request.hasLocalCache) {
-        return const PatchUpdateResult.unchanged();
+        return const JsPatchUpdateResult.unchanged();
       }
       if (resp.statusCode != HttpStatus.ok) {
         throw HttpException(
@@ -148,7 +148,7 @@ class UrlPatchUpdateStrategy extends PatchUpdateStrategy {
         );
       }
       final bytes = await readResponseBytes(resp);
-      return PatchUpdateResult(
+      return JsPatchUpdateResult(
         hasUpdate: true,
         downloadUrl: request.sourceUrl,
         payload: bytes,

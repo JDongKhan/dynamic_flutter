@@ -2,8 +2,8 @@
 ///
 /// 调用方只表达意图（`ask`），「能不能弹」由这里判断，避免每个调用点各写一遍
 /// 去重逻辑：
-///   1. 同一版本已经有框在显示 → 返回 [PatchUpdateChoice.suppressed]，不叠框；
-///   2. 同一版本刚问过（[PatchUpdatePrompt.repeatWindow] 内）→ 同样 suppressed，
+///   1. 同一版本已经有框在显示 → 返回 [JsPatchUpdateChoice.suppressed]，不叠框；
+///   2. 同一版本刚问过（[JsPatchUpdatePrompt.repeatWindow] 内）→ 同样 suppressed，
 ///      不反复打扰；
 ///   3. 其余情况才真弹框，并把用户的选择返回给调用方。
 ///
@@ -18,7 +18,7 @@ import 'package:flutter/material.dart';
 import '../utils/dynamic_flutter_log.dart';
 
 /// 用户在「发现补丁更新」框里的选择。
-enum PatchUpdateChoice {
+enum JsPatchUpdateChoice {
   /// 立即换上新补丁并重载当前页面。
   refreshNow,
 
@@ -30,10 +30,10 @@ enum PatchUpdateChoice {
 }
 
 /// 补丁更新询问框：全局单例，进程内共享「在显示 / 刚问过」这两个状态。
-class PatchUpdatePrompt {
-  PatchUpdatePrompt._();
+class JsPatchUpdatePrompt {
+  JsPatchUpdatePrompt._();
 
-  static final PatchUpdatePrompt instance = PatchUpdatePrompt._();
+  static final JsPatchUpdatePrompt instance = JsPatchUpdatePrompt._();
 
   /// 同一版本的询问冷却：窗口内的重复请求直接抑制。
   ///
@@ -80,7 +80,7 @@ class PatchUpdatePrompt {
   /// [version] 是去重键（补丁的版本串，含 buildTime 与协议版本）；
   /// [currentBuildTime] / [nextBuildTime] 是 manifest 里的 ISO 时间，展示时统一
   /// 格式化成 `YYYY-MM-DD HH:mm:ss`。
-  Future<PatchUpdateChoice> ask(
+  Future<JsPatchUpdateChoice> ask(
     BuildContext context, {
     required String version,
     String? currentBuildTime,
@@ -90,11 +90,11 @@ class PatchUpdatePrompt {
     _purgeStaleShowing();
     if (_showing.containsKey(version)) {
       JsLog.debug('补丁更新框已在显示，跳过重复弹出：$version');
-      return PatchUpdateChoice.suppressed;
+      return JsPatchUpdateChoice.suppressed;
     }
     if (isInCooldown(version)) {
       JsLog.debug('补丁更新框刚问过（${repeatWindow.inSeconds}s 内），跳过：$version');
-      return PatchUpdateChoice.suppressed;
+      return JsPatchUpdateChoice.suppressed;
     }
     _showing[version] = DateTime.now();
     try {
@@ -121,7 +121,7 @@ class PatchUpdatePrompt {
           ],
         ),
       );
-      return ok == true ? PatchUpdateChoice.refreshNow : PatchUpdateChoice.later;
+      return ok == true ? JsPatchUpdateChoice.refreshNow : JsPatchUpdateChoice.later;
     } finally {
       _showing.remove(version);
       _lastAskedAt[version] = DateTime.now();
