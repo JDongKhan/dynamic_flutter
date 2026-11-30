@@ -7,6 +7,8 @@ import 'package:crypto/crypto.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'dynamic_flutter_log.dart';
+import 'patch_http.dart';
+import 'patch_update_strategy.dart';
 
 /// 网络补丁的加载策略（[RemoteAssetLoader.load] 的 `policy`）。
 ///
@@ -37,7 +39,11 @@ enum RemotePatchPolicy {
 /// 不存在回退内置 asset——**不需要任何虚拟路径映射表**，文件系统即索引。
 class RemoteAssetBundle {
   const RemoteAssetBundle(this.entryJsAsset, this.localRoot,
-      {this.fresh = false, this.buildTime, this.protocol, this.version});
+      {this.fresh = false,
+      this.buildTime,
+      this.protocol,
+      this.version,
+      this.updateContent});
 
   final String entryJsAsset;
   final String localRoot;
@@ -67,6 +73,9 @@ class RemoteAssetBundle {
   ///
   /// 清单缺失（纯 asset 场景 / 老产物无清单）时为 null。
   final String? version;
+
+  /// 更新策略返回的更新内容文案（接口策略才有，展示在更新询问框）。
+  final String? updateContent;
 }
 
 /// 网络补丁包加载器：`http(s)://` 开头的 jsAsset → 下载 zip → 校验格式 →
@@ -78,13 +87,32 @@ class RemoteAssetBundle {
 class RemoteAssetLoader {
   RemoteAssetLoader._();
 
-  /// 网络超时（连接 / 响应头 / 响应体读取统一上限）：不设超时，网络
-  /// 挂起会让启动永久卡在加载页。
-  static const Duration _timeout = Duration(seconds: 15);
+  /// 当前补丁更新策略（默认为 URL 条件请求，保持历史行为）。
+  ///
+  /// 业务可在 `runApp` 前替换为接口策略或自定义实现：
+  /// ```dart
+  /// RemoteAssetLoader.updateStrategy = ApiPatchUpdateStrategy(
+  ///   endpoint: Uri.parse('https://api.example.com/patch/check'),
+  /// );
+  /// ```
+  static PatchUpdateStrategy updateStrategy = const UrlPatchUpdateStrategy();
 
-  /// 下载 zip 的**压缩体积**上限：超限直接拒绝并回退旧缓存，避免超大包
-  /// 占满内存 / 磁盘。
-  static const int _maxDownloadBytes = 50 * 1024 * 1024;
+  /// 本进程是否已执行过启动预检查（避免每页重复请求接口）。
+  static bool _precheckDone = false;
+
+  /// app 启动时预检查补丁更新（接口策略整个进程只请求一次）。
+  ///
+  /// 不调用也会在首个页面加载时懒触发，效果一致；显式调用只是把网络请求
+  /// 提前到启动阶段。预检查失败不抛错，页面加载继续走本地缓存。
+  static Future<void> precheckUpdate() async {
+    if (_precheckDone) return;
+    _precheckDone = true;
+    try {
+      await updateStrategy.precheck();
+    } catch (e) {
+      JsLog.warn('补丁更新预检查失败：$e');
+    }
+  }
 
   /// 解压后的**总大小**上限：防 zip bomb（压缩比可任意大，只看下载体积不够）。
   static const int _maxUncompressedBytes = 100 * 1024 * 1024;
@@ -125,7 +153,8 @@ class RemoteAssetLoader {
   /// 同时校验 `protocol`：**主版本不一致就拒绝**（返回 null）。否则老 App 会
   /// 拿着不认识的新协议产物静默错乱，比直接失败更难排查。清单里没有该字段
   /// （历史产物）按兼容处理。
-  static RemoteAssetBundle? _bundle(String entry, String root, {bool fresh = false}) {
+  static RemoteAssetBundle? _bundle(String entry, String root,
+      {bool fresh = false, String? updateContent}) {
     final manifest = _readManifest(root);
     final protocol = _manifestString(manifest, 'protocol');
     if (protocol != null && _majorOf(protocol) != _supportedProtocolMajor) {
@@ -144,7 +173,8 @@ class RemoteAssetLoader {
         fresh: fresh,
         buildTime: buildTime,
         protocol: protocol,
-        version: version);
+        version: version,
+        updateContent: updateContent);
   }
 
   /// 组合清单里的版本字段为一个身份版本；全部缺失返回 null。
@@ -221,6 +251,8 @@ class RemoteAssetLoader {
     _lastCheckAt.clear();
     _refreshing.clear();
     _bootScanDone = false;
+    _precheckDone = false;
+    updateStrategy.reset();
     final doc = await getApplicationDocumentsDirectory();
     final dir = Directory('${doc.path}/dynamic_flutter');
     if (dir.existsSync()) {
@@ -244,6 +276,11 @@ class RemoteAssetLoader {
   /// [entryPath]：zip 内入口 .js 的相对路径。指定时直接用它，不指定则按
   /// [component] 反查声明它的 .js。失败（非 200 / 非 zip / 解压异常 / 包内
   /// 无该组件或路径）返回 null。
+  ///
+  /// 「是否更新、从哪下载」由 [updateStrategy] 决定：默认
+  /// [UrlPatchUpdateStrategy] 走 HTTP 条件请求（历史行为）；换成
+  /// [ApiPatchUpdateStrategy] 时由业务接口返回版本 / 更新内容 / 下载地址；
+  /// app 启动阶段可先调用 [precheckUpdate] 让接口只请求一次。
   static Future<RemoteAssetBundle?> load(String url,
       {String? component,
       String? entryPath,
@@ -395,158 +432,149 @@ class RemoteAssetLoader {
     }, onError: (Object _) {});
   }
 
-  /// 阻塞式下载/协商（`fresh` 策略与「首次无缓存」共用；失败回退旧缓存）。
+  /// 阻塞式下载（`fresh` 策略与「首次无缓存」共用；失败回退旧缓存）。
   ///
-  /// 缓存策略（HTTP 标准协商缓存）：记录上次响应的 `Last-Modified`，下次请求
-  /// 带 `If-Modified-Since`——服务端返回 304 则复用本地解压产物；返回 200 则
-  /// 下载到同级临时目录，校验通过（zip 魔数 + 入口存在 + 条目安全 + 大小上限）
-  /// 后 rename 原子替换旧目录——任何一步失败旧缓存完好，可降级回退。
+  /// 更新判定交给 [updateStrategy]；本方法只负责把策略给出的 zip（或按
+  /// 策略地址下载的 zip）校验后落到同级临时目录，校验通过（zip 魔数 + 入口
+  /// 存在 + 条目安全 + 大小上限）再 rename 原子替换旧目录——任何一步失败，
+  /// 旧缓存完好无损，可降级回退。
   static Future<RemoteAssetBundle?> _download(String url,
       {String? component, String? entryPath, bool stageOnly = false}) async {
     try {
       final root = await localRootFor(url);
-      final lmFile = File('$root/_last_modified.txt');
-      final cachedLm = lmFile.existsSync() ? lmFile.readAsStringSync().trim() : null;
-
-      // 本地已有解压产物（304 复用 / 各失败分支降级回退共用）。
+      // 本地已有解压产物（无更新复用 / 各失败分支降级回退共用）。
       final existing = _resolveEntry(root, component, entryPath);
-      final client = HttpClient();
+      final cached = existing == null ? null : _cachedBundle(root, existing);
+
+      // 1) 更新检测交给策略：URL 条件请求 / 业务接口 / 自定义实现。
+      PatchUpdateResult decision;
       try {
-        final uri = Uri.parse(url);
-        final request = await client.getUrl(uri).timeout(_timeout);
-        if (cachedLm != null && cachedLm.isNotEmpty) {
-          request.headers.set(HttpHeaders.ifModifiedSinceHeader, cachedLm);
-        }
-        final response = await request.close().timeout(_timeout);
+        decision = await updateStrategy.check(PatchUpdateRequest(
+          sourceUrl: url,
+          component: component,
+          entryPath: entryPath,
+          localRoot: root,
+          localVersion: cached?.version,
+          hasLocalCache: cached != null,
+        ));
+      } catch (e) {
+        // 检测失败不阻塞：有缓存继续用缓存，没有则尝试原始地址。
+        JsLog.warn('补丁更新检测失败，按无更新处理：$url -> $e');
+        decision = const PatchUpdateResult.unchanged();
+      }
 
-        // 2. 304 Not Modified：zip 未变，验证本地缓存完整性后复用。
-        if (response.statusCode == HttpStatus.notModified && existing != null) {
-          final cached = _cachedBundle(root, existing);
-          if (cached != null) {
-            JsLog.log('remote bundle reused (304): $url -> $existing');
-            return cached;
-          }
-          // 本地缓存损坏（文件丢失/空文件）→  fallthrough 到 200 重新下载。
-          JsLog.warn('remote bundle cache corrupted, re-downloading: $url');
+      if (!decision.hasUpdate) {
+        if (cached != null) {
+          JsLog.log('remote bundle reused (no update): $url -> $existing');
+          return cached;
         }
-        if (response.statusCode != HttpStatus.ok) {
-          JsLog.error('remote asset HTTP ${response.statusCode}: $url');
-          // 非 200 且本地有旧缓存 → 降级回退用旧缓存。
-          return _fallback(root, url, existing, 'HTTP ${response.statusCode}');
-        }
+        // 没有可用缓存时不能停在「无更新」，回退到原始补丁地址下载。
+        JsLog.debug('本地无可用缓存，回退原始补丁地址：$url');
+        decision = PatchUpdateResult(hasUpdate: true, downloadUrl: url);
+      }
 
-        // 3. 200：zip 有更新。先读完响应体并校验 zip 格式，解压到同级临时
-        // 目录、验证入口存在，最后 rename 原子替换旧目录——任何一步失败，
-        // 旧缓存完好无损，可直接回退。
-        final declaredLength = response.contentLength;
-        if (declaredLength > _maxDownloadBytes) {
-          JsLog.error(
-              'remote asset too large ($declaredLength bytes): $url');
-          return _fallback(root, url, existing, 'too large');
+      // 2) 取 zip 字节：策略已带（条件请求 200）直接复用，否则按下载地址请求。
+      var bytes = decision.payload;
+      var lastModified = decision.lastModified;
+      if (bytes == null) {
+        final target = decision.downloadUrl;
+        if (target == null || target.isEmpty) {
+          return _fallback(root, url, existing, 'no download url');
         }
-        final builder = BytesBuilder(copy: false);
-        var received = 0;
-        await response.forEach((chunk) {
-          received += chunk.length;
-          if (received > _maxDownloadBytes) {
+        final fetched = await fetchBytes(target);
+        bytes = fetched.$1;
+        lastModified ??= fetched.$2;
+      }
+      // 格式校验：必须是 zip（PK 魔数 0x50 0x4B）
+      if (bytes.length < 4 ||
+          bytes[0] != 0x50 ||
+          bytes[1] != 0x4B) {
+        JsLog.error('remote asset is not a zip: $url');
+        return _fallback(root, url, existing, 'bad zip');
+      }
+      final archive = ZipDecoder().decodeBytes(bytes);
+
+      // 临时目录与 root 同级（同文件系统），保证 rename 原子。
+      final tmp = Directory('$root.new');
+      if (tmp.existsSync()) tmp.deleteSync(recursive: true);
+      tmp.createSync(recursive: true);
+      try {
+        var entryCount = 0;
+        var uncompressedBytes = 0;
+        for (final file in archive) {
+          if (!file.isFile) continue;
+          entryCount += 1;
+          if (entryCount > _maxArchiveEntries) {
             throw StateError(
-                'remote zip exceeds $_maxDownloadBytes bytes: $url');
+                'remote zip has more than $_maxArchiveEntries entries: $url');
           }
-          builder.add(chunk);
-        }).timeout(_timeout);
-        final bytes = builder.takeBytes();
-        // 格式校验：必须是 zip（PK 魔数 0x50 0x4B）
-        if (bytes.length < 4 ||
-            bytes[0] != 0x50 ||
-            bytes[1] != 0x4B) {
-          JsLog.error('remote asset is not a zip: $url');
-          return _fallback(root, url, existing, 'bad zip');
+          final rel = file.name;
+          if (!_isSafeZipEntryName(rel)) {
+            throw StateError('unsafe zip entry "$rel": $url');
+          }
+          uncompressedBytes += file.size;
+          if (uncompressedBytes > _maxUncompressedBytes) {
+            throw StateError(
+                'remote zip expands beyond $_maxUncompressedBytes bytes: $url');
+          }
+          final target = File('${tmp.path}/$rel');
+          target.parent.createSync(recursive: true);
+          target.writeAsBytesSync(file.content as Uint8List);
         }
-        final archive = ZipDecoder().decodeBytes(bytes);
-
-        // 临时目录与 root 同级（同文件系统），保证 rename 原子。
-        final tmp = Directory('$root.new');
+        // 入口：entryPath 直达 / 按组件名反查（在临时目录上验证）。
+        final entry = _resolveEntry(tmp.path, component, entryPath);
+        if (entry == null) {
+          JsLog.error(
+              'remote asset zip entry not found ($entryPath / $component): $url');
+          tmp.deleteSync(recursive: true);
+          return _fallback(root, url, existing, 'entry not found');
+        }
+        // 记录新的 Last-Modified（随临时目录一起原子替换过去），下次协商用。
+        if (lastModified != null && lastModified.isNotEmpty) {
+          File('${tmp.path}/_last_modified.txt')
+              .writeAsStringSync(lastModified);
+        }
+        // 原子替换：root → root.old，tmp → root，再清理 root.old。
+        if (stageOnly) {
+          // 「下次启动更新」：先落到同级 `<root>.pending`，本进程正在用的目录
+          // 一动不动（否则后进入的页面会读到新包、触发运行时版本来回切换）。
+          // 下次启动第一次 load 时由 _applyStagedBundles 原子换上。
+          final staged = Directory('$root.pending');
+          if (staged.existsSync()) staged.deleteSync(recursive: true);
+          tmp.renameSync(staged.path);
+          final stagedBundle = _bundle(entry, staged.path,
+              fresh: true, updateContent: decision.content);
+          if (stagedBundle == null) {
+            staged.deleteSync(recursive: true);
+            JsLog.warn('暂存补丁协议不兼容，丢弃：$url');
+            return _fallback(root, url, entry, 'staged protocol mismatch');
+          }
+          // 下到的和正在用的一样（服务端每次 200 但内容没变）→ 丢掉暂存、
+          // 返回当前缓存（fresh=false），调用方就不会弹出「发现更新」。
+          final currentEntry = _resolveEntry(root, component, entryPath);
+          final current = currentEntry == null
+              ? null
+              : _cachedBundle(root, currentEntry);
+          if (current != null && current.version == stagedBundle.version) {
+            staged.deleteSync(recursive: true);
+            JsLog.log('暂存补丁与当前版本一致，丢弃：$url');
+            return current;
+          }
+          JsLog.log('remote bundle staged: $url -> $entry');
+          return stagedBundle;
+        }
+        final old = Directory('$root.old');
+        if (old.existsSync()) old.deleteSync(recursive: true);
+        final current = Directory(root);
+        if (current.existsSync()) current.renameSync(old.path);
+        tmp.renameSync(root);
+        if (old.existsSync()) old.deleteSync(recursive: true);
+        JsLog.log('remote bundle loaded (fresh): $url -> $entry');
+        return _bundle(entry, root,
+            fresh: true, updateContent: decision.content);
+      } catch (_) {
         if (tmp.existsSync()) tmp.deleteSync(recursive: true);
-        tmp.createSync(recursive: true);
-        try {
-          var entryCount = 0;
-          var uncompressedBytes = 0;
-          for (final file in archive) {
-            if (!file.isFile) continue;
-            entryCount += 1;
-            if (entryCount > _maxArchiveEntries) {
-              throw StateError(
-                  'remote zip has more than $_maxArchiveEntries entries: $url');
-            }
-            final rel = file.name;
-            if (!_isSafeZipEntryName(rel)) {
-              throw StateError('unsafe zip entry "$rel": $url');
-            }
-            uncompressedBytes += file.size;
-            if (uncompressedBytes > _maxUncompressedBytes) {
-              throw StateError(
-                  'remote zip expands beyond $_maxUncompressedBytes bytes: $url');
-            }
-            final target = File('${tmp.path}/$rel');
-            target.parent.createSync(recursive: true);
-            target.writeAsBytesSync(file.content as Uint8List);
-          }
-          // 入口：entryPath 直达 / 按组件名反查（在临时目录上验证）。
-          final entry = _resolveEntry(tmp.path, component, entryPath);
-          if (entry == null) {
-            JsLog.error(
-                'remote asset zip entry not found ($entryPath / $component): $url');
-            tmp.deleteSync(recursive: true);
-            return _fallback(root, url, existing, 'entry not found');
-          }
-          // 记录新的 Last-Modified（随临时目录一起原子替换过去），下次协商用。
-          final lm = response.headers.value(HttpHeaders.lastModifiedHeader);
-          if (lm != null && lm.isNotEmpty) {
-            File('${tmp.path}/_last_modified.txt').writeAsStringSync(lm);
-          }
-          // 原子替换：root → root.old，tmp → root，再清理 root.old。
-          if (stageOnly) {
-            // 「下次启动更新」：先落到同级 `<root>.pending`，本进程正在用的目录
-            // 一动不动（否则后进入的页面会读到新包、触发运行时版本来回切换）。
-            // 下次启动第一次 load 时由 _applyStagedBundles 原子换上。
-            final staged = Directory('$root.pending');
-            if (staged.existsSync()) staged.deleteSync(recursive: true);
-            tmp.renameSync(staged.path);
-            final stagedBundle =
-                _bundle(entry, staged.path, fresh: true);
-            if (stagedBundle == null) {
-              staged.deleteSync(recursive: true);
-              JsLog.warn('暂存补丁协议不兼容，丢弃：$url');
-              return _fallback(root, url, entry, 'staged protocol mismatch');
-            }
-            // 下到的和正在用的一样（服务端每次 200 但内容没变）→ 丢掉暂存、
-            // 返回当前缓存（fresh=false），调用方就不会弹出「发现更新」。
-            final currentEntry = _resolveEntry(root, component, entryPath);
-            final current = currentEntry == null
-                ? null
-                : _cachedBundle(root, currentEntry);
-            if (current != null && current.version == stagedBundle.version) {
-              staged.deleteSync(recursive: true);
-              JsLog.log('暂存补丁与当前版本一致，丢弃：$url');
-              return current;
-            }
-            JsLog.log('remote bundle staged: $url -> $entry');
-            return stagedBundle;
-          }
-          final old = Directory('$root.old');
-          if (old.existsSync()) old.deleteSync(recursive: true);
-          final current = Directory(root);
-          if (current.existsSync()) current.renameSync(old.path);
-          tmp.renameSync(root);
-          if (old.existsSync()) old.deleteSync(recursive: true);
-          JsLog.log('remote bundle loaded (fresh): $url -> $entry');
-          return _bundle(entry, root, fresh: true);
-        } catch (_) {
-          if (tmp.existsSync()) tmp.deleteSync(recursive: true);
-          rethrow;
-        }
-      } finally {
-        client.close(force: true);
+        rethrow;
       }
     } catch (e) {
       JsLog.error('remote asset load failed: $url -> $e', error: e);

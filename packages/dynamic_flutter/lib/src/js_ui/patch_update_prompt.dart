@@ -85,6 +85,7 @@ class PatchUpdatePrompt {
     required String version,
     String? currentBuildTime,
     String? nextBuildTime,
+    String? updateContent,
   }) async {
     _purgeStaleShowing();
     if (_showing.containsKey(version)) {
@@ -104,8 +105,9 @@ class PatchUpdatePrompt {
           content: Text(
             '已下载新版本补丁：\n'
             '当前运行 ${formatPatchBuildTime(currentBuildTime)}\n'
-            '新版本 ${formatPatchBuildTime(nextBuildTime)}\n\n'
-            '「立即刷新」会重建当前页面；「稍后」会在下次启动时自动生效。',
+            '新版本 ${formatPatchBuildTime(nextBuildTime)}\n'
+            '${updateContent == null || updateContent.isEmpty ? '' : '\n更新内容：$updateContent\n'}'
+            '\n「立即刷新」会重建当前页面；「稍后」会在下次启动时自动生效。',
           ),
           actions: [
             TextButton(

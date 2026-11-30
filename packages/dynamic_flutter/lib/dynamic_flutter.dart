@@ -29,6 +29,9 @@ library;
 
 export 'src/services/js_runtime_manager.dart';
 export 'src/utils/env_flags.dart';
+// 补丁更新检测策略：默认 URL 条件请求、接口驱动，业务可自行实现替换。
+export 'src/utils/patch_update_strategy.dart';
+export 'src/utils/api_patch_update_strategy.dart';
 export 'src/utils/dynamic_flutter_assets.dart';
 export 'src/utils/dynamic_flutter_log.dart';
 export 'src/js_ui/capabilities/dialog/dialog_api.dart';

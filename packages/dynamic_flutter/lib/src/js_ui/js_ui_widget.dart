@@ -425,6 +425,7 @@ class JsUiWidgetState extends State<JsUiWidget> {
           version: bundle.version ?? '',
           currentBuildTime: _buildTime,
           nextBuildTime: bundle.buildTime,
+          updateContent: bundle.updateContent,
         );
         if (!mounted) return;
         switch (choice) {
