@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App 案例截屏 · dynamic_flutter</title>
-<meta name="description" content="美团示例 App 的真实页面截屏：首页、商品详情、购物车、消息、订单与个人中心。">
+<meta name="description" content="美团示例 App 的真实页面截屏：首页、商品详情、购物车、消息、订单、个人中心、免费水果、店铺页与视频推荐流。">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M18 4 7 19h8l-1 9 11-15h-8l1-9z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../blog.css">
@@ -21,8 +21,8 @@
   @media (max-width:520px){h1{white-space:normal}}
   .lead{max-width:min(100%,720px)}
 
-  /* 手机 / 窄屏：按可用宽度自动铺（1–4 列）；宽屏：固定 3 列 —— 9 张正好
-     3×3，图放大到 ≈397px 宽，一屏看不出「最后一格空着」的参差。 */
+  /* 手机 / 窄屏：按可用宽度自动铺（1–4 列）；宽屏：固定 3 列 —— 12 张正好
+     3×4，图放大到 ≈397px 宽，一屏看不出「最后一格空着」的参差。 */
   .shots{
     display:grid;
     grid-template-columns:repeat(auto-fill,minmax(208px,1fr));
@@ -88,7 +88,7 @@
     <h1>App 案例截屏</h1>
     <p class="lead">
       下面是美团示例 App（<code>meituan</code>）在 macOS 桌面端实机运行的页面截屏。页面组件全部由 Dart 源码翻译成 JS 协议产物、再由运行时渲染，
-      下面的交互链路（点进商品详情、加入购物车、进消息详情、进订单列表）都是在真机上实际点出来的，最后一张是补丁热更新的更新弹窗。点任意一张图可以放大查看。
+      下面的交互链路（点进商品详情、加入购物车、进消息详情、进订单列表、进免费水果与店铺页）都是在真机上实际点出来的，最后一张是补丁热更新的更新弹窗。点任意一张图可以放大查看。
     </p>
 
     <section class="shots">
@@ -171,6 +171,33 @@
         <figcaption>
           <span class="name">订单详情</span>
           <span class="note">状态卡、商品、金额明细、订单号复制，底部联系商家 / 申请退款 / 再来一单</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-link" href="10-fruit.png" target="_blank" rel="noopener">
+        <img src="10-fruit.png" alt="免费水果：果园进度、浇水领水滴与 0 元领水果" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="name">免费水果</span>
+          <span class="note">果园进度与每日浇水，做任务攒水滴，0 元领水果卡点进商品详情</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-link" href="11-shop.png" target="_blank" rel="noopener">
+        <img src="11-shop.png" alt="宝记烧烤店铺页：门头图、评分、地址营业时间与店内团购" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="name">店铺页</span>
+          <span class="note">门头图、4.7 分与口味服务环境评分、地址营业时间、店内团购，底部看全部套餐</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-link" href="12-video.png" target="_blank" rel="noopener">
+        <img src="12-video.png" alt="视频推荐流：全屏封面、剧集信息与看全集" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="name">视频</span>
+          <span class="note">短剧推荐流：全屏封面、剧集标题与「看全集」，顶部四档分类常驻</span>
         </figcaption>
       </figure>
       <figure class="shot feature">

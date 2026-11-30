@@ -144,25 +144,24 @@ package_patch() {
   ( cd "$MT" && fvm dart run build_runner build --delete-conflicting-outputs )
 }
 
-# APK 版本信息：pubspec 的 version 是 `<name>+<build>`；BUILD_NUMBER 非空时用它覆盖
+# 产物版本信息：pubspec 的 version 是 `<name>+<build>`；BUILD_NUMBER 非空时用它覆盖
 # build 段（CI 传 run_number，见 workflow 的 apk job）。产物旁边落两份文件：
-#   meituan-android.version.json  机器可读（站点页面 / 脚本核对）
-#   meituan-android.version.md    人读（CI 直接 cat 进 $GITHUB_STEP_SUMMARY）
+#   <name>.version.json  机器可读（站点页面 / 脚本核对）
+#   <name>.version.md    人读（CI 直接 cat 进 $GITHUB_STEP_SUMMARY）
 # 版本一律取自「本次产物对应的值」，不做任何推导，看不清就回 pubspec 和 BUILD_NUMBER。
-write_apk_version() {
-  local apk="$1"
-  local base="${apk%.apk}"
-  local ver name code mb
+write_version_meta() {
+  local artifact="$1" label="$2"
+  local base="${artifact%.*}"
+  local ver name code mb source size commit built
   ver="$(awk '/^version:/{print $2; exit}' "$MT/pubspec.yaml")"
   name="${ver%%+*}"
   code="${ver##*+}"
-  local source="pubspec"
+  source="pubspec"
   if [ -n "${BUILD_NUMBER:-}" ]; then
     code="$BUILD_NUMBER"
     source="BUILD_NUMBER"
   fi
-  local size commit built
-  size="$(wc -c < "$apk" | tr -d ' ')"
+  size="$(wc -c < "$artifact" | tr -d ' ')"
   commit="$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo unknown)"
   built="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   mb="$(awk -v b="$size" 'BEGIN{printf "%.1f", b/1048576}')"
@@ -171,7 +170,7 @@ write_apk_version() {
 {
   "versionName": "${name}",
   "versionCode": "${code}",
-  "fileName": "$(basename "$apk")",
+  "fileName": "$(basename "$artifact")",
   "sizeBytes": ${size},
   "builtAt": "${built}",
   "commit": "${commit}",
@@ -180,7 +179,7 @@ write_apk_version() {
 JSON
 
   cat > "${base}.version.md" <<MD
-### Android APK
+### ${label}
 
 - versionName：${name}
 - versionCode：${code}（来源：${source}）
@@ -189,7 +188,7 @@ JSON
 - 提交：${commit}
 MD
 
-  echo "[android] 版本：${name}+${code}（versionCode=${code}，来源 ${source}）"
+  echo "[version] ${label}：${name}+${code}（versionCode=${code}，来源 ${source}）"
 }
 
 package_android() {
@@ -208,7 +207,7 @@ package_android() {
     return 1
   fi
   cp "$APK_SRC" "$APK_OUT"
-  write_apk_version "$APK_OUT"
+  write_version_meta "$APK_OUT" "Android APK"
   echo "[android] 已产出：${APK_OUT#$ROOT/}（$(du -h "$APK_OUT" | cut -f1)）"
 }
 
@@ -217,7 +216,13 @@ package_macos() {
     echo "[mac] 构建 release ..."
     # 新版 Xcode 的 lipo 不接受一次 -verify_arch 传多个架构，Flutter 3.41 的
     # release unpack 仍按多架构调用 → 用 FLUTTER_XCODE_ARCHS 锁定本机架构。
-    ( cd "$MT" && FLUTTER_XCODE_ARCHS="$(uname -m)" fvm flutter build macos --release --no-tree-shake-icons )
+    # 和 apk 一样：BUILD_NUMBER 非空时当 CFBundleVersion 用，不改 pubspec。
+    local build_arg=""
+    if [ -n "${BUILD_NUMBER:-}" ]; then
+      build_arg="--build-number=$BUILD_NUMBER"
+      echo "[mac] buildNumber 取 BUILD_NUMBER=${BUILD_NUMBER}（不改 pubspec）"
+    fi
+    ( cd "$MT" && FLUTTER_XCODE_ARCHS="$(uname -m)" fvm flutter build macos --release --no-tree-shake-icons $build_arg )
   fi
   if [ ! -d "$MAC_SRC" ]; then
     echo "[mac] 未找到 ${MAC_SRC#$ROOT/}，先去掉 --skip-build 构建"
@@ -265,6 +270,7 @@ TXT
 
   rm -f "$MAC_OUT"
   ( cd "$STAGE" && ditto -c -k --sequesterRsrc --keepParent meituan "$MAC_OUT" )
+  write_version_meta "$MAC_OUT" "macOS 包"
   echo "[mac] 已产出：${MAC_OUT#$ROOT/}（$(du -h "$MAC_OUT" | cut -f1)）"
 }
 
