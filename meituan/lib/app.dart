@@ -19,6 +19,14 @@ class MeituanApp extends StatelessWidget {
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: MpColors.yellow),
         scaffoldBackgroundColor: MpColors.bg,
+        // 安卓默认的 Zoom 转场观感偏“弹”，统一改成 iOS 的左右平移转场。
+        pageTransitionsTheme: const PageTransitionsTheme(
+          builders: {
+            TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+            TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+            TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+          },
+        ),
       ),
       // 根路由 '/' 在 app_routes 中等价于首页，避免 initialRoute 深链生成两份首页。
       initialRoute: '/',

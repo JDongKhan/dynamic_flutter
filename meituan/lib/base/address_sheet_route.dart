@@ -18,6 +18,9 @@ Future<int?> openAddressSheetRoute(dynamic addresses, int selected) async {
     DialogRoute<int>(
       context: ctx,
       barrierDismissible: true,
+      // 弹层自身用 SafeArea 处理内容留白；路由层不能再套 SafeArea，
+      // 否则弹层底部会被抬到安全区上沿，露出遮罩下的一条页面底色。
+      useSafeArea: false,
       barrierColor: const Color(0x66000000),
       builder: (routeCtx) => Dialog(
         backgroundColor: Colors.transparent,
