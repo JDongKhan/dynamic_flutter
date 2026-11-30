@@ -1,0 +1,38 @@
+meituan/lib/base/patch_config.dart
+  h_7886559d21515a 8,13,19
+packages/dynamic_flutter/CHANGELOG.md
+  h_7886559d21515a 5-12,25,27,29
+packages/dynamic_flutter/lib/dynamic_flutter.dart
+  h_7886559d21515a 32-33
+packages/dynamic_flutter/lib/src/js_ui/js_ui_widget.dart
+  h_7886559d21515a 26,57,84-85,87-88,90,93,217,408,413,420,423,432,434,438,445
+packages/dynamic_flutter/lib/src/js_ui/patch_update_prompt.dart
+  h_7886559d21515a 5-6,21,33-34,36,83,93,97,124
+packages/dynamic_flutter/lib/src/js_ui/runtime_switch_coordinator.dart
+  h_7886559d21515a 16
+packages/dynamic_flutter/lib/src/services/js_runtime_manager.dart
+  h_7886559d21515a 405
+packages/dynamic_flutter/lib/src/utils/api_patch_update_strategy.dart
+  h_7886559d21515a 17,24-25,30-31,44,47,50,53,56,61,63,79,91,107,111
+packages/dynamic_flutter/lib/src/utils/patch_cache.dart
+  h_7886559d21515a 1-18
+packages/dynamic_flutter/lib/src/utils/patch_update_strategy.dart
+  h_7886559d21515a 4-5,7,9,19-20,47-48,59,94-95,98,104,115-116,119,142,151
+packages/dynamic_flutter/lib/src/utils/remote_asset_loader.dart
+  h_7886559d21515a 17,40-41,94,98,156,166,172,266-282,285,287,298-299,301,304-305,314,339,365,409,411,433,458,467,469,480,490,613,627
+packages/dynamic_flutter/pubspec.yaml
+  h_7886559d21515a 28-29
+packages/dynamic_flutter/test/patch_cache_test.dart
+  h_7886559d21515a 1-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "98a991bbef423b44e02eea0ef8975fc415ae835e",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
