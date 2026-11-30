@@ -1,0 +1,14 @@
+meituan/test/tab_bar_safe_area_test.dart
+  h_7886559d21515a 1-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "5a0b1f48ea59e1809f6809a91ff723d2e885123b",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
