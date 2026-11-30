@@ -1,0 +1,40 @@
+docs/使用手册.md
+  h_7886559d21515a 122-159,237,241,292-295
+docs/项目架构文档.md
+  h_7886559d21515a 85-86,97-98,283
+meituan/dynamic.yaml
+  h_7886559d21515a 1-14
+packages/dynamic_flutter_generator/CHANGELOG.md
+  h_7886559d21515a 5-13
+packages/dynamic_flutter_generator/README.md
+  h_7886559d21515a 85-110
+packages/dynamic_flutter_generator/build.yaml
+  h_7886559d21515a 111-123
+packages/dynamic_flutter_generator/lib/dynamic_flutter_generator.dart
+  h_7886559d21515a 19,97-104,111
+packages/dynamic_flutter_generator/lib/src/builders/shared/dynamic_config.dart
+  h_7886559d21515a 1-217
+packages/dynamic_flutter_generator/lib/src/builders/shared/patch_assets_sync.dart
+  h_7886559d21515a 1-67
+packages/dynamic_flutter_generator/lib/src/builders/shared/source_index.dart
+  h_7886559d21515a 15,244-245,250
+packages/dynamic_flutter_generator/lib/src/builders/ui_patch_archive/patch_archive_builder.dart
+  h_7886559d21515a 10-13,27,63-64
+packages/dynamic_flutter_generator/lib/src/builders/ui_patch_assets/patch_assets_builder.dart
+  h_7886559d21515a 1-94
+packages/dynamic_flutter_generator/pubspec.yaml
+  h_7886559d21515a 21-22
+tool/package_apps.sh
+  h_7886559d21515a 126-127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "c639b8a1ab5db1e4d2ccf0be04f4f393b2396881",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
