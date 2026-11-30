@@ -1,0 +1,24 @@
+docs/blog/index.html
+  h_7886559d21515a 130
+docs/blog/截屏/index.html
+  h_7886559d21515a 7,24-25,91,176-202
+docs/downloads/meituan-macos.version.json
+  h_7886559d21515a 1-9
+docs/downloads/meituan-macos.version.md
+  h_7886559d21515a 1-7
+meituan/patch/manifest.json
+  h_7886559d21515a 4
+tool/package_apps.sh
+  h_7886559d21515a 147,149-150,152-155,159,164,173,182,191,210,219-225,273
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "9e3c2db6e1d92450279db88fa9ba53b9b4a71c57",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
