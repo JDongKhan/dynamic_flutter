@@ -1,7 +1,7 @@
 ### Android APK
 
 - versionName：1.0.0
-- versionCode：33（来源：BUILD_NUMBER）
+- versionCode：34（来源：BUILD_NUMBER）
 - 大小：42.9 MB
-- 构建时间（UTC）：2026-12-01T08:53:24Z
-- 提交：5d9a360
+- 构建时间（UTC）：2026-12-01T11:01:40Z
+- 提交：4a8a9f3
