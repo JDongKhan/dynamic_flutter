@@ -1,0 +1,88 @@
+meituan/assets/api/flash/birthday.json
+  h_7886559d21515a 1-66
+meituan/assets/api/flash/home.json
+  h_7886559d21515a 1-66
+meituan/assets/api/leisure/nearby.json
+  h_7886559d21515a 1-66
+meituan/assets/api/market/category.json
+  h_7886559d21515a 1-75
+meituan/assets/api/market/guarantee.json
+  h_7886559d21515a 1-75
+meituan/assets/api/movie/shows.json
+  h_7886559d21515a 1-66
+meituan/assets/api/route_mode.json
+  h_7886559d21515a 462-525
+meituan/assets/api/travel/assistant.json
+  h_7886559d21515a 1-57
+meituan/assets/api/travel/favorites.json
+  h_7886559d21515a 1-66
+meituan/lib/base/app_navigator.dart
+  h_7886559d21515a 87-97
+meituan/lib/base/native_pages_builtin.dart
+  h_7886559d21515a 14,148-150
+meituan/lib/pages/collection_page.dart
+  h_7886559d21515a 1-412
+meituan/lib/pages/flash_page.dart
+  h_7886559d21515a 61-68
+meituan/lib/pages/leisure_page.dart
+  h_7886559d21515a 61
+meituan/lib/pages/market_page.dart
+  h_7886559d21515a 53-59
+meituan/lib/pages/movie_page.dart
+  h_7886559d21515a 59-60
+meituan/lib/pages/travel_page.dart
+  h_7886559d21515a 118-125
+meituan/lib/viewmodels/collection_vm.dart
+  h_7886559d21515a 1-81
+meituan/patch/assets/api/flash/birthday.json
+  h_7886559d21515a 1-66
+meituan/patch/assets/api/flash/home.json
+  h_7886559d21515a 1-66
+meituan/patch/assets/api/leisure/nearby.json
+  h_7886559d21515a 1-66
+meituan/patch/assets/api/market/category.json
+  h_7886559d21515a 1-75
+meituan/patch/assets/api/market/guarantee.json
+  h_7886559d21515a 1-75
+meituan/patch/assets/api/movie/shows.json
+  h_7886559d21515a 1-66
+meituan/patch/assets/api/route_mode.json
+  h_7886559d21515a 462-525
+meituan/patch/assets/api/travel/assistant.json
+  h_7886559d21515a 1-57
+meituan/patch/assets/api/travel/favorites.json
+  h_7886559d21515a 1-66
+meituan/patch/manifest.json
+  h_7886559d21515a 4,9,36,74,81,83-84,91,96
+meituan/patch/meituan_app/base/app_navigator.js
+  h_7886559d21515a 64-71
+meituan/patch/meituan_app/pages/collection_page.js
+  h_7886559d21515a 1-532
+meituan/patch/meituan_app/pages/flash_page.js
+  h_7886559d21515a 84,86
+meituan/patch/meituan_app/pages/leisure_page.js
+  h_7886559d21515a 67
+meituan/patch/meituan_app/pages/market_page.js
+  h_7886559d21515a 74-75
+meituan/patch/meituan_app/pages/movie_page.js
+  h_7886559d21515a 87
+meituan/patch/meituan_app/pages/travel_page.js
+  h_7886559d21515a 175-176
+meituan/patch/meituan_app/viewmodels/collection_vm.js
+  h_7886559d21515a 1-64
+meituan/pubspec.yaml
+  h_7886559d21515a 39-42
+meituan/test/collection_page_test.dart
+  h_7886559d21515a 1-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "7037819f06a0a24305ea294a0ec291a5eea867ba",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
