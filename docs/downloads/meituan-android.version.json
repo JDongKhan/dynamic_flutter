@@ -1,9 +1,9 @@
 {
   "versionName": "1.0.0",
-  "versionCode": "29",
+  "versionCode": "30",
   "fileName": "meituan-android.apk",
   "sizeBytes": 44995156,
-  "builtAt": "2026-12-01T00:13:45Z",
-  "commit": "d258298",
+  "builtAt": "2026-12-01T00:30:03Z",
+  "commit": "fad68d0",
   "versionCodeFrom": "BUILD_NUMBER"
 }
