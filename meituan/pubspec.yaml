@@ -1,7 +1,7 @@
 name: meituan_app
 description: "美团风格高保真 App：原生页面 + dynamic_flutter JS 页面，路由模式由服务端接口控制。"
 publish_to: 'none'
-version: 1.0.0+2
+version: 1.0.0+3
 
 environment:
   sdk: ^3.11.5
