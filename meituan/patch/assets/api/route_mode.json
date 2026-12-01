@@ -459,6 +459,70 @@
       "native": "couponPage",
       "component": "CouponPage",
       "entry": "pages/coupon_page.js"
+    },
+    "/movie/shows": {
+      "label": "演出",
+      "group": "电影演出分类",
+      "kind": "page",
+      "native": "collectionPage",
+      "component": "CollectionPage",
+      "entry": "pages/collection_page.js"
+    },
+    "/travel/favorites": {
+      "label": "收藏浏览",
+      "group": "酒店旅行分类",
+      "kind": "page",
+      "native": "collectionPage",
+      "component": "CollectionPage",
+      "entry": "pages/collection_page.js"
+    },
+    "/travel/assistant": {
+      "label": "旅行助手",
+      "group": "酒店旅行分类",
+      "kind": "page",
+      "native": "collectionPage",
+      "component": "CollectionPage",
+      "entry": "pages/collection_page.js"
+    },
+    "/leisure/nearby": {
+      "label": "附近活动",
+      "group": "休闲玩乐分类",
+      "kind": "page",
+      "native": "collectionPage",
+      "component": "CollectionPage",
+      "entry": "pages/collection_page.js"
+    },
+    "/market/category": {
+      "label": "小象超市分类",
+      "group": "小象超市分类",
+      "kind": "page",
+      "native": "collectionPage",
+      "component": "CollectionPage",
+      "entry": "pages/collection_page.js"
+    },
+    "/market/guarantee": {
+      "label": "不回本包退",
+      "group": "小象超市分类",
+      "kind": "page",
+      "native": "collectionPage",
+      "component": "CollectionPage",
+      "entry": "pages/collection_page.js"
+    },
+    "/flash/birthday": {
+      "label": "奥雪生日会",
+      "group": "闪购分类",
+      "kind": "page",
+      "native": "collectionPage",
+      "component": "CollectionPage",
+      "entry": "pages/collection_page.js"
+    },
+    "/flash/home": {
+      "label": "宅家",
+      "group": "闪购分类",
+      "kind": "page",
+      "native": "collectionPage",
+      "component": "CollectionPage",
+      "entry": "pages/collection_page.js"
     }
   }
 }

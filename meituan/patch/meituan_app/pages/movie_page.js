@@ -84,7 +84,7 @@ export class _MovieView extends StatelessWidget {
             "targets": [
               "/movie",
               "/movie",
-              "",
+              "/movie/shows?cat=shows",
               "/mine"
             ]
           })))

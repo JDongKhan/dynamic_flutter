@@ -84,6 +84,17 @@ class MpRoutes {
   static const String massageStore = '/massage/store';
   static const String massageDone = '/massage/done';
 
+  /// 二级页底栏里「有入口、没有独立流程」的分类（共用 `CollectionPage`
+  /// 一屏渲染，内容按 `?cat=` 从 `assets/api/…` 取）。
+  static const String movieShows = '/movie/shows';
+  static const String travelFavorites = '/travel/favorites';
+  static const String travelAssistant = '/travel/assistant';
+  static const String leisureNearby = '/leisure/nearby';
+  static const String marketCategory = '/market/category';
+  static const String marketGuarantee = '/market/guarantee';
+  static const String flashBirthday = '/flash/birthday';
+  static const String flashHome = '/flash/home';
+
   /// 个人中心与设置相关页面。
   static const String profile = '/profile';
   static const String settings = '/settings';

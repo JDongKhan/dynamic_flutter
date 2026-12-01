@@ -1,0 +1,66 @@
+{
+  "title": "宅家",
+  "subtitle": "一单搞定今天的沙发餐",
+  "hero": "assets/food_table.jpg",
+  "sections": [
+    {
+      "title": "宅家零食",
+      "items": [
+        {
+          "image": "assets/skewers.jpg",
+          "title": "烧烤拼盘 · 20 串",
+          "desc": "现烤保温配送 · 微辣可选",
+          "price": "¥68",
+          "origin": "¥98",
+          "tag": "热卖",
+          "action": "加购"
+        },
+        {
+          "image": "assets/burger.jpg",
+          "title": "双层芝士牛肉堡",
+          "desc": "含薯条 + 可乐 · 单人餐",
+          "price": "¥25.9",
+          "origin": "¥39.9",
+          "tag": "套餐",
+          "action": "加购"
+        },
+        {
+          "image": "assets/buffet.jpg",
+          "title": "半成品小火锅 2 人份",
+          "desc": "含锅底与 8 种配菜 · 10 分钟开吃",
+          "price": "¥79",
+          "origin": "¥109",
+          "tag": "懒人菜",
+          "action": "加购"
+        }
+      ]
+    },
+    {
+      "title": "一人食",
+      "items": [
+        {
+          "image": "assets/tomato_mix.jpg",
+          "title": "番茄牛腩饭",
+          "desc": "现做热食 · 微辣",
+          "price": "¥19.9",
+          "origin": "¥26.9",
+          "tag": "满减",
+          "action": "加购"
+        },
+        {
+          "image": "assets/duck.jpg",
+          "title": "卤味拼盘小份",
+          "desc": "鸭脖 + 鸭翅 + 藕片",
+          "price": "¥29.9",
+          "origin": "¥39.9",
+          "tag": "夜宵",
+          "action": "加购"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "热食类商品配送时长 30~40 分钟，超时自动赔付",
+    "部分商品限门店 3km 内配送"
+  ]
+}

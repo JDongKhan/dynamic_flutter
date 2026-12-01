@@ -71,8 +71,8 @@ export class _MarketView extends StatelessWidget {
             "active": vm.navActive,
             "targets": [
               "/market",
-              "",
-              "",
+              "/market/category?cat=category",
+              "/market/guarantee?cat=guarantee",
               "/cart",
               "/mine"
             ]

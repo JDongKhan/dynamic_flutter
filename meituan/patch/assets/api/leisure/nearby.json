@@ -1,0 +1,66 @@
+{
+  "title": "附近活动",
+  "subtitle": "锁金村 3km 内的玩乐",
+  "hero": "assets/escape.jpg",
+  "sections": [
+    {
+      "title": "步行可达",
+      "items": [
+        {
+          "image": "assets/escape.jpg",
+          "title": "沉浸式密室《雾港》",
+          "desc": "1.2km · 4 人起 · 90 分钟",
+          "price": "¥128/人",
+          "origin": "¥168",
+          "tag": "4.7 分",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/spa.jpg",
+          "title": "足疗按摩 · 90 分钟",
+          "desc": "0.8km · 可预约 · 含简餐",
+          "price": "¥158",
+          "origin": "¥238",
+          "tag": "到店付",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/museum.jpg",
+          "title": "城市美术馆特展",
+          "desc": "2.4km · 周二闭馆 · 学生半价",
+          "price": "¥60",
+          "origin": "¥80",
+          "tag": "展览",
+          "action": "去看看"
+        }
+      ]
+    },
+    {
+      "title": "打车 15 分钟内",
+      "items": [
+        {
+          "image": "assets/lake.jpg",
+          "title": "玄武湖环湖骑行",
+          "desc": "3.1km · 双人车 2 小时",
+          "price": "¥40起",
+          "origin": "",
+          "tag": "户外",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster1.jpg",
+          "title": "IMAX 影厅通兑券",
+          "desc": "2.8km · 全场次可用",
+          "price": "¥45",
+          "origin": "¥70",
+          "tag": "免预约",
+          "action": "去看看"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "距离按当前位置直线估算，实际以导航为准",
+    "营业时间以门店页面为准"
+  ]
+}

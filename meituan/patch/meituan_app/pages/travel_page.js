@@ -172,8 +172,8 @@ export class _TravelView extends StatelessWidget {
             ],
             "targets": [
               "/travel",
-              "",
-              "",
+              "/travel/favorites?cat=favorites",
+              "/travel/assistant?cat=assistant",
               "/orders",
               "/mine"
             ]

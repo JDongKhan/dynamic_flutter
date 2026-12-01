@@ -1,0 +1,66 @@
+{
+  "title": "演出",
+  "subtitle": "音乐会 · 话剧 · 亲子剧场",
+  "hero": "assets/museum.jpg",
+  "sections": [
+    {
+      "title": "本周热演",
+      "items": [
+        {
+          "image": "assets/museum.jpg",
+          "title": "交响音乐会《冬之旅》",
+          "desc": "江苏大剧院 · 12/06 19:30 · 余票 12 张",
+          "price": "¥180起",
+          "origin": "¥240",
+          "tag": "7.5折",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster2.jpg",
+          "title": "话剧《茶馆》南京站",
+          "desc": "保利大剧院 · 12/08 19:30 · 一楼 3 排起",
+          "price": "¥280起",
+          "origin": "¥380",
+          "tag": "热卖",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster_magic.jpg",
+          "title": "亲子音乐剧《彼得·潘》",
+          "desc": "南京文化艺术中心 · 12/07 15:00",
+          "price": "¥120起",
+          "origin": "¥160",
+          "tag": "亲子",
+          "action": "去看看"
+        }
+      ]
+    },
+    {
+      "title": "小剧场 · 喜剧",
+      "items": [
+        {
+          "image": "assets/poster3.jpg",
+          "title": "脱口秀专场「打工人」",
+          "desc": "1912 街区黑匣子剧场 · 每周五六 20:00",
+          "price": "¥99起",
+          "origin": "¥150",
+          "tag": "新人 5 折",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster_war.jpg",
+          "title": "悬疑剧本围读《雾》",
+          "desc": "新街口小剧场 · 12/10 19:30",
+          "price": "¥88起",
+          "origin": "",
+          "tag": "限定",
+          "action": "去看看"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "演出票为电子票，凭入场二维码核销",
+    "开演前 48 小时可申请退改，部分场次不支持"
+  ]
+}

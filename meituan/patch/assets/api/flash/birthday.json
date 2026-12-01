@@ -1,0 +1,66 @@
+{
+  "title": "奥雪生日会",
+  "subtitle": "冰品买一赠一 · 12/01 - 12/07",
+  "hero": "assets/cold_banner.jpg",
+  "sections": [
+    {
+      "title": "限定新品",
+      "items": [
+        {
+          "image": "assets/cherry_berry.jpg",
+          "title": "奥雪 · 草莓芝士雪糕",
+          "desc": "限定装 6 支 · 冷链 30 分钟达",
+          "price": "¥29.9",
+          "origin": "¥45.9",
+          "tag": "买一赠一",
+          "action": "加购"
+        },
+        {
+          "image": "assets/cherries.jpg",
+          "title": "车厘子雪芭 4 杯",
+          "desc": "低糖配方 · 含真果肉",
+          "price": "¥25.9",
+          "origin": "¥35.9",
+          "tag": "新品",
+          "action": "加购"
+        },
+        {
+          "image": "assets/latte.jpg",
+          "title": "生椰拿铁雪糕 5 支",
+          "desc": "咖啡味 · 联名款包装",
+          "price": "¥19.9",
+          "origin": "¥29.9",
+          "tag": "限定",
+          "action": "加购"
+        }
+      ]
+    },
+    {
+      "title": "生日会玩法",
+      "items": [
+        {
+          "image": "assets/cold_banner.jpg",
+          "title": "集 3 张生日卡",
+          "desc": "每单随包附赠 1 张，集齐换 10 元无门槛券",
+          "price": "活动",
+          "origin": "",
+          "tag": "进行中",
+          "action": "看规则"
+        },
+        {
+          "image": "assets/strawberry_banner.jpg",
+          "title": "分享得第二件 0 元",
+          "desc": "分享给好友，好友下单立减 5 元",
+          "price": "活动",
+          "origin": "",
+          "tag": "可叠加",
+          "action": "去分享"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "冰品配送范围以门店库存为准，超出范围自动退款",
+    "买一赠一以同款同规格为准，赠品不参与其他优惠"
+  ]
+}

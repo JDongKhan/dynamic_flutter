@@ -58,8 +58,14 @@ class _FlashView extends StatelessWidget {
               const MpSubNav(
                 items: ['⚡|闪购', '🧧|奥雪生日会', '🎟️|神券', '🏠|宅家', '📋|订单'],
                 active: 0,
-                // 奥雪生日会 / 宅家暂无页面
-                targets: ['/flash', '', '/coupon', '', '/orders'],
+                // 奥雪生日会 / 宅家共用分类页（`?cat=` 取数据）
+                targets: [
+                  '/flash',
+                  '/flash/birthday?cat=birthday',
+                  '/coupon',
+                  '/flash/home?cat=home',
+                  '/orders',
+                ],
               ),
             ],
           ),

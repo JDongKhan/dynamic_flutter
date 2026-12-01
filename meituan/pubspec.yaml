@@ -36,3 +36,7 @@ flutter:
     - assets/api/waimai/
     - assets/api/tuangou/
     - assets/api/travel/
+    - assets/api/movie/
+    - assets/api/leisure/
+    - assets/api/market/
+    - assets/api/flash/

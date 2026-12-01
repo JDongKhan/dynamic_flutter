@@ -1,0 +1,75 @@
+{
+  "title": "不回本包退",
+  "subtitle": "小象超市的确定性承诺",
+  "hero": "assets/food_table.jpg",
+  "sections": [
+    {
+      "title": "三项承诺",
+      "items": [
+        {
+          "image": "assets/veg.jpg",
+          "title": "不新鲜包退",
+          "desc": "生鲜到货不新鲜，拍照即可申请，最快 5 分钟退款",
+          "price": "全额退",
+          "origin": "",
+          "tag": "极速退",
+          "action": "了解规则"
+        },
+        {
+          "image": "assets/meat_platter.jpg",
+          "title": "买贵退差",
+          "desc": "同商圈同规格更低价，凭证申请退差价",
+          "price": "退差价",
+          "origin": "",
+          "tag": "7 天内",
+          "action": "了解规则"
+        },
+        {
+          "image": "assets/drinks_row.jpg",
+          "title": "超时赔付",
+          "desc": "承诺 30 分钟送达，超时自动赔付无门槛券",
+          "price": "自动赔",
+          "origin": "",
+          "tag": "免申请",
+          "action": "了解规则"
+        }
+      ]
+    },
+    {
+      "title": "怎么申请",
+      "items": [
+        {
+          "image": "assets/checkup_card.jpg",
+          "title": "1. 订单页找对应商品",
+          "desc": "进入「我的订单」→ 选中商品 → 申请售后",
+          "price": "第 1 步",
+          "origin": "",
+          "tag": "",
+          "action": "去订单"
+        },
+        {
+          "image": "assets/veg.jpg",
+          "title": "2. 上传照片 / 凭证",
+          "desc": "生鲜拍商品，买贵退差拍比价截图",
+          "price": "第 2 步",
+          "origin": "",
+          "tag": "",
+          "action": "看示例"
+        },
+        {
+          "image": "assets/cola.jpg",
+          "title": "3. 等待审核到账",
+          "desc": "生鲜 5 分钟内审核，原路退回或余额",
+          "price": "第 3 步",
+          "origin": "",
+          "tag": "",
+          "action": "看进度"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "保证范围与例外以《小象超市服务承诺》为准",
+    "同一商品同一订单每项承诺仅可申请一次"
+  ]
+}

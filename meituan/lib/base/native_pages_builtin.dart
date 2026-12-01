@@ -11,6 +11,7 @@ import '../pages/cart_pay_page.dart';
 import '../pages/flash_cart_page.dart';
 import '../pages/flash_category_page.dart';
 import '../pages/flash_done_page.dart';
+import '../pages/collection_page.dart';
 import '../pages/coupon_page.dart';
 import '../pages/flash_page.dart';
 import '../pages/flash_store_page.dart';
@@ -144,4 +145,7 @@ void registerBuiltinNativePages() {
   registerNativePage('movieDetail', (_) => const MovieDetailPage());
   registerNativePage('movieCinema', (_) => const MovieCinemaPage());
   registerNativePage('movieDone', (_) => const MovieDonePage());
+
+  // 二级页底栏的分类（共用一屏，内容按 query 的 `cat` 取）
+  registerNativePage('collectionPage', (q) => CollectionPage(cat: q['cat'] ?? ''));
 }

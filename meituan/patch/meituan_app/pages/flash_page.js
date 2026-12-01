@@ -81,9 +81,9 @@ export class _FlashView extends StatelessWidget {
                 ],
                 "targets": [
                   "/flash",
-                  "",
+                  "/flash/birthday?cat=birthday",
                   "/coupon",
-                  "",
+                  "/flash/home?cat=home",
                   "/orders"
                 ]
               })))

@@ -1,0 +1,66 @@
+{
+  "title": "收藏浏览",
+  "subtitle": "你收藏的酒店与民宿",
+  "hero": "assets/hotel_ext.jpg",
+  "sections": [
+    {
+      "title": "收藏的酒店",
+      "items": [
+        {
+          "image": "assets/hotel_king.jpg",
+          "title": "金鹰国际酒店 · 大床房",
+          "desc": "新街口 · 步行 3 分钟到地铁 · 4.8 分",
+          "price": "¥459起",
+          "origin": "¥699",
+          "tag": "含双早",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/hotel_mile.jpg",
+          "title": "米勒公寓酒店 · 双床房",
+          "desc": "河西 CBD · 近国际博览中心 · 4.6 分",
+          "price": "¥328起",
+          "origin": "¥458",
+          "tag": "免费取消",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/hotel_room.jpg",
+          "title": "江景大床房 · 落地窗",
+          "desc": "鼓楼 · 长江观景 · 4.9 分",
+          "price": "¥588起",
+          "origin": "¥880",
+          "tag": "限时",
+          "action": "去看看"
+        }
+      ]
+    },
+    {
+      "title": "收藏的民宿",
+      "items": [
+        {
+          "image": "assets/cabin.jpg",
+          "title": "汤山温泉木屋",
+          "desc": "汤山 · 私汤小院 · 4.7 分",
+          "price": "¥699起",
+          "origin": "¥999",
+          "tag": "含温泉",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/guesthouse.jpg",
+          "title": "老门东砖房客栈",
+          "desc": "秦淮 · 步行到老门东 5 分钟",
+          "price": "¥288起",
+          "origin": "",
+          "tag": "人文",
+          "action": "去看看"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "收藏只保存在本机，演示版本不跨设备同步",
+    "价格为最近一次浏览时展示的起价，以下单页为准"
+  ]
+}

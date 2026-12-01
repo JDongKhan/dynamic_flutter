@@ -1,0 +1,57 @@
+{
+  "title": "旅行助手",
+  "subtitle": "按你的行程习惯给建议",
+  "hero": "assets/lake.jpg",
+  "sections": [
+    {
+      "title": "周末 2 日游建议",
+      "items": [
+        {
+          "image": "assets/lake.jpg",
+          "title": "南京 → 溧阳天目湖",
+          "desc": "高铁 1 小时 + 打车 20 分钟 · 建议 2 天 1 晚",
+          "price": "预算 ¥680/人",
+          "origin": "",
+          "tag": "推荐",
+          "action": "看行程"
+        },
+        {
+          "image": "assets/cabin.jpg",
+          "title": "南京 → 汤山温泉",
+          "desc": "自驾 50 分钟 · 适合带娃的私汤民宿",
+          "price": "预算 ¥520/人",
+          "origin": "",
+          "tag": "亲子",
+          "action": "看行程"
+        }
+      ]
+    },
+    {
+      "title": "出发前待办",
+      "items": [
+        {
+          "image": "assets/checkup_card.jpg",
+          "title": "证件与门票",
+          "desc": "身份证、演出电子票已加入行程卡包",
+          "price": "已完成 2/3",
+          "origin": "",
+          "tag": "待办",
+          "action": "查看"
+        },
+        {
+          "image": "assets/veg.jpg",
+          "title": "天气与穿衣",
+          "desc": "目的地周末 8~15℃，有雨，建议带外套",
+          "price": "已同步",
+          "origin": "",
+          "tag": "提醒",
+          "action": "查看"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "建议由行程数据估算，不含临时加价",
+    "点开行程卡可查看每天的时间安排（演示数据）"
+  ]
+}

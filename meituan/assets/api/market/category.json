@@ -1,0 +1,75 @@
+{
+  "title": "小象超市 · 分类",
+  "subtitle": "按品类逛，30 分钟送达",
+  "hero": "assets/veg.jpg",
+  "sections": [
+    {
+      "title": "时令水果",
+      "items": [
+        {
+          "image": "assets/cherries.jpg",
+          "title": "智利车厘子 500g",
+          "desc": "JJ 级 · 甜度高 · 冷链直送",
+          "price": "¥39.9",
+          "origin": "¥59.9",
+          "tag": "今日特价",
+          "action": "加购"
+        },
+        {
+          "image": "assets/grapes.jpg",
+          "title": "阳光玫瑰葡萄",
+          "desc": "无籽 · 脆甜 · 约 500g",
+          "price": "¥19.9",
+          "origin": "¥29.9",
+          "tag": "会员价",
+          "action": "加购"
+        },
+        {
+          "image": "assets/watermelon.jpg",
+          "title": "麒麟西瓜 1 个",
+          "desc": "约 4kg · 沙瓤",
+          "price": "¥25.9",
+          "origin": "¥32.9",
+          "tag": "热卖",
+          "action": "加购"
+        }
+      ]
+    },
+    {
+      "title": "肉禽蛋奶",
+      "items": [
+        {
+          "image": "assets/ribs.jpg",
+          "title": "原切牛肋条 500g",
+          "desc": "冷冻 · 火锅/煎烤",
+          "price": "¥48.9",
+          "origin": "¥62.9",
+          "tag": "买一赠一",
+          "action": "加购"
+        },
+        {
+          "image": "assets/eggs.jpg",
+          "title": "散养鲜鸡蛋 30 枚",
+          "desc": "当日产 · 可生食级",
+          "price": "¥22.9",
+          "origin": "¥28.9",
+          "tag": "刚补货",
+          "action": "加购"
+        },
+        {
+          "image": "assets/latte.jpg",
+          "title": "低温鲜牛奶 950ml",
+          "desc": "冷藏 · 保质期 15 天",
+          "price": "¥15.9",
+          "origin": "¥19.9",
+          "tag": "每日鲜",
+          "action": "加购"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "满 39 元免配送费，30 分钟达（超出可申请赔付）",
+    "生鲜商品称重误差 ±5%，多退少补"
+  ]
+}

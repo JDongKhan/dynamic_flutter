@@ -58,7 +58,7 @@ class _LeisureView extends StatelessWidget {
                   '/leisure',
                   '/coupon',
                   '/tuangou',
-                  '',
+                  '/leisure/nearby?cat=nearby',
                   '/orders',
                 ],
               ),
