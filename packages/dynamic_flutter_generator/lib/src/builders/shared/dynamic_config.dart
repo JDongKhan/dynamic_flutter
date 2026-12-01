@@ -1,11 +1,12 @@
 /// 项目级动态配置：项目根可选的 `dynamic.yaml`。
 ///
-/// 承载两件与「项目」而非「某个 builder」相关的配置：
+/// 承载与「项目」而非「某个 builder」相关的配置：
 ///   - `assets`：需要随补丁包下发的资源（相对项目根，支持 `*` / `**` / `?` glob）；
-///   - `jsDir`：宿主维护的三方库 JS 源码目录（默认 `js`）。
+///   - `jsDir`：宿主维护的三方库 JS 源码目录（默认 `js`）；
+///   - `strictSyntax`：语法翻译降级是否让构建失败（默认 `false`）。
 ///
-/// 文件不存在 / 字段为空时一律取默认值：**不打包任何资源、三方 JS 目录为 `js`**，
-/// 与引入本配置前的行为逐字一致。
+/// 文件不存在 / 字段为空时一律取默认值：**不打包任何资源、三方 JS 目录为 `js`、
+/// 语法降级只告警不失败**，与引入本配置前的行为逐字一致。
 ///
 /// 解析口径（严格）：
 ///   - 所有路径必须是项目内相对路径，拒绝绝对路径与 `..`；
@@ -29,7 +30,13 @@ import 'package_sources.dart';
 
 /// 项目根 `dynamic.yaml` 的解析结果。
 class DynamicConfig {
-  DynamicConfig._(this.root, this.assets, this.jsDir, this._warnings);
+  DynamicConfig._(
+    this.root,
+    this.assets,
+    this.jsDir,
+    this.strictSyntax,
+    this._warnings,
+  );
 
   /// 项目根（绝对路径）；定位不到包根时为空串。
   final String root;
@@ -39,6 +46,10 @@ class DynamicConfig {
 
   /// 三方库 JS 源码目录（相对项目根）。
   final String jsDir;
+
+  /// 语法翻译降级是否让构建失败：`true` = 任何「无法翻译 / 已丢弃」都抛错，
+  /// `false`（默认）= 只输出构建期告警并继续。
+  final bool strictSyntax;
 
   /// 解析得到的告警（未命中 pattern / 非法配置），等待 builder 输出。
   final List<String> _warnings;
@@ -51,6 +62,9 @@ class DynamicConfig {
   /// 三方库 JS 源码目录默认值。
   static const String defaultJsDir = 'js';
 
+  /// 语法降级严格模式默认值：关闭（外部项目行为不变）。
+  static const bool defaultStrictSyntax = false;
+
   /// 资源根目录（相对项目根）：`patch/assets/` 是资源 builder 的独占目录，
   /// `assets` 配置项必须落在它下面。
   static const String assetsRoot = 'assets';
@@ -61,7 +75,13 @@ class DynamicConfig {
   static DynamicConfig get instance {
     final root = PackageSources.instance?.projectRoot;
     if (root == null) {
-      return DynamicConfig._('', const [], defaultJsDir, const []);
+      return DynamicConfig._(
+        '',
+        const [],
+        defaultJsDir,
+        defaultStrictSyntax,
+        const [],
+      );
     }
     return _cache.putIfAbsent(root, () => DynamicConfig._load(root));
   }
@@ -89,7 +109,13 @@ class DynamicConfig {
     final warnings = <String>[];
     final file = File('$root${Platform.pathSeparator}$fileName');
     if (!file.existsSync()) {
-      return DynamicConfig._(root, const [], defaultJsDir, warnings);
+      return DynamicConfig._(
+        root,
+        const [],
+        defaultJsDir,
+        defaultStrictSyntax,
+        warnings,
+      );
     }
     final Object? doc;
     try {
@@ -97,19 +123,37 @@ class DynamicConfig {
     } catch (e) {
       warnings.add(
         '$fileName 解析失败，按默认值处理（不打包资源、'
-        'jsDir=$defaultJsDir）：$e',
+        'jsDir=$defaultJsDir、strictSyntax=$defaultStrictSyntax）：$e',
       );
-      return DynamicConfig._(root, const [], defaultJsDir, warnings);
+      return DynamicConfig._(
+        root,
+        const [],
+        defaultJsDir,
+        defaultStrictSyntax,
+        warnings,
+      );
     }
     if (doc == null) {
-      return DynamicConfig._(root, const [], defaultJsDir, warnings);
+      return DynamicConfig._(
+        root,
+        const [],
+        defaultJsDir,
+        defaultStrictSyntax,
+        warnings,
+      );
     }
     if (doc is! Map) {
       warnings.add(
         '$fileName 顶层必须是映射，按默认值处理（不打包资源、'
-        'jsDir=$defaultJsDir）',
+        'jsDir=$defaultJsDir、strictSyntax=$defaultStrictSyntax）',
       );
-      return DynamicConfig._(root, const [], defaultJsDir, warnings);
+      return DynamicConfig._(
+        root,
+        const [],
+        defaultJsDir,
+        defaultStrictSyntax,
+        warnings,
+      );
     }
 
     final assets = <String>[];
@@ -163,7 +207,26 @@ class DynamicConfig {
       }
     }
 
-    return DynamicConfig._(root, List.unmodifiable(assets), jsDir, warnings);
+    var strictSyntax = defaultStrictSyntax;
+    final rawStrict = doc['strictSyntax'];
+    if (rawStrict != null) {
+      if (rawStrict is bool) {
+        strictSyntax = rawStrict;
+      } else {
+        warnings.add(
+          '$fileName 的 strictSyntax 必须是布尔值，'
+          '按默认值 $defaultStrictSyntax 处理',
+        );
+      }
+    }
+
+    return DynamicConfig._(
+      root,
+      List.unmodifiable(assets),
+      jsDir,
+      strictSyntax,
+      warnings,
+    );
   }
 
   List<String> _resolveAssetFiles() {

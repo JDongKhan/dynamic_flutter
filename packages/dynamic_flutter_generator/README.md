@@ -93,6 +93,9 @@ assets:
   - assets/api/**
 # Directory of host-maintained third-party JS sources (default: js).
 jsDir: js
+# Strict syntax mode: true makes any "untranslatable / discarded" syntax a build
+# failure (default: false → warn and keep building; external projects unchanged).
+strictSyntax: true
 ```
 
 Matched files are copied by `ui_patch_assets` to `patch/<project-relative path>`
@@ -108,6 +111,14 @@ the archive zip is invalidated/rebuilt when anything was removed. `jsDir` only
 changes where `ui_third_party_js` scans; the output layout
 (`patch/packages/<package>.js`) is unchanged and the default `js` keeps existing
 behavior.
+
+`strictSyntax` (default `false`) controls the syntax-fallback policy. With the default,
+any syntax the translator cannot handle is reported as a build warning and discarded
+(the safety valve for external projects, unchanged behavior). With `strictSyntax: true`
+every such fallback throws and fails `build_runner`, with the source location and the
+original reason in the error. It only covers **syntax translation fallbacks**; config
+warnings such as unmatched `assets` patterns are not affected. This repository's
+`example` / `meituan` cases set `strictSyntax: true` and must stay warning-free.
 
 ### Translation design principles
 

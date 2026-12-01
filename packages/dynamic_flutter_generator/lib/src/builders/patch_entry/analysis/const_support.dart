@@ -12,13 +12,13 @@ library;
 
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
-import 'package:build/build.dart' show log;
 
 import '../class_info.dart';
 import '../translator/js_translator.dart';
 import '../translator/js_value.dart';
 import '../../shared/source_index.dart';
 import '../../shared/source_location.dart';
+import '../../shared/syntax_fallback.dart';
 import '../../shared/host_injected.dart';
 import 'class_table.dart';
 
@@ -180,9 +180,10 @@ TopLevelConstResolver buildTopLevelConstResolver(
       // 跨文件常量由它的声明文件负责翻译与告警，本文件只跳过（避免同一条
       // 告警在每一个 import 它的文件里重复刷屏）。
       if (importedOf.containsKey(name)) continue;
-      log.warning(
-          '[dynamic_flutter_generator] ${sourceAt(sourcePath, exprs[name])}: '
-          '顶层常量 $name 无法翻译，已跳过：${exprs[name]!.toSource()}');
+      syntaxFallback(
+        '顶层常量 $name 无法翻译，已跳过：${exprs[name]!.toSource()}',
+        location: sourceAt(sourcePath, exprs[name]),
+      );
       continue;
     }
     translated[name] = js;
@@ -229,8 +230,10 @@ TopLevelConstResolver buildTopLevelConstResolver(
     final js = translateTopLevelFunctionJs(e.value, scope, classTable);
     if (js == null) {
       final reason = topLevelFunctionFailureReason(e.value, scope, classTable);
-      log.warning('[dynamic_flutter_generator] ${sourceAt(sourcePath, e.value)}: '
-          '顶层函数 ${e.key} 无法翻译，已跳过（原因：$reason）');
+      syntaxFallback(
+        '顶层函数 ${e.key} 无法翻译，已跳过（原因：$reason）',
+        location: sourceAt(sourcePath, e.value),
+      );
       continue;
     }
     resolver.sameFile[e.key] = js;
@@ -386,16 +389,20 @@ String renderTopLevelConstBody(Map<String, String> consts) {
 String? _enumJs(EnumDeclaration d, String file) {
   final name = d.name.lexeme;
   if (d.members.isNotEmpty) {
-    log.warning('[dynamic_flutter_generator] ${sourceAt(file, d)}: enum $name '
-        '含成员 / 构造函数（增强枚举），JS 侧暂不支持，已跳过。');
+    syntaxFallback(
+      'enum $name 含成员 / 构造函数（增强枚举），JS 侧暂不支持，已跳过。',
+      location: sourceAt(file, d),
+    );
     return null;
   }
   for (final c in d.constants) {
     if (c.arguments != null &&
         c.arguments!.argumentList.arguments.isNotEmpty) {
-      log.warning('[dynamic_flutter_generator] ${sourceAt(file, c)}: '
-          'enum $name.${c.name.lexeme} 带构造实参（增强枚举），'
-          'JS 侧暂不支持，已跳过。');
+      syntaxFallback(
+        'enum $name.${c.name.lexeme} 带构造实参（增强枚举），'
+        'JS 侧暂不支持，已跳过。',
+        location: sourceAt(file, c),
+      );
       return null;
     }
   }

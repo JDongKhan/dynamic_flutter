@@ -7,6 +7,7 @@ import '../../shared/host_types.dart';
 import '../../shared/runtime_global_types.dart';
 import '../../shared/sdk_enum_index.dart';
 import '../../shared/source_location.dart';
+import '../../shared/syntax_fallback.dart';
 import 'js_value.dart';
 
 // ===========================================================================
@@ -43,8 +44,8 @@ void _warnUnsupportedSdkEnum(String owner) {
   final file = sdkUnsupportedEnums()[owner];
   if (file == null) return;
   if (!_warnedUnsupportedEnums.add(owner)) return;
-  log.warning(
-    '[dynamic_flutter_generator] 引用了带常量参数的 SDK 枚举 $owner'
+  syntaxFallback(
+    '引用了带常量参数的 SDK 枚举 $owner'
     '（$file）：未生成 JS 值类，产物里 `$owner.xxx` 是未定义引用'
     '（需补能力模块或改用常量）',
   );
@@ -62,19 +63,19 @@ void _warnUnsupportedSdkEnum(String owner) {
 /// 否则会被译成 `new Symbol({name: …})`（JS 的 Symbol 不是构造函数）。
 bool _rejectSymbolExpression(Expression e, FieldScope scope) {
   if (e is SymbolLiteral) {
-    log.warning(
-      '[dynamic_flutter_generator] ${sourceAt(scope.sourcePath, e)}: '
+    syntaxFallback(
       'Symbol 字面量 ${e.toSource()} 在 JS 侧不适用'
       '（无 Symbol / noSuchMethod 承载），已丢弃',
+      location: sourceAt(scope.sourcePath, e),
     );
     return true;
   }
   if (e is MethodInvocation &&
       e.target == null &&
       e.methodName.name == 'Symbol') {
-    log.warning(
-      '[dynamic_flutter_generator] ${sourceAt(scope.sourcePath, e)}: '
+    syntaxFallback(
       'Symbol(...) 在 JS 侧不适用（无 Symbol / noSuchMethod 承载），已丢弃',
+      location: sourceAt(scope.sourcePath, e),
     );
     return true;
   }
@@ -163,6 +164,15 @@ String? exprToJs(
       base = e.prefix.name;
     }
     if (base == null) return null;
+    // 可空目标 extension 的 getter：`x.g`（x 静态可空）→ `E.g.get.call(x)`。
+    final extGetter = _implicitNullableExtensionGetterJs(
+      e.prefix,
+      e.identifier.name,
+      base,
+      scope,
+      classes,
+    );
+    if (extGetter != null) return extGetter;
     final member = _mapPropertyMember(
       e.prefix,
       e.identifier.name,
@@ -524,6 +534,15 @@ String? exprToJs(
       );
       return tear ?? '$t?.$member';
     }
+    // 可空目标 extension 的 getter：`x.g`（x 静态可空）→ `E.g.get.call(x)`。
+    final extGetter = _implicitNullableExtensionGetterJs(
+      e.target!,
+      e.propertyName.name,
+      t,
+      scope,
+      classes,
+    );
+    if (extGetter != null) return extGetter;
     // `obj.method` 值位置：方法 tear-off 绑定接收者（与 PrefixedIdentifier 同一实现）。
     final tear = _tearOffMemberJs(
       receiverJs: t,
@@ -1385,11 +1404,11 @@ String? _stringInterpolationJs(
         } else {
           // 丢片段会让产物「看着对、其实少东西」（如 `"用户信息:$x"` →
           // `"用户信息:"`），故必须出声，不能静默。
-          log.warning(
-            '[dynamic_flutter_generator] '
-            '${sourceAt(scope.sourcePath, el.expression)}: 插值片段无法翻译，已在 JS 产物中'
+          syntaxFallback(
+            '插值片段无法翻译，已在 JS 产物中'
             '丢失：\${${el.expression.toSource()}}'
             '（原因：${_expressionFailureReason(el.expression, scope, classes)}）',
+            location: sourceAt(scope.sourcePath, el.expression),
           );
         }
       }
@@ -1469,8 +1488,9 @@ class _ParamPlan {
 
 _ParamPlan _functionParamPlan(
   FormalParameterList? parameters,
-  String? Function(Expression) defaultJs,
-) {
+  String? Function(Expression) defaultJs, {
+  String? Function(Expression)? locationOf,
+}) {
   final plan = _ParamPlan();
   var hasNamed = false;
   for (final p in parameters?.parameters ?? const <FormalParameter>[]) {
@@ -1483,9 +1503,9 @@ _ParamPlan _functionParamPlan(
     if (defaultValue != null) {
       dj = defaultJs(defaultValue);
       if (dj == null) {
-        log.warning(
-          '[dynamic_flutter_generator] 形参 $name 的默认值无法翻译，'
-          '已退回 null：${defaultValue.toSource()}',
+        syntaxFallback(
+          '形参 $name 的默认值无法翻译，已退回 null：${defaultValue.toSource()}',
+          location: locationOf?.call(defaultValue),
         );
       }
     }
@@ -1527,6 +1547,7 @@ String? closureToJs(
   final plan = _functionParamPlan(
     fn.parameters,
     (e) => rhsToJs(e, scope, classes),
+    locationOf: (e) => sourceAt(scope.sourcePath, e),
   );
   // 泛型闭包 / 泛型局部函数（`T f<T>(...)`）：调用点把类型实参（与具名实参）
   // 合并成**尾参对象**下发，定义侧追加 `__ta` 接住（已有具名时直接复用 `__o`）。
@@ -1592,7 +1613,12 @@ String? closureToJs(
     // 判据与 `return` 位置一致：有没有 JS 类定义（[ExprRenderer.ctorJsClassFile]）。
     final wv =
         renderer != null && renderer.ctorJsClassFile(body.expression) != null
-        ? _widgetExprToJs(renderer, body.expression, 0)
+        ? _widgetExprToJs(
+            renderer,
+            body.expression,
+            0,
+            sourcePath: scope.sourcePath,
+          )
         : null;
     if (wv != null) {
       return pro.isEmpty
@@ -2193,6 +2219,17 @@ String? _methodCallJs(
     final dot = nullAware ? '?.' : '.';
     return '$receiverJs$dot${_memberCallName(e.target, e.methodName.name, scope, classes)}($passed)';
   }
+  // 可空目标 extension 的隐式调用：接收者静态类型可空时按扩展身份分派
+  // （`E.m.call(x, …)`），null 接收者没有原型可分派。非空接收者仍走原型，
+  // 产物形态不变。类型不可判定且成员名确实属于某个可空目标扩展 → 出声丢弃。
+  final nullableExt = _implicitNullableExtensionCallJs(
+    e,
+    scope,
+    classes,
+    passed,
+  );
+  if (nullableExt.js != null) return nullableExt.js;
+  if (nullableExt.blocked) return null;
   // Dart `E.values.byName('x')`（EnumByName 扩展）→ `E.byName('x')`：
   // 判据是标准库扩展的固定形态（`byName` + 接收者为 `<类/枚举>.values`），
   // 且前缀不是本作用域里的值（局部 / 形参 / 字段），不按业务方法名猜测。
@@ -3033,6 +3070,124 @@ String? _staticTypeOf(
   return classes.containsKey(bare) ? bare : null;
 }
 
+/// 表达式的**原始**静态类型（保留 `?` 与泛型）：可空目标 extension 的调用点
+/// 分派用。判据与 [\_staticTypeOf] 同一套源码事实，只在「可空性」上不擦除。
+String? _rawStaticTypeOf(
+  Expression e,
+  FieldScope scope,
+  Map<String, ClassInfo> classes,
+) {
+  if (e is ParenthesizedExpression) {
+    return _rawStaticTypeOf(e.expression, scope, classes);
+  }
+  if (e is ListLiteral) return 'List';
+  if (e is SetOrMapLiteral) return e.isSet ? 'Set' : 'Map';
+  if (e is CascadeExpression) return _rawStaticTypeOf(e.target, scope, classes);
+  if (e is ThisExpression) return scope.className;
+  return _rawExprType(e, scope, classes);
+}
+
+/// 可见的**可空目标** extension 里，`target`（已擦除）上声明了 [member] 的扩展名。
+///
+/// 只按源码事实（`ExtensionScope.targetNullable` / 目标类型 / 成员种类）判定；
+/// 同目标同成员由多个扩展提供时（Dart 里是歧义编译错误）返回 null，不静默择一。
+String? _nullableExtensionNameFor(
+  FieldScope scope,
+  String target,
+  String member,
+  ExtensionMemberKind kind,
+) {
+  String? found;
+  for (final entry in scope.extensionNames.entries) {
+    final info = entry.value;
+    if (!info.targetNullable || info.target != target) continue;
+    if (info.members[member]?.contains(kind) != true) continue;
+    if (found != null) return null;
+    found = entry.key;
+  }
+  return found;
+}
+
+/// 可见的可空目标 extension 里是否有扩展声明了 [member]（种类 [kind]）。
+///
+/// 接收者静态类型不可判定时，用成员名与源码声明做保守匹配：命中即出声丢弃，
+/// 绝不静默产出「null 接收者在原型上找不到成员」的调用。
+bool _hasNullableExtensionMember(
+  FieldScope scope,
+  String member,
+  ExtensionMemberKind kind,
+) {
+  for (final info in scope.extensionNames.values) {
+    if (info.targetNullable && info.members[member]?.contains(kind) == true) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/// 可空目标 extension 的隐式方法调用：`x.m(a)`（x 静态可空）→
+/// `E.m.call(x, a)`（成员函数在严格模式下 `this` 保持为 null）。
+///
+/// 返回 `js` 非空 = 已改写；`blocked` = 接收者类型不可判定但成员名确实属于
+/// 某个可空目标扩展（已出声降级，调用方必须丢弃该调用）。
+({String? js, bool blocked}) _implicitNullableExtensionCallJs(
+  MethodInvocation e,
+  FieldScope scope,
+  Map<String, ClassInfo> classes,
+  String passed,
+) {
+  final target = e.target;
+  if (target == null) return (js: null, blocked: false);
+  final member = e.methodName.name;
+  final rawType = _rawStaticTypeOf(target, scope, classes);
+  // `dynamic` 与「类型不可判定」同一口径：可能为任何值（含 null），不能按
+  // 非空接收者静默落成原型调用。
+  if (rawType == null || eraseType(rawType) == 'dynamic') {
+    if (_hasNullableExtensionMember(scope, member, ExtensionMemberKind.method)) {
+      syntaxFallback(
+        '扩展调用 `$member(...)` 的接收者类型不可判定：可见的可空目标扩展'
+        '需要按扩展身份分派（null 接收者没有原型可分派），已丢弃。'
+        '请为接收者补显式类型注解。',
+        location: sourceAt(scope.sourcePath, e),
+      );
+      return (js: null, blocked: true);
+    }
+    return (js: null, blocked: false);
+  }
+  if (!rawType.trim().endsWith('?')) return (js: null, blocked: false);
+  final ext = _nullableExtensionNameFor(
+    scope,
+    eraseType(rawType),
+    member,
+    ExtensionMemberKind.method,
+  );
+  if (ext == null) return (js: null, blocked: false);
+  final recvJs = exprToJs(target, scope, classes);
+  if (recvJs == null) return (js: null, blocked: false);
+  final suffix = passed.isEmpty ? '' : ', $passed';
+  return (js: '$ext.$member.call($recvJs$suffix)', blocked: false);
+}
+
+/// 可空目标 extension 的隐式 getter：`x.g`（x 静态可空）→ `E.g.get.call(x)`。
+/// 非空接收者仍走原型（`x.g`），产物形态不变。
+String? _implicitNullableExtensionGetterJs(
+  Expression receiver,
+  String member,
+  String receiverJs,
+  FieldScope scope,
+  Map<String, ClassInfo> classes,
+) {
+  final rawType = _rawStaticTypeOf(receiver, scope, classes);
+  if (rawType == null || !rawType.trim().endsWith('?')) return null;
+  final ext = _nullableExtensionNameFor(
+    scope,
+    eraseType(rawType),
+    member,
+    ExtensionMemberKind.getter,
+  );
+  return ext == null ? null : '$ext.$member.get.call($receiverJs)';
+}
+
 /// 操作数是否**可能**为 null / undefined（决定判空 / 相等比较是否包 `__nn`）。
 ///
 /// 判据只来自源码事实：字面量 / 构造 / 集合字面量不会为空；标识符与
@@ -3349,7 +3504,7 @@ String translateMethodBody(
     if (renderer != null &&
         returnsWidget &&
         renderer.ctorJsClassFile(e) != null) {
-      t = _widgetExprToJs(renderer, e, depth);
+      t = _widgetExprToJs(renderer, e, depth, sourcePath: scope.sourcePath);
     }
     t ??= _bodyExprStmtJs(e, scope, classes);
     if (t != null) {
@@ -3364,9 +3519,9 @@ String translateMethodBody(
       if (v != null) {
         out.add('$ind${returnExpressionBody ? 'return $v;' : v}');
       } else {
-        log.warning(
-          '[dynamic_flutter_generator] 方法体表达式无法翻译，已在 JS '
-          '产物中丢弃：${e.toSource()}',
+        syntaxFallback(
+          '方法体表达式无法翻译，已在 JS 产物中丢弃：${e.toSource()}',
+          location: sourceAt(scope.sourcePath, e),
         );
       }
     }
@@ -3431,10 +3586,9 @@ String translateStmtList(
           argsJs.add(v);
         }
         if (!ok) {
-          log.warning(
-            '[dynamic_flutter_generator] '
-            '${sourceAt(scope.sourcePath, e)}: super 调用实参无法翻译，已在 JS '
-            '产物中丢弃：${e.toSource()}',
+          syntaxFallback(
+            'super 调用实参无法翻译，已在 JS 产物中丢弃：${e.toSource()}',
+            location: sourceAt(scope.sourcePath, e),
           );
           continue;
         }
@@ -3457,11 +3611,10 @@ String translateStmtList(
         if (v != null) {
           out.add('$ind$v;');
         } else if (!quiet) {
-          log.warning(
-            '[dynamic_flutter_generator] '
-            '${sourceAt(scope.sourcePath, e)}: 语句无法翻译，已在 JS 产物中'
-            '丢弃：${e.toSource()}'
+          syntaxFallback(
+            '语句无法翻译，已在 JS 产物中丢弃：${e.toSource()}'
             '（原因：${_expressionFailureReason(e, scope, classes)}）',
+            location: sourceAt(scope.sourcePath, e),
           );
         }
       }
@@ -3504,11 +3657,10 @@ String translateStmtList(
         );
         if (init == null) {
           // 变量没声明 → 后面引用它的语句（含插值）会连带失效，必须出声。
-          log.warning(
-            '[dynamic_flutter_generator] '
-            '${sourceAt(scope.sourcePath, v)}: 局部变量声明无法翻译，已在 JS '
-            '产物中丢弃：${s.toSource()}'
+          syntaxFallback(
+            '局部变量声明无法翻译，已在 JS 产物中丢弃：${s.toSource()}'
             '（原因：${v.initializer == null ? '初始化器缺失' : _expressionFailureReason(v.initializer!, scope, classes)}）',
+            location: sourceAt(scope.sourcePath, v),
           );
           continue;
         }
@@ -3550,10 +3702,9 @@ String translateStmtList(
       // （`var x = 1` 这类普通声明仍是 VariableDeclarationStatement）。
       final js = _patternDeclarationJs(s, scope, classes, renderer, depth);
       if (js == null) {
-        log.warning(
-          '[dynamic_flutter_generator] '
-          '${sourceAt(scope.sourcePath, s)}: pattern 变量声明无法翻译，已在 JS '
-          '产物中丢弃：${s.toSource()}',
+        syntaxFallback(
+          'pattern 变量声明无法翻译，已在 JS 产物中丢弃：${s.toSource()}',
+          location: sourceAt(scope.sourcePath, s),
         );
       } else {
         out.add(js);
@@ -3562,10 +3713,9 @@ String translateStmtList(
       // 方法体内的局部函数 `void f(...) {...}` / `int f(...) => ...`
       final js = _localFunctionJs(s, scope, classes, renderer, depth);
       if (js == null) {
-        log.warning(
-          '[dynamic_flutter_generator] '
-          '${sourceAt(scope.sourcePath, s)}: 局部函数无法翻译，已在 JS 产物中'
-          '丢弃：${s.toSource()}',
+        syntaxFallback(
+          '局部函数无法翻译，已在 JS 产物中丢弃：${s.toSource()}',
+          location: sourceAt(scope.sourcePath, s),
         );
       } else {
         out.add(js);
@@ -3582,16 +3732,15 @@ String translateStmtList(
       if (renderer != null &&
           returnsWidget &&
           renderer.ctorJsClassFile(e) != null) {
-        v = _widgetExprToJs(renderer, e, depth);
+        v = _widgetExprToJs(renderer, e, depth, sourcePath: scope.sourcePath);
       }
       v ??= rhsToJs(e, scope, classes);
       if (v != null) {
         out.add('${ind}return $v;');
       } else {
-        log.warning(
-          '[dynamic_flutter_generator] '
-          '${sourceAt(scope.sourcePath, s)}: return 表达式无法翻译，已在 JS '
-          '产物中丢弃：${s.toSource()}',
+        syntaxFallback(
+          'return 表达式无法翻译，已在 JS 产物中丢弃：${s.toSource()}',
+          location: sourceAt(scope.sourcePath, s),
         );
       }
     } else if (s is YieldStatement) {
@@ -3600,10 +3749,9 @@ String translateStmtList(
       // （见 [closureToJs] 与 dart2js 的方法渲染），否则 JS 侧是语法错误。
       final v = rhsToJs(s.expression, scope, classes);
       if (v == null) {
-        log.warning(
-          '[dynamic_flutter_generator] '
-          '${sourceAt(scope.sourcePath, s)}: yield 表达式无法翻译，已在 JS '
-          '产物中丢弃：${s.toSource()}',
+        syntaxFallback(
+          'yield 表达式无法翻译，已在 JS 产物中丢弃：${s.toSource()}',
+          location: sourceAt(scope.sourcePath, s),
         );
       } else {
         out.add('${ind}yield${s.star != null ? '*' : ''} $v;');
@@ -3621,10 +3769,9 @@ String translateStmtList(
           returnsWidget,
         );
         if (js == null) {
-          log.warning(
-            '[dynamic_flutter_generator] '
-            '${sourceAt(scope.sourcePath, s)}: if-case 模式匹配无法翻译，已在 JS '
-            '产物中丢弃：${s.toSource()}',
+          syntaxFallback(
+            'if-case 模式匹配无法翻译，已在 JS 产物中丢弃：${s.toSource()}',
+            location: sourceAt(scope.sourcePath, s),
           );
         } else {
           out.add(js);
@@ -3633,10 +3780,9 @@ String translateStmtList(
       }
       final condJs = exprToJs(s.expression, scope, classes);
       if (condJs == null) {
-        log.warning(
-          '[dynamic_flutter_generator] '
-          '${sourceAt(scope.sourcePath, s)}: if 条件无法翻译，已在 JS 产物中'
-          '丢弃：${s.toSource()}',
+        syntaxFallback(
+          'if 条件无法翻译，已在 JS 产物中丢弃：${s.toSource()}',
+          location: sourceAt(scope.sourcePath, s),
         );
         continue;
       }
@@ -3667,10 +3813,9 @@ String translateStmtList(
         returnsWidget,
       );
       if (js == null) {
-        log.warning(
-          '[dynamic_flutter_generator] '
-          '${sourceAt(scope.sourcePath, s)}: for 语句无法翻译，已在 JS 产物中'
-          '丢弃：${s.toSource()}',
+        syntaxFallback(
+          'for 语句无法翻译，已在 JS 产物中丢弃：${s.toSource()}',
+          location: sourceAt(scope.sourcePath, s),
         );
       } else {
         out.add(js);
@@ -3678,10 +3823,9 @@ String translateStmtList(
     } else if (s is WhileStatement) {
       final condJs = exprToJs(s.condition, scope, classes);
       if (condJs == null) {
-        log.warning(
-          '[dynamic_flutter_generator] '
-          '${sourceAt(scope.sourcePath, s)}: while 条件无法翻译，已在 JS 产物'
-          '中丢弃：${s.toSource()}',
+        syntaxFallback(
+          'while 条件无法翻译，已在 JS 产物中丢弃：${s.toSource()}',
+          location: sourceAt(scope.sourcePath, s),
         );
         continue;
       }
@@ -3694,10 +3838,9 @@ String translateStmtList(
     } else if (s is DoStatement) {
       final condJs = exprToJs(s.condition, scope, classes);
       if (condJs == null) {
-        log.warning(
-          '[dynamic_flutter_generator] '
-          '${sourceAt(scope.sourcePath, s)}: do-while 条件无法翻译，已在 JS '
-          '产物中丢弃：${s.toSource()}',
+        syntaxFallback(
+          'do-while 条件无法翻译，已在 JS 产物中丢弃：${s.toSource()}',
+          location: sourceAt(scope.sourcePath, s),
         );
         continue;
       }
@@ -3717,10 +3860,9 @@ String translateStmtList(
         returnsWidget,
       );
       if (js == null) {
-        log.warning(
-          '[dynamic_flutter_generator] '
-          '${sourceAt(scope.sourcePath, s)}: switch 语句无法翻译（仅支持常量 '
-          'case），已在 JS 产物中丢弃：${s.toSource()}',
+        syntaxFallback(
+          'switch 语句无法翻译（仅支持常量 case），已在 JS 产物中丢弃：${s.toSource()}',
+          location: sourceAt(scope.sourcePath, s),
         );
       } else {
         out.add(js);
@@ -3738,10 +3880,9 @@ String translateStmtList(
         returnsWidget: returnsWidget,
       );
       if (inner.trim().isEmpty) {
-        log.warning(
-          '[dynamic_flutter_generator] '
-          '${sourceAt(scope.sourcePath, s)}: label 语句无法翻译，已在 JS 产物中'
-          '丢弃：${s.toSource()}',
+        syntaxFallback(
+          'label 语句无法翻译，已在 JS 产物中丢弃：${s.toSource()}',
+          location: sourceAt(scope.sourcePath, s),
         );
       } else {
         out.add(inner.replaceFirst('$ind', '$ind$prefix'));
@@ -3758,10 +3899,9 @@ String translateStmtList(
       // 生成器不改写语义，保持与 Dart 源码一比一。
       final condJs = exprToJs(s.condition, scope, classes);
       if (condJs == null) {
-        log.warning(
-          '[dynamic_flutter_generator] '
-          '${sourceAt(scope.sourcePath, s)}: assert 条件无法翻译，已在 JS 产物'
-          '中跳过：${s.toSource()}',
+        syntaxFallback(
+          'assert 条件无法翻译，已在 JS 产物中跳过：${s.toSource()}',
+          location: sourceAt(scope.sourcePath, s),
         );
         continue;
       }
@@ -3770,10 +3910,9 @@ String translateStmtList(
       if (message != null) {
         msgJs = rhsToJs(message, scope, classes);
         if (msgJs == null) {
-          log.warning(
-            '[dynamic_flutter_generator] '
-            '${sourceAt(scope.sourcePath, message)}: assert 消息无法翻译，已在 JS 产物'
-            '中跳过：${s.toSource()}',
+          syntaxFallback(
+            'assert 消息无法翻译，已在 JS 产物中跳过：${s.toSource()}',
+            location: sourceAt(scope.sourcePath, message),
           );
           continue;
         }
@@ -3792,10 +3931,9 @@ String translateStmtList(
         returnsWidget,
       );
       if (js == null) {
-        log.warning(
-          '[dynamic_flutter_generator] '
-          '${sourceAt(scope.sourcePath, s)}: try 语句无法翻译，已在 JS 产物中'
-          '跳过：${s.toSource()}',
+        syntaxFallback(
+          'try 语句无法翻译，已在 JS 产物中跳过：${s.toSource()}',
+          location: sourceAt(scope.sourcePath, s),
         );
       } else {
         out.add(js);
@@ -3812,9 +3950,9 @@ String translateStmtList(
     } else {
       // 兜底：任何未覆盖的语句都必须出声，禁止静默丢代码。
       // 典型：try/catch、throw、assert、局部函数、pattern 声明、label 等。
-      log.warning(
-        '[dynamic_flutter_generator] 不支持的语句类型 ${s.runtimeType}，'
-        '已在 JS 产物中跳过：${s.toSource()}',
+      syntaxFallback(
+        '不支持的语句类型 ${s.runtimeType}，已在 JS 产物中跳过：${s.toSource()}',
+        location: sourceAt(scope.sourcePath, s),
       );
     }
   }
@@ -4975,6 +5113,7 @@ String translateClassMethodBody(
   // 有具名形参时是 `__o`，否则保持既有的 `__ta`。
   final tailParam = tailParamNameOf(m) ?? '__ta';
   final scope = FieldScope(
+    sourcePath: info.sourceFile,
     // 字段与方法都取**继承链视图**：子类方法里 `this.name` 指向父类字段、
     // 裸调用父类方法同样要解析为 `this.foo()`。
     instanceFields: m.isStatic
@@ -5019,6 +5158,7 @@ String translateClassMethodBody(
   final paramPlan = _functionParamPlan(
     m.parameters,
     (e) => rhsToJs(e, scope, classes),
+    locationOf: (e) => sourceAt(scope.sourcePath, e),
   );
   // 方法形参同步登记进 widget 层（方法体期间），使返回的 widget 树里
   // `Text(title)` 这类形参引用可解析；翻译结束即恢复，不污染同类其它方法。
@@ -5048,15 +5188,23 @@ String translateClassMethodBody(
 /// 失败返回 null（回退到普通表达式翻译），并出声告警（不静默丢代码）。
 ///
 /// [depth]：该表达式所在语句的缩进深度，widget 树的子节点按此对齐缩进。
-String? _widgetExprToJs(ExprRenderer? renderer, Expression e, int depth) {
+String? _widgetExprToJs(
+  ExprRenderer? renderer,
+  Expression e,
+  int depth, {
+  String? sourcePath,
+}) {
   if (renderer == null) return null;
   try {
     // translate(Expression) → JSON Map / String；renderJs(json, depth) → JS
     return renderer.renderJs(renderer.translate(e), depth);
   } catch (err) {
-    log.warning(
-      '[dynamic_flutter_generator] widget 表达式无法翻译，已在 JS 产物中'
-      '丢弃：${e.toSource()}（$err）',
+    if (err is SyntaxFallbackException) rethrow;
+    syntaxFallback(
+      'widget 表达式无法翻译，已在 JS 产物中丢弃：${e.toSource()}（$err）',
+      location: sourcePath == null || sourcePath.isEmpty
+          ? null
+          : sourceAt(sourcePath, e),
     );
     return null;
   }

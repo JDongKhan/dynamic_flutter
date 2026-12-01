@@ -2,6 +2,20 @@
 
 ## 未发布
 
+**语法支持：可空目标 extension（`extension E on T?`）真正可用（只做加法，既有页面产物形态不变）。**
+
+- `analysis/extension_support.dart` 的 `translateExtension` 不再对 `question != null` 出声跳过：成员照常装到擦除后目标原型（非空接收者的隐式调用形态不变）；无名扩展的可空目标没有可引用的命名空间承接 null 接收者，仍构建期出声跳过。
+- 调用点（`translator/js_translator.dart`）：新增 `_rawStaticTypeOf` / `_implicitNullableExtensionCallJs` / `_implicitNullableExtensionGetterJs`。接收者原始静态类型带 `?` 且擦除后命中可见的可空目标扩展时，`x.m(a)` → `E.m.call(x, a)`、`x.g` → `E.g.get.call(x)`；成员函数由 `registerExtension` 的 `"use strict"` 包裹，`.call(null)` 下 `this === null`，与 Dart 一致。接收者类型不可判定且成员名命中可见可空目标扩展时走 `syntaxFallback` 丢弃（`strictSyntax` 下构建失败），不静默产出会崩的调用。
+- `ClassInfo` 的 `ExtensionScope` 增补 `targetNullable`；`ElementTranslateContext` 增补 `extensionNames` / `extensionOperators`，widget 树（build 内联表达式）与事件作用域共用与方法体同一份扩展表（此前只有方法体里的显式 / 运算符扩展调用能改写）。
+- 已知限制：可空目标的 setter / operator 仍按原型调用（null 接收者没有原型可分派），见语法翻译手册第 07 章接受差异表。
+
+**新增：`dynamic.yaml` 可选 `strictSyntax`（语法降级严格模式，默认 `false`，无协议 / 产物形态变化）。**
+
+- 新增 `shared/syntax_fallback.dart`：所有「无法翻译 / 已丢弃」的语法降级统一走 `syntaxFallback(message, location:)`。默认（`strictSyntax: false`）沿用历史告警文本与格式；开启后抛 `SyntaxFallbackException` 让 `build_runner` 失败，错误保留原始降级原因并带 `文件:行 | 源码行`。只覆盖语法翻译降级，`assets` 未命中等配置告警不受影响。
+- 收敛降级出口：`translator/element_json.dart`（props 值 / 函数类型实参 / 位置实参形参名）、`translator/element2js.dart`（widget 表达式 / key / 集合元素 / 结点 / 值）、`translator/js_translator.dart`（Symbol、字符串插值片段、形参默认值、方法体 / 语句 / return / yield / if-case / for / while / do / switch / assert / try / 兜底语句、widget 表达式）、`analysis/const_support.dart`（顶层常量 / 顶层函数 / 增强枚举）、`analysis/analyze_dart_class.dart`（运算符 / 字段 / mixin 字段 / 构造初始化项 / 构造体）、`analysis/extension_support.dart`（扩展目标与成员静态分派等）。
+- `DynamicConfig` 新增 `strictSyntax` 解析（缺省 / 非布尔值按默认 `false` 并告警）；`example/dynamic.yaml` 新建、`meituan/dynamic.yaml` 增补 `strictSyntax: true`，案例构建要求零语法降级告警；example 的 `extension_detail.dart` 移除了会被严格模式拒绝的可空目标扩展示例。
+- 文档：`AGENTS.md`（与「无静默」并列的降级安全阀 / 案例严格模式约束）、`docs/使用手册.md`（dynamic.yaml 章节）、本包 README。
+
 **语法支持补齐：`as` 具体类型断言、`await` 表达式位置（只做加法，既有产物形态不变）。**
 
 - `as`（`exprToJs` AsExpression 分支）：此前只擦除「目标为类型参数」的断言，`x as List?` / `x as User` 等**具体类型**直接不翻译（整条声明被丢弃，下游 `for (x in items)` / `if (data is Map)` 级联丢失，页面在 JS 模式下空渲染、构建期只有告警）。现**所有**目标类型（内建 / 项目类 / 类型参数、可空与非可空）统一译成运行时原语 `__as(<expr>, "<T>")`：`__as` 定义在 `runtime_js.dart` 原语块（存在性守卫，同 `__nn` / `__mod`），语义＝原值返回、类型名仅备查，不做运行期校验（JS 无泛型实参、自定义类无运行期类型描述，等价 TS 的 `as` 编译期擦除）；将来要接 dev 断言只改运行时这一处，翻译层不再分叉。

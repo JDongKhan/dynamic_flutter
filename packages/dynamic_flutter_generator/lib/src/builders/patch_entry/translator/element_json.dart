@@ -26,10 +26,10 @@
 library;
 
 import 'package:analyzer/dart/ast/ast.dart';
-import 'package:build/build.dart' show log;
 
 import '../../shared/ctor_signatures.dart';
 import '../../shared/source_location.dart';
+import '../../shared/syntax_fallback.dart';
 import 'js_translator.dart';
 import 'js_value.dart';
 import 'value_forms.dart';
@@ -58,9 +58,9 @@ Map<String, dynamic> elementToJson(ElementNode node, ElementTranslateContext ctx
     if (arg is! NamedExpression) {
       final v = autoValue(arg, ctx);
       if (v == null && arg is! NullLiteral) {
-        log.warning(
-          '[dynamic_flutter_generator] ${sourceAt(ctx.sourcePath, arg)}: ${node.type} 的位置实参'
-          '无法翻译，已从 props 中丢弃：${arg.toSource()}',
+        syntaxFallback(
+          '${node.type} 的位置实参无法翻译，已从 props 中丢弃：${arg.toSource()}',
+          location: sourceAt(ctx.sourcePath, arg),
         );
       }
       positional.add(v);
@@ -84,9 +84,9 @@ Map<String, dynamic> elementToJson(ElementNode node, ElementTranslateContext ctx
       if (fn != null) {
         props[name] = fn;
       } else if (value is! NullLiteral) {
-        log.warning(
-          '[dynamic_flutter_generator] ${sourceAt(ctx.sourcePath, value)}: ${node.type}.$name '
-          '声明为函数类型，但无法翻译为函数值，已丢弃：${value.toSource()}',
+        syntaxFallback(
+          '${node.type}.$name 声明为函数类型，但无法翻译为函数值，已丢弃：${value.toSource()}',
+          location: sourceAt(ctx.sourcePath, value),
         );
       }
       continue;
@@ -95,9 +95,9 @@ Map<String, dynamic> elementToJson(ElementNode node, ElementTranslateContext ctx
     // 翻译失败必须出声：`nonNull` 会把这个键从 props 里去掉，运行时按「实参
     // 缺省」处理——静默丢弃会让「样式 / 颜色 / 子结点」看起来配了却不生效。
     if (translated == null && value is! NullLiteral) {
-      log.warning(
-        '[dynamic_flutter_generator] ${sourceAt(ctx.sourcePath, value)}: ${node.type}.$name '
-        '无法翻译，已从 props 中丢弃：${value.toSource()}',
+      syntaxFallback(
+        '${node.type}.$name 无法翻译，已从 props 中丢弃：${value.toSource()}',
+        location: sourceAt(ctx.sourcePath, value),
       );
     }
     props[name] = translated;
@@ -123,10 +123,10 @@ Map<String, dynamic> elementToJson(ElementNode node, ElementTranslateContext ctx
         props[names[i]] = positional[i];
       }
     } else {
-      log.warning(
-        '[dynamic_flutter_generator] ${sourceAt(ctx.sourcePath, node.expr)}: ${node.type} 的位置实参'
-        '未找到构造签名里的形参名，已丢弃；'
+      syntaxFallback(
+        '${node.type} 的位置实参未找到构造签名里的形参名，已丢弃；'
         '请确认该构造的源码可被 ctor_signatures.dart 索引。',
+        location: sourceAt(ctx.sourcePath, node.expr),
       );
     }
   }
@@ -257,6 +257,8 @@ String? _functionValueOrNull(ElementTranslateContext ctx, Expression e) {
   if (e is NullLiteral) return null;
   try {
     return ctx.callbackJs(e);
+  } on SyntaxFallbackException {
+    rethrow;
   } catch (_) {
     return null;
   }

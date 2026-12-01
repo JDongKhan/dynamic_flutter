@@ -181,6 +181,16 @@ export const ShoutEx = registerExtension("String", (function () {
   };
 })(), { id: "lib/grammar/extension_detail.dart#ShoutEx" });
 
+// 扩展 NullableTag
+export const NullableTag = registerExtension("String", (function () {
+  "use strict";
+  return {
+    tagText: function () {
+      return ((this == null) ? "null" : "有值");
+    },
+  };
+})(), { id: "lib/grammar/extension_detail.dart#NullableTag" });
+
 // 扩展 CounterLevel
 export const CounterLevel = registerExtension(Counter, (function () {
   "use strict";

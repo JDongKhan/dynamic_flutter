@@ -13,16 +13,16 @@ export class TypeCodec {
   }
   parse(raw) {
     if ((this.__ta["T"] == "String")) {
-      return raw;
+      return __as(raw, "T");
     }
     if ((this.__ta["T"] == "int")) {
-      return int.tryParse(raw);
+      return __as(int.tryParse(raw), "T");
     }
     if ((this.__ta["T"] == "double")) {
-      return double.tryParse(raw);
+      return __as(double.tryParse(raw), "T");
     }
     if ((this.__ta["T"] == "num")) {
-      return num.tryParse(raw);
+      return __as(num.tryParse(raw), "T");
     }
     throw new ArgumentError({message: "不支持的泛型类型"});
   }

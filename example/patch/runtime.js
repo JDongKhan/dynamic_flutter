@@ -128,6 +128,14 @@ G.debugPrint = function (message) {
 if (typeof G.__nn !== 'function') {
   G.__nn = function (v) { return v === undefined ? null : v; };
 }
+// `as` 类型断言：Dart 的 `as` 是**运行期**断言，但 JS 侧类型已擦除（没有泛型实参、
+// 自定义类的运行期身份也不完整），JS 本身又没有 `as` 语法可用——只能统一收敛成
+// 这一个恒等入口：**原值返回**，类型名只带过来备查（将来要接 dev 断言只改这里）。
+// 生成器把所有 `x as T`（内建 / 项目类 / 类型参数，可空与非可空）同一形态译成
+// `__as(x, "T")`，不存在「按目标类型分支」的产物差异。
+if (typeof G.__as !== 'function') {
+  G.__as = function (v, typeName) { return v; };
+}
 // Dart `%` 是欧几里得取模：结果非负（`-7 % 3 == 2`，`7 % -3 == 1`）。
 // JS `%` 是截断余数（`-7 % 3 == -1`），故统一走这里。
 if (typeof G.__mod !== 'function') {

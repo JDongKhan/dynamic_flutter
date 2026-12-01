@@ -11,11 +11,16 @@
 ///     logText: function (tag) { ... }
 ///   }, { id: "lib/src/x.dart#StringLogExtension" });
 ///
-/// 调用点不需要任何处理：`'a'.logText('t')` 在 Dart 与 JS 里是同一个方法调用
-/// 形态（成员由运行时【27.5】装到目标类型的原型上）。
+/// 非空接收者的调用点不需要任何处理：`'a'.logText('t')` 在 Dart 与 JS 里是
+/// 同一个方法调用形态（成员由运行时【27.5】装到目标类型的原型上）。
+///
+/// 可空目标（`extension E on T?`）同样装到 `T` 的原型（非空接收者照常隐式
+/// 调用）；null 接收者没有原型可分派，调用点在接收者静态类型可空时改写成
+/// `E.m.call(x, …)`（见 js_translator 的 `_implicitNullableExtensionCallJs`）。
 ///
 /// 构建期只拒绝**运行时必然失败**的注册（扩展名撞类名 / 目标类型在 JS 侧没有
-/// 对应构造函数），出声跳过，而不是产出必然报错的代码。
+/// 对应构造函数 / 无名扩展的可空目标无法静态分派），出声跳过，而不是产出必然
+/// 报错的代码。
 library;
 
 import 'package:analyzer/dart/ast/ast.dart';
@@ -33,6 +38,7 @@ import '../../shared/paths.dart';
 import '../../shared/runtime_global_types.dart';
 import '../../shared/source_index.dart';
 import '../../shared/source_location.dart';
+import '../../shared/syntax_fallback.dart';
 import 'analyze_dart_class.dart';
 
 /// 一个已翻译的 extension 声明（产物里的一条 `registerExtension(...)`）。
@@ -229,6 +235,7 @@ Map<String, ExtensionScope> extensionScopesInScope(
         file,
         onType is NamedType ? onType.name2.lexeme : null,
         members,
+        targetNullable: onType != null && onType.toSource().trim().endsWith('?'),
       );
     }
   }
@@ -489,26 +496,33 @@ ExtensionInfo? translateExtension(
   final name = decl.name?.lexeme;
   final label = name ?? '<unnamed>';
   if (name != null && classNamesInUnit.contains(name)) {
-    log.warning(
-      '[dynamic_flutter_generator] ${sourceAt(sourcePath, decl)}: extension $name 与本文件里的类名冲突，'
+    syntaxFallback(
+      'extension $name 与本文件里的类名冲突，'
       '已跳过（Dart 里同名二者无法被引用）。',
+      location: sourceAt(sourcePath, decl),
     );
     return null;
   }
   final onClause = decl.onClause;
   if (onClause == null) {
-    log.warning('[dynamic_flutter_generator] ${sourceAt(sourcePath, decl)}: extension $label 缺少 on 子句，'
-        '已跳过。');
+    syntaxFallback(
+      'extension $label 缺少 on 子句，已跳过。',
+      location: sourceAt(sourcePath, decl),
+    );
     return null;
   }
   final extendedType = onClause.extendedType;
-  // 可空目标（`extension E on String?`）：null 接收者在 JS 侧没有原型可分派，
-  // 只能靠编译期静态分派承接，而当前是原型注册方案 → 构建期直接拒绝，不产出
-  // 必然失效的注册（Dart 里这类扩展允许在 null 上调用）。
-  if (extendedType is NamedType && extendedType.question != null) {
-    log.warning(
-      '[dynamic_flutter_generator] ${sourceAt(sourcePath, decl)}: extension $label 的目标可空'
-      '（${extendedType.toSource()}）：null 接收者无法在原型上分派，已跳过。',
+  // 可空目标（`extension E on String?`）：成员仍装到擦除后类型（`String`）的
+  // 原型上（非空接收者的隐式调用不变）；null 接收者没有原型可分派，由调用点
+  // 按扩展身份改写成 `E.m.call(x, …)`。该静态分派必须能引用扩展命名空间，
+  // 因此无名扩展无法承接可空目标——构建期出声，不产出必然失效的注册。
+  final targetNullable = extendedType.toSource().trim().endsWith('?');
+  if (targetNullable && (name == null || name.isEmpty)) {
+    syntaxFallback(
+      'extension $label 的目标可空'
+      '（${extendedType.toSource()}）：null 接收者需要按扩展身份分派，'
+      '无名扩展没有可引用的命名空间，已跳过。',
+      location: sourceAt(sourcePath, decl),
     );
     return null;
   }
@@ -516,18 +530,20 @@ ExtensionInfo? translateExtension(
       ? extendedType.name2.lexeme
       : extendedType.toSource().trim();
   if (_unsupportedTargets.contains(target)) {
-    log.warning(
-      '[dynamic_flutter_generator] ${sourceAt(sourcePath, decl)}: extension $label 的目标 $target '
+    syntaxFallback(
+      'extension $label 的目标 $target '
       '在 JS 侧没有单一类型（Map/Object/dynamic…），已跳过。',
+      location: sourceAt(sourcePath, decl),
     );
     return null;
   }
   if (hostWrapperTypes.contains(target)) {
     // 宿主 widget 的 JS 包装类是「构造即产出元素」：把成员挂到它的原型上不会
     // 作用到宿主真对象，属于必然无效的注册，构建期直接拒绝。
-    log.warning(
-      '[dynamic_flutter_generator] ${sourceAt(sourcePath, decl)}: extension $label 的目标 $target 是'
+    syntaxFallback(
+      'extension $label 的目标 $target 是'
       '宿主 widget（JS 侧没有实体原型），已跳过。',
+      location: sourceAt(sourcePath, decl),
     );
     return null;
   }
@@ -537,9 +553,10 @@ ExtensionInfo? translateExtension(
   if (classInfo != null &&
       targetPkg != null &&
       nonTranslatedPackages.contains(targetPkg)) {
-    log.warning(
-      '[dynamic_flutter_generator] ${sourceAt(sourcePath, decl)}: extension $label 的目标 $target '
+    syntaxFallback(
+      'extension $label 的目标 $target '
       '来自未翻译的框架包（$targetPkg），JS 侧没有代理类，已跳过。',
+      location: sourceAt(sourcePath, decl),
     );
     return null;
   }
@@ -549,9 +566,10 @@ ExtensionInfo? translateExtension(
       jsClassWidgets.contains(target) ||
       classInfo != null;
   if (!known) {
-    log.warning(
-      '[dynamic_flutter_generator] ${sourceAt(sourcePath, decl)}: extension $label 的目标 $target '
+    syntaxFallback(
+      'extension $label 的目标 $target '
       '在本文件可见范围内找不到 JS 侧实现，注册会失败，已跳过。',
+      location: sourceAt(sourcePath, decl),
     );
     return null;
   }
@@ -579,10 +597,11 @@ ExtensionInfo? translateExtension(
       // （不在组件产物图里，也不在 package 模块里）。运行时按类型名 `G[name]`
       // 兜底，而生成的类都包在模块 IIFE 内、不挂 G → 注册会失败。
       // 出声提示（不阻断构建）：该扩展在 JS 侧不会生效。
-      log.warning(
-        '[dynamic_flutter_generator] ${sourceAt(sourcePath, decl)}: extension $label 的目标 $target '
+      syntaxFallback(
+        'extension $label 的目标 $target '
         '在 ${classInfo.sourceFile} 里，但那个文件没有本文件可引用的 JS 产物'
         '（未被任何组件引用），该扩展在 JS 侧不会生效。',
+        location: sourceAt(sourcePath, decl),
       );
     }
   }
@@ -601,8 +620,11 @@ ExtensionInfo? translateExtension(
         final unary = (member.parameters?.parameters ?? const []).isEmpty;
         final jsName = operatorJsName(memberName, unary: unary);
         if (jsName == null) {
-          log.warning('[dynamic_flutter_generator] ${sourceAt(sourcePath, decl)}: extension $label'
-              '.operator $memberName 暂不支持（JS 侧无等价成员），已跳过。');
+          syntaxFallback(
+            'extension $label.operator $memberName 暂不支持'
+            '（JS 侧无等价成员），已跳过。',
+            location: sourceAt(sourcePath, decl),
+          );
           continue;
         }
         memberDecls.add(_ExtMemberDecl(
@@ -734,6 +756,8 @@ ExtensionInfo? translateExtension(
     ignoredTypes: ignoredTypes,
     modelClassNames: modelClassNames,
     prefixProducts: prefixProducts,
+    extensionNames: extensionNames,
+    extensionOperators: extensionOperators,
   );
 
   // 扩展没有实例字段：作用域里只有形参 / 局部变量 / 本扩展的其它成员（`this`
@@ -768,11 +792,12 @@ ExtensionInfo? translateExtension(
       usedInBody.addAll(v.found);
     }
     if (usedInBody.isNotEmpty) {
-      log.warning(
-        '[dynamic_flutter_generator] ${sourceAt(sourcePath, decl)}: extension $label 的类型参数 '
+      syntaxFallback(
+        'extension $label 的类型参数 '
         '${usedInBody.join(' / ')} 在成员体里按值使用；目标 $target 在 JS 侧只有'
         '「擦除后的原型」（无 typeArguments 元信息），这些用法运行时读不到类型名。'
         '仅类型位置（返回类型 / 形参类型 / 局部变量声明）可用。',
+        location: sourceAt(sourcePath, decl),
       );
     }
   }
@@ -867,8 +892,10 @@ ExtensionInfo? translateExtension(
       for (final v in member.fields.variables) {
         final value = literalToJs(v.initializer);
         if (value == null) {
-          log.warning('[dynamic_flutter_generator] ${sourceAt(sourcePath, decl)}: extension $label 的静态'
-              '字段 ${v.name.lexeme} 初值不是编译期常量，已跳过。');
+          syntaxFallback(
+            'extension $label 的静态字段 ${v.name.lexeme} 初值不是编译期常量，已跳过。',
+            location: sourceAt(sourcePath, decl),
+          );
           continue;
         }
         staticSlots.putIfAbsent(v.name.lexeme, () => _ExtStaticSlot()).value = value;

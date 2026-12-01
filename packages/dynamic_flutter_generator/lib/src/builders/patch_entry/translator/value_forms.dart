@@ -12,6 +12,7 @@ library;
 
 import 'package:analyzer/dart/ast/ast.dart';
 
+import '../../shared/syntax_fallback.dart';
 import 'element2js.dart';
 import 'js_value.dart';
 
@@ -250,6 +251,8 @@ String? _jsExprOrNull(Expression e, ElementTranslateContext ctx) {
   try {
     final js = ctx.jsDataExpr(e);
     return js == 'null' ? null : js;
+  } on SyntaxFallbackException {
+    rethrow;
   } catch (_) {
     return null;
   }

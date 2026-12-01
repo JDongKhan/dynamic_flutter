@@ -6,6 +6,8 @@ import '../../shared/ctor_signatures.dart';
 import '../../shared/js_class_defs.dart';
 import '../../shared/source_index.dart';
 import '../../shared/source_location.dart';
+import '../../shared/syntax_fallback.dart';
+import '../class_info.dart';
 import 'js_translator.dart';
 import 'js_value.dart';
 import 'element_json.dart';
@@ -117,6 +119,14 @@ class ElementTranslateContext implements ExprRenderer {
   /// [renderJs] 在此登记，生成器据此按 package 产出 JS widget 模块并 import。
   final Map<String, Set<String>> usedWidgetPackages = {};
 
+  /// 本文件可见的具名 extension：显式调用 `E(x).m()` / 可空目标扩展的隐式
+  /// 分派（`E.m.call(x)`）都要按扩展身份改写，故 widget 树（build 内联表达式）
+  /// 的数据作用域也必须带上同一份表——否则只有方法体里的调用能改写。
+  final Map<String, ExtensionScope> extensionNames;
+
+  /// 本文件可见的 extension 运算符（目标类型 → 运算符 → JS 成员名）。
+  final Map<String, Map<String, String>> extensionOperators;
+
   /// import 前缀（`import '...' as p;`）→ 该前缀在 JS 侧的模块产物路径。
   ///
   /// Dart 用前缀消解同名类；JS 侧同一件事由**模块命名空间**承接（`p.Foo`）。
@@ -154,6 +164,8 @@ class ElementTranslateContext implements ExprRenderer {
     this.staticMethodNames = const {},
     this.constKeyAllocator,
     this.prefixProducts = const {},
+    this.extensionNames = const {},
+    this.extensionOperators = const {},
   });
 
   /// 本文件 / import 可见的**普通类（模型）**名（classTable 里 !isComponent）。
@@ -1189,6 +1201,8 @@ class ElementTranslateContext implements ExprRenderer {
         // （可等待事件 EasyRefresh.onRefresh 靠它拿到 JS 侧 Promise）。
         try {
           return '($pjs) => ${eventExpr(e, scope)}';
+        } on SyntaxFallbackException {
+          rethrow;
         } catch (_) {
           // 非调用形态（赋值 / 自增等）退回语句翻译。
           final stmt = closureBodyStmtJs(body.expression, scope, const {});
@@ -1211,6 +1225,8 @@ class ElementTranslateContext implements ExprRenderer {
           if (st is ExpressionStatement) {
             try {
               line = '${eventExpr(st.expression, scope, true)};';
+            } on SyntaxFallbackException {
+              rethrow;
             } catch (_) {
               // 事件管线不认的形态（如纯赋值）：落到下面的通用语句翻译。
               line = null;
@@ -1666,6 +1682,8 @@ class ElementTranslateContext implements ExprRenderer {
     hostFunctions: hostFunctions,
     globalConsts: globalConsts,
     localAliases: _localAliases,
+    extensionNames: extensionNames,
+    extensionOperators: extensionOperators,
   );
 
   /// 事件表达式作用域：在 [_dataScope] 基础上把 `context` 从形参表**剔除**、
@@ -1696,6 +1714,8 @@ class ElementTranslateContext implements ExprRenderer {
       globalConsts: base.globalConsts,
       localVars: base.localVars,
       localAliases: {...base.localAliases, 'context': 'this.context'},
+      extensionNames: base.extensionNames,
+      extensionOperators: base.extensionOperators,
     );
   }
 
@@ -1933,10 +1953,12 @@ void _warnDegrade(
   Object err, {
   AstNode? node,
 }) {
+  // 严格模式下内层已经抛过：原样上抛，避免被这里重新包装 / 吞掉。
+  if (err is SyntaxFallbackException) throw err;
   final where = sourceAt(sourcePath, node ?? nodeSourceOf(json));
-  log.warning(
-    '[dynamic_flutter_generator] $where: '
+  syntaxFallback(
     '$what 无法翻译，已丢弃该结点：${json.toString()}（$err）',
+    location: where,
   );
 }
 

@@ -20,6 +20,7 @@ import '../translator/js_translator.dart';
 import '../translator/js_value.dart';
 import '../../shared/source_index.dart';
 import '../../shared/source_location.dart';
+import '../../shared/syntax_fallback.dart';
 import '../translator/element2js.dart';
 
 /// 方法形参 → JS 形参名列表（解 DefaultFormalParameter 包裹）。
@@ -264,8 +265,10 @@ ClassInfo classInfoOf(
           .isEmpty;
       final jsName = operatorJsName(symbol, unary: unary);
       if (jsName == null) {
-        log.warning('[dynamic_flutter_generator] ${sourceAt(sourceFile, m)}: '
-            '${decl.name}.operator $symbol 暂不支持（JS 侧无等价成员），已跳过。');
+        syntaxFallback(
+          '${decl.name}.operator $symbol 暂不支持（JS 侧无等价成员），已跳过。',
+          location: sourceAt(sourceFile, m),
+        );
         return null;
       }
       return ClassMethod(
@@ -700,9 +703,9 @@ ClassInfo translateClass(
           sourcePath: sourcePath,
           node: field.node)) {
         // 对象类型字段（Controller/Widget/Key 等）没有 JS 等价物，自动跳过。
-        log.warning(
-          '[dynamic_flutter_generator] ${sourceAt(sourcePath, field.node)}: '
+        syntaxFallback(
           '跳过字段 $fieldName（类型 $typeName 不可翻译）',
+          location: sourceAt(sourcePath, field.node),
         );
         continue;
       }
@@ -837,6 +840,8 @@ ClassInfo translateClass(
     ignoredTypes: ignoredTypes,
     modelClassNames: modelClassNames,
     prefixProducts: prefixProducts,
+    extensionNames: extensionNames,
+    extensionOperators: extensionOperators,
   );
 
   // static 字段初值：与实例字段走同一条通用表达式翻译（`new X({...})`）。
@@ -850,9 +855,9 @@ ClassInfo translateClass(
         typeParams: classTypeParams,
         sourcePath: sourcePath,
         node: field.node)) {
-      log.warning(
-        '[dynamic_flutter_generator] ${sourceAt(sourcePath, field.node)}: '
+      syntaxFallback(
         '跳过静态字段 ${field.name}（类型 $typeName 不可翻译）',
+        location: sourceAt(sourcePath, field.node),
       );
       continue;
     }
@@ -986,8 +991,10 @@ ClassInfo translateClass(
     for (final m in hostClass.members.whereType<ConstructorDeclaration>()) {
       if ((m.name?.lexeme ?? '').isEmpty &&
           (m.initializers.isNotEmpty || m.body is! EmptyFunctionBody)) {
-        log.warning('[dynamic_flutter_generator] ${hostClass.name.lexeme} 的默认构造'
-            '体在 State 合并产物中没有独立落点，已跳过。');
+        syntaxFallback(
+          '${hostClass.name.lexeme} 的默认构造体在 State 合并产物中没有独立落点，已跳过。',
+          location: sourceAt(sourcePath, m),
+        );
       }
     }
   }
@@ -1053,10 +1060,10 @@ ClassInfo translateClass(
             typeParams: layerTypeParams,
             sourcePath: sourcePath,
             node: f.node)) {
-          log.warning(
-            '[dynamic_flutter_generator] ${sourceAt(sourcePath, f.node)}: '
+          syntaxFallback(
             '跳过 mixin 字段 ${ref.name}.${f.name}'
             '（类型 ${f.typeName} 不可翻译）',
+            location: sourceAt(sourcePath, f.node),
           );
           continue;
         }
@@ -1245,10 +1252,10 @@ ClassInfo translateMixin(
         typeParams: mixinTypeParams,
         sourcePath: sourcePath,
         node: f.node)) {
-      log.warning(
-        '[dynamic_flutter_generator] ${sourceAt(sourcePath, f.node)}: '
+      syntaxFallback(
         '跳过 mixin 字段 ${decl.name.lexeme}.${f.name}'
         '（类型 ${f.typeName} 不可翻译）',
+        location: sourceAt(sourcePath, f.node),
       );
       continue;
     }
@@ -1338,6 +1345,8 @@ ClassInfo translateMixin(
     ignoredTypes: ignoredTypes,
     modelClassNames: modelClassNames,
     prefixProducts: prefixProducts,
+    extensionNames: extensionNames,
+    extensionOperators: extensionOperators,
   );
 
   final proto = ClassInfo(
@@ -1477,6 +1486,7 @@ List<ClassCtor> _translateNamedCtors(
   for (final d in decls) {
     final c = d.decl;
     final scope = FieldScope(
+      sourcePath: proto.sourceFile,
       instanceFields: d.isFactory
           ? const {}
           : {for (final f in objectFieldsOf(proto, classes)) f.name},
@@ -1518,8 +1528,10 @@ List<ClassCtor> _translateNamedCtors(
         if (init is ConstructorFieldInitializer) {
           final v = ctorAware(init.expression);
           if (v == null) {
-            log.warning('[dynamic_flutter_generator] $cn.${d.name} 初始化列表项无法翻译，'
-                '已跳过：${init.toSource()}');
+            syntaxFallback(
+              '$cn.${d.name} 初始化列表项无法翻译，已跳过：${init.toSource()}',
+              location: sourceAt(proto.sourceFile, init),
+            );
             continue;
           }
           b.writeln('    __o.${init.fieldName.name} = $v;');
@@ -1530,8 +1542,11 @@ List<ClassCtor> _translateNamedCtors(
           if (cond == null) continue;
           b.writeln('    assert($cond${msg == null ? '' : ', $msg'});');
         } else {
-          log.warning('[dynamic_flutter_generator] $cn.${d.name} 初始化项 '
-              '${init.toSource()} 无法等价翻译（基类构造已由 new 承接），已跳过。');
+          syntaxFallback(
+            '$cn.${d.name} 初始化项 ${init.toSource()} 无法等价翻译'
+            '（基类构造已由 new 承接），已跳过。',
+            location: sourceAt(proto.sourceFile, init),
+          );
         }
       }
     }
@@ -1541,8 +1556,10 @@ List<ClassCtor> _translateNamedCtors(
       // 翻译，走 rhsToJs 的构造统一规则（`X.other(...)` → `X.other({...})`）。
       final v = ctorAware(body.expression);
       if (v == null) {
-        log.warning('[dynamic_flutter_generator] $cn.${d.name} 构造体表达式无法翻译，'
-            '已丢弃：${body.expression.toSource()}');
+        syntaxFallback(
+          '$cn.${d.name} 构造体表达式无法翻译，已丢弃：${body.expression.toSource()}',
+          location: sourceAt(proto.sourceFile, body.expression),
+        );
       } else {
         b.writeln('    return $v;');
       }
@@ -1614,6 +1631,7 @@ List<ClassCtor> _translateNamedCtors(
   // 初始化列表只能引用形参与静态成员（Dart 禁止 `this`），因此作用域不给
   // 实例字段 / 实例方法——把裸字段名当 `this.x` 会改变语义。
   final initScope = FieldScope(
+    sourcePath: proto.sourceFile,
     params: paramNames.toSet(),
     className: proto.name,
     staticFields: {for (final f in proto.staticFields) f.name},
@@ -1633,8 +1651,10 @@ List<ClassCtor> _translateNamedCtors(
     if (init is ConstructorFieldInitializer) {
       final v = rhsToJs(init.expression, initScope, classes);
       if (v == null) {
-        log.warning('[dynamic_flutter_generator] ${proto.name} 默认构造初始化列表项'
-            '无法翻译，已跳过：${init.toSource()}');
+        syntaxFallback(
+          '${proto.name} 默认构造初始化列表项无法翻译，已跳过：${init.toSource()}',
+          location: sourceAt(proto.sourceFile, init),
+        );
         continue;
       }
       inits.add('this.${init.fieldName.name} = $v;');
@@ -1645,14 +1665,18 @@ List<ClassCtor> _translateNamedCtors(
       if (cond == null) continue;
       inits.add('assert($cond${msg == null ? '' : ', $msg'});');
     } else {
-      log.warning('[dynamic_flutter_generator] ${proto.name} 默认构造初始化项 '
-          '${init.toSource()} 无法等价翻译（基类构造已由 new 承接），已跳过。');
+      syntaxFallback(
+        '${proto.name} 默认构造初始化项 ${init.toSource()} 无法等价翻译'
+        '（基类构造已由 new 承接），已跳过。',
+        location: sourceAt(proto.sourceFile, init),
+      );
     }
   }
 
   // 构造体：实例成员可读（`this` 落点是 JS 构造器本身），与命名构造同一条
   // 方法体翻译器。
   final bodyScope = FieldScope(
+    sourcePath: proto.sourceFile,
     instanceFields: {for (final f in instanceFields) f.name},
     params: paramNames.toSet(),
     methods: {
@@ -1690,8 +1714,10 @@ List<ClassCtor> _translateNamedCtors(
       depth: 2,
     );
   } else if (body is! EmptyFunctionBody) {
-    log.warning('[dynamic_flutter_generator] ${proto.name} 默认构造体形态无法翻译，'
-        '已跳过：${body.toSource()}');
+    syntaxFallback(
+      '${proto.name} 默认构造体形态无法翻译，已跳过：${body.toSource()}',
+      location: sourceAt(proto.sourceFile, body),
+    );
   }
 
   if (inits.isEmpty && bodyJs.isEmpty) return empty;
