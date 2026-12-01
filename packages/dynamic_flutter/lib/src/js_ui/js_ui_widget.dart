@@ -646,8 +646,11 @@ class _JsLoadErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    // 必须自带不透明底色：JsUiWidget 常被直接塞进 MaterialPageRoute 的
+    // builder（没有 Scaffold 兜底），透明 Material 会露出画布默认黑底。
+    // 与 loading 态保持同源背景，避免加载中转白、失败转黑的跳变。
     return Material(
-      type: MaterialType.transparency,
+      color: theme.scaffoldBackgroundColor,
       child: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
