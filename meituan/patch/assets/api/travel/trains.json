@@ -6,37 +6,14 @@
   "sectionTitle": "火车出行",
   "aiTip": "无直飞航班？小团帮你选择出行方案",
   "dates": [
-    {
-      "week": "周五",
-      "day": "今天",
-      "date": "11.27",
-      "price": "¥-",
-      "active": true
-    },
-    {
-      "week": "周六",
-      "day": "28",
-      "date": "11.28",
-      "price": "¥54.5"
-    },
-    {
-      "week": "周日",
-      "day": "29",
-      "date": "11.29",
-      "price": "¥54.5"
-    },
-    {
-      "week": "周一",
-      "day": "30",
-      "date": "11.30",
-      "price": "¥54.5"
-    },
-    {
-      "week": "周二",
-      "day": "1",
-      "date": "12.01",
-      "price": "¥54.5"
-    }
+    { "week": "周五", "day": "今天", "date": "11.27", "price": "¥-", "active": true },
+    { "week": "周六", "day": "28", "date": "11.28", "price": "¥54.5" },
+    { "week": "周日", "day": "29", "date": "11.29", "price": "¥54.5" },
+    { "week": "周一", "day": "30", "date": "11.30", "price": "¥54.5" },
+    { "week": "周二", "day": "1", "date": "12.01", "price": "¥54.5" },
+    { "week": "周三", "day": "2", "date": "12.02", "price": "¥58" },
+    { "week": "周四", "day": "3", "date": "12.03", "price": "¥58" },
+    { "week": "周五", "day": "4", "date": "12.04", "price": "¥62.5" }
   ],
   "options": [
     {
@@ -52,22 +29,11 @@
       "transferTime": "换乘2时25分",
       "kind": "高铁转普快",
       "legs": [
-        {
-          "code": "C3657",
-          "seat": "二等座",
-          "stock": "有票"
-        },
-        {
-          "code": "V3403",
-          "seat": "硬座",
-          "stock": "1张"
-        }
+        { "code": "C3657", "seat": "二等座", "stock": "有票" },
+        { "code": "V3403", "seat": "硬座", "stock": "1张" }
       ],
       "price": "70.5",
-      "priceList": [
-        "73",
-        "87.5"
-      ]
+      "priceList": ["73", "87.5"]
     },
     {
       "id": "t2",
@@ -82,22 +48,11 @@
       "transferTime": "换乘48分",
       "kind": "高铁转高铁",
       "legs": [
-        {
-          "code": "G7654",
-          "seat": "二等座",
-          "stock": "有票"
-        },
-        {
-          "code": "G7541",
-          "seat": "二等座",
-          "stock": "有票"
-        }
+        { "code": "G7654", "seat": "二等座", "stock": "有票" },
+        { "code": "G7541", "seat": "二等座", "stock": "有票" }
       ],
       "price": "198.5",
-      "priceList": [
-        "216",
-        "349"
-      ]
+      "priceList": ["216", "349"]
     },
     {
       "id": "t3",
@@ -112,22 +67,11 @@
       "transferTime": "换乘52分",
       "kind": "高铁转高铁",
       "legs": [
-        {
-          "code": "G7218",
-          "seat": "二等座",
-          "stock": "有票"
-        },
-        {
-          "code": "G7532",
-          "seat": "二等座",
-          "stock": "有票"
-        }
+        { "code": "G7218", "seat": "二等座", "stock": "有票" },
+        { "code": "G7532", "seat": "二等座", "stock": "有票" }
       ],
       "price": "176",
-      "priceList": [
-        "198",
-        "312"
-      ]
+      "priceList": ["198", "312"]
     },
     {
       "id": "t4",
@@ -142,22 +86,11 @@
       "transferTime": "换乘1时5分",
       "kind": "高铁转高铁",
       "legs": [
-        {
-          "code": "G7661",
-          "seat": "二等座",
-          "stock": "有票"
-        },
-        {
-          "code": "G7509",
-          "seat": "二等座",
-          "stock": "有票"
-        }
+        { "code": "G7661", "seat": "二等座", "stock": "有票" },
+        { "code": "G7509", "seat": "二等座", "stock": "有票" }
       ],
       "price": "163.5",
-      "priceList": [
-        "182",
-        "289"
-      ]
+      "priceList": ["182", "289"]
     },
     {
       "id": "t5",
@@ -172,22 +105,11 @@
       "transferTime": "换乘58分",
       "kind": "高铁转高铁",
       "legs": [
-        {
-          "code": "G7493",
-          "seat": "二等座",
-          "stock": "有票"
-        },
-        {
-          "code": "G7560",
-          "seat": "二等座",
-          "stock": "有票"
-        }
+        { "code": "G7493", "seat": "二等座", "stock": "有票" },
+        { "code": "G7560", "seat": "二等座", "stock": "有票" }
       ],
       "price": "158",
-      "priceList": [
-        "176",
-        "279"
-      ]
+      "priceList": ["176", "279"]
     },
     {
       "id": "t6",
@@ -202,22 +124,125 @@
       "transferTime": "换乘1时45分",
       "kind": "高铁转普快",
       "legs": [
-        {
-          "code": "C3651",
-          "seat": "二等座",
-          "stock": "有票"
-        },
-        {
-          "code": "V3411",
-          "seat": "硬座",
-          "stock": "6张"
-        }
+        { "code": "C3651", "seat": "二等座", "stock": "有票" },
+        { "code": "V3411", "seat": "硬座", "stock": "6张" }
       ],
       "price": "92.5",
-      "priceList": [
-        "98",
-        "121"
-      ]
+      "priceList": ["98", "121"]
+    },
+    {
+      "id": "t7",
+      "tag": "早晨出发",
+      "depart": "06:18",
+      "fromStation": "南京南",
+      "arrive": "11:46",
+      "arriveNext": "",
+      "toStation": "绍兴",
+      "duration": "全程5时28分",
+      "transfer": "芜湖|杭州东",
+      "transferTime": "换乘55分",
+      "kind": "高铁转高铁",
+      "legs": [
+        { "code": "G7248", "seat": "二等座", "stock": "有票" },
+        { "code": "G7502", "seat": "二等座", "stock": "有票" }
+      ],
+      "price": "186",
+      "priceList": ["204", "328"]
+    },
+    {
+      "id": "t8",
+      "tag": "",
+      "depart": "08:02",
+      "fromStation": "南京南",
+      "arrive": "14:05",
+      "arriveNext": "",
+      "toStation": "绍兴",
+      "duration": "全程6时3分",
+      "transfer": "宣城|杭州东",
+      "transferTime": "换乘47分",
+      "kind": "高铁转高铁",
+      "legs": [
+        { "code": "G7601", "seat": "二等座", "stock": "有票" },
+        { "code": "G7527", "seat": "二等座", "stock": "有票" }
+      ],
+      "price": "169",
+      "priceList": ["188", "296"]
+    },
+    {
+      "id": "t9",
+      "tag": "",
+      "depart": "10:26",
+      "fromStation": "南京南",
+      "arrive": "16:38",
+      "arriveNext": "",
+      "toStation": "绍兴",
+      "duration": "全程6时12分",
+      "transfer": "芜湖|杭州东",
+      "transferTime": "换乘1时2分",
+      "kind": "高铁转高铁",
+      "legs": [
+        { "code": "G7633", "seat": "二等座", "stock": "有票" },
+        { "code": "G7518", "seat": "二等座", "stock": "有票" }
+      ],
+      "price": "173.5",
+      "priceList": ["192", "301"]
+    },
+    {
+      "id": "t10",
+      "tag": "",
+      "depart": "13:14",
+      "fromStation": "南京南",
+      "arrive": "19:52",
+      "arriveNext": "",
+      "toStation": "绍兴",
+      "duration": "全程6时38分",
+      "transfer": "马鞍山东|杭州东",
+      "transferTime": "换乘1时10分",
+      "kind": "高铁转高铁",
+      "legs": [
+        { "code": "G7679", "seat": "二等座", "stock": "有票" },
+        { "code": "G7544", "seat": "二等座", "stock": "有票" }
+      ],
+      "price": "166",
+      "priceList": ["184", "292"]
+    },
+    {
+      "id": "t11",
+      "tag": "",
+      "depart": "15:07",
+      "fromStation": "南京南",
+      "arrive": "21:30",
+      "arriveNext": "",
+      "toStation": "绍兴",
+      "duration": "全程6时23分",
+      "transfer": "芜湖|杭州东",
+      "transferTime": "换乘50分",
+      "kind": "高铁转高铁",
+      "legs": [
+        { "code": "G7482", "seat": "二等座", "stock": "有票" },
+        { "code": "G7566", "seat": "二等座", "stock": "有票" }
+      ],
+      "price": "158.5",
+      "priceList": ["178", "281"]
+    },
+    {
+      "id": "t12",
+      "tag": "夜间卧铺",
+      "depart": "20:41",
+      "fromStation": "南京",
+      "arrive": "03:56",
+      "arriveNext": "+1",
+      "toStation": "绍兴",
+      "duration": "全程7时15分",
+      "transfer": "芜湖|杭州",
+      "transferTime": "换乘1时32分",
+      "kind": "普快转普快",
+      "legs": [
+        { "code": "K8412", "seat": "硬卧", "stock": "8张" },
+        { "code": "K1058", "seat": "硬卧", "stock": "有票" }
+      ],
+      "price": "118",
+      "priceList": ["126", "168"]
     }
   ]
 }

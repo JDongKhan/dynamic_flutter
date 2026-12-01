@@ -280,21 +280,25 @@ class _PosterGrid extends StatelessWidget {
 
   final List<Map<String, dynamic>> posters;
 
-  /// 海报等宽排列，海报之间留 8 的间距。
+  /// 海报等宽排列，海报之间留 8 的间距（数量由数据决定，横向滚动）。
   List<Widget> _cells() {
     final List<Widget> out = [];
     for (var i = 0; i < posters.length; i++) {
       if (i > 0) out.add(const SizedBox(width: 8));
       final Map<String, dynamic> cell281 = posters[i];
       final int idx = i;
-      out.add(Expanded(child: _PosterItem(data: cell281, index: idx)));
+      out.add(SizedBox(
+        width: 92,
+        child: _PosterItem(data: cell281, index: idx),
+      ));
     }
     return out;
   }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -360,22 +364,29 @@ class _WaitingRow extends StatelessWidget {
 
   final List<Map<String, dynamic>> items;
 
-  /// 待映海报等宽排列，海报之间留 8 的间距。
+  /// 待映海报等宽排列，海报之间留 8 的间距（数量由数据决定，横向滚动）。
   List<Widget> _cells() {
     final List<Widget> out = [];
     for (var i = 0; i < items.length; i++) {
       if (i > 0) out.add(const SizedBox(width: 8));
       final Map<String, dynamic> cell355 = items[i];
-      out.add(Expanded(child: _WaitingPoster(data: cell355)));
+      out.add(SizedBox(
+        width: 92,
+        child: _WaitingPoster(data: cell355),
+      ));
     }
     return out;
   }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: 10),
-      child: Row(children: _cells()),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: _cells(),
+      ),
     );
   }
 }

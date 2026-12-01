@@ -34,6 +34,24 @@
       "price": "9",
       "tag": "6.6折",
       "corner": "送3盒丸子"
+    },
+    {
+      "id": "luckin",
+      "image": "assets/latte.jpg",
+      "shop": "瑞幸咖啡",
+      "desc": "生椰拿铁2选1",
+      "price": "9.9",
+      "tag": "5.2折",
+      "corner": "冰热可选"
+    },
+    {
+      "id": "xiabu",
+      "image": "assets/meat_platter.jpg",
+      "shop": "呷哺呷哺",
+      "desc": "单人小火锅套餐",
+      "price": "39",
+      "tag": "6.5折",
+      "corner": "含锅底小料"
     }
   ],
   "cats": [
@@ -42,7 +60,9 @@
     { "emoji": "🎡", "label": "休闲玩乐", "c1": 4294175231, "c2": 4292264703 },
     { "emoji": "💇", "label": "丽人美发", "c1": 4294960368, "c2": 4294950873 },
     { "emoji": "💆", "label": "按摩足疗", "c1": 4294961654, "c2": 4294951138 },
-    { "emoji": "🧋", "label": "奶茶咖啡", "c1": 4293457382, "c2": 4291029182 }
+    { "emoji": "🧋", "label": "奶茶咖啡", "c1": 4293457382, "c2": 4291029182 },
+    { "emoji": "🎬", "label": "电影演出", "c1": 4294174838, "c2": 4292263679 },
+    { "emoji": "🏨", "label": "酒店旅行", "c1": 4294960853, "c2": 4292952703 }
   ],
   "chips": ["附近", "排序", "1km内", "神券膨胀", "上新推荐", "高"],
   "deals": [
@@ -83,6 +103,123 @@
       "price": "9",
       "discount": "6.6折",
       "oldPrice": "¥14",
+      "tag": "特价团"
+    },
+    {
+      "id": "xibei",
+      "image": "assets/meat_platter.jpg",
+      "title": "西贝莜面村【招牌牛大骨】双人餐 含莜面鱼鱼 + 时蔬",
+      "sub": "热卖6000+ | 含推荐菜牛大骨、黄米凉糕",
+      "rating": "4.6分",
+      "shop": "新街口德基店",
+      "distance": "2.4km",
+      "price": "168",
+      "discount": "6.8折",
+      "oldPrice": "¥248",
+      "tag": "特价团"
+    },
+    {
+      "id": "muyu",
+      "image": "assets/skewers.jpg",
+      "title": "木屋烧烤 双人撸串套餐 20 串 + 烤茄子 + 饮品",
+      "sub": "热卖5000+ | 含推荐菜羊肉串、烤茄子",
+      "rating": "4.5分",
+      "shop": "1912 街区店",
+      "distance": "2.9km",
+      "price": "118",
+      "discount": "5.9折",
+      "oldPrice": "¥199",
+      "tag": "特价团"
+    },
+    {
+      "id": "laoxiangji",
+      "image": "assets/tomato_mix.jpg",
+      "title": "老乡鸡【招牌鸡汤】双人餐 鸡汤 + 两荤一素 + 米饭",
+      "sub": "热卖2万+ | 含推荐菜老母鸡汤、梅菜扣肉",
+      "rating": "4.7分",
+      "shop": "月苑南路店",
+      "distance": "0.9km",
+      "price": "39.9",
+      "discount": "6.1折",
+      "oldPrice": "¥65",
+      "tag": "特价团"
+    },
+    {
+      "id": "ziyan",
+      "image": "assets/duck.jpg",
+      "title": "紫燕百味鸡 家庭卤味装 夫妻肺片 + 藤椒鸡 + 藕片",
+      "sub": "热卖9000+ | 含推荐菜夫妻肺片、藤椒鸡",
+      "rating": "4.6分",
+      "shop": "锁金村店",
+      "distance": "1.1km",
+      "price": "45.9",
+      "discount": "7.2折",
+      "oldPrice": "¥63.9",
+      "tag": "特价团"
+    },
+    {
+      "id": "haidilao",
+      "image": "assets/meat_platter.jpg",
+      "title": "海底捞【双人火锅】4 荤 6 素 + 锅底 + 小料",
+      "sub": "热卖1.5万+ | 含推荐菜捞派毛肚、虾滑",
+      "rating": "4.9分",
+      "shop": "新街口金鹰店",
+      "distance": "3.6km",
+      "price": "268",
+      "discount": "7.5折",
+      "oldPrice": "¥358",
+      "tag": "特价团"
+    },
+    {
+      "id": "pangge",
+      "image": "assets/food_table.jpg",
+      "title": "胖哥俩肉蟹煲 双人餐 肉蟹煲 + 凉菜 + 饮品",
+      "sub": "热卖7000+ | 含推荐菜招牌肉蟹煲、拍黄瓜",
+      "rating": "4.5分",
+      "shop": "夫子庙水游城店",
+      "distance": "2.2km",
+      "price": "158",
+      "discount": "6.3折",
+      "oldPrice": "¥250",
+      "tag": "特价团"
+    },
+    {
+      "id": "nanjing",
+      "image": "assets/duck.jpg",
+      "title": "南京大牌档 金陵双人餐 盐水鸭 + 狮子头 + 糖芋苗",
+      "sub": "热卖1.2万+ | 含推荐菜金陵烤鸭、狮子头",
+      "rating": "4.7分",
+      "shop": "德基广场店",
+      "distance": "4.8km",
+      "price": "128",
+      "discount": "6.6折",
+      "oldPrice": "¥195",
+      "tag": "特价团"
+    },
+    {
+      "id": "kfc",
+      "image": "assets/burger.jpg",
+      "title": "肯德基 全家桶 8 块炸鸡 + 薯条 + 可乐 2 杯",
+      "sub": "热卖3万+ | 含推荐菜吮指原味鸡、香辣鸡翅",
+      "rating": "4.8分",
+      "shop": "月苑餐厅",
+      "distance": "0.6km",
+      "price": "59.9",
+      "discount": "5.5折",
+      "oldPrice": "¥109",
+      "tag": "特价团"
+    },
+    {
+      "id": "sam",
+      "image": "assets/ribs.jpg",
+      "title": "山姆会员店 烤鸡 + 瑞士卷 组合装 到店自提",
+      "sub": "热卖4000+ | 含推荐菜美式烤鸡、原味瑞士卷",
+      "rating": "4.9分",
+      "shop": "雨花客厅店",
+      "distance": "5.4km",
+      "price": "79.9",
+      "discount": "8.1折",
+      "oldPrice": "¥99",
       "tag": "特价团"
     }
   ]

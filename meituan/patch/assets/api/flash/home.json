@@ -32,6 +32,51 @@
           "origin": "¥109",
           "tag": "懒人菜",
           "action": "加购"
+        },
+        {
+          "image": "assets/duck.jpg",
+          "title": "卤味拼盘大份",
+          "desc": "鸭脖 + 鸭翅 + 鸭锁骨 + 藕片",
+          "price": "¥49.9",
+          "origin": "¥69.9",
+          "tag": "追剧必备",
+          "action": "加购"
+        },
+        {
+          "image": "assets/ribs.jpg",
+          "title": "蒜香烤排骨 500g",
+          "desc": "空气炸锅 12 分钟复热即食",
+          "price": "¥45.9",
+          "origin": "¥65.9",
+          "tag": "硬菜",
+          "action": "加购"
+        },
+        {
+          "image": "assets/cola.jpg",
+          "title": "冰镇可乐 6 罐",
+          "desc": "330ml × 6 · 冰爽到家",
+          "price": "¥18.9",
+          "origin": "¥24.9",
+          "tag": "囤货",
+          "action": "加购"
+        },
+        {
+          "image": "assets/beer.jpg",
+          "title": "精酿啤酒 4 瓶",
+          "desc": "小麦白啤 · 配烧烤更搭",
+          "price": "¥39.9",
+          "origin": "¥59.9",
+          "tag": "夜宵",
+          "action": "加购"
+        },
+        {
+          "image": "assets/lemonade.jpg",
+          "title": "手打柠檬茶 2 杯",
+          "desc": "现做现送 · 少冰可选",
+          "price": "¥15.9",
+          "origin": "¥25.9",
+          "tag": "解腻",
+          "action": "加购"
         }
       ]
     },
@@ -54,6 +99,60 @@
           "price": "¥29.9",
           "origin": "¥39.9",
           "tag": "夜宵",
+          "action": "加购"
+        },
+        {
+          "image": "assets/burger.jpg",
+          "title": "香辣鸡腿堡套餐",
+          "desc": "汉堡 + 薯条 + 可乐",
+          "price": "¥22.9",
+          "origin": "¥32.9",
+          "tag": "午市",
+          "action": "加购"
+        },
+        {
+          "image": "assets/veg.jpg",
+          "title": "时蔬鸡肉沙拉",
+          "desc": "低卡轻食 · 油醋汁另装",
+          "price": "¥18.9",
+          "origin": "¥25.9",
+          "tag": "轻食",
+          "action": "加购"
+        },
+        {
+          "image": "assets/eggs.jpg",
+          "title": "番茄鸡蛋面",
+          "desc": "现煮 · 15 分钟送达",
+          "price": "¥16.9",
+          "origin": "¥22.9",
+          "tag": "家常",
+          "action": "加购"
+        },
+        {
+          "image": "assets/latte.jpg",
+          "title": "生椰拿铁 + 可颂",
+          "desc": "咖啡早餐组合 · 冰热可选",
+          "price": "¥19.9",
+          "origin": "¥29.9",
+          "tag": "早餐",
+          "action": "加购"
+        },
+        {
+          "image": "assets/food_table.jpg",
+          "title": "金陵鸭血粉丝汤",
+          "desc": "老鸭汤底 · 料足味鲜",
+          "price": "¥17.9",
+          "origin": "¥24.9",
+          "tag": "本地味",
+          "action": "加购"
+        },
+        {
+          "image": "assets/watermelon.jpg",
+          "title": "鲜切果盒 3 拼",
+          "desc": "西瓜 + 哈密瓜 + 火龙果",
+          "price": "¥12.9",
+          "origin": "¥18.9",
+          "tag": "饭后",
           "action": "加购"
         }
       ]

@@ -679,7 +679,7 @@ class _ToolsPanel extends StatelessWidget {
 
   List<Widget> _cells(int start) {
     final List<Widget> out = [];
-    for (var i = start; i < start + 4; i++) {
+    for (var i = start; i < start + 4 && i < items.length; i++) {
       final Map<String, dynamic> cell594 = items[i];
       final String label594 = '${cell594['label']}';
       out.add(Expanded(
@@ -692,19 +692,25 @@ class _ToolsPanel extends StatelessWidget {
     return out;
   }
 
+  /// 每行 4 个，行数由数据条数决定。
+  List<Widget> _rows() {
+    final int count = (items.length + 3) ~/ 4;
+    final List<Widget> out = [];
+    for (var r = 0; r < count; r++) {
+      if (r > 0) out.add(const SizedBox(height: 18));
+      final int start = r * 4;
+      out.add(Row(children: _cells(start)));
+    }
+    return out;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(top: 8),
       color: const Color(0xFFFFFFFF),
       padding: const EdgeInsets.fromLTRB(8, 16, 8, 16),
-      child: Column(
-        children: [
-          Row(children: _cells(0)),
-          const SizedBox(height: 18),
-          Row(children: _cells(4)),
-        ],
-      ),
+      child: Column(children: _rows()),
     );
   }
 }

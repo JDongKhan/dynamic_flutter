@@ -196,13 +196,16 @@ class _TodayDeals extends StatelessWidget {
 
   final List<Map<String, dynamic>> items;
 
-  /// 商品等宽排列，商品之间留 7 的间距。
+  /// 商品等宽排列，商品之间留 7 的间距（数量由数据决定，横向滚动）。
   List<Widget> _cells() {
     final List<Widget> out = [];
     for (var i = 0; i < items.length; i++) {
       if (i > 0) out.add(const SizedBox(width: 7));
       final Map<String, dynamic> cell192 = items[i];
-      out.add(Expanded(child: _DealProduct(data: cell192)));
+      out.add(SizedBox(
+        width: 78,
+        child: _DealProduct(data: cell192),
+      ));
     }
     return out;
   }
@@ -224,9 +227,12 @@ class _TodayDeals extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: _cells(),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: _cells(),
+            ),
           ),
         ],
       ),
@@ -355,14 +361,17 @@ class _FlashStore extends StatelessWidget {
 
   final Map<String, dynamic> data;
 
-  /// 商品等宽排列，商品之间留 7 的间距。
+  /// 商品等宽排列，商品之间留 7 的间距（数量由数据决定，横向滚动）。
   List<Widget> _goodsCells() {
     final List<Map<String, dynamic>> goods = data['goods'];
     final List<Widget> out = [];
     for (var i = 0; i < goods.length; i++) {
       if (i > 0) out.add(const SizedBox(width: 7));
       final Map<String, dynamic> cell350 = goods[i];
-      out.add(Expanded(child: _GoodsCard(data: cell350)));
+      out.add(SizedBox(
+        width: 76,
+        child: _GoodsCard(data: cell350),
+      ));
     }
     return out;
   }
@@ -480,9 +489,12 @@ class _FlashStore extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 10),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: _goodsCells(),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: _goodsCells(),
+            ),
           ),
         ],
       ),

@@ -359,6 +359,12 @@ class TravelVm extends ChangeNotifier {
   final List<Map<String, dynamic>> flightPrices = const [
     {'label': '南京 → 大连', 'price': '150'},
     {'label': '南京 → 揭阳', 'price': '184'},
+    {'label': '南京 → 昆明', 'price': '299'},
+    {'label': '南京 → 成都', 'price': '328'},
+    {'label': '南京 → 西安', 'price': '260'},
+    {'label': '南京 → 厦门', 'price': '345'},
+    {'label': '南京 → 三亚', 'price': '480'},
+    {'label': '南京 → 哈尔滨', 'price': '398'},
   ];
 
   /// 景点面板：「天天特价」列表。
@@ -369,6 +375,12 @@ class TravelVm extends ChangeNotifier {
   final List<Map<String, dynamic>> scenicDeals = const [
     {'image': 'assets/lake.jpg', 'title': '南京欢乐谷【秋假专享】', 'price': '97'},
     {'image': 'assets/museum.jpg', 'title': '大报恩寺遗址景区', 'price': '163'},
+    {'image': 'assets/poster1.jpg', 'title': '牛首山文化旅游区', 'price': '88'},
+    {'image': 'assets/escape.jpg', 'title': '南京海底世界', 'price': '128'},
+    {'image': 'assets/lake.jpg', 'title': '玄武湖游船双人票', 'price': '60'},
+    {'image': 'assets/guesthouse.jpg', 'title': '老门东·芥子园', 'price': '45'},
+    {'image': 'assets/museum.jpg', 'title': '六朝博物馆特展', 'price': '30'},
+    {'image': 'assets/cabin.jpg', 'title': '汤山矿坑公园', 'price': '75'},
   ];
 
   /// 首页入口卡副标题：景点特价（取第一条，取不到给默认文案）。
@@ -392,6 +404,11 @@ class TravelVm extends ChangeNotifier {
     {'image': 'assets/lake.jpg', 'title': '南京欢乐谷大摆锤', 'sub': '必玩乐园 TOP1'},
     {'image': 'assets/guesthouse.jpg', 'title': '红山森林动物园', 'sub': '周末遛娃 TOP1'},
     {'image': 'assets/spa.jpg', 'title': '汤山温泉度假区', 'sub': '温泉打卡 TOP1'},
+    {'image': 'assets/museum.jpg', 'title': '南京博物院', 'sub': '人文场馆 TOP1'},
+    {'image': 'assets/poster1.jpg', 'title': '牛首山佛顶宫', 'sub': '建筑美学 TOP1'},
+    {'image': 'assets/escape.jpg', 'title': '南京海底世界', 'sub': '亲子互动 TOP1'},
+    {'image': 'assets/lake.jpg', 'title': '玄武湖环湖绿道', 'sub': '城市漫步 TOP1'},
+    {'image': 'assets/guesthouse.jpg', 'title': '老门东历史街区', 'sub': '夜游打卡 TOP1'},
   ];
 
   /// 景点面板底部的两张图卡。
@@ -424,6 +441,48 @@ class TravelVm extends ChangeNotifier {
       'price': '63',
       'corner': '苏州',
     },
+    {
+      'image': 'assets/lake.jpg',
+      'title': '千岛湖环湖骑行 2 日',
+      'sub': '2天1晚',
+      'price': '588',
+      'corner': '淳安',
+    },
+    {
+      'image': 'assets/guesthouse.jpg',
+      'title': '乌镇西栅夜景一日游',
+      'sub': '11.28 周六',
+      'price': '199',
+      'corner': '嘉兴',
+    },
+    {
+      'image': 'assets/cabin.jpg',
+      'title': '汤山温泉私汤 2 日',
+      'sub': '2天1晚',
+      'price': '760',
+      'corner': '南京',
+    },
+    {
+      'image': 'assets/poster1.jpg',
+      'title': '黄山日出 2 日小团',
+      'sub': '2天1晚',
+      'price': '899',
+      'corner': '黄山',
+    },
+    {
+      'image': 'assets/lake.jpg',
+      'title': '扬州早茶·瘦西湖 1 日',
+      'sub': '11.29 周日',
+      'price': '158',
+      'corner': '扬州',
+    },
+    {
+      'image': 'assets/museum.jpg',
+      'title': '无锡灵山大佛 1 日',
+      'sub': '11.30 周一',
+      'price': '238',
+      'corner': '无锡',
+    },
   ];
 
   /// 旅游面板：「热门路线」列表。
@@ -441,6 +500,48 @@ class TravelVm extends ChangeNotifier {
       'sub': '3天2晚',
       'price': '1001',
       'corner': '喀什',
+    },
+    {
+      'image': 'assets/lake.jpg',
+      'title': '云南大理丽江 6 日游',
+      'sub': '6天5晚',
+      'price': '1680',
+      'corner': '云南',
+    },
+    {
+      'image': 'assets/museum.jpg',
+      'title': '西安兵马俑·华清宫',
+      'sub': '4天3晚',
+      'price': '899',
+      'corner': '西安',
+    },
+    {
+      'image': 'assets/guesthouse.jpg',
+      'title': '厦门鼓浪屿慢生活',
+      'sub': '4天3晚',
+      'price': '1280',
+      'corner': '厦门',
+    },
+    {
+      'image': 'assets/lake.jpg',
+      'title': '桂林阳朔山水 5 日',
+      'sub': '5天4晚',
+      'price': '1450',
+      'corner': '桂林',
+    },
+    {
+      'image': 'assets/cabin.jpg',
+      'title': '哈尔滨雪乡 5 日',
+      'sub': '5天4晚',
+      'price': '2180',
+      'corner': '哈尔滨',
+    },
+    {
+      'image': 'assets/poster2.jpg',
+      'title': '成都熊猫基地·都江堰',
+      'sub': '4天3晚',
+      'price': '980',
+      'corner': '成都',
     },
   ];
 
@@ -463,6 +564,42 @@ class TravelVm extends ChangeNotifier {
       'title': '绍兴·安昌古镇+柯岩 1日游',
       'sub': '含门票 当地向导',
       'price': '199',
+    },
+    {
+      'image': 'assets/museum.jpg',
+      'title': '绍兴·兰亭+沈园文化 1日游',
+      'sub': '书法圣地 讲解服务',
+      'price': '238',
+    },
+    {
+      'image': 'assets/lake.jpg',
+      'title': '杭州·西湖+灵隐寺 2日游',
+      'sub': '含船票 精品小团',
+      'price': '528',
+    },
+    {
+      'image': 'assets/cabin.jpg',
+      'title': '莫干山·民宿度假 2日1晚',
+      'sub': '山景民宿 含双早',
+      'price': '699',
+    },
+    {
+      'image': 'assets/poster1.jpg',
+      'title': '苏州·拙政园+周庄 2日游',
+      'sub': '水乡古镇 纯玩无购物',
+      'price': '458',
+    },
+    {
+      'image': 'assets/guesthouse.jpg',
+      'title': '乌镇·西栅夜景 1日游',
+      'sub': '含夜游票 往返接送',
+      'price': '268',
+    },
+    {
+      'image': 'assets/lake.jpg',
+      'title': '千岛湖·环湖骑行 2日游',
+      'sub': '含骑行装备 湖景酒店',
+      'price': '588',
     },
   ];
 }

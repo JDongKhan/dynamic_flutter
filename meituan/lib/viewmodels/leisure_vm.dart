@@ -88,5 +88,77 @@ class LeisureVm extends ChangeNotifier {
         {'price': '23.8', 'discount': '4.2折', 'old': '¥58', 'desc': '全身任选刮痧 | 祛湿刮痧'},
       ],
     },
+    {
+      'image': 'assets/spa_group.jpg',
+      'name': '汤山温泉度假酒店',
+      'rating': '4.8分',
+      'sold': '2000+人消费',
+      'tags': ['温泉', '含浴巾'],
+      'distance': '直线 12.6km',
+      'deals': [
+        {'price': '168', 'discount': '6.2折', 'old': '¥268', 'desc': '室内外汤池一日票'},
+        {'price': '328', 'discount': '5.8折', 'old': '¥566', 'desc': '双人温泉 + 自助晚餐'},
+      ],
+    },
+    {
+      'image': 'assets/escape.jpg',
+      'name': '迷雾剧场·沉浸式密室',
+      'rating': '4.7分',
+      'sold': '1200+人消费',
+      'tags': ['密室', '多人本'],
+      'distance': '直线 2.1km',
+      'deals': [
+        {'price': '98', 'discount': '5.9折', 'old': '¥166', 'desc': '《雾港》4 人通票'},
+        {'price': '188', 'discount': '6.4折', 'old': '¥294', 'desc': '《长安》6 人沉浸本'},
+      ],
+    },
+    {
+      'image': 'assets/poster_scary.jpg',
+      'name': '天黑请闭眼剧本杀',
+      'rating': '4.6分',
+      'sold': '860+人消费',
+      'tags': ['剧本杀', '可拼场'],
+      'distance': '直线 1.8km',
+      'deals': [
+        {'price': '68', 'discount': '6.1折', 'old': '¥112', 'desc': '单人拼场体验票'},
+        {'price': '238', 'discount': '5.7折', 'old': '¥418', 'desc': '6 人整场包间券'},
+      ],
+    },
+    {
+      'image': 'assets/poster1.jpg',
+      'name': '光影私人影院',
+      'rating': '4.5分',
+      'sold': '320+人消费',
+      'tags': ['私人影院', '可带零食'],
+      'distance': '直线 3.4km',
+      'deals': [
+        {'price': '79', 'discount': '4.9折', 'old': '¥162', 'desc': '2 小时双人包厢'},
+        {'price': '128', 'discount': '5.3折', 'old': '¥242', 'desc': '3 小时家庭包厢 + 小食'},
+      ],
+    },
+    {
+      'image': 'assets/beer.jpg',
+      'name': '微醺精酿小酒馆',
+      'rating': '4.7分',
+      'sold': '560+人消费',
+      'tags': ['精酿', '夜生活'],
+      'distance': '直线 2.6km',
+      'deals': [
+        {'price': '88', 'discount': '5.5折', 'old': '¥160', 'desc': '双人精酿 4 杯 + 小吃'},
+        {'price': '158', 'discount': '6.2折', 'old': '¥255', 'desc': '四人欢聚酒水套餐'},
+      ],
+    },
+    {
+      'image': 'assets/poster2.jpg',
+      'name': '麦乐迪 KTV（玄武店）',
+      'rating': '4.4分',
+      'sold': '900+人消费',
+      'tags': ['KTV', '免预约'],
+      'distance': '直线 3.9km',
+      'deals': [
+        {'price': '168', 'discount': '5.8折', 'old': '¥290', 'desc': '中包欢唱 3 小时'},
+        {'price': '288', 'discount': '6.2折', 'old': '¥465', 'desc': '大包欢唱 4 小时 + 果盘'},
+      ],
+    },
   ];
 }

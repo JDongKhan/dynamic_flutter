@@ -454,7 +454,8 @@ export class _FlashStore extends StatelessWidget {
         }))));
       }
       const cell350 = goods[i];
-      out.add(new Expanded({
+      out.add(new SizedBox({
+        "width": 76,
         "child": new _GoodsCard({
           "data": cell350
         })
@@ -755,9 +756,12 @@ export class _FlashStore extends StatelessWidget {
             (this.__k30 || (this.__k30 = new SizedBox({
               "height": 10
             }))),
-            new Row({
-              "crossAxisAlignment": CrossAxisAlignment.start,
-              "children": this._goodsCells()
+            new SingleChildScrollView({
+              "scrollDirection": Axis.horizontal,
+              "child": new Row({
+                "crossAxisAlignment": CrossAxisAlignment.start,
+                "children": this._goodsCells()
+              })
             })
           ]
         })
@@ -1003,7 +1007,8 @@ export class _TodayDeals extends StatelessWidget {
         }))));
       }
       const cell192 = this.items[i];
-      out.add(new Expanded({
+      out.add(new SizedBox({
+        "width": 78,
         "child": new _DealProduct({
           "data": cell192
         })
@@ -1058,9 +1063,12 @@ export class _TodayDeals extends StatelessWidget {
           (this.__k3 || (this.__k3 = new SizedBox({
             "height": 10
           }))),
-          new Row({
-            "crossAxisAlignment": CrossAxisAlignment.start,
-            "children": this._cells()
+          new SingleChildScrollView({
+            "scrollDirection": Axis.horizontal,
+            "child": new Row({
+              "crossAxisAlignment": CrossAxisAlignment.start,
+              "children": this._cells()
+            })
           })
         ]
       })

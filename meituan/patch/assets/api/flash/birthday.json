@@ -32,6 +32,51 @@
           "origin": "¥29.9",
           "tag": "限定",
           "action": "加购"
+        },
+        {
+          "image": "assets/strawberry_banner.jpg",
+          "title": "草莓生巧雪糕 8 支",
+          "desc": "比利时巧克力脆皮",
+          "price": "¥39.9",
+          "origin": "¥59.9",
+          "tag": "回购王",
+          "action": "加购"
+        },
+        {
+          "image": "assets/mandarins.jpg",
+          "title": "砂糖橘冰沙 4 杯",
+          "desc": "整颗果肉 · 清爽解腻",
+          "price": "¥22.9",
+          "origin": "¥32.9",
+          "tag": "果味",
+          "action": "加购"
+        },
+        {
+          "image": "assets/grapes.jpg",
+          "title": "葡萄冰球 2 袋",
+          "desc": "可加气泡水 · 夏日特调",
+          "price": "¥16.9",
+          "origin": "¥24.9",
+          "tag": "DIY",
+          "action": "加购"
+        },
+        {
+          "image": "assets/watermelon.jpg",
+          "title": "西瓜冰棒 10 支",
+          "desc": "家庭分享装 · 低糖",
+          "price": "¥18.9",
+          "origin": "¥26.9",
+          "tag": "家庭装",
+          "action": "加购"
+        },
+        {
+          "image": "assets/lemons.jpg",
+          "title": "柠檬雪泥 6 杯",
+          "desc": "酸爽开胃 · 冰沙口感",
+          "price": "¥21.9",
+          "origin": "¥31.9",
+          "tag": "清爽",
+          "action": "加购"
         }
       ]
     },
@@ -55,6 +100,60 @@
           "origin": "",
           "tag": "可叠加",
           "action": "去分享"
+        },
+        {
+          "image": "assets/beer.jpg",
+          "title": "冰品满 59 减 15",
+          "desc": "生日会专区商品可用，不与其他券叠加",
+          "price": "满减",
+          "origin": "",
+          "tag": "限专区",
+          "action": "去凑单"
+        },
+        {
+          "image": "assets/cola.jpg",
+          "title": "整点秒杀 1 元雪糕",
+          "desc": "每天 12 点 / 18 点限量开抢",
+          "price": "秒杀",
+          "origin": "",
+          "tag": "限量",
+          "action": "去抢购"
+        },
+        {
+          "image": "assets/lemonade.jpg",
+          "title": "会员双倍积分",
+          "desc": "生日会期间冰品订单积分翻倍",
+          "price": "积分",
+          "origin": "",
+          "tag": "会员",
+          "action": "看权益"
+        },
+        {
+          "image": "assets/cherry_berry.jpg",
+          "title": "晒单赢周边",
+          "desc": "带话题晒单，抽奥雪限定周边",
+          "price": "抽奖",
+          "origin": "",
+          "tag": "每日抽",
+          "action": "去参与"
+        },
+        {
+          "image": "assets/bananas.jpg",
+          "title": "生日专属券包",
+          "desc": "生日当月可领 20 元券包",
+          "price": "券包",
+          "origin": "",
+          "tag": "生日礼",
+          "action": "去领取"
+        },
+        {
+          "image": "assets/guesthouse.jpg",
+          "title": "冰品送到家",
+          "desc": "全程冷链，融化包赔",
+          "price": "服务",
+          "origin": "",
+          "tag": "保障",
+          "action": "看详情"
         }
       ]
     }

@@ -42,6 +42,10 @@ class MovieVm extends ChangeNotifier {
     {'image': 'assets/poster2.jpg', 'tag': '中国巨幕', 'title': '神探之痕迹', 'rating': '猫眼评分 9.6'},
     {'image': 'assets/poster3.jpg', 'tag': 'IMAX 2D', 'title': '生化危机：终…', 'rating': '暂无评分'},
     {'image': 'assets/poster4.jpg', 'tag': 'CINITY', 'title': '什么夫妇', 'rating': '猫眼评分 9.1'},
+    {'image': 'assets/poster_mud.jpg', 'tag': '2D', 'title': '泥面人', 'rating': '猫眼评分 8.2'},
+    {'image': 'assets/poster_war.jpg', 'tag': 'CGS', 'title': '超感官刺激', 'rating': '猫眼评分 8.9'},
+    {'image': 'assets/poster_magic.jpg', 'tag': '3D', 'title': '魔法秘境', 'rating': '猫眼评分 8.6'},
+    {'image': 'assets/poster_scary.jpg', 'tag': '2D', 'title': '吓人又好笑', 'rating': '猫眼评分 7.8'},
   ];
 
   /// 待映电影的海报（角标为想看人数）。
@@ -50,5 +54,9 @@ class MovieVm extends ChangeNotifier {
     {'image': 'assets/poster1.jpg', 'count': '1.2万想看'},
     {'image': 'assets/poster4.jpg', 'count': '3.5万想看'},
     {'image': 'assets/poster2.jpg', 'count': '613想看'},
+    {'image': 'assets/poster_traces.jpg', 'count': '12.6万想看'},
+    {'image': 'assets/poster_mud.jpg', 'count': '4.8万想看'},
+    {'image': 'assets/poster_magic.jpg', 'count': '2.3万想看'},
+    {'image': 'assets/poster_war.jpg', 'count': '6.4万想看'},
   ];
 }

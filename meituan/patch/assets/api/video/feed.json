@@ -37,6 +37,78 @@
       "author": "@松弛指南",
       "likes": "3.4万",
       "tags": ["生活", "解压"]
+    },
+    {
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+      "cover": "assets/hotel_room.jpg",
+      "title": "江景房里的第一缕晨光",
+      "subtitle": "第5集 | 城市staycation-第5集",
+      "author": "@住店研究所",
+      "likes": "2.8万",
+      "tags": ["酒店", "旅行"]
+    },
+    {
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+      "cover": "assets/duck.jpg",
+      "title": "一只烤鸭的 24 小时",
+      "subtitle": "第6集 | 老字号后厨-第6集",
+      "author": "@寻味金陵",
+      "likes": "6.7万",
+      "tags": ["美食", "探店"]
+    },
+    {
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+      "cover": "assets/museum.jpg",
+      "title": "在博物馆里过周末",
+      "subtitle": "第7集 | 城市文化漫游-第7集",
+      "author": "@文艺地图",
+      "likes": "1.9万",
+      "tags": ["展览", "文化"]
+    },
+    {
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+      "cover": "assets/poster_war.jpg",
+      "title": "跨年档电影先看哪部",
+      "subtitle": "第8集 | 观影避雷指南-第8集",
+      "author": "@电影放映室",
+      "likes": "4.2万",
+      "tags": ["电影", "推荐"]
+    },
+    {
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+      "cover": "assets/veg.jpg",
+      "title": "30 分钟做一桌家常菜",
+      "subtitle": "第9集 | 一人食快手菜-第9集",
+      "author": "@厨房小事",
+      "likes": "3.1万",
+      "tags": ["美食", "教程"]
+    },
+    {
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+      "cover": "assets/cabin.jpg",
+      "title": "私汤小院的冬日暖意",
+      "subtitle": "第10集 | 温泉民宿-第10集",
+      "author": "@周边游手册",
+      "likes": "2.4万",
+      "tags": ["温泉", "民宿"]
+    },
+    {
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+      "cover": "assets/grapes.jpg",
+      "title": "当季水果怎么挑",
+      "subtitle": "第11集 | 水果挑选指南-第11集",
+      "author": "@小象超市",
+      "likes": "1.6万",
+      "tags": ["生活", "好物"]
+    },
+    {
+      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+      "cover": "assets/checkup_card.jpg",
+      "title": "体检报告这样看才不慌",
+      "subtitle": "第12集 | 医生朋友的提醒-第12集",
+      "author": "@健康小站",
+      "likes": "5.8万",
+      "tags": ["健康", "科普"]
     }
   ]
 }

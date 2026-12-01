@@ -100,6 +100,66 @@
       "subtitle": "产地直发 · 次日达",
       "distanceKm": 5.1,
       "sales": 620
+    },
+    {
+      "type": "food",
+      "image": "assets/skewers.jpg",
+      "tag": "团购",
+      "distance": "· 1.9km",
+      "title": "木屋烧烤 双人撸串套餐",
+      "desc": "20 串 + 烤茄子 + 饮品",
+      "price": 118,
+      "cut": "已减90元",
+      "distanceKm": 1.9,
+      "sales": 1500
+    },
+    {
+      "type": "cut",
+      "image": "assets/lemonade.jpg",
+      "title": "佐敦道港式茶餐厅 双人下午茶",
+      "subtitle": "到店免预约 · 随时退",
+      "distanceKm": 0.7,
+      "sales": 980
+    },
+    {
+      "type": "food",
+      "image": "assets/tomato_mix.jpg",
+      "tag": "外卖",
+      "distance": "· 1.1km",
+      "title": "老乡鸡 招牌鸡汤双人餐",
+      "desc": "现炖鸡汤 · 米饭管饱",
+      "price": 39.9,
+      "cut": "已减18元",
+      "distanceKm": 1.1,
+      "sales": 2700
+    },
+    {
+      "type": "cut",
+      "image": "assets/cabin.jpg",
+      "title": "汤山温泉私汤 2 人套票",
+      "subtitle": "含双早 · 周末可用",
+      "distanceKm": 6.3,
+      "sales": 460
+    },
+    {
+      "type": "food",
+      "image": "assets/grapes.jpg",
+      "tag": "闪购",
+      "distance": "· 1.5km",
+      "title": "阳光玫瑰葡萄礼盒 1kg",
+      "desc": "无籽脆甜 · 坏果包退",
+      "price": 39.9,
+      "cut": "已减20元",
+      "distanceKm": 1.5,
+      "sales": 2200
+    },
+    {
+      "type": "cut",
+      "image": "assets/poster_scary.jpg",
+      "title": "桌游剧本杀 6 人局通票",
+      "subtitle": "新客立减 50 元",
+      "distanceKm": 2.6,
+      "sales": 320
     }
   ]
 }

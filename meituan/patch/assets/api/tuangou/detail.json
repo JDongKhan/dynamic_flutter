@@ -209,6 +209,391 @@
           "discount": "7.8折"
         }
       }
+    },
+    "luckin": {
+      "hero": "assets/latte.jpg",
+      "title": "瑞幸咖啡 生椰拿铁 2 选 1（冰/热）",
+      "tag": "9.9 元喝到招牌生椰",
+      "price": 9.9,
+      "groupPrice": 9.5,
+      "oldPrice": 19,
+      "discount": "5.2折",
+      "sold": "已售6.8万+",
+      "service": ["到店取餐", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/latte.jpg",
+        "name": "瑞幸咖啡(锁金村店)",
+        "rating": "4.8",
+        "kind": "咖啡",
+        "avg": "¥15/人",
+        "labels": ["锁金村咖啡好评榜第1名", "可外带", "出餐快"],
+        "addr": "距您0.6km，锁金村 18 号",
+        "hours": "营业中 07:30-21:00",
+        "cashback": "¥1"
+      },
+      "order": {
+        "save": "4",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/burger.jpg",
+          "title": "瑞幸｜厚乳芝士贝果",
+          "shop": "同门店商品",
+          "sales": "半年售9000+",
+          "price": 8.9,
+          "oldPrice": 15,
+          "discount": "5.93折"
+        }
+      }
+    },
+    "xiabu": {
+      "hero": "assets/meat_platter.jpg",
+      "title": "呷哺呷哺 单人小火锅套餐 含锅底 + 小料 + 8 种涮菜",
+      "tag": "一人食小火锅，暖胃不将就",
+      "price": 39,
+      "groupPrice": 36.8,
+      "oldPrice": 60,
+      "discount": "6.5折",
+      "sold": "已售1.8万+",
+      "service": ["到店取餐", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/meat_platter.jpg",
+        "name": "呷哺呷哺(新街口店)",
+        "rating": "4.6",
+        "kind": "小火锅",
+        "avg": "¥48/人",
+        "labels": ["新街口火锅好评榜第6名", "近地铁", "可外带"],
+        "addr": "距您2.3km，中山南路 8 号",
+        "hours": "营业中 10:00-22:00",
+        "cashback": "¥3"
+      },
+      "order": {
+        "save": "16",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/veg.jpg",
+          "title": "呷哺呷哺｜时蔬拼盘加购券",
+          "shop": "同门店商品",
+          "sales": "半年售5000+",
+          "price": 8,
+          "oldPrice": 15,
+          "discount": "5.33折"
+        }
+      }
+    },
+    "xibei": {
+      "hero": "assets/meat_platter.jpg",
+      "title": "西贝莜面村【招牌牛大骨】双人餐 含莜面鱼鱼 + 时蔬",
+      "tag": "大块牛骨，吃得过瘾",
+      "price": 168,
+      "groupPrice": 159,
+      "oldPrice": 248,
+      "discount": "6.8折",
+      "sold": "已售6000+",
+      "service": ["先用后付", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/meat_platter.jpg",
+        "name": "西贝莜面村(德基广场店)",
+        "rating": "4.6",
+        "kind": "西北菜",
+        "avg": "¥98/人",
+        "labels": ["德基广场西北菜好评榜第2名", "有停车场", "可外带"],
+        "addr": "距您2.4km，中山路 18 号德基广场 7 层",
+        "hours": "营业中 10:30-21:30",
+        "cashback": "¥6"
+      },
+      "order": {
+        "save": "60",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/tomato_mix.jpg",
+          "title": "西贝｜黄米凉糕（小份）",
+          "shop": "同门店商品",
+          "sales": "半年售3000+",
+          "price": 18,
+          "oldPrice": 28,
+          "discount": "6.43折"
+        }
+      }
+    },
+    "muyu": {
+      "hero": "assets/skewers.jpg",
+      "title": "木屋烧烤 双人撸串套餐 20 串 + 烤茄子 + 饮品",
+      "tag": "炭火现烤，夜宵首选",
+      "price": 118,
+      "groupPrice": 112,
+      "oldPrice": 199,
+      "discount": "5.9折",
+      "sold": "已售5000+",
+      "service": ["先用后付", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/skewers.jpg",
+        "name": "木屋烧烤(1912街区店)",
+        "rating": "4.5",
+        "kind": "烧烤",
+        "avg": "¥72/人",
+        "labels": ["1912街区烧烤好评榜第4名", "可外带", "营业到凌晨"],
+        "addr": "距您2.9km，长江路 1912 街区",
+        "hours": "营业中 16:00-02:00",
+        "cashback": "¥4"
+      },
+      "order": {
+        "save": "38",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/beer.jpg",
+          "title": "木屋烧烤｜精酿啤酒 2 瓶",
+          "shop": "同门店商品",
+          "sales": "半年售1.2万+",
+          "price": 20,
+          "oldPrice": 36,
+          "discount": "5.56折"
+        }
+      }
+    },
+    "laoxiangji": {
+      "hero": "assets/tomato_mix.jpg",
+      "title": "老乡鸡【招牌鸡汤】双人餐 鸡汤 + 两荤一素 + 米饭",
+      "tag": "现炖老母鸡汤，暖胃家常味",
+      "price": 39.9,
+      "groupPrice": 37.9,
+      "oldPrice": 65,
+      "discount": "6.1折",
+      "sold": "已售2万+",
+      "service": ["到店取餐", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/tomato_mix.jpg",
+        "name": "老乡鸡(月苑南路店)",
+        "rating": "4.7",
+        "kind": "中式快餐",
+        "avg": "¥26/人",
+        "labels": ["月苑商圈快餐好评榜第2名", "可外带", "出餐快"],
+        "addr": "距您0.9km，月苑南路 22 号",
+        "hours": "营业中 06:30-21:30",
+        "cashback": "¥1"
+      },
+      "order": {
+        "save": "12",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/eggs.jpg",
+          "title": "老乡鸡｜农家蒸蛋",
+          "shop": "同门店商品",
+          "sales": "半年售4万+",
+          "price": 6,
+          "oldPrice": 9,
+          "discount": "6.67折"
+        }
+      }
+    },
+    "ziyan": {
+      "hero": "assets/duck.jpg",
+      "title": "紫燕百味鸡 家庭卤味装 夫妻肺片 + 藤椒鸡 + 藕片",
+      "tag": "老牌卤味，追剧下饭都合适",
+      "price": 45.9,
+      "groupPrice": 43.9,
+      "oldPrice": 63.9,
+      "discount": "7.2折",
+      "sold": "已售9000+",
+      "service": ["到店自提", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/duck.jpg",
+        "name": "紫燕百味鸡(锁金村店)",
+        "rating": "4.6",
+        "kind": "卤味熟食",
+        "avg": "¥32/人",
+        "labels": ["锁金村卤味好评榜第1名", "可外带", "当日现卤"],
+        "addr": "距您1.1km，锁金村 6 号",
+        "hours": "营业中 08:00-21:00",
+        "cashback": "¥2"
+      },
+      "order": {
+        "save": "10",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/duck.jpg",
+          "title": "紫燕｜藤椒鸡爪 200g",
+          "shop": "同门店商品",
+          "sales": "半年售2.6万+",
+          "price": 15.9,
+          "oldPrice": 22,
+          "discount": "7.23折"
+        }
+      }
+    },
+    "haidilao": {
+      "hero": "assets/meat_platter.jpg",
+      "title": "海底捞【双人火锅】4 荤 6 素 + 锅底 + 小料",
+      "tag": "招牌服务，聚会首选",
+      "price": 268,
+      "groupPrice": 258,
+      "oldPrice": 358,
+      "discount": "7.5折",
+      "sold": "已售1.5万+",
+      "service": ["先用后付", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/meat_platter.jpg",
+        "name": "海底捞火锅(新街口金鹰店)",
+        "rating": "4.9",
+        "kind": "火锅",
+        "avg": "¥138/人",
+        "labels": ["新街口火锅好评榜第1名", "有停车场", "可预约"],
+        "addr": "距您3.6km，汉中路 89 号金鹰 8 层",
+        "hours": "营业中 10:00-次日 02:00",
+        "cashback": "¥12"
+      },
+      "order": {
+        "save": "66",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/tomato_mix.jpg",
+          "title": "海底捞｜番茄锅底升级券",
+          "shop": "同门店商品",
+          "sales": "半年售3万+",
+          "price": 15,
+          "oldPrice": 29,
+          "discount": "5.17折"
+        }
+      }
+    },
+    "pangge": {
+      "hero": "assets/food_table.jpg",
+      "title": "胖哥俩肉蟹煲 双人餐 肉蟹煲 + 凉菜 + 饮品",
+      "tag": "蟹肉饱满，汤汁拌饭一绝",
+      "price": 158,
+      "groupPrice": 149,
+      "oldPrice": 250,
+      "discount": "6.3折",
+      "sold": "已售7000+",
+      "service": ["先用后付", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/food_table.jpg",
+        "name": "胖哥俩肉蟹煲(水游城店)",
+        "rating": "4.5",
+        "kind": "蟹煲",
+        "avg": "¥88/人",
+        "labels": ["夫子庙蟹煲好评榜第3名", "有停车场", "可外带"],
+        "addr": "距您2.2km，建康路 1 号水游城 4 层",
+        "hours": "营业中 10:30-22:00",
+        "cashback": "¥6"
+      },
+      "order": {
+        "save": "48",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/veg.jpg",
+          "title": "胖哥俩｜解腻酸梅汤 2 杯",
+          "shop": "同门店商品",
+          "sales": "半年售6000+",
+          "price": 9.9,
+          "oldPrice": 18,
+          "discount": "5.5折"
+        }
+      }
+    },
+    "nanjing": {
+      "hero": "assets/duck.jpg",
+      "title": "南京大牌档 金陵双人餐 盐水鸭 + 狮子头 + 糖芋苗",
+      "tag": "一店吃遍金陵小吃",
+      "price": 128,
+      "groupPrice": 120,
+      "oldPrice": 195,
+      "discount": "6.6折",
+      "sold": "已售1.2万+",
+      "service": ["先用后付", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/duck.jpg",
+        "name": "南京大牌档(德基广场店)",
+        "rating": "4.7",
+        "kind": "金陵菜",
+        "avg": "¥68/人",
+        "labels": ["德基广场江浙菜好评榜第2名", "有停车场", "可预约"],
+        "addr": "距您4.8km，中山路 18 号德基广场 7 层",
+        "hours": "营业中 11:00-21:30",
+        "cashback": "¥5"
+      },
+      "order": {
+        "save": "34",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/food_table.jpg",
+          "title": "南京大牌档｜桂花糖芋苗",
+          "shop": "同门店商品",
+          "sales": "半年售2万+",
+          "price": 8,
+          "oldPrice": 12,
+          "discount": "6.67折"
+        }
+      }
+    },
+    "kfc": {
+      "hero": "assets/burger.jpg",
+      "title": "肯德基 全家桶 8 块炸鸡 + 薯条 + 可乐 2 杯",
+      "tag": "宅家聚餐，一桶搞定",
+      "price": 59.9,
+      "groupPrice": 56.9,
+      "oldPrice": 109,
+      "discount": "5.5折",
+      "sold": "已售3万+",
+      "service": ["到店取餐", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/burger.jpg",
+        "name": "肯德基(月苑餐厅)",
+        "rating": "4.8",
+        "kind": "西式快餐",
+        "avg": "¥32/人",
+        "labels": ["月苑商圈快餐好评榜第1名", "可外带", "24 小时营业"],
+        "addr": "距您0.6km，月苑南路 2 号",
+        "hours": "营业中 00:00-24:00",
+        "cashback": "¥3"
+      },
+      "order": {
+        "save": "28",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/cola.jpg",
+          "title": "肯德基｜家庭装可乐 1.25L",
+          "shop": "同门店商品",
+          "sales": "半年售5万+",
+          "price": 9.9,
+          "oldPrice": 15,
+          "discount": "6.6折"
+        }
+      }
+    },
+    "sam": {
+      "hero": "assets/ribs.jpg",
+      "title": "山姆会员店 烤鸡 + 瑞士卷 组合装 到店自提",
+      "tag": "网红烤鸡 + 瑞士卷，一次买齐",
+      "price": 79.9,
+      "groupPrice": 75.9,
+      "oldPrice": 99,
+      "discount": "8.1折",
+      "sold": "已售4000+",
+      "service": ["到店自提", "周一至周日可用", "随时退·过期自动退"],
+      "store": {
+        "image": "assets/ribs.jpg",
+        "name": "山姆会员商店(雨花客厅店)",
+        "rating": "4.9",
+        "kind": "会员仓储店",
+        "avg": "¥180/人",
+        "labels": ["雨花台区商超好评榜第1名", "免费停车", "可外带"],
+        "addr": "距您5.4km，软件大道 109 号",
+        "hours": "营业中 09:00-22:00",
+        "cashback": "¥4"
+      },
+      "order": {
+        "save": "14",
+        "tip": "本单将于30天后过期，请注意周末、节假日是否可用",
+        "recommend": {
+          "image": "assets/tomato_plain.jpg",
+          "title": "山姆｜千禧小番茄 1.5kg",
+          "shop": "同门店商品",
+          "sales": "半年售1万+",
+          "price": 29.9,
+          "oldPrice": 39.9,
+          "discount": "7.49折"
+        }
+      }
     }
   }
 }

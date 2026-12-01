@@ -64,7 +64,7 @@ class MineVm extends ChangeNotifier {
     'descColor': 0xFF999999,
   };
 
-  /// 工具区两行共八个入口。
+  /// 工具区多个入口（数量由数据决定，按每行 4 个排布）。
   final List<Map<String, dynamic>> tools = const [
     {'emoji': '🧾', 'label': '开发票'},
     {'emoji': '👥', 'label': '小美评审团'},
@@ -74,5 +74,9 @@ class MineVm extends ChangeNotifier {
     {'emoji': '🏪', 'label': '我的店铺'},
     {'emoji': '➕', 'label': '添加商户'},
     {'emoji': '▦', 'label': '更多工具'},
+    {'emoji': '📒', 'label': '记账本'},
+    {'emoji': '💳', 'label': '银行卡'},
+    {'emoji': '🎧', 'label': '客服中心'},
+    {'emoji': '✍️', 'label': '意见反馈'},
   ];
 }

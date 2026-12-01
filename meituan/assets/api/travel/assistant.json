@@ -23,6 +23,60 @@
           "origin": "",
           "tag": "亲子",
           "action": "看行程"
+        },
+        {
+          "image": "assets/guesthouse.jpg",
+          "title": "南京 → 高淳慢城",
+          "desc": "自驾 1.5 小时 · 田园骑行 + 农家菜",
+          "price": "预算 ¥360/人",
+          "origin": "",
+          "tag": "休闲",
+          "action": "看行程"
+        },
+        {
+          "image": "assets/museum.jpg",
+          "title": "南京 → 扬州古城",
+          "desc": "高铁 40 分钟 · 早茶 + 瘦西湖",
+          "price": "预算 ¥450/人",
+          "origin": "",
+          "tag": "人文",
+          "action": "看行程"
+        },
+        {
+          "image": "assets/poster1.jpg",
+          "title": "南京 → 苏州园林",
+          "desc": "高铁 1 小时 · 拙政园 + 平江路",
+          "price": "预算 ¥580/人",
+          "origin": "",
+          "tag": "经典",
+          "action": "看行程"
+        },
+        {
+          "image": "assets/hotel_ext.jpg",
+          "title": "南京 → 无锡太湖",
+          "desc": "高铁 50 分钟 · 鼋头渚 + 湖景酒店",
+          "price": "预算 ¥620/人",
+          "origin": "",
+          "tag": "湖景",
+          "action": "看行程"
+        },
+        {
+          "image": "assets/escape.jpg",
+          "title": "南京 → 常州恐龙园",
+          "desc": "高铁 45 分钟 · 乐园 1 日 + 夜宿",
+          "price": "预算 ¥760/人",
+          "origin": "",
+          "tag": "亲子",
+          "action": "看行程"
+        },
+        {
+          "image": "assets/lake.jpg",
+          "title": "南京 → 千岛湖",
+          "desc": "高铁 2.5 小时 · 湖岛游船 + 鱼头宴",
+          "price": "预算 ¥980/人",
+          "origin": "",
+          "tag": "长线",
+          "action": "看行程"
         }
       ]
     },
@@ -46,6 +100,60 @@
           "origin": "",
           "tag": "提醒",
           "action": "查看"
+        },
+        {
+          "image": "assets/cabin.jpg",
+          "title": "酒店入住确认",
+          "desc": "汤山温泉木屋已确认，14:00 后可入住",
+          "price": "已确认",
+          "origin": "",
+          "tag": "完成",
+          "action": "看订单"
+        },
+        {
+          "image": "assets/poster1.jpg",
+          "title": "火车票取票",
+          "desc": "G7654 二等座，已出票，可刷证进站",
+          "price": "已出票",
+          "origin": "",
+          "tag": "完成",
+          "action": "看车票"
+        },
+        {
+          "image": "assets/escape.jpg",
+          "title": "景点预约",
+          "desc": "博物馆需提前 1 天预约，当前可约",
+          "price": "待预约",
+          "origin": "",
+          "tag": "待办",
+          "action": "去预约"
+        },
+        {
+          "image": "assets/checkup_card.jpg",
+          "title": "常用药品",
+          "desc": "晕车药、肠胃药建议随身携带",
+          "price": "待准备",
+          "origin": "",
+          "tag": "清单",
+          "action": "看清单"
+        },
+        {
+          "image": "assets/grapes.jpg",
+          "title": "路上零食",
+          "desc": "水果、坚果已加入购物车",
+          "price": "已加入",
+          "origin": "",
+          "tag": "完成",
+          "action": "去购物车"
+        },
+        {
+          "image": "assets/hotel_room.jpg",
+          "title": "行李寄存",
+          "desc": "退房后可免费寄存至 18:00",
+          "price": "可寄存",
+          "origin": "",
+          "tag": "服务",
+          "action": "看详情"
         }
       ]
     }

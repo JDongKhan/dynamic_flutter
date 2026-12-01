@@ -21,6 +21,23 @@
       "title": "神券节 · 大牌自助 5 折起",
       "subtitle": "每天 10 点开抢",
       "route": "/coupon"
+    },
+    {
+      "id": "live-2",
+      "type": "live",
+      "image": "assets/hotel_room.jpg",
+      "tag": "酒店",
+      "title": "周末江景房…【含双早】",
+      "audience": "8.42万观看",
+      "route": "/travel"
+    },
+    {
+      "id": "activity-2",
+      "type": "activity",
+      "image": "assets/cherries.jpg",
+      "title": "小象超市 · 车厘子第二件半价",
+      "subtitle": "满 39 免配送费",
+      "route": "/market"
     }
   ]
 }

@@ -32,6 +32,51 @@
           "origin": "¥80",
           "tag": "展览",
           "action": "去看看"
+        },
+        {
+          "image": "assets/poster_scary.jpg",
+          "title": "剧本杀《长安十二时辰》",
+          "desc": "0.6km · 6 人本 · 约 4 小时",
+          "price": "¥88/人",
+          "origin": "¥128",
+          "tag": "爆款本",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/spa_group.jpg",
+          "title": "轻奢 SPA 双人套餐",
+          "desc": "1.5km · 含茶歇 · 可开发票",
+          "price": "¥398",
+          "origin": "¥698",
+          "tag": "双人",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster1.jpg",
+          "title": "私人影院 2 小时包厢",
+          "desc": "1.9km · 可带零食 · 4 人内",
+          "price": "¥99",
+          "origin": "¥168",
+          "tag": "约会",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/beer.jpg",
+          "title": "精酿酒吧双人微醺套餐",
+          "desc": "2.2km · 4 杯精酿 + 小吃",
+          "price": "¥88",
+          "origin": "¥158",
+          "tag": "夜生活",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster2.jpg",
+          "title": "KTV 欢唱 3 小时",
+          "desc": "2.6km · 中包 · 含果盘",
+          "price": "¥168",
+          "origin": "¥288",
+          "tag": "免预约",
+          "action": "去看看"
         }
       ]
     },
@@ -54,6 +99,60 @@
           "price": "¥45",
           "origin": "¥70",
           "tag": "免预约",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/museum.jpg",
+          "title": "六朝博物馆半日游",
+          "desc": "3.4km · 含讲解 · 周一闭馆",
+          "price": "¥30",
+          "origin": "¥50",
+          "tag": "人文",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/checkup_card.jpg",
+          "title": "击剑体验课 60 分钟",
+          "desc": "4.0km · 教练 1 对 1 · 装备全含",
+          "price": "¥99",
+          "origin": "¥199",
+          "tag": "新客",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/cabin.jpg",
+          "title": "汤山温泉一日票",
+          "desc": "5.2km · 室内外汤池 · 含浴巾",
+          "price": "¥168",
+          "origin": "¥258",
+          "tag": "温泉",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/spa_room.jpg",
+          "title": "泰式按摩 120 分钟",
+          "desc": "3.8km · 含足浴 · 24 小时营业",
+          "price": "¥228",
+          "origin": "¥368",
+          "tag": "深夜可约",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/grapes.jpg",
+          "title": "亲子采摘园家庭票",
+          "desc": "4.6km · 2 大 1 小 · 含 2 斤水果",
+          "price": "¥118",
+          "origin": "¥168",
+          "tag": "亲子",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster3.jpg",
+          "title": "livehouse 演出通票",
+          "desc": "3.3km · 周末场 · 可退改",
+          "price": "¥120",
+          "origin": "¥180",
+          "tag": "音乐",
           "action": "去看看"
         }
       ]

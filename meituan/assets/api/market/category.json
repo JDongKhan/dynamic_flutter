@@ -32,6 +32,51 @@
           "origin": "¥32.9",
           "tag": "热卖",
           "action": "加购"
+        },
+        {
+          "image": "assets/strawberry_banner.jpg",
+          "title": "丹东红颜草莓 500g",
+          "desc": "当季头茬 · 果香浓郁",
+          "price": "¥45.9",
+          "origin": "¥59.9",
+          "tag": "空运",
+          "action": "加购"
+        },
+        {
+          "image": "assets/mandarins.jpg",
+          "title": "砂糖橘 1kg",
+          "desc": "皮薄易剥 · 酸甜多汁",
+          "price": "¥12.9",
+          "origin": "¥18.9",
+          "tag": "家庭装",
+          "action": "加购"
+        },
+        {
+          "image": "assets/bananas.jpg",
+          "title": "云南香蕉 1 把",
+          "desc": "自然熟 · 约 1.2kg",
+          "price": "¥9.9",
+          "origin": "¥13.9",
+          "tag": "每日鲜",
+          "action": "加购"
+        },
+        {
+          "image": "assets/pear.jpg",
+          "title": "砀山酥梨 2kg",
+          "desc": "脆甜多汁 · 润燥首选",
+          "price": "¥15.9",
+          "origin": "¥22.9",
+          "tag": "产地直发",
+          "action": "加购"
+        },
+        {
+          "image": "assets/lemons.jpg",
+          "title": "安岳黄柠檬 4 个",
+          "desc": "皮薄汁多 · 泡水调味",
+          "price": "¥7.9",
+          "origin": "¥12.9",
+          "tag": "凑单",
+          "action": "加购"
         }
       ]
     },
@@ -63,6 +108,51 @@
           "price": "¥15.9",
           "origin": "¥19.9",
           "tag": "每日鲜",
+          "action": "加购"
+        },
+        {
+          "image": "assets/meat_platter.jpg",
+          "title": "原切肥牛卷 400g",
+          "desc": "火锅必备 · 雪花纹理",
+          "price": "¥35.9",
+          "origin": "¥49.9",
+          "tag": "火锅季",
+          "action": "加购"
+        },
+        {
+          "image": "assets/duck.jpg",
+          "title": "盐水鸭 半只",
+          "desc": "南京老味道 · 真空包装",
+          "price": "¥28.9",
+          "origin": "¥39.9",
+          "tag": "本地特色",
+          "action": "加购"
+        },
+        {
+          "image": "assets/cherry_berry.jpg",
+          "title": "希腊酸奶 4 杯装",
+          "desc": "高蛋白 · 0 蔗糖",
+          "price": "¥19.9",
+          "origin": "¥29.9",
+          "tag": "轻食",
+          "action": "加购"
+        },
+        {
+          "image": "assets/tomato_plain.jpg",
+          "title": "普罗旺斯番茄 500g",
+          "desc": "沙瓤多汁 · 生吃也好吃",
+          "price": "¥9.9",
+          "origin": "¥14.9",
+          "tag": "当季",
+          "action": "加购"
+        },
+        {
+          "image": "assets/tomato_mix.jpg",
+          "title": "缤纷小番茄 400g",
+          "desc": "三色拼装 · 酸甜脆爽",
+          "price": "¥10.9",
+          "origin": "¥16.9",
+          "tag": "回购王",
           "action": "加购"
         }
       ]

@@ -101,7 +101,7 @@ export class _ToolsPanel extends StatelessWidget {
   }
   _cells(start) {
     const out = [];
-    for (let i = start; (i < (start + 4)); (i++)) {
+    for (let i = start; ((i < (start + 4)) && (i < this.items.length)); (i++)) {
       const cell594 = this.items[i];
       const label594 = "" + __nn(__idx(cell594, "label"));
       out.add(new Expanded({
@@ -115,32 +115,38 @@ export class _ToolsPanel extends StatelessWidget {
     }
     return out;
   }
+  _rows() {
+    const count = Math.trunc(((this.items.length + 3)) / 4);
+    const out = [];
+    for (let r = 0; (r < count); (r++)) {
+      if ((r > 0)) {
+        out.add((this.__k0 || (this.__k0 = new SizedBox({
+          "height": 18
+        }))));
+      }
+      const start = (r * 4);
+      out.add(new Row({
+        "children": this._cells(start)
+      }));
+    }
+    return out;
+  }
   build(context) {
     return new Container({
-      "margin": (this.__k0 || (this.__k0 = EdgeInsets.only({
+      "margin": (this.__k1 || (this.__k1 = EdgeInsets.only({
         "top": 8
       }))),
-      "color": (this.__k1 || (this.__k1 = new Color({
+      "color": (this.__k2 || (this.__k2 = new Color({
         "value": 0xFFFFFFFF
       }))),
-      "padding": (this.__k2 || (this.__k2 = EdgeInsets.fromLTRB({
+      "padding": (this.__k3 || (this.__k3 = EdgeInsets.fromLTRB({
         "bottom": 16,
         "left": 8,
         "right": 8,
         "top": 16
       }))),
       "child": new Column({
-        "children": [
-          new Row({
-            "children": this._cells(0)
-          }),
-          (this.__k3 || (this.__k3 = new SizedBox({
-            "height": 18
-          }))),
-          new Row({
-            "children": this._cells(4)
-          })
-        ]
+        "children": this._rows()
       })
     });
   }

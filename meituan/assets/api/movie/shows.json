@@ -32,6 +32,51 @@
           "origin": "¥160",
           "tag": "亲子",
           "action": "去看看"
+        },
+        {
+          "image": "assets/poster1.jpg",
+          "title": "跨年演唱会《声生不息》",
+          "desc": "南京奥体中心 · 12/31 20:00 · 内场余票",
+          "price": "¥480起",
+          "origin": "¥680",
+          "tag": "跨年",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster3.jpg",
+          "title": "舞剧《红楼梦》",
+          "desc": "江苏大剧院歌剧厅 · 12/12 19:30",
+          "price": "¥320起",
+          "origin": "¥420",
+          "tag": "口碑",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster4.jpg",
+          "title": "相声专场《金陵喜事》",
+          "desc": "南京人民大会堂 · 12/09 19:30",
+          "price": "¥88起",
+          "origin": "¥128",
+          "tag": "新人价",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/movie_banner.jpg",
+          "title": "沉浸式展览《敦煌光影》",
+          "desc": "德基美术馆 · 每日 10:00-21:00",
+          "price": "¥68",
+          "origin": "¥98",
+          "tag": "展览",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster_traces.jpg",
+          "title": "悬疑话剧《无人生还》",
+          "desc": "紫金大戏院 · 12/14 19:30 · 一楼 5 排起",
+          "price": "¥160起",
+          "origin": "¥220",
+          "tag": "悬疑",
+          "action": "去看看"
         }
       ]
     },
@@ -54,6 +99,60 @@
           "price": "¥88起",
           "origin": "",
           "tag": "限定",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster_scary.jpg",
+          "title": "即兴喜剧《今晚不加班》",
+          "desc": "玄武湖剧场 · 每周五 20:00",
+          "price": "¥79起",
+          "origin": "¥120",
+          "tag": "即兴",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster_mud.jpg",
+          "title": "单口喜剧《人间观察》",
+          "desc": "老门东小剧场 · 12/13 19:30",
+          "price": "¥118起",
+          "origin": "¥168",
+          "tag": "爆笑",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster_magic.jpg",
+          "title": "近景魔术《奇迹时刻》",
+          "desc": "德基广场魔术剧场 · 每日 19:00",
+          "price": "¥128起",
+          "origin": "¥180",
+          "tag": "亲子友好",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster2.jpg",
+          "title": "小剧场话剧《小王子》",
+          "desc": "南京文化艺术中心 · 12/15 15:00",
+          "price": "¥100起",
+          "origin": "¥140",
+          "tag": "经典",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/poster4.jpg",
+          "title": "民谣现场《城南旧事》",
+          "desc": "先锋书店五台山店 · 12/11 20:00",
+          "price": "¥60起",
+          "origin": "",
+          "tag": "民谣",
+          "action": "去看看"
+        },
+        {
+          "image": "assets/museum.jpg",
+          "title": "亲子科学秀《疯狂实验室》",
+          "desc": "科技馆报告厅 · 每周六日 14:00",
+          "price": "¥50起",
+          "origin": "¥80",
+          "tag": "亲子",
           "action": "去看看"
         }
       ]

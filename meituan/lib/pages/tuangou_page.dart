@@ -285,7 +285,8 @@ class _SpecialSection extends StatelessWidget {
       final dynamic cell = items[i];
       final String id = '${cell['id']}';
       out.add(
-        Expanded(
+        SizedBox(
+          width: 78,
           child: InkWell(
             onTap: () => onOpen(id),
             child: _SpecialItem(data: cell),
@@ -339,7 +340,13 @@ class _SpecialSection extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: _cells()),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: _cells(),
+            ),
+          ),
         ],
       ),
     );

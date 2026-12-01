@@ -4,7 +4,7 @@
   "hero": "assets/food_table.jpg",
   "sections": [
     {
-      "title": "三项承诺",
+      "title": "服务承诺",
       "items": [
         {
           "image": "assets/veg.jpg",
@@ -31,6 +31,51 @@
           "price": "自动赔",
           "origin": "",
           "tag": "免申请",
+          "action": "了解规则"
+        },
+        {
+          "image": "assets/eggs.jpg",
+          "title": "破损包赔",
+          "desc": "鸡蛋、酒水等易碎品破损，拍照即赔",
+          "price": "补发/退款",
+          "origin": "",
+          "tag": "生鲜适用",
+          "action": "了解规则"
+        },
+        {
+          "image": "assets/cherries.jpg",
+          "title": "缺货必补偿",
+          "desc": "下单后部分缺货，自动退差并补 5 元券",
+          "price": "自动补",
+          "origin": "",
+          "tag": "免申请",
+          "action": "了解规则"
+        },
+        {
+          "image": "assets/checkup_card.jpg",
+          "title": "会员不回本包退",
+          "desc": "开卡一年内省回卡费，未回本按差额退",
+          "price": "退差额",
+          "origin": "",
+          "tag": "会员专享",
+          "action": "了解规则"
+        },
+        {
+          "image": "assets/tomato_mix.jpg",
+          "title": "称重多退少补",
+          "desc": "生鲜称重误差 ±5%，多收部分原路退回",
+          "price": "原路退",
+          "origin": "",
+          "tag": "称重品",
+          "action": "了解规则"
+        },
+        {
+          "image": "assets/grapes.jpg",
+          "title": "坏果包赔",
+          "desc": "水果坏果超过 10%，整单退款或补发",
+          "price": "包退换",
+          "origin": "",
+          "tag": "水果专享",
           "action": "了解规则"
         }
       ]
@@ -64,6 +109,51 @@
           "origin": "",
           "tag": "",
           "action": "看进度"
+        },
+        {
+          "image": "assets/burger.jpg",
+          "title": "4. 选择退款方式",
+          "desc": "原路退回 / 余额 / 补发，按需选择",
+          "price": "第 4 步",
+          "origin": "",
+          "tag": "",
+          "action": "去选择"
+        },
+        {
+          "image": "assets/duck.jpg",
+          "title": "5. 客服复核",
+          "desc": "金额较大时客服 30 分钟内电话复核",
+          "price": "第 5 步",
+          "origin": "",
+          "tag": "",
+          "action": "看规则"
+        },
+        {
+          "image": "assets/food_table.jpg",
+          "title": "6. 退款到账",
+          "desc": "审核通过后 1-3 个工作日原路到账",
+          "price": "第 6 步",
+          "origin": "",
+          "tag": "",
+          "action": "查账单"
+        },
+        {
+          "image": "assets/drinks_row.jpg",
+          "title": "7. 超时赔付自动到账",
+          "desc": "无需申请，赔付券直接进「红包卡券」",
+          "price": "第 7 步",
+          "origin": "",
+          "tag": "",
+          "action": "看卡券"
+        },
+        {
+          "image": "assets/spa_group.jpg",
+          "title": "8. 不满意再反馈",
+          "desc": "对处理结果有异议，可申请二次复核",
+          "price": "第 8 步",
+          "origin": "",
+          "tag": "",
+          "action": "找客服"
         }
       ]
     }

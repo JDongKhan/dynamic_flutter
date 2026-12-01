@@ -9,7 +9,7 @@ import { MovieShowStore } from '../viewmodels/movie_show_vm.js';
 import { MpSubNav } from '../widgets/mp_ui.js';
 import { MpThumb } from '../widgets/mp_ui.js';
 import { MpSection } from '../widgets/mp_ui.js';
-import { Alignment, AspectRatio, BorderRadius, BoxDecoration, BoxFit, BoxShape, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, GestureDetector, Icon, IconButton, Icons, Image, LinearGradient, ListView, Padding, Positioned, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../../flutter.js';
+import { Alignment, AspectRatio, Axis, BorderRadius, BoxDecoration, BoxFit, BoxShape, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, GestureDetector, Icon, IconButton, Icons, Image, LinearGradient, ListView, Padding, Positioned, Row, SafeArea, Scaffold, SingleChildScrollView, SizedBox, Spacer, Stack, StatelessWidget, Text, TextOverflow, TextStyle, double } from '../../flutter.js';
 import { ChangeNotifierProvider } from '../../packages/provider.js';
 
 // 组件 MoviePage
@@ -246,7 +246,8 @@ export class _WaitingRow extends StatelessWidget {
         }))));
       }
       const cell355 = this.items[i];
-      out.add(new Expanded({
+      out.add(new SizedBox({
+        "width": 92,
         "child": new _WaitingPoster({
           "data": cell355
         })
@@ -255,11 +256,13 @@ export class _WaitingRow extends StatelessWidget {
     return out;
   }
   build(context) {
-    return new Padding({
+    return new SingleChildScrollView({
+      "scrollDirection": Axis.horizontal,
       "padding": (this.__k1 || (this.__k1 = EdgeInsets.symmetric({
         "horizontal": 10
       }))),
       "child": new Row({
+        "crossAxisAlignment": CrossAxisAlignment.start,
         "children": this._cells()
       })
     });
@@ -342,7 +345,8 @@ export class _PosterGrid extends StatelessWidget {
       }
       const cell281 = this.posters[i];
       const idx = i;
-      out.add(new Expanded({
+      out.add(new SizedBox({
+        "width": 92,
         "child": new _PosterItem({
           "data": cell281,
           "index": idx
@@ -352,7 +356,8 @@ export class _PosterGrid extends StatelessWidget {
     return out;
   }
   build(context) {
-    return new Padding({
+    return new SingleChildScrollView({
+      "scrollDirection": Axis.horizontal,
       "padding": (this.__k1 || (this.__k1 = EdgeInsets.symmetric({
         "horizontal": 10
       }))),

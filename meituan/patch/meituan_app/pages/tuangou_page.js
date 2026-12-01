@@ -9,7 +9,7 @@ import { AppNavigator } from '../base/app_navigator.js';
 import { MpChipRow } from '../widgets/mp_ui.js';
 import { MpThumb } from '../widgets/mp_ui.js';
 import { MpSection } from '../widgets/mp_ui.js';
-import { Alignment, Border, BorderRadius, BoxDecoration, BoxFit, Center, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, IconButton, Icons, Image, InkWell, LinearGradient, ListView, MainAxisSize, Padding, Positioned, Radius, Row, SafeArea, Scaffold, SizedBox, Spacer, Stack, StatelessWidget, Text, TextDecoration, TextOverflow, TextSpan, TextStyle, double } from '../../flutter.js';
+import { Alignment, Axis, Border, BorderRadius, BoxDecoration, BoxFit, Center, ClipRRect, Color, Colors, Column, Container, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, Icon, IconButton, Icons, Image, InkWell, LinearGradient, ListView, MainAxisSize, Padding, Positioned, Radius, Row, SafeArea, Scaffold, SingleChildScrollView, SizedBox, Spacer, Stack, StatelessWidget, Text, TextDecoration, TextOverflow, TextSpan, TextStyle, double } from '../../flutter.js';
 import { ChangeNotifierProvider } from '../../packages/provider.js';
 
 // 组件 TuangouPage
@@ -763,7 +763,8 @@ export class _SpecialSection extends StatelessWidget {
       }
       const cell = this.items[i];
       const id = "" + cell["id"];
-      out.add(new Expanded({
+      out.add(new SizedBox({
+        "width": 78,
         "child": new InkWell({
           "onTap": () => this.onOpen(id),
           "child": new _SpecialItem({
@@ -845,9 +846,12 @@ export class _SpecialSection extends StatelessWidget {
           (this.__k7 || (this.__k7 = new SizedBox({
             "height": 10
           }))),
-          new Row({
-            "crossAxisAlignment": CrossAxisAlignment.start,
-            "children": this._cells()
+          new SingleChildScrollView({
+            "scrollDirection": Axis.horizontal,
+            "child": new Row({
+              "crossAxisAlignment": CrossAxisAlignment.start,
+              "children": this._cells()
+            })
           })
         ]
       })

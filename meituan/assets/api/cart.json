@@ -21,6 +21,39 @@
           "price": 6.99,
           "count": 3,
           "checked": true
+        },
+        {
+          "image": "assets/eggs.jpg",
+          "name": "散养鲜鸡蛋 30 枚",
+          "desc": "当日产 · 可生食级 · 破损包赔",
+          "price": 22.9,
+          "count": 1,
+          "checked": true
+        },
+        {
+          "image": "assets/latte.jpg",
+          "name": "低温鲜牛奶 950ml",
+          "desc": "冷藏配送 · 保质期 15 天",
+          "price": 15.9,
+          "count": 2,
+          "checked": true
+        },
+        {
+          "image": "assets/cherries.jpg",
+          "name": "智利车厘子 2J 级 500g",
+          "desc": "当季现摘 · 坏果包赔",
+          "price": 49.9,
+          "count": 1,
+          "down": "比加入时降 ¥3.00",
+          "checked": false
+        },
+        {
+          "image": "assets/grapes.jpg",
+          "name": "阳光玫瑰葡萄 500g",
+          "desc": "无籽脆甜 · 冷鲜直送",
+          "price": 19.9,
+          "count": 1,
+          "checked": false
         }
       ]
     },
@@ -37,6 +70,26 @@
           "oldPrice": "¥316",
           "service": true,
           "checked": true
+        },
+        {
+          "image": "assets/skewers.jpg",
+          "name": "水浒烤肉四人畅吃套餐",
+          "desc": "含酒水畅饮，周末通用",
+          "price": 288,
+          "count": 1,
+          "oldPrice": "¥598",
+          "service": true,
+          "checked": false
+        },
+        {
+          "image": "assets/meat_platter.jpg",
+          "name": "水浒烤肉·单人午市自助",
+          "desc": "工作日 11:00-14:00 可用",
+          "price": 79,
+          "count": 1,
+          "oldPrice": "¥168",
+          "service": true,
+          "checked": false
         }
       ]
     },
@@ -51,6 +104,26 @@
           "price": 68,
           "count": 1,
           "oldPrice": "¥128",
+          "service": true,
+          "checked": false
+        },
+        {
+          "image": "assets/food_table.jpg",
+          "name": "刘福记金陵家宴 2-3 人餐",
+          "desc": "盐水鸭 + 狮子头 + 时蔬",
+          "price": 138,
+          "count": 1,
+          "oldPrice": "¥268",
+          "service": true,
+          "checked": false
+        },
+        {
+          "image": "assets/ribs.jpg",
+          "name": "刘福记招牌酱排骨 500g",
+          "desc": "到店自提 · 真空打包",
+          "price": 45,
+          "count": 1,
+          "oldPrice": "¥78",
           "service": true,
           "checked": false
         }

@@ -58,6 +58,9 @@ class MovieShowVm extends ChangeNotifier {
     MovieFilm(title: '神探之痕迹', en: 'TRACES OF JUSTICE', tags: const ['犯罪'], release: '10月1日上映', score: '9.6', poster: 'assets/poster_traces.jpg', stars: '张译,马丽,陈明昊'),
     MovieFilm(title: '魔法秘境', en: 'MAGIC REALM', tags: const ['奇幻', '冒险'], release: '11月27日上映', score: '8.6', poster: 'assets/poster_magic.jpg', stars: '未知'),
     MovieFilm(title: '吓人又好笑', en: 'SCARY FUN', tags: const ['喜剧', '惊悚'], release: '11月27日上映', score: '7.8', poster: 'assets/poster_scary.jpg', stars: '未知'),
+    MovieFilm(title: '饥饿游戏：鸣鸟与蛇', en: 'SONGBIRDS', tags: const ['科幻', '冒险'], release: '11月22日上映', score: '8.0', poster: 'assets/poster1.jpg', stars: '瑞秋·泽格勒'),
+    MovieFilm(title: '生化危机：终章', en: 'RESIDENT EVIL', tags: const ['动作', '惊悚'], release: '11月20日上映', score: '8.4', poster: 'assets/poster3.jpg', stars: '米拉·乔沃维奇'),
+    MovieFilm(title: '什么夫妇', en: 'MR. AND MRS.', tags: const ['喜剧', '爱情'], release: '11月25日上映', score: '9.1', poster: 'assets/poster4.jpg', stars: '未知'),
   ];
 
   /// 影院页横滑选中下标。
