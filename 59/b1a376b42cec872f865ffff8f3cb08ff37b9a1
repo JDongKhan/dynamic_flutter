@@ -1,0 +1,32 @@
+dart2js-syntax-reference/Dart转JS语法翻译手册.html
+  h_7886559d21515a 235,718,819
+meituan/lib/pages/collection_page.dart
+  h_7886559d21515a 181-184,187
+meituan/lib/viewmodels/collection_vm.dart
+  h_7886559d21515a 68-70
+meituan/patch/manifest.json
+  h_7886559d21515a 4,8-9,91
+meituan/patch/meituan_app/pages/collection_page.js
+  h_7886559d21515a 294-295,300-301
+meituan/patch/meituan_app/viewmodels/collection_vm.js
+  h_7886559d21515a 44-45
+meituan/patch/runtime.js
+  h_7886559d21515a 131-138
+packages/dynamic_flutter_generator/CHANGELOG.md
+  h_7886559d21515a 5-10
+packages/dynamic_flutter_generator/lib/src/builders/core_js_builder/js/runtime/runtime_js.dart
+  h_7886559d21515a 237-244
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/js_translator.dart
+  h_7886559d21515a 94-101,430-434,436-438
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "59b1a376b42cec872f865ffff8f3cb08ff37b9a1",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
