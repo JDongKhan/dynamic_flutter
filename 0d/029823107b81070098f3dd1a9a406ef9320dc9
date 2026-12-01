@@ -1,0 +1,20 @@
+docs/downloads/meituan-macos.version.json
+  h_7886559d21515a 3,5-8
+docs/downloads/meituan-macos.version.md
+  h_7886559d21515a 4,6-7
+meituan/patch/manifest.json
+  h_7886559d21515a 4
+meituan/pubspec.yaml
+  h_7886559d21515a 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "0d029823107b81070098f3dd1a9a406ef9320dc9",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
