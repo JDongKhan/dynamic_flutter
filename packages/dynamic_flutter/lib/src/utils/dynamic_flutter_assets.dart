@@ -24,8 +24,14 @@ class JsAssets {
   static void Function(String? localRoot)? onActivated;
 
   /// 切换到 [localRoot] 对应的补丁包；同一根复用实例（保持图片缓存 key 稳定）。
-  static void activate(String? localRoot) {
-    if (localRoot == null || localRoot == _bundle.localRoot) return;
+  ///
+  /// [force] 用于「同一 URL 的补丁包内容被原地替换」的场景：本地根不变，
+  /// 但解压出来的文件已换了一批。此时必须换成新的 bundle 实例，否则
+  /// [CachingAssetBundle] 按 key 缓存的字符串 / 字节会继续返回旧内容，
+  /// 表现为「补丁更新后页面数据不变，重启才生效」。
+  static void activate(String? localRoot, {bool force = false}) {
+    if (localRoot == null) return;
+    if (!force && localRoot == _bundle.localRoot) return;
     _bundle = JsAssetBundle(localRoot);
     onActivated?.call(localRoot);
   }

@@ -454,8 +454,11 @@ class JsRuntimeManager {
     invalidateModules();
     _loadedBundleVersion = version;
     // 切换后资源解析跟随新包；回到 asset 场景（localRoot=null）时恢复纯 assets。
+    // force：同一 URL 的补丁包会解压到同一个本地根（内容原地替换），此时
+    // 必须换新的 bundle 实例，否则 CachingAssetBundle 会继续返回旧包的
+    // 字符串/字节缓存（页面数据要等重启才更新）。
     if (localRoot != null) {
-      JsAssets.activate(localRoot);
+      JsAssets.activate(localRoot, force: true);
     } else {
       JsAssets.reset();
     }

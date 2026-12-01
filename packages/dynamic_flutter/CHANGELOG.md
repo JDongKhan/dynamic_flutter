@@ -2,6 +2,12 @@
 
 ## 未发布
 
+**修复补丁更新后资源仍读到旧内容（页面数据要重启才更新）；无协议变更。**
+
+- `RemoteAssetLoader` 的本地根按 URL 哈希生成（`<document>/dynamic_flutter/<urlHash>/`），同一 URL 的新补丁会解压到同一目录、原地替换文件。此前 `JsAssets.activate(localRoot)` 遇到相同根直接复用旧 `JsAssetBundle` 实例，而它继承的 `CachingAssetBundle` 已按 key 缓存了 `loadString`/`load` 结果，导致 `assets/api/**` 的 JSON、图片在补丁更新后仍返回旧包内容，必须杀进程重启才生效。
+- `JsAssets.activate` 增加 `force` 参数；`JsRuntimeManager.syncBundleVersion` 在判定「身份版本变化」时使用 `force: true` 重建 bundle 实例，资源缓存随补丁切换一起失效（图片缓存 key 也随之更新）。
+- 新增回归测试：同一根内容被替换后，普通激活保持旧缓存、`force` 激活读到新内容。
+
 **补丁后台校验冷却从 15 秒放宽到 5 分钟（`RemoteAssetLoader._recheckCooldown`）；无协议变更。**
 
 - 首页 tab 切换一次只要一两秒，补丁发版远没有这么频繁，15 秒冷却等于「切几页就协商一次」，本地服务不支持 304 时更是每次整包下载十几 MB。改为 5 分钟后，同一 URL 五分钟内只校验一次；并发仍共用同一 Future，命中缓存的页面照旧秒开。

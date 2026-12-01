@@ -61,4 +61,34 @@ void main() {
     // 清理只动缓存目录，不能波及 document 下的其它数据。
     expect(tmp.existsSync(), isTrue);
   });
+
+  test('同一补丁根内容被替换后，force 激活会丢弃旧资源缓存', () async {
+    final root = Directory('${tmp.path}/patch')..createSync();
+    final feed = File('${root.path}/assets/api/home/feed.json')
+      ..createSync(recursive: true)
+      ..writeAsStringSync('{"n":1}');
+
+    JsAssets.activate(root.path, force: true);
+    expect(
+      await JsAssets.bundle.loadString('assets/api/home/feed.json'),
+      '{"n":1}',
+    );
+
+    // 补丁更新：同一 URL 解压到同一个根，磁盘内容被原地替换。
+    feed.writeAsStringSync('{"n":2}');
+    // 普通激活复用 bundle 实例，CachingAssetBundle 仍返回旧文本（复现旧行为）。
+    JsAssets.activate(root.path);
+    expect(
+      await JsAssets.bundle.loadString('assets/api/home/feed.json'),
+      '{"n":1}',
+    );
+
+    // force 激活重建实例，缓存失效，读到新内容（修复后的行为）。
+    JsAssets.activate(root.path, force: true);
+    expect(
+      await JsAssets.bundle.loadString('assets/api/home/feed.json'),
+      '{"n":2}',
+    );
+    JsAssets.reset();
+  });
 }
