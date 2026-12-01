@@ -91,6 +91,14 @@ String? exprToJs(
   // 统一在这里翻译，可选 / 具名形参与默认值由 [closureToJs] 同一实现处理。
   if (e is FunctionExpression) return closureToJs(e, scope, classes);
   if (_rejectSymbolExpression(e, scope)) return null;
+  // `await <expr>`：Dart 只允许在 async 上下文写 await，JS 同形直译。
+  // 这是**表达式**入口（三目分支、实参、列表元素、闭包体都会走到这里），
+  // 不能只有 [rhsToJs] 里的语句/右值分支——否则 `c ? null : await f()`
+  // 会整条判失败（历史上就是这样丢的）。
+  if (e is AwaitExpression) {
+    final v = rhsToJs(e.expression, scope, classes);
+    return v == null ? null : 'await $v';
+  }
   // 显式 extension 调用 `E(x).m(args)`：必须在构造翻译之前拦截——[valueCtorJs]
   // 会把 `E(x)` 当成 `new E({...})` 构造（E 是扩展名，不是类）。改写为
   // `x.m(args)`：成员已由 `registerExtension` 装在目标原型上。
@@ -419,14 +427,15 @@ String? exprToJs(
     if (test == null) return null;
     return e.notOperator == null ? '($test)' : '(!$test)';
   }
-  // `x as T`：类型断言在 JS 侧无运行时语义（Dart 泛型擦除），**目标类型是
-  // 类型参数**时直接擦除断言（`value as T` → `value`）；其它具体类型的断言
-  // 仍按原策略不翻译（保持既有行为，不静默放宽）。
+  // `x as T` → `__as(x, "T")`：Dart 的 `as` 是运行期断言，JS 侧类型已擦除
+  // （无泛型实参、自定义类无运行期身份），JS 本身也没有 `as` 语法，故**所有**
+  // 目标类型（内建 / 项目类 / 类型参数，可空与非可空）统一收敛到运行时恒等入口
+  // [__as]：[__as] 原值返回、只把类型名带过去备查。这样 `as` 的产物形态只有
+  // 一种，未来要接 dev 断言只改运行时的 `__as`，翻译层不再分叉。
   if (e is AsExpression) {
-    if (scope.typeParams.containsKey(e.type.toSource().trim())) {
-      return exprToJs(e.expression, scope, classes);
-    }
-    return null;
+    final inner = exprToJs(e.expression, scope, classes);
+    if (inner == null) return null;
+    return '__as($inner, ${jsString(e.type.toSource().trim())})';
   }
   // `this`（如 `TabController(length: n, vsync: this)`）：JS 侧方法/构造实参里
   // 的 this 就是组件实例，一比一透传；Dart 侧专属的实参（vsync）由 JS 代理类

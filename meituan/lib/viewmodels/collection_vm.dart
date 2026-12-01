@@ -65,8 +65,9 @@ class CollectionVm extends ChangeNotifier {
 
     // 显式标注接收者类型：翻 `Map` 下标时才走 `__idx(m, k)`（原生 Map 用 get）。
     final Map<String, String> sources = collectionSources;
-    final String path = sources[key] ?? '';
-    final dynamic data = await MpApi.get(path);
+    final String? path = sources[key];
+    // 三目里带 await（翻译器支持：await 是表达式，三目分支同形直译）。
+    final dynamic data = path == null ? null : await MpApi.get(path);
     doc = data;
     failed = data == null;
     loading = false;

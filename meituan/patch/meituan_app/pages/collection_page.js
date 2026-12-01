@@ -291,13 +291,14 @@ export class _ItemList extends StatelessWidget {
     this.data = (args && args.data !== undefined) ? args.data : null;
   }
   build(context) {
-    if ((__nn(this.data) == null)) {
+    const items = ((__as(this.data, "List?")) ?? []);
+    if (items.isEmpty) {
       return (this.__k0 || (this.__k0 = SizedBox.shrink({})));
     }
     return new Column({
       "children": [
-        ...(() => { var out = []; for (let i = 0; (i < this.data.length); (i++)) { out.push.apply(out, [new _ItemRow({
-                "data": this.data[i]
+        ...(() => { var out = []; for (let i = 0; (i < items.length); (i++)) { out.push.apply(out, [new _ItemRow({
+                "data": items[i]
               })]); } return out; })()
       ]
     });

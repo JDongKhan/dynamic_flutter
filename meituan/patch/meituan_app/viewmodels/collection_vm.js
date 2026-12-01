@@ -41,8 +41,8 @@ export class CollectionVm extends ChangeNotifier {
     this.doc = null;
     this.notifyListeners();
     const sources = collectionSources;
-    const path = (__idx(sources, key) ?? "");
-    const data = await MpApi.get(path);
+    const path = __nn(__idx(sources, key));
+    const data = ((__nn(path) == null) ? null : await MpApi.get(path));
     this.doc = data;
     this.failed = (__nn(data) == null);
     this.loading = false;

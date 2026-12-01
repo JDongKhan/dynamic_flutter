@@ -178,10 +178,13 @@ class _ItemList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (data == null) return const SizedBox.shrink();
+    // `as List?`：生成器翻成运行时恒等入口 `__as(items, "List?")`（原值返回），
+    // `?? const []` 补空列表，两者都是普通表达式，JS 侧同形。
+    final List<dynamic> items = (data as List?) ?? const <dynamic>[];
+    if (items.isEmpty) return const SizedBox.shrink();
     return Column(
       children: [
-        for (var i = 0; i < data.length; i++) _ItemRow(data: data[i]),
+        for (var i = 0; i < items.length; i++) _ItemRow(data: items[i]),
       ],
     );
   }

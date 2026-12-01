@@ -2,6 +2,12 @@
 
 ## 未发布
 
+**语法支持补齐：`as` 具体类型断言、`await` 表达式位置（只做加法，既有产物形态不变）。**
+
+- `as`（`exprToJs` AsExpression 分支）：此前只擦除「目标为类型参数」的断言，`x as List?` / `x as User` 等**具体类型**直接不翻译（整条声明被丢弃，下游 `for (x in items)` / `if (data is Map)` 级联丢失，页面在 JS 模式下空渲染、构建期只有告警）。现**所有**目标类型（内建 / 项目类 / 类型参数、可空与非可空）统一译成运行时原语 `__as(<expr>, "<T>")`：`__as` 定义在 `runtime_js.dart` 原语块（存在性守卫，同 `__nn` / `__mod`），语义＝原值返回、类型名仅备查，不做运行期校验（JS 无泛型实参、自定义类无运行期类型描述，等价 TS 的 `as` 编译期擦除）；将来要接 dev 断言只改运行时这一处，翻译层不再分叉。
+- `await`（`exprToJs` 新增 AwaitExpression 分支）：此前只有 `rhsToJs`（语句 / 声明初始化 / 赋值右值）认 `await`，三目分支、实参、列表元素等**表达式位置**一律判失败，`c ? null : await f()` 整条被丢。现表达式入口与右值入口同形直译 `await <expr>`（Dart 语法已保证 await 只在 async 上下文出现，不会产出非法 JS）。
+- 手册同步：第 03 章 `as` 行（改为 `__as(x, "T")` 统一口径，并纠正此前「直接擦除」的错标）、原语清单补 `__as`、`async` / `await` 行（补表达式位置与两处入口）。
+
 **新增：项目根 `dynamic.yaml`（资源随补丁下发 + 三方 JS 目录可配置）。只做加法，无协议 / 产物形态变化。**
 
 - 新增 `ui_patch_assets`（`patch_assets_builder.dart` + `shared/dynamic_config.dart`）：按项目根可选的 `dynamic.yaml` 的 `assets` glob（`*` / `**` / `?`）把命中文件按**项目相对路径**拷贝到 `patch/<相对路径>`（如 `assets/img/a.png` → `patch/assets/img/a.png`），zip 条目同名，运行时 `JsAssets` 按原 key 直接命中；文件不存在 / `assets` 为空时零产物，默认行为不变。
