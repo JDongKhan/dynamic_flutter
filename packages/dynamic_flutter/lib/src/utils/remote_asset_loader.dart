@@ -365,10 +365,13 @@ class RemoteAssetLoader {
   static final Map<String, Future<JsPatchBundle?>> _refreshing = {};
 
   /// 上次完成校验的时间（按 URL）：冷却期内的重复进入直接跳过，避免每翻一页
-  /// 都协商一次（本地开发服务不支持 304，每次都是整包下载）。冷却期过后再进入
-  /// 页面会重新校验——所以开发时重新打了 zip，切个页面就能发现新版本。
+  /// 都协商一次（本地开发服务不支持 304，每次都是整包下载）。
+  ///
+  /// 冷却期取 5 分钟：首页 tab 来回切一次只要一两秒，补丁发版远没有这么频繁，
+  /// 没必要为「切页即校验」付出协商甚至整包下载的代价。冷却期过后再进入页面
+  /// 会重新校验；开发时想看新包直接重启 App（进程内状态清空，立刻重查）。
   static final Map<String, DateTime> _lastCheckAt = {};
-  static const Duration _recheckCooldown = Duration(seconds: 15);
+  static const Duration _recheckCooldown = Duration(minutes: 5);
 
   /// 用户已经点过「稍后」的版本：同一版本不再重复弹框（暂存包留着下次启动用）。
   static final Map<String, String?> _declinedVersion = {};

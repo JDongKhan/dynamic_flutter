@@ -2,6 +2,12 @@
 
 ## 未发布
 
+**补丁后台校验冷却从 15 秒放宽到 5 分钟（`RemoteAssetLoader._recheckCooldown`）；无协议变更。**
+
+- 首页 tab 切换一次只要一两秒，补丁发版远没有这么频繁，15 秒冷却等于「切几页就协商一次」，本地服务不支持 304 时更是每次整包下载十几 MB。改为 5 分钟后，同一 URL 五分钟内只校验一次；并发仍共用同一 Future，命中缓存的页面照旧秒开。
+- 冷却只影响「后台主动重查」的节奏，不影响正确性：用户点「立即刷新」、清缓存、重启 App（进程内 `_lastCheckAt` 清空）都会立刻重新校验。开发时想看新包直接重启 App 即可，不必等冷却。
+- `JsPatchUpdatePrompt.repeatWindow`（30 秒）保持不变——它兜的是「一次校验结束后多页面陆续回调」那一两秒，与后台校验节奏无关，只在注释里改了口径说明。
+
 **新增补丁缓存的公开清理 / 统计入口 `jsPatchCacheBytes()` / `jsClearPatchCache()`（`lib/src/utils/patch_cache.dart`）；无协议变更。**
 
 - 宿主要做「清除缓存资源」这类调试入口，不必再摸 `RemoteAssetLoader` 的内部路径：`jsPatchCacheBytes()` 返回 `<document>/dynamic_flutter/` 整棵目录的字节数，`jsClearPatchCache()` 删除该目录并重置进程内的「已拒绝版本 / 冷却时间」去重状态；清完本地无缓存，下次加载不带 `If-Modified-Since` 直接重新下载最新 zip。

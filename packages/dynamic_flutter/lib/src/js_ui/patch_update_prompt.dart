@@ -37,8 +37,8 @@ class JsPatchUpdatePrompt {
 
   /// 同一版本的询问冷却：窗口内的重复请求直接抑制。
   ///
-  /// 取值比 `RemoteAssetLoader` 的后台校验冷却（15s）略长，保证「一次后台校验
-  /// 结束后多个页面陆续回调」不会挨个弹框。
+  /// 窗口只兜「一次后台校验结束后多个页面陆续回调」这一两秒的窗口，与
+  /// `RemoteAssetLoader` 的后台校验冷却（5 分钟）无关，不必跟着改大。
   static const Duration repeatWindow = Duration(seconds: 30);
 
   /// 正在显示的版本 → 开始时间。带时间是为了兜住「弹框所在页面被销毁、
