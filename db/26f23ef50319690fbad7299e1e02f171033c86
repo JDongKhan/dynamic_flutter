@@ -1,0 +1,25 @@
+meituan/pubspec.yaml
+  h_7886559d21515a 30-33
+  h_7886559d21515a 20
+meituan/ohos/AppScope/app.json5
+  h_7886559d21515a 3
+meituan/ohos/build-profile.json5
+  h_7886559d21515a 4-18,54
+meituan/ohos/entry/src/main/resources/rawfile/buildinfo.json5
+  h_7886559d21515a 1-8
+packages/dynamic_flutter/CHANGELOG.md
+  h_7886559d21515a 11,14
+packages/dynamic_flutter/lib/src/utils/remote_asset_loader.dart
+  h_7886559d21515a 7,371-372,374,376-377
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "db26f23ef50319690fbad7299e1e02f171033c86",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
