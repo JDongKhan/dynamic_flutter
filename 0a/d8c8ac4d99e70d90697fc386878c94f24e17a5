@@ -1,0 +1,76 @@
+meituan/lib/app.dart
+  h_7886559d21515a 1
+.gitignore
+  h_7886559d21515a 3
+meituan/ohos/.gitignore
+  h_7886559d21515a 1-20
+meituan/ohos/AppScope/app.json5
+  h_7886559d21515a 1-10
+meituan/ohos/AppScope/resources/base/element/string.json
+  h_7886559d21515a 1-8
+meituan/ohos/build-profile.json5
+  h_7886559d21515a 1-40
+meituan/ohos/entry/.gitignore
+  h_7886559d21515a 1-7
+meituan/ohos/entry/build-profile.json5
+  h_7886559d21515a 1-15
+meituan/ohos/entry/hvigorfile.ts
+  h_7886559d21515a 1-7
+meituan/ohos/entry/oh-package.json5
+  h_7886559d21515a 1-11
+meituan/ohos/entry/src/main/ets/entryability/EntryAbility.ets
+  h_7886559d21515a 1-10
+meituan/ohos/entry/src/main/ets/pages/Index.ets
+  h_7886559d21515a 1-24
+meituan/ohos/entry/src/main/module.json5
+  h_7886559d21515a 1-40
+meituan/ohos/entry/src/main/resources/base/element/color.json
+  h_7886559d21515a 1-8
+meituan/ohos/entry/src/main/resources/base/element/string.json
+  h_7886559d21515a 1-16
+meituan/ohos/entry/src/main/resources/base/profile/main_pages.json
+  h_7886559d21515a 1-5
+meituan/ohos/entry/src/main/resources/en_US/element/string.json
+  h_7886559d21515a 1-16
+meituan/ohos/entry/src/main/resources/zh_CN/element/string.json
+  h_7886559d21515a 1-16
+meituan/ohos/entry/src/ohosTest/ets/test/Ability.test.ets
+  h_7886559d21515a 1-35
+meituan/ohos/entry/src/ohosTest/ets/test/List.test.ets
+  h_7886559d21515a 1-5
+meituan/ohos/entry/src/ohosTest/ets/testability/TestAbility.ets
+  h_7886559d21515a 1-47
+meituan/ohos/entry/src/ohosTest/ets/testability/pages/Index.ets
+  h_7886559d21515a 1-36
+meituan/ohos/entry/src/ohosTest/ets/testrunner/OpenHarmonyTestRunner.ts
+  h_7886559d21515a 1-50
+meituan/ohos/entry/src/ohosTest/module.json5
+  h_7886559d21515a 1-37
+meituan/ohos/entry/src/ohosTest/resources/base/element/color.json
+  h_7886559d21515a 1-8
+meituan/ohos/entry/src/ohosTest/resources/base/element/string.json
+  h_7886559d21515a 1-16
+meituan/ohos/entry/src/ohosTest/resources/base/profile/test_pages.json
+  h_7886559d21515a 1-5
+meituan/ohos/hvigor/hvigor-config.json5
+  h_7886559d21515a 1-6
+meituan/ohos/hvigorconfig.ts
+  h_7886559d21515a 1-4
+meituan/ohos/hvigorfile.ts
+  h_7886559d21515a 1-8
+meituan/ohos/oh-package.json5
+  h_7886559d21515a 1-13
+meituan/test/widget_test.dart
+  h_7886559d21515a 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "0ad8c8ac4d99e70d90697fc386878c94f24e17a5",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
