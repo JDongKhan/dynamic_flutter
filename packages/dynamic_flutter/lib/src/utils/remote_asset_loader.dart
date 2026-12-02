@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:path_provider/path_provider.dart';
 
 import 'dynamic_flutter_log.dart';
@@ -367,11 +368,13 @@ class RemoteAssetLoader {
   /// 上次完成校验的时间（按 URL）：冷却期内的重复进入直接跳过，避免每翻一页
   /// 都协商一次（本地开发服务不支持 304，每次都是整包下载）。
   ///
-  /// 冷却期取 5 分钟：首页 tab 来回切一次只要一两秒，补丁发版远没有这么频繁，
+  /// 冷却期：debug 为 0（每次页面加载都重查，改了补丁切页即可看到最新），
+  /// 发布为 5 分钟——首页 tab 来回切一次只要一两秒，补丁发版远没有这么频繁，
   /// 没必要为「切页即校验」付出协商甚至整包下载的代价。冷却期过后再进入页面
-  /// 会重新校验；开发时想看新包直接重启 App（进程内状态清空，立刻重查）。
+  /// 会重新校验；开发时也可直接重启 App（进程内状态清空，立刻重查）。
   static final Map<String, DateTime> _lastCheckAt = {};
-  static const Duration _recheckCooldown = Duration(minutes: 5);
+  static Duration get _recheckCooldown =>
+      kDebugMode ? Duration.zero : const Duration(minutes: 5);
 
   /// 用户已经点过「稍后」的版本：同一版本不再重复弹框（暂存包留着下次启动用）。
   static final Map<String, String?> _declinedVersion = {};

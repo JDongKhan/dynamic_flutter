@@ -1,6 +1,6 @@
 {
   "app": {
-    "bundleName": "com.example.meituan_app",
+    "bundleName": "com.example.example",
     "vendor": "example",
     "versionCode": 1000000,
     "versionName": "1.0.0",
