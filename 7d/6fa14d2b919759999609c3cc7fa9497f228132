@@ -1,0 +1,14 @@
+meituan/pubspec.yaml
+  h_7886559d21515a 31-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "7d6fa14d2b919759999609c3cc7fa9497f228132",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
