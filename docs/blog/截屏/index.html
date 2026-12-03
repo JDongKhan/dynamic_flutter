@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App 案例截屏 · dynamic_flutter</title>
-<meta name="description" content="美团示例 App 的真实页面截屏：首页、商品详情、购物车、消息、订单、个人中心、免费水果、店铺页与视频推荐流。">
+<meta name="description" content="美团示例 App 的真实页面截屏：首页、商品详情、购物车、消息、订单、个人中心、免费水果、店铺页与视频推荐流，以及补丁热更新的录屏。">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M18 4 7 19h8l-1 9 11-15h-8l1-9z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../blog.css">
@@ -88,7 +88,7 @@
     <h1>App 案例截屏</h1>
     <p class="lead">
       下面是美团示例 App（<code>meituan</code>）在 macOS 桌面端实机运行的页面截屏。页面组件全部由 Dart 源码翻译成 JS 协议产物、再由运行时渲染，
-      下面的交互链路（点进商品详情、加入购物车、进消息详情、进订单列表、进免费水果与店铺页）都是在真机上实际点出来的，最后一张是补丁热更新的更新弹窗。点任意一张图可以放大查看。
+      下面的交互链路（点进商品详情、加入购物车、进消息详情、进订单列表、进免费水果与店铺页）都是在真机上实际点出来的，最后一段是补丁热更新的录屏：旧包秒开 → 后台下到新包弹出更新框 → 点「立即刷新」→ 右上角补丁时间换成新版本。点任意一张图可以放大查看。
     </p>
 
     <section class="shots">
@@ -202,14 +202,15 @@
       </figure>
       <figure class="shot feature">
         <div class="feature-body">
-          <a class="shot-link" href="update.png" target="_blank" rel="noopener">
-          <img src="update.png" alt="补丁热更新弹窗：显示当前运行版本与新版本，可选稍后或立即刷新" loading="lazy">
+          <a class="shot-link" href="hot-update.gif" target="_blank" rel="noopener">
+          <img src="hot-update.gif" alt="补丁热更新录屏：旧包秒开、弹出更新框、点立即刷新后角标换成新版本" loading="lazy">
           </a>
           <span class="feature-text">
-            <span class="name">补丁热更新</span>
+            <span class="name">补丁热更新（录屏）</span>
             <span class="note">
-              发布后页面以 JS 补丁包分发：启动先用本地缓存秒开，后台下到新版本后弹这个框（左上角角标是当前补丁的打包时间）。
-              点「立即刷新」当场换上并重载页面；点「稍后」保留暂存包，下次启动自动生效，不打断正在看的内容。
+              发布后页面以 JS 补丁包分发：启动先用本地缓存秒开（右上角角标是当前补丁的打包时间），后台校验到新版本后弹出更新框——
+              录屏里当前是 2026-12-01 20:31，新版本是 2026-12-02 08:02。点「立即刷新」当场换上并重建当前页，角标随之变成新时间；
+              点「稍后」则保留暂存包，下次启动自动生效，不打断正在看的内容。
             </span>
           </span>
         </div>
