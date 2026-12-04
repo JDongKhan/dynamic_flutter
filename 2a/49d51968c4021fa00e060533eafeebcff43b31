@@ -1,0 +1,24 @@
+docs/blog/index.html
+  h_7886559d21515a 66-67,138
+packages/dynamic_flutter/CHANGELOG.md
+  h_7886559d21515a 3-7
+packages/dynamic_flutter/pubspec.yaml
+  h_7886559d21515a 3
+packages/dynamic_flutter_annotations/CHANGELOG.md
+  h_7886559d21515a 1-4
+packages/dynamic_flutter_annotations/pubspec.yaml
+  h_7886559d21515a 3
+packages/dynamic_flutter_generator/CHANGELOG.md
+  h_7886559d21515a 3-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "2a49d51968c4021fa00e060533eafeebcff43b31",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
