@@ -1,0 +1,14 @@
+docs/blog/index.html
+  h_7886559d21515a 95-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "bf0f72ed8d6e08baec8abd1386b2d0509568bfb6",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
