@@ -1,6 +1,10 @@
 > 注：本文件是历史版本记录，早期协议名称可能与当前实现不同；当前协议见 `docs/项目架构文档.md`。
 
-## 未发布
+## 0.6.3
+
+**pubspec 仓库地址更正为 `https://github.com/JDongKhan/dynamic_flutter`；无代码 / 协议变更。**
+
+- 此前发布版本的 `repository` 仍指向旧仓库 `flutter_hot_patch`，pub.dev 页面的 GitHub 入口因此指向旧地址；本次发版后生效。
 
 **修复补丁更新后资源仍读到旧内容（页面数据要重启才更新）；无协议变更。**
 

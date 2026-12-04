@@ -1,3 +1,7 @@
+## 0.1.7
+
+**pubspec 仓库地址更正为 `https://github.com/JDongKhan/dynamic_flutter`（此前发布版本仍指向旧仓库 `flutter_hot_patch`）；注解集与行为无变化。**
+
 ## 0.1.6
 
 **包更名**：`hot_patch_annotations` → `dynamic_flutter_annotations`（注解集与语义完全不变，仅包名变化）。旧包保留在 pub 上但不再更新。
