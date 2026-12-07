@@ -56,6 +56,7 @@ import 'key/key_library.dart';
 import 'keyboard_listener/keyboard_listener_library.dart';
 import 'layout_builder/layout_builder_library.dart';
 import 'media_query/media_query_library.dart';
+import 'navigation/navigation_library.dart';
 import 'notification_listener/notification_listener_library.dart';
 import 'overlay_portal/overlay_portal_library.dart';
 import 'pop_scope/pop_scope_library.dart';
@@ -163,6 +164,8 @@ void _seedBuiltins() {
   registerJsUiLibrary(const DrawerLibrary());
   // Dialog：命令式弹层（showDialog 系列）的宿主通道 + 弹层容器组件。
   registerJsUiLibrary(const DialogLibrary());
+  // Navigation：页面级命名路由（Navigator.pushNamed / pop）的宿主通道。
+  registerJsUiLibrary(const NavigationLibrary());
   // Drag：拖拽三件套（draggable 的任意 JS 负载经身份 id 对齐原生拖动系统）。
   registerJsUiLibrary(const DragLibrary());
   // OverlayPortal：弹层挂载点 + LayerLink 锚定跟随（引导气泡那类悬浮提示）。

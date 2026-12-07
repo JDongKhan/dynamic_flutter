@@ -6,6 +6,7 @@ import '../app/pages/detail_pages.dart';
 import '../app/pages/orders_page.dart';
 import '../app/pages/user_center_page.dart';
 import '../components/hero_target_page.dart';
+import '../components/navigation_target_detail.dart';
 import '../components/widget_showcase.dart';
 import '../main.dart';
 import 'app_router.dart';
@@ -122,6 +123,11 @@ Route<dynamic>? appOnGenerateRoute(RouteSettings settings) {
 
     case AppRoutes.login:
       return _route(const LoginPage(), settings);
+
+    case AppRoutes.navigationTarget:
+      // JS 侧走通用 component 分支（参数带 entry）打开 JS 版目标页；
+      // 原生侧不带页面入口，落到这里构造原生目标页。
+      return _route(const NavigationTargetDetail(), settings);
   }
 
   // 未知路由不静默：日志 + 可见提示页。

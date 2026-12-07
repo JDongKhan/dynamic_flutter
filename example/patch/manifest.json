@@ -1,9 +1,9 @@
 {
   "name": "flutter_hot_example",
   "protocol": "0.14.3",
-  "buildTime": "2026-12-01T11:06:38.443876",
+  "buildTime": "2026-12-07T15:39:31.375210",
   "resources": {
-    "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
+    "flutter.js": "c7f18fad8b4321584d7922b8b95be02d0739e8bb303b165bb2d4a6ce44b0250c",
     "packages/NoteObject.js": "fe4979061aa512bdb248478385a7f2aeda4236a2adb5cacc776aa308a8f5689c",
     "packages/bloc.js": "017a4e15bcdd0af921486f508705b2f936fd7ff57e2c787b092edfd4f9751270",
     "packages/dio.js": "e07db4b4645590cf9b72c8530c0ef817f06cbe9f0323093f49bae37b8be0b730",
@@ -100,6 +100,7 @@
     "flutter_hot_example/components/dialog_detail.js": "ca0d8d54c7db7420620441d6c77c1c44c71b3e45f568b630f30c34d1cb53c5e9",
     "flutter_hot_example/components/list_view_detail.js": "18ad7cfbb5cafb4c2ddf0bb8d9e9d13f0a9d0dbd1f8432ee975112bde8a9f13b",
     "flutter_hot_example/components/provider_component.js": "c5c943ae3fef568af1e926a75ab24721270dcdf3fe45c9906c4412809c9f738f",
+    "flutter_hot_example/components/navigation_target_detail.js": "b8fa762b28ccf8b22de708c659abacf0aa0bedce5ad07ca70b8edba502e5724f",
     "flutter_hot_example/components/banner_component.js": "606cafd4f4133d540d48bc7a2e0ea720a509a20b5aa7bd9556ed58eb0bcbc9a6",
     "flutter_hot_example/components/visibility_detail.js": "61a66c982e83f6b853c3d3ee6e7c92056570c970a9a954555db693870153b929",
     "flutter_hot_example/components/phone_text.js": "c48b33e2162b878def3317d4031493cf5aac76c1c041746352cd5d9f18beda3a",
@@ -122,6 +123,7 @@
     "flutter_hot_example/components/sliver_fill_viewport_detail.js": "7aed5dfc75272d842a2460fac360bb05ee249de60f263a3dab19a626ad393e83",
     "flutter_hot_example/components/composite_component.js": "260779fcf765320f98d8cfbcac32582695228f56aef17423591731c834a2d0c0",
     "flutter_hot_example/components/phone_label.js": "7a9a7fa9b627505666260633bcbe3ade01279870fcc6b44f61238ba9f7e40327",
+    "flutter_hot_example/components/navigation_detail.js": "026d1d828fbffc08a7ca2a7dab2307dc912527ecc5899bb4008e0cf1ab9f2539",
     "flutter_hot_example/components/input_detail.js": "9ad93b8b0e1a0d5f975672af2e915231f1069691271e5f34f5136b757da9b937",
     "flutter_hot_example/components/focus_detail.js": "417c53fd4deb82034d4ec0490b0eada53974b37ce4a4f2a7496079d121bb23ab",
     "flutter_hot_example/components/method_channel_detail.js": "87f90c6645e093791e2d6324601fb3f23a904def1eae17b9f3c8b0aed8573544",
@@ -166,7 +168,7 @@
     "flutter_hot_example/base/dev_server.js": "e259f37228410bc19839508985fc01d0e38efcc11e03a87839eba4c6fb85b742",
     "flutter_hot_example/base/host_http.js": "cf35bcb097a49a0242cab90c13628d2f6b883f6c86732343782575a94e9266d7",
     "flutter_hot_example/base/canvas_image.js": "e672eed707c14112a25c6a11201a9a2e0f94eb6cbe17ab1fd4a449531f3bf48d",
-    "flutter_hot_example/base/app_router.js": "13da3d477ea20fd78b1f637503f93b85f8ee1c698241f2f2cd97a799fe041b73",
+    "flutter_hot_example/base/app_router.js": "e7769b423109097d2fc8ae9ef49b863cc0783da51425004d0af385cde0eb6d04",
     "flutter_hot_example/base/tracker.js": "120f7b19fb18f54dffb265521addfc2164e96c11076d00e7bbf59caf2a54bf50",
     "flutter_hot_example/base/web_view.js": "53df666d1b69e2d18deaac28a3e87213a93ef06be9d3f51fbf2ab69a884b326e",
     "flutter_hot_example/base/platform_tools.js": "609ea4d8bea55edd84abf38e99aaa8979762c329bd21c5b3a9bb07bbd9910841"

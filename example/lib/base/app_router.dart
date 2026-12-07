@@ -28,6 +28,10 @@ class AppRoutes {
   static const String widgetShowcase = '/widget-showcase';
   static const String userCenter = '/user-center';
   static const String login = '/login';
+
+  /// JS 侧直接调用 `Navigator.pushNamed` 的演示目标页（见
+  /// components/navigation_detail.dart）。
+  static const String navigationTarget = '/navigation-target';
 }
 
 /// 宿主路由能力：`@PatchEntry` 首页的所有点击入口都走这里。

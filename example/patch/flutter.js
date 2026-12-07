@@ -9333,16 +9333,16 @@ export class Panel {
     return true;
   }
 
-  // `Navigator.pop(context, result)` 的 JS 侧落点：结果**不回传宿主**（宿主
-  // 侧路由只负责关闭），所以 pop 传的值留在本端，关闭回调时直接结算。
+  // `Navigator.pop(context, result)` 命中弹层时的落点：结果**不回传宿主**
+  // （宿主侧路由只负责关闭），所以 pop 传的值留在本端，关闭回调时直接结算。
   //
-  // 返回 false 表示 context 不在任何面板里：页面级路由由宿主 App 自己管理，
-  // JS 侧不越权（也做不到——路由栈在 Dart）。
+  // 页面级路由不经过这里：`Navigator.pop` 已先按 context 找面板，未命中才
+  // 落到宿主页面路由（见 navigator_js.dart）。直接调 `Panel.pop` 且 context
+  // 不在任何面板里属于误用，明确出声。
   static pop(context, result) {
     var p = Panel.of(context);
     if (!p) {
-      // 明确出声：这类调用不会被静默忽略，否则表现为「点了没反应」。
-      __warn('jsui: Navigator.pop 未命中任何弹层面板（页面级路由请由宿主管理）');
+      __warn('jsui: Panel.pop 未命中任何弹层面板');
       return false;
     }
     p.result = result;
@@ -9374,11 +9374,50 @@ export class Navigator {
   constructor(context) { this.__context = context; }
   static of(context, opts) { return new Navigator(context); }
   static maybeOf(context, opts) { return new Navigator(context); }
-  static pop(context, result) { return Panel.pop(context, result); }
-  static maybePop(context, result) { return Panel.pop(context, result); }
-  pop(result) { return Panel.pop(this.__context, result); }
-  maybePop(result) { return Panel.pop(this.__context, result); }
+
+  // 命名路由：JS 侧与 Dart 同形（`Navigator.pushNamed(ctx, name, arguments: …)`
+  // / `Navigator.of(ctx).pushNamed(name, arguments: …)`）。返回的 Promise 与
+  // Dart 的 Future 同义：目标路由 pop 后以其结果结算。
+  static pushNamed(context, name, opts) {
+    return Navigator.__pushNamed(context, name, opts);
+  }
+  pushNamed(name, opts) { return Navigator.__pushNamed(this.__context, name, opts); }
+
+  // 关闭：先按 BuildContext 找弹层面板（嵌套 showDialog 不串台），
+  // 没有面板才落到宿主页面路由。
+  static pop(context, result) {
+    if (Panel.of(context)) { return Panel.pop(context, result); }
+    return Navigator.__popPage(context, result, false);
+  }
+  static maybePop(context, result) {
+    if (Panel.of(context)) { return Panel.pop(context, result); }
+    return Navigator.__popPage(context, result, true);
+  }
+  pop(result) { return Navigator.pop(this.__context, result); }
+  maybePop(result) { return Navigator.maybePop(this.__context, result); }
   canPop() { return Panel.of(this.__context) !== null; }
+
+  // BuildContext 代理上的结点 id：宿主据此定位真实 Flutter element，
+  // 再取其最近的 NavigatorState（与 Panel.open 的锚点同一套约定）。
+  static __anchorOf(context) {
+    return context && context.__nodeId ? context.__nodeId : null;
+  }
+
+  static __pushNamed(context, name, opts) {
+    var payload = { name: name, anchor: Navigator.__anchorOf(context) };
+    if (opts && opts.arguments !== undefined) { payload.arguments = opts.arguments; }
+    return __invokeHostMethod('jsuiPagePushNamed', [payload]);
+  }
+
+  static __popPage(context, result, maybe) {
+    var payload = { anchor: Navigator.__anchorOf(context), maybe: maybe };
+    if (result !== undefined) { payload.result = result; }
+    __invokeHostMethod('jsuiPagePop', [payload]).then(function () {}, function (err) {
+      __warn('jsui: Navigator.pop 页面路由失败：' + err);
+    });
+    // 与 Panel.pop 一致返回布尔（Dart 侧为 void，返回值仅用于 JS 内部判断）。
+    return true;
+  }
 }
 
 export class WidgetsBinding {

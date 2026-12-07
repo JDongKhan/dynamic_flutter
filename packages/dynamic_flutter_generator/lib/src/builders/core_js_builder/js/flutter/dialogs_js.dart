@@ -166,16 +166,16 @@ const String dialogsJsSource = r'''
       return true;
     }
 
-    // `Navigator.pop(context, result)` 的 JS 侧落点：结果**不回传宿主**（宿主
-    // 侧路由只负责关闭），所以 pop 传的值留在本端，关闭回调时直接结算。
+    // `Navigator.pop(context, result)` 命中弹层时的落点：结果**不回传宿主**
+    // （宿主侧路由只负责关闭），所以 pop 传的值留在本端，关闭回调时直接结算。
     //
-    // 返回 false 表示 context 不在任何面板里：页面级路由由宿主 App 自己管理，
-    // JS 侧不越权（也做不到——路由栈在 Dart）。
+    // 页面级路由不经过这里：`Navigator.pop` 已先按 context 找面板，未命中才
+    // 落到宿主页面路由（见 navigator_js.dart）。直接调 `Panel.pop` 且 context
+    // 不在任何面板里属于误用，明确出声。
     static pop(context, result) {
       var p = Panel.of(context);
       if (!p) {
-        // 明确出声：这类调用不会被静默忽略，否则表现为「点了没反应」。
-        __warn('jsui: Navigator.pop 未命中任何弹层面板（页面级路由请由宿主管理）');
+        __warn('jsui: Panel.pop 未命中任何弹层面板');
         return false;
       }
       p.result = result;

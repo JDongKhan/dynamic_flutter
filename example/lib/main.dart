@@ -14,6 +14,7 @@ import 'components/composite_component.dart';
 import 'components/hello_component.dart';
 import 'components/inherited_widget_demo.dart';
 import 'components/leak_demo_card.dart';
+import 'components/navigation_detail.dart';
 import 'components/perf_list_page.dart';
 import 'components/stateless_card.dart';
 import 'components/widget_showcase.dart';
@@ -215,6 +216,14 @@ class DemoListPage extends StatelessWidget {
       'Timer 回调里创建 GlobalKey：验证随组件释放，退出后 leak-check 应为 clean',
       left: const LeakDemoCard(),
       right: JsUiWidget(jsAsset: patchUrl('LeakDemoCard', 'components/leak_demo_card.js')),
+    ),
+    _DemoEntry(
+      'Navigator · 命名路由',
+      'pushNamed / pop：同一份代码在原生与 JS 侧都走宿主路由（结果经 Future 回传）',
+      left: const NavigationDetail(),
+      right: JsUiWidget(
+        jsAsset: patchUrl('NavigationDetail', 'components/navigation_detail.js'),
+      ),
     ),
     _DemoEntry(
       '生命周期 · 挂载失败回滚',

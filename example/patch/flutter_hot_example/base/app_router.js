@@ -27,6 +27,7 @@ AppRoutes.orders = "/orders";
 AppRoutes.widgetShowcase = "/widget-showcase";
 AppRoutes.userCenter = "/user-center";
 AppRoutes.login = "/login";
+AppRoutes.navigationTarget = "/navigation-target";
 
 // 模型 AppRouter
 export class AppRouter {
