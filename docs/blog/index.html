@@ -35,6 +35,8 @@
   .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
   h1{font-size:clamp(32px,5vw,48px);line-height:1.15;margin:14px 0 12px;letter-spacing:-.02em}
   header p{max-width:640px;margin:0;color:var(--muted);font-size:17px}
+  header .slogan{margin:0 0 10px;color:var(--ink);font-size:clamp(19px,2.8vw,24px);font-weight:800;letter-spacing:.01em}
+  header .slogan em{font-style:normal;color:var(--accent)}
   .cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:44px 0 36px}
   .card{
     display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid var(--line);
@@ -72,6 +74,7 @@
   <header>
     <span class="eyebrow">dynamic_flutter</span>
     <h1>文档中心</h1>
+    <p class="slogan">写的是 <em>Dart</em>，跑的是 <em>JS</em>，画的是 <em>原生</em>。</p>
     <p>一份 Flutter 代码，两种执行形态：原生或运行时 JS。以下文档均可直接在线阅读。</p>
   </header>
 
