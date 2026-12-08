@@ -14,7 +14,6 @@
 // （`__items`），宿主按 `CupertinoPicker.builder` 还原——itemExtent / 放大与
 // squeeze / 选中回调 / 选中框都从 props + children 一对一还原，不做类型特判。
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/widgets.dart';
 
 import '../../js_widget_registry.dart';
 import '../core/object_bridge.dart';

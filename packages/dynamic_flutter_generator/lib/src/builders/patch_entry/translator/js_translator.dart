@@ -3981,7 +3981,6 @@ String? _cascadeRefJs(
   if (e is IndexExpression) {
     final target = e.target;
     final index = e.index;
-    if (index == null) return null;
     final base = target == null ? '_t' : _cascadeRefJs(target, scope, classes);
     final idx = exprToJs(index, scope, classes);
     if (base == null || idx == null) return null;

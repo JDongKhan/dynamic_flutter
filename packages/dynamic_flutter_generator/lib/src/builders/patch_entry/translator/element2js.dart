@@ -1,5 +1,4 @@
 import 'package:analyzer/dart/ast/ast.dart';
-import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:build/build.dart' show log;
 
 import '../../shared/ctor_signatures.dart';
@@ -1012,12 +1011,6 @@ class ElementTranslateContext implements ExprRenderer {
       if (depth == 0) out.write(ch);
     }
     return out.toString();
-  }
-
-  /// 去掉类型实参：`ChangeNotifierProvider<NetworkVm>` → 'ChangeNotifierProvider'。
-  static String _stripGenerics(String s) {
-    final lt = s.indexOf('<');
-    return lt >= 0 ? s.substring(0, lt) : s;
   }
 
   Expression? namedArg(List<Expression> args, String name) {
