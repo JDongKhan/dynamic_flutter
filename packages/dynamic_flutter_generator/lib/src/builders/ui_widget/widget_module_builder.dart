@@ -228,16 +228,25 @@ String namedCtorStatics(String type, {Iterable<String> extra = const []}) {
   }
   if (names.isEmpty && factories.isEmpty) return '';
   final b = StringBuffer();
+  _writeNamedCtorStatics(b, type, names);
+  for (final f in factories.entries) {
+    b.writeln('  static ${f.key}(props) { return new ${f.value}(props); }');
+  }
+  return b.toString();
+}
+
+/// 生成命名构造的 `static` 工厂行：`A.b(props)` → `new A({...props, factory:'b'})`。
+void _writeNamedCtorStatics(
+  StringBuffer b,
+  String type,
+  Iterable<String> names,
+) {
   for (final n in names.toList()..sort()) {
     b.writeln(
       '  static $n(props) { '
       "return new $type(Object.assign({}, props, { factory: '$n' })); }",
     );
   }
-  for (final f in factories.entries) {
-    b.writeln('  static ${f.key}(props) { return new ${f.value}(props); }');
-  }
-  return b.toString();
 }
 
 /// 逻辑组件的**命名构造静态方法**（`ChangeNotifierProvider.value(props)`）。
@@ -251,12 +260,7 @@ String logicCtorStatics(String type) {
   final names = CtorSignatures.instance?.ctorNamesOf(type) ?? const <String>{};
   if (names.isEmpty) return '';
   final b = StringBuffer();
-  for (final n in names.toList()..sort()) {
-    b.writeln(
-      '  static $n(props) { '
-      "return new $type(Object.assign({}, props, { factory: '$n' })); }",
-    );
-  }
+  _writeNamedCtorStatics(b, type, names);
   return b.toString();
 }
 

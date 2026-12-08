@@ -660,22 +660,17 @@ String? exprToJs(
 String _fnParen(String js, Expression e) =>
     e is FunctionExpression ? '($js)' : js;
 
-/// 函数值调用 `(f)(args)` / `((x) => x)(v)`（AST: [FunctionExpressionInvocation]）。
-///
-/// 与会话约定一致：位置实参在前、具名实参合并成一个尾参对象；闭包实参走
-/// [closureToJs]。类型实参暂不支持（需要运行时类型元信息，先返回 null 让
-/// 调用方出声告警，避免产出错误形态）。
-String? _fnValueCallJs(
-  FunctionExpressionInvocation e,
+/// 调用实参扁平化：与会话约定一致——位置实参按序、具名实参合并成一个尾参
+/// 对象；闭包实参走 [closureToJs]。返回 null = 某个实参翻译失败（由调用方
+/// 出声告警）。
+({List<String> positional, List<String> named})? _flattenCallArgs(
+  List<Expression> args,
   FieldScope scope,
   Map<String, ClassInfo> classes,
 ) {
-  if (e.typeArguments != null) return null;
-  final f = exprToJs(e.function, scope, classes);
-  if (f == null) return null;
   final positional = <String>[];
   final named = <String>[];
-  for (final a in e.argumentList.arguments) {
+  for (final a in args) {
     if (a is NamedExpression) {
       final inner = a.expression;
       final v = inner is FunctionExpression
@@ -691,8 +686,25 @@ String? _fnValueCallJs(
       positional.add(v);
     }
   }
-  final tail = named.isEmpty ? null : '{${named.join(', ')}}';
-  return '$f(${[...positional, if (tail != null) tail].join(', ')})';
+  return (positional: positional, named: named);
+}
+
+/// 函数值调用 `(f)(args)` / `((x) => x)(v)`（AST: [FunctionExpressionInvocation]）。
+///
+/// 类型实参暂不支持（需要运行时类型元信息，先返回 null 让调用方出声告警，
+/// 避免产出错误形态）。
+String? _fnValueCallJs(
+  FunctionExpressionInvocation e,
+  FieldScope scope,
+  Map<String, ClassInfo> classes,
+) {
+  if (e.typeArguments != null) return null;
+  final f = exprToJs(e.function, scope, classes);
+  if (f == null) return null;
+  final args = _flattenCallArgs(e.argumentList.arguments, scope, classes);
+  if (args == null) return null;
+  final tail = args.named.isEmpty ? null : '{${args.named.join(', ')}}';
+  return '$f(${[...args.positional, if (tail != null) tail].join(', ')})';
 }
 
 /// 赋值右侧：字面量 / 形参 / 字段读 / 模型构造 `new X({...})` /
@@ -1974,8 +1986,7 @@ String? _explicitExtensionSetterJs(
   if (kinds == null || !kinds.contains(ExtensionMemberKind.setter)) return null;
   final op = e.operator.lexeme;
   // 复合赋值要读回旧值：该扩展必须同时声明 getter（否则无值可读）。
-  if (op != '=' &&
-      (kinds == null || !kinds.contains(ExtensionMemberKind.getter))) {
+  if (op != '=' && !kinds.contains(ExtensionMemberKind.getter)) {
     return null;
   }
   final recvJs = exprToJs(resolved.$2, scope, classes);
@@ -2070,29 +2081,11 @@ String? _extensionArgsJs(
   FieldScope scope,
   Map<String, ClassInfo> classes,
 ) {
-  final positional = <String>[];
-  final named = <String>[];
-  for (final a in e.argumentList.arguments) {
-    if (a is NamedExpression) {
-      final inner = a.expression;
-      final v = inner is FunctionExpression
-          ? closureToJs(inner, scope, classes)
-          : rhsToJs(inner, scope, classes);
-      if (v == null) return null;
-      named.add('${jsString(a.name.label.name)}: $v');
-    } else if (a is FunctionExpression) {
-      final v = closureToJs(a, scope, classes);
-      if (v == null) return null;
-      positional.add(v);
-    } else {
-      final v = rhsToJs(a, scope, classes);
-      if (v == null) return null;
-      positional.add(v);
-    }
-  }
+  final args = _flattenCallArgs(e.argumentList.arguments, scope, classes);
+  if (args == null) return null;
   return [
-    ...positional,
-    if (named.isNotEmpty) '{ ${named.join(', ')} }',
+    ...args.positional,
+    if (args.named.isNotEmpty) '{ ${args.named.join(', ')} }',
   ].join(', ');
 }
 

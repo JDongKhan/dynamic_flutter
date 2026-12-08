@@ -433,6 +433,22 @@ bool _isTranslationStop(CompilationUnit unit) =>
         .whereType<ClassDeclaration>()
         .any((d) => !d.name.lexeme.startsWith('_') && _translatableDecl(d));
 
+/// 同库多文件的集合合并：把 [byFile] 中 [libraryPaths] 各文件的集合求并集。
+///
+/// 一个库可能跨多个 part 文件，产物按库根合并；各类 needed 集合都要按同一
+/// 组库文件求并集，故放在这里共用。
+Set<String> unionByLibraryPaths(
+  Set<String> libraryPaths,
+  Map<String, Set<String>> byFile,
+) {
+  final out = <String>{};
+  for (final p in libraryPaths) {
+    final v = byFile[p];
+    if (v != null) out.addAll(v);
+  }
+  return out;
+}
+
 /// 符号级「需要写进产物的顶层常量」：文件 → 常量名集合。
 ///
 /// 与 [_neededClasses] 同一判据（文件可达 + 符号被引用）：从会产出的类与
@@ -506,43 +522,16 @@ Map<String, Set<String>> _neededConsts(
     visible[file] = visibleHere;
   }
 
-  final needed = <String, Set<String>>{};
-  final visited = <String>{};
-
-  // 常量引用闭包：被引用的常量写入其声明文件，并继续传播它的初始化器引用
-  // （`kA = kB.length` / `kB = [MenuEntry(...)]`）。
-  void mark(String file, String name) {
-    final hit = visible[file]?[name];
-    if (hit == null) return;
-    final (owner, init) = hit;
-    if (!visited.add('$owner#$name')) return;
-    (needed[owner] ??= <String>{}).add(name);
-    // 枚举值没有初始化器表达式（不再传播）；顶层常量继续传播其引用。
-    if (init == null) return;
-    final refs = _ConstRefCollector();
-    init.accept(refs);
-    for (final dep in refs.names) {
-      mark(owner, dep);
-    }
-  }
-
-  void markAll(String file, AstNode node) {
-    final refs = _ConstRefCollector();
-    node.accept(refs);
-    for (final name in refs.names) {
-      mark(file, name);
-    }
-  }
-
   // 种子 1：会产出的类（含 `@PatchEntry` 根类）——与 [neededClasses] 同一集合。
   // StatefulWidget 的字段 / 方法分布在 widget 与 State 两处，合并扫描。
+  final seeds = <(String, AstNode)>[];
   for (final e in neededClasses.entries) {
     final unit = units[e.key];
     if (unit == null) continue;
     for (final d in unit.declarations.whereType<ClassDeclaration>()) {
       if (!e.value.contains(d.name.lexeme)) continue;
       for (final cls in classAndStateDecls(d, unit)) {
-        markAll(e.key, cls);
+        seeds.add((e.key, cls));
       }
     }
   }
@@ -552,7 +541,7 @@ Map<String, Set<String>> _neededConsts(
     final unit = units[file];
     if (unit == null) continue;
     for (final d in unit.declarations.whereType<ExtensionDeclaration>()) {
-      markAll(file, d);
+      seeds.add((file, d));
     }
   }
 
@@ -562,11 +551,17 @@ Map<String, Set<String>> _neededConsts(
     if (unit == null) continue;
     for (final d in unit.declarations.whereType<FunctionDeclaration>()) {
       if (!e.value.contains(d.name.lexeme)) continue;
-      markAll(e.key, d.functionExpression.body);
+      seeds.add((e.key, d.functionExpression.body));
     }
   }
 
-  return needed;
+  // 被引用的常量写入其声明文件，并继续传播它的初始化器引用
+  // （`kA = kB.length` / `kB = [MenuEntry(...)]`）；枚举值无初始化器，不传播。
+  return _referenceClosure(
+    visible: visible,
+    seeds: seeds,
+    depsOf: (init) => init == null ? const <String>[] : _namesIn(init),
+  );
 }
 
 /// 顶层函数引用闭包：从会产出的类 / 常量出发，只标记真正被引用到的函数。
@@ -609,46 +604,67 @@ Map<String, Set<String>> _neededFunctions(
     visible[file] = owners;
   }
 
-  final needed = <String, Set<String>>{};
-  final visited = <String>{};
-  void mark(String file, String name) {
-    final hit = visible[file]?[name];
-    if (hit == null) return;
-    final (owner, decl) = hit;
-    if (!visited.add('$owner#$name')) return;
-    (needed[owner] ??= <String>{}).add(name);
-    // 只扫函数体，不扫声明名，避免“自己引用自己”把所有函数都标记进来。
-    final refs = _ConstRefCollector();
-    decl.functionExpression.body.accept(refs);
-    for (final dep in refs.names) {
-      mark(owner, dep);
-    }
-  }
-
-  void markAll(String file, AstNode node) {
-    final refs = _ConstRefCollector();
-    node.accept(refs);
-    for (final name in refs.names) {
-      mark(file, name);
-    }
-  }
-
-  // 种子 1：会产出的类（含 @PatchEntry 根类，State 合并扫描）。
+  // 种子：会产出的类（含 @PatchEntry 根类，State 合并扫描）。
   // neededClasses 已经是「符号级真正要产出的类」；不在产物里的应用壳类不会进来。
+  final seeds = <(String, AstNode)>[];
   for (final e in neededClasses.entries) {
     final unit = units[e.key];
     if (unit == null) continue;
     for (final d in unit.declarations.whereType<ClassDeclaration>()) {
       if (!e.value.contains(d.name.lexeme)) continue;
       for (final cls in classAndStateDecls(d, unit)) {
-        markAll(e.key, cls);
+        seeds.add((e.key, cls));
       }
     }
   }
-  // 种子 2：顶层常量初始化器不参与函数引用：
-  //   Dart const 初始化器不能调用普通顶层函数；把 neededConsts 当种子会把
-  //   应用壳（main.dart / app_log_console.dart）里从未进入 JS 的引用拖进来。
+  // 顶层常量初始化器不参与函数引用：Dart const 初始化器不能调用普通顶层函数；
+  // 把 neededConsts 当种子会把应用壳（main.dart / app_log_console.dart）里从未
+  // 进入 JS 的引用拖进来。
+  return _referenceClosure(
+    visible: visible,
+    seeds: seeds,
+    // 只扫函数体，不扫声明名，避免“自己引用自己”把所有函数都标记进来。
+    depsOf: (decl) => _namesIn(decl.functionExpression.body),
+  );
+}
+
+/// 引用闭包引擎：从 [seeds] 出发，沿 [visible] 可见表与 [depsOf] 依赖收集
+/// 「真正被引用的声明」，结果按声明所属文件的产物归集。
+///
+/// 常量与顶层函数共用同一套闭包：差异只在可见表的值类型、种子节点和
+/// 「值里还有哪些引用」（[depsOf]）。
+Map<String, Set<String>> _referenceClosure<T>({
+  required Map<String, Map<String, (String, T)>> visible,
+  required List<(String, AstNode)> seeds,
+  required Iterable<String> Function(T) depsOf,
+}) {
+  final needed = <String, Set<String>>{};
+  final visited = <String>{};
+
+  void mark(String file, String name) {
+    final hit = visible[file]?[name];
+    if (hit == null) return;
+    final (owner, value) = hit;
+    if (!visited.add('$owner#$name')) return;
+    (needed[owner] ??= <String>{}).add(name);
+    for (final dep in depsOf(value)) {
+      mark(owner, dep);
+    }
+  }
+
+  for (final (file, node) in seeds) {
+    for (final name in _namesIn(node)) {
+      mark(file, name);
+    }
+  }
   return needed;
+}
+
+/// [node] 里出现的全部标识符名（与常量可见表求交用）。
+Iterable<String> _namesIn(AstNode node) {
+  final refs = _ConstRefCollector();
+  node.accept(refs);
+  return refs.names;
 }
 
 /// 常量引用收集器：声明 / 表达式里出现的全部标识符名，与常量可见表求交。

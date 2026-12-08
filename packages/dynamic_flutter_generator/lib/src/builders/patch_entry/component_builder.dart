@@ -227,15 +227,6 @@ class ComponentBuilder implements Builder {
         for (final d in e.$2.declarations.whereType<ClassDeclaration>())
           if (findAnnotation(d.metadata, 'PatchEntry') != null) (d, e.$2),
     ];
-    // 同库多个文件的 needed 集合合并到库根产物。
-    Set<String> unionFor(Map<String, Set<String>> byFile) {
-      final out = <String>{};
-      for (final p in libraryPaths) {
-        final v = byFile[p];
-        if (v != null) out.addAll(v);
-      }
-      return out;
-    }
 
     // 按「被引用」的类名集合补入根类：只有真的被**会产出的类**引用到的
     // 非注解类才产出（判据见 componentTranslationScope）。
@@ -278,11 +269,13 @@ class ComponentBuilder implements Builder {
       // 根文件的非注解类：被别的产物跨文件引用到时同样要产出（如
       // detail_pages.dart 的 MiniButton 被 orders_page.dart 的订单卡 `new`）。
       final rootScope = await componentTranslationScope(buildStep);
-      addNeededRoots(unionFor(rootScope.crossFileClasses));
+      addNeededRoots(
+        unionByLibraryPaths(libraryPaths, rootScope.crossFileClasses),
+      );
     } else {
       scope = await componentTranslationScope(buildStep);
       if (!libraryPaths.any(scope.reachableFiles.contains)) return;
-      final neededHere = unionFor(scope.neededClasses);
+      final neededHere = unionByLibraryPaths(libraryPaths, scope.neededClasses);
       addNeededRoots(neededHere);
       for (final d in unitMixins) {
         if (neededHere.contains(d.name.lexeme)) mixinDecls.add(d);
@@ -310,8 +303,10 @@ class ComponentBuilder implements Builder {
       // 只写**被其它产物引用到**的常量（scope.neededConsts，与类同一套符号级
       // 判据）：没人引用的数据文件不产出空壳产物（如 main.dart 里只被同文件
       // 宿主代码使用的私有常量）。
-      final neededConsts = unionFor(scope!.neededConsts);
-      final neededFunctions = unionFor(scope.neededFunctions);
+      final neededConsts =
+          unionByLibraryPaths(libraryPaths, scope!.neededConsts);
+      final neededFunctions =
+          unionByLibraryPaths(libraryPaths, scope.neededFunctions);
       if (neededConsts.isEmpty && neededFunctions.isEmpty) return;
       final constResolver = buildTopLevelConstResolver(
         parsed.unit,
@@ -368,8 +363,10 @@ class ComponentBuilder implements Builder {
     };
     final neededFunctions = scope == null
         ? allFunctionNames
-        : unionFor(scope.neededFunctions);
-    final neededConsts = scope == null ? null : unionFor(scope.neededConsts);
+        : unionByLibraryPaths(libraryPaths, scope.neededFunctions);
+    final neededConsts = scope == null
+        ? null
+        : unionByLibraryPaths(libraryPaths, scope.neededConsts);
     final constResolver = buildTopLevelConstResolver(
       parsed.unit,
       inputId.path,

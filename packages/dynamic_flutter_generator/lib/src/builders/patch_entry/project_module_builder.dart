@@ -179,18 +179,13 @@ String? renderProjectPackageFile(
   if (libraryRootPathOf(unit, sourceFile) != sourceFile) return null;
   final libraryUnits = libraryUnitsOf(unit, sourceFile);
   final libraryPaths = {for (final e in libraryUnits) e.$1};
-  Set<String> unionFor(Map<String, Set<String>> byFile) {
-    final out = <String>{};
-    for (final p in libraryPaths) {
-      final v = byFile[p];
-      if (v != null) out.addAll(v);
-    }
-    return out;
-  }
 
-  final neededClassesHere = unionFor(emittedScope.neededClasses);
-  final neededConstsHere = unionFor(emittedScope.neededConsts);
-  final neededFunctionsHere = unionFor(emittedScope.neededFunctions);
+  final neededClassesHere =
+      unionByLibraryPaths(libraryPaths, emittedScope.neededClasses);
+  final neededConstsHere =
+      unionByLibraryPaths(libraryPaths, emittedScope.neededConsts);
+  final neededFunctionsHere =
+      unionByLibraryPaths(libraryPaths, emittedScope.neededFunctions);
   final table = buildClassTable(unit, sourceFile);
   final consts = buildTopLevelConstResolver(
     unit,

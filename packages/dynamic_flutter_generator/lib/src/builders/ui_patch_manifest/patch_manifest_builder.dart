@@ -19,6 +19,7 @@ import 'package:crypto/crypto.dart';
 import 'package:glob/glob.dart';
 
 import '../shared/artifact_protocol.dart';
+import '../shared/paths.dart';
 
 /// patch 协议版本：**产物 JS 与宿主 Dart 之间的契约版本**（元素实例
 /// `__element` / 描述 `element: true` / `__delegate` / `factory` / `itemBuilder` / 句柄信封
@@ -121,10 +122,10 @@ class PatchManifestBuilder implements Builder {
     for (final entry in sources.entries) {
       final deps = <String>[];
       for (final m in _importFromRe.allMatches(entry.value)) {
-        deps.add(_normalize(entry.key, m.group(1)!));
+        deps.add(productJoin(entry.key, m.group(1)!));
       }
       for (final m in _sideEffectImportRe.allMatches(entry.value)) {
-        deps.add(_normalize(entry.key, m.group(1)!));
+        deps.add(productJoin(entry.key, m.group(1)!));
       }
       edges[entry.key] = deps;
     }
@@ -160,21 +161,6 @@ class PatchManifestBuilder implements Builder {
     for (final node in sources.keys) {
       if ((state[node] ?? unvisited) == unvisited) dfs(node);
     }
-  }
-
-  /// 把产物内的相对 import 解析成 patch 根下的相对路径。
-  String _normalize(String from, String rel) {
-    final segs = from.split('/');
-    if (segs.isNotEmpty) segs.removeLast();
-    for (final part in rel.split('/')) {
-      if (part.isEmpty || part == '.') continue;
-      if (part == '..') {
-        if (segs.isNotEmpty) segs.removeLast();
-      } else {
-        segs.add(part);
-      }
-    }
-    return segs.join('/');
   }
 
   /// `import { A } from 'x'` / `export { A } from 'x'`（含 namespace 形式）。
