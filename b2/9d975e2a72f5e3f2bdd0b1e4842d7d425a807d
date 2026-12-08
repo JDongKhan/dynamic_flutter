@@ -1,0 +1,26 @@
+example/patch/manifest.json
+  h_7886559d21515a 4
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/analysis/component_scope.dart
+  h_7886559d21515a 436-451,527,534,544,554,558-564,607-640,643,647,650,655-656,663-669
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/component_builder.dart
+  h_7886559d21515a 272-274,278,306-309,366-369
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/project_module_builder.dart
+  h_7886559d21515a 183-188
+packages/dynamic_flutter_generator/lib/src/builders/patch_entry/translator/js_translator.dart
+  h_7886559d21515a 663-667,673,689-707,1989,2084-2085,2087-2088
+packages/dynamic_flutter_generator/lib/src/builders/ui_patch_manifest/patch_manifest_builder.dart
+  h_7886559d21515a 22,125,128
+packages/dynamic_flutter_generator/lib/src/builders/ui_widget/widget_module_builder.dart
+  h_7886559d21515a 231-243,263
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "b29d975e2a72f5e3f2bdd0b1e4842d7d425a807d",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
