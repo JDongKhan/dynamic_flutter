@@ -1,9 +1,9 @@
 {
   "name": "flutter_hot_example",
   "protocol": "0.14.3",
-  "buildTime": "2026-12-08T15:27:42.775692",
+  "buildTime": "2026-12-08T15:51:47.420523",
   "resources": {
-    "flutter.js": "c7f18fad8b4321584d7922b8b95be02d0739e8bb303b165bb2d4a6ce44b0250c",
+    "flutter.js": "ad965b1c28ef477a401b73ece59069891eb37989cb4196374835a0f93655dbe9",
     "packages/NoteObject.js": "fe4979061aa512bdb248478385a7f2aeda4236a2adb5cacc776aa308a8f5689c",
     "packages/bloc.js": "017a4e15bcdd0af921486f508705b2f936fd7ff57e2c787b092edfd4f9751270",
     "packages/dio.js": "e07db4b4645590cf9b72c8530c0ef817f06cbe9f0323093f49bae37b8be0b730",

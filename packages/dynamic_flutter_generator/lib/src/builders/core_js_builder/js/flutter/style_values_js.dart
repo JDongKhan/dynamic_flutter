@@ -24,6 +24,25 @@ const String styleValuesJsSource = r'''
     return 0;
   }
 
+  // 纯具名参值类的公共载体：按原名拷贝非空 props，toJSON 直出同名非空字段。
+  // TextStyle / ButtonStyle / DecorationImage / 栅格代理都是这个形态（协议键
+  // `__pos` 不进入字段）；需要自定义 toJSON 的子类只需覆写 toJSON。
+  class __PropsCarrier {
+    constructor(props) {
+      props = props || {};
+      for (var k in props) {
+        if (k !== '__pos' && props[k] != null) { this[k] = props[k]; }
+      }
+    }
+    toJSON() {
+      var j = {};
+      for (var k in this) {
+        if (this[k] != null) { j[k] = this[k]; }
+      }
+      return j;
+    }
+  }
+
   // ----- 边距 ---------------------------------------------------------------
   // 宿主协议：{left, top, right, bottom}（layout_from_json.edgeInsetsFromJson）。
   export class EdgeInsets {
@@ -241,24 +260,9 @@ const String styleValuesJsSource = r'''
   // 常量在类外赋值：Android 旧版 QuickJS 的静态字段 TDZ 限制。
   TextScaler.noScaling = new TextScaler(null);
 
-  export class TextStyle {
-    constructor(props) {
-      props = props || {};
-      // TextStyle 的构造参数全是具名参（源码里没有位置参、也没有命名构造），
-      // 产物只可能下发 Dart 实参本身，不存在 `__pos` / `factory` 这类协议键，
-      // 因此按原名直接拷贝，不做协议键过滤。
-      for (var k in props) {
-        if (props[k] != null) { this[k] = props[k]; }
-      }
-    }
-    toJSON() {
-      var j = {};
-      for (var k in this) {
-        if (this[k] != null) { j[k] = this[k]; }
-      }
-      return j;
-    }
-  }
+  // TextStyle 的构造参数全是具名参（源码里没有位置参、也没有命名构造），
+  // 产物只可能下发 Dart 实参本身，不存在 `__pos` / `factory` 这类协议键。
+  export class TextStyle extends __PropsCarrier {}
 
   // ----- 形状 ---------------------------------------------------------------
   // 宿主协议：shapeFromJson → {kind:'rounded'|'stadium'|'circle'|'beveled'|
@@ -316,13 +320,7 @@ const String styleValuesJsSource = r'''
     toJSON() { return this.url; }
   }
 
-  export class DecorationImage {
-    constructor(props) {
-      props = props || {};
-      for (var k in props) {
-        if (k !== '__pos' && props[k] != null) { this[k] = props[k]; }
-      }
-    }
+  export class DecorationImage extends __PropsCarrier {
     toJSON() {
       var j = { source: this.image };
       if (this.fit != null) { j.fit = this.fit; }
@@ -406,21 +404,7 @@ const String styleValuesJsSource = r'''
 
   // ----- 栅格代理 -----------------------------------------------------------
   // 宿主协议：键名与 Dart 构造具名实参同名（scroll_controller_bridge 直接读）。
-  class __GridDelegate {
-    constructor(props) {
-      props = props || {};
-      for (var k in props) {
-        if (k !== '__pos' && props[k] != null) { this[k] = props[k]; }
-      }
-    }
-    toJSON() {
-      var j = {};
-      for (var k in this) {
-        if (this[k] != null) { j[k] = this[k]; }
-      }
-      return j;
-    }
-  }
+  class __GridDelegate extends __PropsCarrier {}
   export class SliverGridDelegateWithFixedCrossAxisCount extends __GridDelegate {
     constructor(props) {
       super(__positionalArgs(props, ['crossAxisCount', 'mainAxisSpacing',
@@ -460,22 +444,8 @@ const String styleValuesJsSource = r'''
   // ----- 按钮样式 -----------------------------------------------------------
   // 宿主协议：buttonStyleFromJson 直取同名字段（padding / minimumSize / side /
   // shape / textStyle 等由各自类 toJSON 递归）。
-  export class ButtonStyle {
-    constructor(props) {
-      props = props || {};
-      // 与 TextStyle 同理：构造参数全是具名参，直接按原名拷贝。
-      for (var k in props) {
-        if (props[k] != null) { this[k] = props[k]; }
-      }
-    }
-    toJSON() {
-      var j = {};
-      for (var k in this) {
-        if (this[k] != null) { j[k] = this[k]; }
-      }
-      return j;
-    }
-  }
+  // 与 TextStyle 同理：构造参数全是具名参，由 __PropsCarrier 按原名拷贝。
+  export class ButtonStyle extends __PropsCarrier {}
 
   // ----- 状态属性对象（ButtonStyle 等字段的 WidgetStateProperty）-------------
   // Dart 侧 `WidgetStatePropertyAll<T>` = 所有状态同一个值；`WidgetStateProperty<T>`

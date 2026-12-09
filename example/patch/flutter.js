@@ -3059,24 +3059,31 @@ export class MethodChannel {
   }
 }
 
+// 宿主回调结果折叠：同步 / 异步统一成 `{value}` 或 `{__mcError}`（invokeAwait
+// 会把异常折叠为 null，无法区分，故包装放在 JS 侧）。MethodChannel 与
+// BasicMessageChannel 两个片段共用（同在 flutter.js 作用域）。
+function __channelHandlerResult(fn) {
+  var out;
+  try {
+    out = fn();
+  } catch (e) {
+    return { __mcError: String(e) };
+  }
+  if (out && typeof out.then === 'function') {
+    return out.then(
+    function (v) { return { value: v === undefined ? null : v }; },
+    function (e) { return { __mcError: String(e) }; });
+  }
+  return { value: out === undefined ? null : out };
+}
+
 // 把 Dart 侧的 `(MethodCall call) async {…}` 形态还原成 JS 可执行函数：
 // 宿主传 [method, arguments]，这里装箱成 `{method, arguments}`（MethodCall
-// 的两个公开字段），同步 / 异步结果统一折成 `{value}` 或 `{__mcError}`。
+// 的两个公开字段）。
 function __methodChannelHandlerWrapper(handler) {
   return function (method, args) {
     var call = { method: method, arguments: args };
-    var out;
-    try {
-      out = handler(call);
-    } catch (e) {
-      return { __mcError: String(e) };
-    }
-    if (out && typeof out.then === 'function') {
-      return out.then(
-      function (v) { return { value: v === undefined ? null : v }; },
-      function (e) { return { __mcError: String(e) }; });
-    }
-    return { value: out === undefined ? null : out };
+    return __channelHandlerResult(function () { return handler(call); });
   };
 }
 
@@ -3132,22 +3139,12 @@ export class BasicMessageChannel {
   }
 }
 
-// 回调结果同样折成 `{value}` / `{__mcError}`：宿主据此区分正常返回与抛错，
-// 后者转 PlatformException 交给原生。
+// 回调结果折成 `{value}` / `{__mcError}`：宿主据此区分正常返回与抛错，
+// 后者转 PlatformException 交给原生。归一化复用 MethodChannel 片段定义的
+// __channelHandlerResult（两者同属 flutter.js，methodChannel 先发射）。
 function __basicMessageHandlerWrapper(handler) {
   return function (message) {
-    var out;
-    try {
-      out = handler(message);
-    } catch (e) {
-      return { __mcError: String(e) };
-    }
-    if (out && typeof out.then === 'function') {
-      return out.then(
-      function (v) { return { value: v === undefined ? null : v }; },
-      function (e) { return { __mcError: String(e) }; });
-    }
-    return { value: out === undefined ? null : out };
+    return __channelHandlerResult(function () { return handler(message); });
   };
 }
 
@@ -7551,6 +7548,25 @@ function __singleValue(props) {
   return 0;
 }
 
+// 纯具名参值类的公共载体：按原名拷贝非空 props，toJSON 直出同名非空字段。
+// TextStyle / ButtonStyle / DecorationImage / 栅格代理都是这个形态（协议键
+// `__pos` 不进入字段）；需要自定义 toJSON 的子类只需覆写 toJSON。
+class __PropsCarrier {
+  constructor(props) {
+    props = props || {};
+    for (var k in props) {
+      if (k !== '__pos' && props[k] != null) { this[k] = props[k]; }
+    }
+  }
+  toJSON() {
+    var j = {};
+    for (var k in this) {
+      if (this[k] != null) { j[k] = this[k]; }
+    }
+    return j;
+  }
+}
+
 // ----- 边距 ---------------------------------------------------------------
 // 宿主协议：{left, top, right, bottom}（layout_from_json.edgeInsetsFromJson）。
 export class EdgeInsets {
@@ -7768,24 +7784,9 @@ export class TextScaler {
 // 常量在类外赋值：Android 旧版 QuickJS 的静态字段 TDZ 限制。
 TextScaler.noScaling = new TextScaler(null);
 
-export class TextStyle {
-  constructor(props) {
-    props = props || {};
-    // TextStyle 的构造参数全是具名参（源码里没有位置参、也没有命名构造），
-    // 产物只可能下发 Dart 实参本身，不存在 `__pos` / `factory` 这类协议键，
-    // 因此按原名直接拷贝，不做协议键过滤。
-    for (var k in props) {
-      if (props[k] != null) { this[k] = props[k]; }
-    }
-  }
-  toJSON() {
-    var j = {};
-    for (var k in this) {
-      if (this[k] != null) { j[k] = this[k]; }
-    }
-    return j;
-  }
-}
+// TextStyle 的构造参数全是具名参（源码里没有位置参、也没有命名构造），
+// 产物只可能下发 Dart 实参本身，不存在 `__pos` / `factory` 这类协议键。
+export class TextStyle extends __PropsCarrier {}
 
 // ----- 形状 ---------------------------------------------------------------
 // 宿主协议：shapeFromJson → {kind:'rounded'|'stadium'|'circle'|'beveled'|
@@ -7843,13 +7844,7 @@ export class NetworkImage {
   toJSON() { return this.url; }
 }
 
-export class DecorationImage {
-  constructor(props) {
-    props = props || {};
-    for (var k in props) {
-      if (k !== '__pos' && props[k] != null) { this[k] = props[k]; }
-    }
-  }
+export class DecorationImage extends __PropsCarrier {
   toJSON() {
     var j = { source: this.image };
     if (this.fit != null) { j.fit = this.fit; }
@@ -7933,21 +7928,7 @@ export class Float64List {
 
 // ----- 栅格代理 -----------------------------------------------------------
 // 宿主协议：键名与 Dart 构造具名实参同名（scroll_controller_bridge 直接读）。
-class __GridDelegate {
-  constructor(props) {
-    props = props || {};
-    for (var k in props) {
-      if (k !== '__pos' && props[k] != null) { this[k] = props[k]; }
-    }
-  }
-  toJSON() {
-    var j = {};
-    for (var k in this) {
-      if (this[k] != null) { j[k] = this[k]; }
-    }
-    return j;
-  }
-}
+class __GridDelegate extends __PropsCarrier {}
 export class SliverGridDelegateWithFixedCrossAxisCount extends __GridDelegate {
   constructor(props) {
     super(__positionalArgs(props, ['crossAxisCount', 'mainAxisSpacing',
@@ -7987,22 +7968,8 @@ export class AlwaysScrollableScrollPhysics extends __ScrollPhysics {
 // ----- 按钮样式 -----------------------------------------------------------
 // 宿主协议：buttonStyleFromJson 直取同名字段（padding / minimumSize / side /
 // shape / textStyle 等由各自类 toJSON 递归）。
-export class ButtonStyle {
-  constructor(props) {
-    props = props || {};
-    // 与 TextStyle 同理：构造参数全是具名参，直接按原名拷贝。
-    for (var k in props) {
-      if (props[k] != null) { this[k] = props[k]; }
-    }
-  }
-  toJSON() {
-    var j = {};
-    for (var k in this) {
-      if (this[k] != null) { j[k] = this[k]; }
-    }
-    return j;
-  }
-}
+// 与 TextStyle 同理：构造参数全是具名参，由 __PropsCarrier 按原名拷贝。
+export class ButtonStyle extends __PropsCarrier {}
 
 // ----- 状态属性对象（ButtonStyle 等字段的 WidgetStateProperty）-------------
 // Dart 侧 `WidgetStatePropertyAll<T>` = 所有状态同一个值；`WidgetStateProperty<T>`

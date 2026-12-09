@@ -131,29 +131,10 @@ void registerTabWidgets(JsWidgetRegistry r) {
     final onTap = c.on1<int>('onTap');
 
     Widget build(TabController? controller, {Key? key}) {
-      if (c.str('factory') == 'secondary') {
-        return TabBar.secondary(
-          key: key,
-          controller: controller,
-          tabs: tabs,
-          isScrollable: isScrollable,
-          padding: padding,
-          indicatorColor: indicatorColor,
-          indicatorWeight: indicatorWeight,
-          indicatorSize: indicatorSize,
-          dividerColor: dividerColor,
-          dividerHeight: dividerHeight,
-          labelColor: labelColor,
-          labelStyle: labelStyle,
-          labelPadding: labelPadding,
-          unselectedLabelColor: unselectedLabelColor,
-          unselectedLabelStyle: unselectedLabelStyle,
-          tabAlignment: tabAlignment,
-          physics: physics,
-          onTap: onTap,
-        );
-      }
-      return TabBar(
+      // 普通 / secondary 两个构造的参数完全一致，只差工厂。
+      final create =
+          c.str('factory') == 'secondary' ? TabBar.secondary : TabBar.new;
+      return create(
         key: key,
         controller: controller,
         tabs: tabs,

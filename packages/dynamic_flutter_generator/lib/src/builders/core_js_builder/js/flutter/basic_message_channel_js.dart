@@ -66,22 +66,12 @@ const String basicMessageChannelJsSource = r'''
     }
   }
 
-  // 回调结果同样折成 `{value}` / `{__mcError}`：宿主据此区分正常返回与抛错，
-  // 后者转 PlatformException 交给原生。
+  // 回调结果折成 `{value}` / `{__mcError}`：宿主据此区分正常返回与抛错，
+  // 后者转 PlatformException 交给原生。归一化复用 MethodChannel 片段定义的
+  // __channelHandlerResult（两者同属 flutter.js，methodChannel 先发射）。
   function __basicMessageHandlerWrapper(handler) {
     return function (message) {
-      var out;
-      try {
-        out = handler(message);
-      } catch (e) {
-        return { __mcError: String(e) };
-      }
-      if (out && typeof out.then === 'function') {
-        return out.then(
-          function (v) { return { value: v === undefined ? null : v }; },
-          function (e) { return { __mcError: String(e) }; });
-      }
-      return { value: out === undefined ? null : out };
+      return __channelHandlerResult(function () { return handler(message); });
     };
   }
 ''';

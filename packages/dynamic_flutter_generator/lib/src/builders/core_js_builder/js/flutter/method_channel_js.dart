@@ -77,24 +77,31 @@ const String methodChannelJsSource = r'''
     }
   }
 
+  // 宿主回调结果折叠：同步 / 异步统一成 `{value}` 或 `{__mcError}`（invokeAwait
+  // 会把异常折叠为 null，无法区分，故包装放在 JS 侧）。MethodChannel 与
+  // BasicMessageChannel 两个片段共用（同在 flutter.js 作用域）。
+  function __channelHandlerResult(fn) {
+    var out;
+    try {
+      out = fn();
+    } catch (e) {
+      return { __mcError: String(e) };
+    }
+    if (out && typeof out.then === 'function') {
+      return out.then(
+        function (v) { return { value: v === undefined ? null : v }; },
+        function (e) { return { __mcError: String(e) }; });
+    }
+    return { value: out === undefined ? null : out };
+  }
+
   // 把 Dart 侧的 `(MethodCall call) async {…}` 形态还原成 JS 可执行函数：
   // 宿主传 [method, arguments]，这里装箱成 `{method, arguments}`（MethodCall
-  // 的两个公开字段），同步 / 异步结果统一折成 `{value}` 或 `{__mcError}`。
+  // 的两个公开字段）。
   function __methodChannelHandlerWrapper(handler) {
     return function (method, args) {
       var call = { method: method, arguments: args };
-      var out;
-      try {
-        out = handler(call);
-      } catch (e) {
-        return { __mcError: String(e) };
-      }
-      if (out && typeof out.then === 'function') {
-        return out.then(
-          function (v) { return { value: v === undefined ? null : v }; },
-          function (e) { return { __mcError: String(e) }; });
-      }
-      return { value: out === undefined ? null : out };
+      return __channelHandlerResult(function () { return handler(call); });
     };
   }
 ''';

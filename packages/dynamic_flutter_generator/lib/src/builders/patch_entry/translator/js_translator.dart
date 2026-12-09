@@ -4782,6 +4782,36 @@ bool _switchExpressionNeedsPatternPath(SwitchExpression e) {
   return false;
 }
 
+/// 把 guarded pattern 编译成 case 条件 IIFE，并返回模式绑定的变量名。
+///
+/// 编译期临时把绑定写进 [scope] 后恢复：绑定最终放在外层 `let`（switch 语句）
+/// 还是临时加入作用域（switch 表达式）由调用方决定。
+({String condition, List<String> names})? _guardedPatternCondition(
+  GuardedPattern gp,
+  FieldScope scope,
+  Map<String, ClassInfo> classes,
+) {
+  final p = _PatternPlan();
+  final scopeBefore = {...scope.localVars};
+  if (!_compilePatternWithGuard(
+    gp.pattern,
+    gp.whenClause?.expression,
+    p,
+    scope,
+    classes,
+  )) {
+    scope.localVars
+      ..clear()
+      ..addAll(scopeBefore);
+    return null;
+  }
+  if (gp.whenClause == null) p.lines.add('return true;');
+  scope.localVars
+    ..clear()
+    ..addAll(scopeBefore);
+  return (condition: '(() => { ${p.lines.join(' ')} })()', names: p.names);
+}
+
 /// 模式 switch 语句 → **原生 JS `switch`**（`switch (true)` + case 条件 IIFE）。
 ///
 /// JS 的 `case` 只能做常量比较，模式匹配 / `when` 守卫用条件表达：把每个 case
@@ -4826,27 +4856,10 @@ String? _patternSwitchStatementJs(
     String? cond;
     var names = const <String>[];
     if (member is SwitchPatternCase) {
-      final gp = member.guardedPattern;
-      final p = _PatternPlan();
-      final scopeBefore = {...scope.localVars};
-      if (!_compilePatternWithGuard(
-        gp.pattern,
-        gp.whenClause?.expression,
-        p,
-        scope,
-        classes,
-      )) {
-        scope.localVars
-          ..clear()
-          ..addAll(scopeBefore);
-        return null;
-      }
-      if (gp.whenClause == null) p.lines.add('return true;');
-      scope.localVars
-        ..clear()
-        ..addAll(scopeBefore);
-      cond = '(() => { ${p.lines.join(' ')} })()';
-      names = p.names;
+      final r = _guardedPatternCondition(member.guardedPattern, scope, classes);
+      if (r == null) return null;
+      cond = r.condition;
+      names = r.names;
     } else if (member is SwitchCase) {
       final v = exprToJs(member.expression, scope, classes);
       if (v == null) return null;
@@ -4933,30 +4946,17 @@ String? _patternSwitchExpressionJs(
   final namesByArm = <List<String>>[];
   final values = <String>[];
   for (final c in e.cases) {
-    final gp = c.guardedPattern;
-    final p = _PatternPlan();
+    final r = _guardedPatternCondition(c.guardedPattern, scope, classes);
+    if (r == null) return null;
     final scopeBefore = {...scope.localVars};
-    if (!_compilePatternWithGuard(
-      gp.pattern,
-      gp.whenClause?.expression,
-      p,
-      scope,
-      classes,
-    )) {
-      scope.localVars
-        ..clear()
-        ..addAll(scopeBefore);
-      return null;
-    }
-    if (gp.whenClause == null) p.lines.add('return true;');
-    scope.localVars.addAll(p.names);
+    scope.localVars.addAll(r.names);
     final v = rhsToJs(c.expression, scope, classes);
     scope.localVars
       ..clear()
       ..addAll(scopeBefore);
     if (v == null) return null;
-    conds.add('(() => { ${p.lines.join(' ')} })()');
-    namesByArm.add(p.names);
+    conds.add(r.condition);
+    namesByArm.add(r.names);
     values.add(v);
   }
   final allNames = <String>{for (final n in namesByArm) ...n};
