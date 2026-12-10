@@ -1,0 +1,22 @@
+meituan/lib/base/mp_js_ui_widget.dart
+  h_7886559d21515a 26-47,53-74,88-95
+packages/dynamic_flutter/lib/src/js_ui/js_ui_widget.dart
+  h_7886559d21515a 70-103,184-185,188,225,329-337,349-352,613,649-652,655-669
+packages/dynamic_flutter/lib/src/utils/patch_http.dart
+  h_7886559d21515a 24-26,30,33,37,46,58,68-72
+packages/dynamic_flutter/lib/src/utils/patch_update_strategy.dart
+  h_7886559d21515a 27,45-48,155-158
+packages/dynamic_flutter/lib/src/utils/remote_asset_loader.dart
+  h_7886559d21515a 324-325,336-339,356-359,495-496,517,544
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "4ee448aff1580b4d9e5fef5aeff8b068d22b7fd9",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
