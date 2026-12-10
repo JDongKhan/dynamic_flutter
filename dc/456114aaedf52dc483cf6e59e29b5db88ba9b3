@@ -1,0 +1,24 @@
+meituan/lib/base/address_sheet_route.dart
+  h_7886559d21515a 11,31,34
+meituan/lib/base/app_routes.dart
+  h_7886559d21515a 13,60
+meituan/lib/base/mp_js_ui_widget.dart
+  h_7886559d21515a 1-47
+meituan/lib/base/mp_tab_host_impl.dart
+  h_7886559d21515a 6,25
+meituan/lib/base/shell_host.dart
+  h_7886559d21515a 12,69
+packages/dynamic_flutter/lib/src/js_ui/js_ui_widget.dart
+  h_7886559d21515a 59,98-103,514-515
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "dc456114aaedf52dc483cf6e59e29b5db88ba9b3",
+  "prompts": {},
+  "humans": {
+    "h_7886559d21515a": {
+      "author": "jindong.wang <wherefromforyou_5@163.com>"
+    }
+  }
+}
