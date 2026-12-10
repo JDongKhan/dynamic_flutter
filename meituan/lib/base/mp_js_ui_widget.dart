@@ -23,17 +23,55 @@ class MpJsUiWidget extends JsUiWidget {
         );
 }
 
-/// 补丁 zip 从 GitHub Pages 下载，转圈下方提示网络需可达。
-Widget _buildLoading(BuildContext context) {
-  return const Material(
+/// 补丁 zip 从 GitHub Pages 下载，加载框中展示文件下载进度。
+Widget _buildLoading(BuildContext context, JsUiLoadProgress progress) {
+  final ThemeData theme = Theme.of(context);
+  final int? percent = progress.percent;
+  final int? received = progress.receivedBytes;
+  final int? total = progress.totalBytes;
+
+  final String title;
+  if (progress.isDownloading) {
+    title = percent == null ? '正在下载补丁包' : '正在下载补丁包 $percent%';
+  } else {
+    title = '正在加载页面资源';
+  }
+
+  String? downloaded;
+  if (received != null && total != null) {
+    downloaded = '${_formatBytes(received)} / ${_formatBytes(total)}';
+  } else if (received != null && received > 0) {
+    downloaded = _formatBytes(received);
+  }
+
+  return Material(
     color: Colors.white,
     child: Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          CircularProgressIndicator(),
-          SizedBox(height: 16),
-          Padding(
+          CircularProgressIndicator(value: progress.fraction),
+          const SizedBox(height: 16),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: const Color(0xFF333333),
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          if (downloaded != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              downloaded,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: const Color(0xFF999999),
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          const Padding(
             padding: EdgeInsets.symmetric(horizontal: 24),
             child: Text(
               '请保证您的网络能正常访问 GitHub',
@@ -45,6 +83,14 @@ Widget _buildLoading(BuildContext context) {
       ),
     ),
   );
+}
+
+String _formatBytes(int bytes) {
+  if (bytes >= 1024 * 1024) {
+    return '${(bytes / 1024 / 1024).toStringAsFixed(1)} MB';
+  }
+  if (bytes >= 1024) return '${(bytes / 1024).toStringAsFixed(1)} KB';
+  return '$bytes B';
 }
 
 /// 首次加载失败：标明出错环节、错误类型，并给出重新加载入口。

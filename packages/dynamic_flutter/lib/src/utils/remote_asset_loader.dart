@@ -321,7 +321,8 @@ class RemoteAssetLoader {
       String? entryPath,
       JsPatchPolicy policy = JsPatchPolicy.fresh,
       void Function(JsPatchBundle bundle)? onRefreshed,
-      void Function(Object error, StackTrace stackTrace)? onError}) async {
+      void Function(Object error, StackTrace stackTrace)? onError,
+      void Function(int receivedBytes, int? totalBytes)? onDownloadProgress}) async {
     if (!_bootScanDone) {
       _bootScanDone = true;
       try {
@@ -332,7 +333,10 @@ class RemoteAssetLoader {
     }
     if (policy == JsPatchPolicy.fresh) {
       return _download(url,
-          component: component, entryPath: entryPath, onError: onError);
+          component: component,
+          entryPath: entryPath,
+          onError: onError,
+          onDownloadProgress: onDownloadProgress);
     }
     // 有完整缓存 → 先把它交给页面，网络校验挪到后台。
     try {
@@ -349,7 +353,10 @@ class RemoteAssetLoader {
       JsLog.debug('remote asset cache probe failed: $url -> $e');
     }
     return _download(url,
-        component: component, entryPath: entryPath, onError: onError);
+        component: component,
+        entryPath: entryPath,
+        onError: onError,
+        onDownloadProgress: onDownloadProgress);
   }
 
   /// 把暂存的新补丁（`<root>.pending`）立即换上并返回新 bundle。
@@ -485,7 +492,8 @@ class RemoteAssetLoader {
       {String? component,
       String? entryPath,
       bool stageOnly = false,
-      void Function(Object error, StackTrace stackTrace)? onError}) async {
+      void Function(Object error, StackTrace stackTrace)? onError,
+      void Function(int receivedBytes, int? totalBytes)? onDownloadProgress}) async {
     void report(Object error, [StackTrace? stackTrace]) {
       onError?.call(error, stackTrace ?? StackTrace.current);
     }
@@ -506,6 +514,7 @@ class RemoteAssetLoader {
           localRoot: root,
           localVersion: cached?.version,
           hasLocalCache: cached != null,
+          onDownloadProgress: onDownloadProgress,
         ));
       } catch (e) {
         // 检测失败不阻塞：有缓存继续用缓存，没有则尝试原始地址。
@@ -532,7 +541,7 @@ class RemoteAssetLoader {
           report(JsPatchLoadFailure('配置缺失', '补丁更新策略没有返回下载地址：$url'));
           return _fallback(root, url, existing, 'no download url');
         }
-        final fetched = await fetchBytes(target);
+        final fetched = await fetchBytes(target, onProgress: onDownloadProgress);
         bytes = fetched.$1;
         lastModified ??= fetched.$2;
       }

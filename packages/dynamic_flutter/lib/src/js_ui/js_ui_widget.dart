@@ -67,6 +67,40 @@ class JsUiLoadError {
   final StackTrace? stackTrace;
 }
 
+/// 首页资源下载进度（加载态可据此展示文件下载百分比）。
+class JsUiLoadProgress {
+  const JsUiLoadProgress({this.receivedBytes, this.totalBytes});
+
+  /// 已下载字节数；尚未开始下载时为 null。
+  final int? receivedBytes;
+
+  /// 总字节数；服务端未返回 Content-Length 时为 null。
+  final int? totalBytes;
+
+  /// 0~1 的下载比例；总大小未知 / 尚未开始时为 null。
+  double? get fraction {
+    final total = totalBytes;
+    final received = receivedBytes;
+    if (received == null || total == null || total <= 0) return null;
+    return (received / total).clamp(0.0, 1.0).toDouble();
+  }
+
+  /// 0~100 的整数百分比；无法计算时为 null。
+  int? get percent {
+    final fraction = this.fraction;
+    return fraction == null ? null : (fraction * 100).round();
+  }
+
+  /// 是否已经进入下载阶段（有字节进度）。
+  bool get isDownloading => receivedBytes != null;
+}
+
+/// 自定义加载态的构建器。
+typedef JsUiLoadingBuilder = Widget Function(
+  BuildContext context,
+  JsUiLoadProgress progress,
+);
+
 /// 自定义加载失败视图的构建器。
 typedef JsUiLoadErrorBuilder = Widget Function(
   BuildContext context,
@@ -147,9 +181,11 @@ class JsUiWidget extends StatefulWidget {
 
   /// 自定义加载态（首次进入与页面级重载时显示）。
   ///
+  /// [JsUiLoadProgress] 会带上补丁包下载的字节进度（服务端未返回
+  /// Content-Length 时总数为 null）；首次进入 / 非下载阶段进度为 null。
   /// 为 null 时使用内置加载视图（白色背景 + 居中转圈）。传入后**整体替换**
   /// 内置视图，背景 / 布局 / 尺寸由调用方自行决定。
-  final WidgetBuilder? loadingBuilder;
+  final JsUiLoadingBuilder? loadingBuilder;
 
   /// 自定义加载失败视图（首次加载失败时显示）。
   ///
@@ -186,6 +222,7 @@ class JsUiWidgetState extends State<JsUiWidget> {
 
   String? _rootId;
   JsUiLoadError? _error;
+  JsUiLoadProgress _loadProgress = const JsUiLoadProgress();
   bool _loading = true;
 
   /// JS 侧根是否已经 mount 成功。props 更新只在 mount 之后下发；
@@ -289,6 +326,15 @@ class JsUiWidgetState extends State<JsUiWidget> {
             patchError = error;
             patchStack = stackTrace;
           },
+          onDownloadProgress: (receivedBytes, totalBytes) {
+            if (!mounted || _bootSuperseded(token) || !_loading) return;
+            setState(() {
+              _loadProgress = JsUiLoadProgress(
+                receivedBytes: receivedBytes,
+                totalBytes: totalBytes,
+              );
+            });
+          },
         );
         if (_bootSuperseded(token)) return;
         if (bundle == null) {
@@ -299,6 +345,10 @@ class JsUiWidgetState extends State<JsUiWidget> {
             );
           }
           throw StateError('远程补丁加载失败（需 http(s):// zip）：$realAsset');
+        }
+        // 下载已结束，后续是解压 / 运行时初始化：进度条回到不确定态。
+        if (_loadProgress.isDownloading && mounted && _loading) {
+          setState(() => _loadProgress = const JsUiLoadProgress());
         }
         // 包版本记入内存：与内存中已加载的版本不一致 → 清空模块缓存与运行时
         // 标记，下一次 ensureJsUiRuntime 会重新求值 runtime.js，loadModule 会
@@ -560,6 +610,7 @@ class JsUiWidgetState extends State<JsUiWidget> {
     _teardownJsRoot(reportLeaks: false);
     _rootId = null;
     _error = null;
+    _loadProgress = const JsUiLoadProgress();
     _loading = true;
     _buildTime = null;
     _leakBaseline = null;
@@ -595,10 +646,27 @@ class JsUiWidgetState extends State<JsUiWidget> {
     }
     if (_loading || _rootId == null) {
       final loadingBuilder = widget.loadingBuilder;
-      if (loadingBuilder != null) return loadingBuilder(context);
+      if (loadingBuilder != null) {
+        return loadingBuilder(context, _loadProgress);
+      }
+      final fraction = _loadProgress.fraction;
       return Material(
         color: Colors.white,
-        child: const Center(child: CircularProgressIndicator()),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircularProgressIndicator(value: fraction),
+              if (fraction != null) ...[
+                const SizedBox(height: 12),
+                Text(
+                  '${_loadProgress.percent}%',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
+            ],
+          ),
+        ),
       );
     }
     // 根结点是唯一的「真实内容」；任何调试叠加层都必须满足两点，否则会顶掉

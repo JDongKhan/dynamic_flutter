@@ -21,14 +21,20 @@ const int patchMaxDownloadBytes = 50 * 1024 * 1024;
 const int patchMaxApiBytes = 2 * 1024 * 1024;
 
 /// 读完响应体（带体积上限）；声明长度或实际读取超过 [maxBytes] 时抛错。
+///
+/// [onProgress] 会先回调 `(0, 总字节数)`（服务端未给 Content-Length 时总数为
+/// null），随后每读到一个数据块回调一次累计字节数。
 Future<Uint8List> readResponseBytes(
   HttpClientResponse response, {
   int maxBytes = patchMaxDownloadBytes,
+  void Function(int receivedBytes, int? totalBytes)? onProgress,
 }) async {
   final declared = response.contentLength;
+  final total = declared >= 0 ? declared : null;
   if (declared > maxBytes) {
     throw StateError('响应体过大（$declared bytes，上限 $maxBytes）');
   }
+  onProgress?.call(0, total);
   final builder = BytesBuilder(copy: false);
   var received = 0;
   await response.forEach((chunk) {
@@ -37,6 +43,7 @@ Future<Uint8List> readResponseBytes(
       throw StateError('响应体超过 $maxBytes bytes');
     }
     builder.add(chunk);
+    onProgress?.call(received, total);
   }).timeout(patchHttpTimeout);
   return builder.takeBytes();
 }
@@ -48,6 +55,7 @@ Future<(Uint8List, String?)> fetchBytes(
   String url, {
   Map<String, String> headers = const {},
   int maxBytes = patchMaxDownloadBytes,
+  void Function(int receivedBytes, int? totalBytes)? onProgress,
 }) async {
   final client = HttpClient();
   try {
@@ -57,7 +65,11 @@ Future<(Uint8List, String?)> fetchBytes(
     if (response.statusCode != HttpStatus.ok) {
       throw HttpException('HTTP ${response.statusCode}: $url', uri: Uri.parse(url));
     }
-    final bytes = await readResponseBytes(response, maxBytes: maxBytes);
+    final bytes = await readResponseBytes(
+      response,
+      maxBytes: maxBytes,
+      onProgress: onProgress,
+    );
     return (bytes, response.headers.value(HttpHeaders.lastModifiedHeader));
   } finally {
     client.close(force: true);

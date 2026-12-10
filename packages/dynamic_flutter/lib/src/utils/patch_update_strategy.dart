@@ -24,6 +24,7 @@ class JsPatchUpdateRequest {
     this.localRoot,
     this.localVersion,
     this.hasLocalCache = false,
+    this.onDownloadProgress,
   });
 
   /// 页面配置的补丁地址（已剥离 query，指向 zip）。
@@ -41,6 +42,10 @@ class JsPatchUpdateRequest {
 
   /// 本地是否已有完整可用的解压产物。
   final bool hasLocalCache;
+
+  /// 下载 zip 时的字节进度回调；策略在读取响应体时透传给
+  /// [readResponseBytes]（由加载器填入，仅供展示）。
+  final void Function(int receivedBytes, int? totalBytes)? onDownloadProgress;
 }
 
 /// 一次更新检测的结果。
@@ -147,7 +152,10 @@ class JsUrlPatchUpdateStrategy extends JsPatchUpdateStrategy {
           uri: uri,
         );
       }
-      final bytes = await readResponseBytes(resp);
+      final bytes = await readResponseBytes(
+        resp,
+        onProgress: request.onDownloadProgress,
+      );
       return JsPatchUpdateResult(
         hasUpdate: true,
         downloadUrl: request.sourceUrl,
