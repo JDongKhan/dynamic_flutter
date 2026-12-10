@@ -1,9 +1,9 @@
 {
   "versionName": "1.0.0",
-  "versionCode": "3",
+  "versionCode": "4",
   "fileName": "meituan-macos.zip",
-  "sizeBytes": 24868292,
-  "builtAt": "2026-12-01T10:54:33Z",
-  "commit": "5d9a360",
+  "sizeBytes": 24900008,
+  "builtAt": "2026-12-10T02:35:49Z",
+  "commit": "38c77d2",
   "versionCodeFrom": "pubspec"
 }
