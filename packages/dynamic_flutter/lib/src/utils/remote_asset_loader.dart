@@ -79,6 +79,23 @@ class JsPatchBundle {
   final String? updateContent;
 }
 
+/// 补丁包加载失败的可展示分类（作为 [RemoteAssetLoader.load] 的 `onError` 值）。
+///
+/// 网络 / HTTP / 超时等异常直接透传原始异常类型；只有补丁包自身内容问题
+/// （非 zip、入口缺失、协议不兼容等）用本类携带便于展示的类型标签。
+class JsPatchLoadFailure implements Exception {
+  const JsPatchLoadFailure(this.type, this.message);
+
+  /// 面向用户的类型标签，如「补丁包无效」「入口缺失」。
+  final String type;
+
+  /// 具体原因（含 URL / 入口路径等定位信息）。
+  final String message;
+
+  @override
+  String toString() => message;
+}
+
 /// 网络补丁包加载器：`http(s)://` 开头的 jsAsset → 下载 zip → 校验格式 →
 /// 解压到 `<document>/dynamic_flutter/<urlHash>/`（URL 哈希即本地唯一路径）。
 ///
@@ -303,7 +320,8 @@ class RemoteAssetLoader {
       {String? component,
       String? entryPath,
       JsPatchPolicy policy = JsPatchPolicy.fresh,
-      void Function(JsPatchBundle bundle)? onRefreshed}) async {
+      void Function(JsPatchBundle bundle)? onRefreshed,
+      void Function(Object error, StackTrace stackTrace)? onError}) async {
     if (!_bootScanDone) {
       _bootScanDone = true;
       try {
@@ -313,7 +331,8 @@ class RemoteAssetLoader {
       }
     }
     if (policy == JsPatchPolicy.fresh) {
-      return _download(url, component: component, entryPath: entryPath);
+      return _download(url,
+          component: component, entryPath: entryPath, onError: onError);
     }
     // 有完整缓存 → 先把它交给页面，网络校验挪到后台。
     try {
@@ -329,7 +348,8 @@ class RemoteAssetLoader {
     } catch (e) {
       JsLog.debug('remote asset cache probe failed: $url -> $e');
     }
-    return _download(url, component: component, entryPath: entryPath);
+    return _download(url,
+        component: component, entryPath: entryPath, onError: onError);
   }
 
   /// 把暂存的新补丁（`<root>.pending`）立即换上并返回新 bundle。
@@ -462,7 +482,14 @@ class RemoteAssetLoader {
   /// 存在 + 条目安全 + 大小上限）再 rename 原子替换旧目录——任何一步失败，
   /// 旧缓存完好无损，可降级回退。
   static Future<JsPatchBundle?> _download(String url,
-      {String? component, String? entryPath, bool stageOnly = false}) async {
+      {String? component,
+      String? entryPath,
+      bool stageOnly = false,
+      void Function(Object error, StackTrace stackTrace)? onError}) async {
+    void report(Object error, [StackTrace? stackTrace]) {
+      onError?.call(error, stackTrace ?? StackTrace.current);
+    }
+
     try {
       final root = await localRootFor(url);
       // 本地已有解压产物（无更新复用 / 各失败分支降级回退共用）。
@@ -502,6 +529,7 @@ class RemoteAssetLoader {
       if (bytes == null) {
         final target = decision.downloadUrl;
         if (target == null || target.isEmpty) {
+          report(JsPatchLoadFailure('配置缺失', '补丁更新策略没有返回下载地址：$url'));
           return _fallback(root, url, existing, 'no download url');
         }
         final fetched = await fetchBytes(target);
@@ -513,6 +541,7 @@ class RemoteAssetLoader {
           bytes[0] != 0x50 ||
           bytes[1] != 0x4B) {
         JsLog.error('remote asset is not a zip: $url');
+        report(JsPatchLoadFailure('补丁包无效', '下载内容不是合法的 zip 补丁包：$url'));
         return _fallback(root, url, existing, 'bad zip');
       }
       final archive = ZipDecoder().decodeBytes(bytes);
@@ -550,6 +579,8 @@ class RemoteAssetLoader {
           JsLog.error(
               'remote asset zip entry not found ($entryPath / $component): $url');
           tmp.deleteSync(recursive: true);
+          report(JsPatchLoadFailure(
+              '入口缺失', '补丁包内没有入口（${entryPath ?? component ?? '未知'}）：$url'));
           return _fallback(root, url, existing, 'entry not found');
         }
         // 记录新的 Last-Modified（随临时目录一起原子替换过去），下次协商用。
@@ -570,6 +601,7 @@ class RemoteAssetLoader {
           if (stagedBundle == null) {
             staged.deleteSync(recursive: true);
             JsLog.warn('暂存补丁协议不兼容，丢弃：$url');
+            report(JsPatchLoadFailure('协议不兼容', '补丁包协议与本 App 不兼容：$url'));
             return _fallback(root, url, entry, 'staged protocol mismatch');
           }
           // 下到的和正在用的一样（服务端每次 200 但内容没变）→ 丢掉暂存、
@@ -593,13 +625,18 @@ class RemoteAssetLoader {
         tmp.renameSync(root);
         if (old.existsSync()) old.deleteSync(recursive: true);
         JsLog.log('remote bundle loaded (fresh): $url -> $entry');
-        return _bundle(entry, root,
+        final bundle = _bundle(entry, root,
             fresh: true, updateContent: decision.content);
+        if (bundle == null) {
+          report(JsPatchLoadFailure('协议不兼容', '补丁包协议与本 App 不兼容：$url'));
+        }
+        return bundle;
       } catch (_) {
         if (tmp.existsSync()) tmp.deleteSync(recursive: true);
         rethrow;
       }
-    } catch (e) {
+    } catch (e, s) {
+      report(e, s);
       JsLog.error('remote asset load failed: $url -> $e', error: e);
       // 网络异常（含超时 / 坏 zip / 解压失败）时回退本地旧缓存（有且完整才用）。
       try {

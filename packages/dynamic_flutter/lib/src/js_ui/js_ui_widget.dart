@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +25,54 @@ import 'ui_fallback.dart';
 // 补丁加载策略（[JsUiWidget.patchPolicy] 的类型）随本文件一起对外暴露：
 // 调用方通常只 import dynamic_flutter.dart，不必再单独引 utils 路径。
 export '../utils/remote_asset_loader.dart'
-    show JsPatchPolicy, JsPatchBundle;
+    show JsPatchPolicy, JsPatchBundle, JsPatchLoadFailure;
+
+/// 首次加载失败的环节（[JsUiLoadError.stage]）。
+enum JsUiLoadStage {
+  parseConfig('解析页面配置'),
+  loadPatch('加载补丁包'),
+  loadRuntime('初始化运行时'),
+  loadModule('加载页面模块'),
+  mountComponent('挂载页面组件');
+
+  const JsUiLoadStage(this.label);
+
+  /// 面向用户的环节名。
+  final String label;
+}
+
+/// 首次加载失败的诊断信息（交给 [JsUiWidget.errorBuilder] 展示）。
+class JsUiLoadError {
+  const JsUiLoadError({
+    required this.stage,
+    required this.type,
+    required this.message,
+    this.error,
+    this.stackTrace,
+  });
+
+  /// 出错的环节。
+  final JsUiLoadStage stage;
+
+  /// 面向用户的错误类型（如「网络不可达」「补丁包无效」）。
+  final String type;
+
+  /// 具体错误信息（含定位细节）。
+  final String message;
+
+  /// 原始异常，便于调用方自行判断。
+  final Object? error;
+
+  /// 原始堆栈。
+  final StackTrace? stackTrace;
+}
+
+/// 自定义加载失败视图的构建器。
+typedef JsUiLoadErrorBuilder = Widget Function(
+  BuildContext context,
+  JsUiLoadError error,
+  VoidCallback onRetry,
+);
 
 /// JS-UI 页面的宿主入口。
 ///
@@ -57,6 +106,7 @@ class JsUiWidget extends StatefulWidget {
     this.patchPolicy = JsPatchPolicy.fresh,
     this.confirmPatchUpdate = false,
     this.loadingBuilder,
+    this.errorBuilder,
   });
 
   /// 补丁入口 JS（asset 路径或 http(s):// zip 网络补丁）。
@@ -101,6 +151,12 @@ class JsUiWidget extends StatefulWidget {
   /// 内置视图，背景 / 布局 / 尺寸由调用方自行决定。
   final WidgetBuilder? loadingBuilder;
 
+  /// 自定义加载失败视图（首次加载失败时显示）。
+  ///
+  /// 回调带上出错环节、错误类型、具体原因与重试入口；为 null 时使用内置
+  /// 错误视图。有缓存时的后台更新失败不会进入这里（不阻塞页面）。
+  final JsUiLoadErrorBuilder? errorBuilder;
+
   @override
   State<JsUiWidget> createState() => JsUiWidgetState();
 }
@@ -129,7 +185,7 @@ class JsUiWidgetState extends State<JsUiWidget> {
   String? _patchUrl;
 
   String? _rootId;
-  String? _error;
+  JsUiLoadError? _error;
   bool _loading = true;
 
   /// JS 侧根是否已经 mount 成功。props 更新只在 mount 之后下发；
@@ -188,6 +244,7 @@ class JsUiWidgetState extends State<JsUiWidget> {
 
   Future<void> _boot({bool allowBundleSwitch = true}) async {
     final token = ++_bootToken;
+    var stage = JsUiLoadStage.parseConfig;
     try {
       // 运行时骨架不在这里注入：runtime.js 在补丁包内（需要 localRoot 才知道
       // 从哪读），由 loadModule 在求值任何模块之前自动加载（见下面 loadModule）。
@@ -216,6 +273,10 @@ class JsUiWidgetState extends State<JsUiWidget> {
       // localRoot 只由「网络包解压」产生：asset 场景为 null（直接按 asset 读）。
       String? localRoot;
       if (RemoteAssetLoader.isRemote(realAsset)) {
+        // 记录补丁包失败的真实原因（网络 / HTTP / 包内容异常），供错误视图展示。
+        Object? patchError;
+        StackTrace? patchStack;
+        stage = JsUiLoadStage.loadPatch;
         final bundle = await RemoteAssetLoader.load(
           realAsset,
           component: component,
@@ -224,9 +285,19 @@ class JsUiWidgetState extends State<JsUiWidget> {
           onRefreshed: widget.patchPolicy == JsPatchPolicy.autoRefresh
               ? _onPatchRefreshed
               : null,
+          onError: (error, stackTrace) {
+            patchError = error;
+            patchStack = stackTrace;
+          },
         );
         if (_bootSuperseded(token)) return;
         if (bundle == null) {
+          if (patchError != null) {
+            Error.throwWithStackTrace(
+              patchError!,
+              patchStack ?? StackTrace.current,
+            );
+          }
           throw StateError('远程补丁加载失败（需 http(s):// zip）：$realAsset');
         }
         // 包版本记入内存：与内存中已加载的版本不一致 → 清空模块缓存与运行时
@@ -265,11 +336,13 @@ class JsUiWidgetState extends State<JsUiWidget> {
       _entryJsAsset = entry;
       // 运行时就绪 → 入口模块。入口模块的 import 会递归加载它依赖的
       // flutter.js / 能力模块，求值顺序由 import 图保证。
+      stage = JsUiLoadStage.loadRuntime;
       await _manager.ensureJsUiRuntime(
         localRoot: localRoot,
         moduleAsset: _entryJsAsset,
       );
       if (_bootSuperseded(token)) return;
+      stage = JsUiLoadStage.loadModule;
       await _manager.loadModule(_entryJsAsset, localRoot: localRoot);
       if (_bootSuperseded(token)) return;
       // 模块加载**汇总成一条**：连带依赖常有几十个（model/xxx.js、flutter.js…），
@@ -287,6 +360,7 @@ class JsUiWidgetState extends State<JsUiWidget> {
       // 挂载必须用 evaluateOrThrow：JS 侧 `component not found`（典型是 patch.zip
       // 陈旧 / 组件名拼错）时 evaluate 只记日志，root 永不下发 → 页面一直转圈。
       // 抛出来才能落进下面的 catch，进错误兜底视图。
+      stage = JsUiLoadStage.mountComponent;
       _manager.evaluateOrThrow(
         '__jsui.mountRoot(${jsonEncode(_pageKey)}, ${jsonEncode(_entryJsAsset)}, '
         '${jsonEncode(component)}, '
@@ -297,12 +371,18 @@ class JsUiWidgetState extends State<JsUiWidget> {
       // boot 期间可能又发生了版本切换：以当前代次为准（本页已是新版本）。
       JsRuntimeSwitchCoordinator.instance.markPageBooted(_pageKey);
       if (mounted && _loading) setState(() => _loading = false);
-    } catch (e) {
+    } catch (e, s) {
       if (_bootSuperseded(token)) return;
-      JsLog.error('js_ui boot failed: $e', error: e);
+      JsLog.error('js_ui boot failed: $e', error: e, stackTrace: s);
       if (!mounted) return;
       setState(() {
-        _error = '$e';
+        _error = JsUiLoadError(
+          stage: stage,
+          type: _errorTypeOf(e),
+          message: '$e',
+          error: e,
+          stackTrace: s,
+        );
         _loading = false;
       });
     } finally {
@@ -507,8 +587,11 @@ class JsUiWidgetState extends State<JsUiWidget> {
       type: 'page',
       owner: 'JsUiWidgetState.build',
     );
-    if (_error != null) {
-      return _JsLoadErrorView(message: _error!, onRetry: _retry);
+    final error = _error;
+    if (error != null) {
+      final errorBuilder = widget.errorBuilder;
+      if (errorBuilder != null) return errorBuilder(context, error, _retry);
+      return _JsLoadErrorView(error: error, onRetry: _retry);
     }
     if (_loading || _rootId == null) {
       final loadingBuilder = widget.loadingBuilder;
@@ -543,6 +626,18 @@ class JsUiWidgetState extends State<JsUiWidget> {
   /// 用户主动重试，允许按本页补丁源重新判定版本切换。
   void _retry() =>
       _reloadFromScratch(reason: '加载失败后重试', allowBundleSwitch: true);
+
+  /// 把异常映射成面向用户的错误类型；无法识别时退回异常类名。
+  static String _errorTypeOf(Object error) {
+    if (error is JsPatchLoadFailure) return error.type;
+    if (error is SocketException) return '网络不可达';
+    if (error is TimeoutException) return '请求超时';
+    if (error is HttpException) return 'HTTP 请求失败';
+    if (error is FormatException) return '数据格式错误';
+    if (error is JsEvalException) return 'JS 执行失败';
+    if (error is StateError) return '状态异常';
+    return error.runtimeType.toString();
+  }
 }
 
 /// 弹层内容的宿主入口：把**已经存在的一份独立 [JsUiStore]** 渲染成 widget 树。
@@ -643,12 +738,13 @@ class _JsUiContentState extends State<JsUiContent> {
 /// JS 补丁加载失败的兜底视图。
 ///
 /// 自带 [Material]（不依赖祖先提供 Material/DefaultTextStyle——缺省时会退化成
-/// 无主题的默认文字样式，落得又大又糙），按当前主题排版：图标 + 标题 + 说明 +
-/// 错误详情（单独成块、等宽小字、整体可滚动），而不是把整段错误串直接铺满屏幕。
+/// 无主题的默认文字样式，落得又大又糙），按当前主题排版：图标 + 标题 +
+/// 出错环节 / 错误类型 + 错误详情（单独成块、等宽小字、整体可滚动），
+/// 而不是把整段错误串直接铺满屏幕。
 class _JsLoadErrorView extends StatelessWidget {
-  const _JsLoadErrorView({required this.message, this.onRetry});
+  const _JsLoadErrorView({required this.error, this.onRetry});
 
-  final String message;
+  final JsUiLoadError error;
   final VoidCallback? onRetry;
 
   @override
@@ -672,7 +768,7 @@ class _JsLoadErrorView extends StatelessWidget {
                 Icon(Icons.cloud_off_rounded, size: 56, color: scheme.error),
                 const SizedBox(height: 16),
                 Text(
-                  'JS 组件加载失败',
+                  '页面加载失败',
                   textAlign: TextAlign.center,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
@@ -680,7 +776,7 @@ class _JsLoadErrorView extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '页面补丁资源不可用，请确认资源已打包或重新下发。',
+                  '出错环节：${error.stage.label} · 错误类型：${error.type}',
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: scheme.onSurfaceVariant,
@@ -694,7 +790,7 @@ class _JsLoadErrorView extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    message,
+                    error.message,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: scheme.onSurfaceVariant,
                       fontFamily: 'monospace',
