@@ -5,11 +5,11 @@
 /// 把当前 tab 同步进去。
 library;
 
-import 'package:dynamic_flutter/dynamic_flutter.dart';
 import 'package:flutter/material.dart';
 
 import '../pages/main_shell.dart';
 import 'app_navigator.dart';
+import 'mp_js_ui_widget.dart';
 import 'patch_config.dart';
 import 'route_mode_service.dart';
 
@@ -66,13 +66,10 @@ class _ShellHostState extends State<ShellHost> {
         final useJs =
             RouteModeService.instance.modeFor('/') == RouteModeService.modeJs;
         if (useJs) {
-          return JsUiWidget(
+          return MpJsUiWidget(
             key: ValueKey<String>('main-shell-js-$revision'),
             jsAsset: patchUrl('MainShell', 'pages/main_shell.js'),
             params: {'active': _active},
-            showBuildTime: true,
-            patchPolicy: patchPolicy,
-            confirmPatchUpdate: true,
           );
         }
         return MainShell(active: _active);

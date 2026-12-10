@@ -7,10 +7,10 @@
 /// 所以新增 / 删除页面只需要改配置（+ 可选的一次原生注册），不用动这个文件。
 library;
 
-import 'package:dynamic_flutter/dynamic_flutter.dart';
 import 'package:flutter/material.dart';
 
 import 'app_navigator.dart';
+import 'mp_js_ui_widget.dart';
 import 'native_pages.dart';
 import 'patch_config.dart';
 import 'route_config.dart';
@@ -57,12 +57,9 @@ Route<dynamic>? appOnGenerateRoute(RouteSettings settings) {
     debugPrint('[route] $effective -> js');
     return MaterialPageRoute<void>(
       settings: settings,
-      builder: (_) => JsUiWidget(
+      builder: (_) => MpJsUiWidget(
         jsAsset: patchUrl(spec.component, spec.entry),
         params: _jsParams(query),
-        showBuildTime: true,
-        patchPolicy: patchPolicy,
-        confirmPatchUpdate: true,
       ),
     );
   }

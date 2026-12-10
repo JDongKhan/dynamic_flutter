@@ -8,6 +8,7 @@ library;
 import 'package:dynamic_flutter/dynamic_flutter.dart';
 import 'package:flutter/material.dart';
 
+import 'mp_js_ui_widget.dart';
 import 'patch_config.dart';
 
 /// 打开地址选择弹层；返回选中下标，取消 / 关闭返回 null。
@@ -27,11 +28,10 @@ Future<int?> openAddressSheetRoute(dynamic addresses, int selected) async {
         elevation: 0,
         insetPadding: EdgeInsets.zero,
         alignment: Alignment.bottomCenter,
-        child: JsUiWidget(
+        child: MpJsUiWidget(
           jsAsset: patchUrl('AddressSheet', 'pages/address_sheet.js'),
           params: {'addresses': addresses, 'selected': selected},
-          patchPolicy: patchPolicy,
-          confirmPatchUpdate: true,
+          showBuildTime: false,
         ),
       ),
     ),

@@ -56,6 +56,7 @@ class JsUiWidget extends StatefulWidget {
     this.showBuildTime = false,
     this.patchPolicy = JsPatchPolicy.fresh,
     this.confirmPatchUpdate = false,
+    this.loadingBuilder,
   });
 
   /// 补丁入口 JS（asset 路径或 http(s):// zip 网络补丁）。
@@ -93,6 +94,12 @@ class JsUiWidget extends StatefulWidget {
   /// 「稍后」则暂存包留到下次启动（等价 [JsPatchPolicy.nextLaunch]）。
   /// false：下载完直接刷新（旧行为）。发布包建议 true。
   final bool confirmPatchUpdate;
+
+  /// 自定义加载态（首次进入与页面级重载时显示）。
+  ///
+  /// 为 null 时使用内置加载视图（白色背景 + 居中转圈）。传入后**整体替换**
+  /// 内置视图，背景 / 布局 / 尺寸由调用方自行决定。
+  final WidgetBuilder? loadingBuilder;
 
   @override
   State<JsUiWidget> createState() => JsUiWidgetState();
@@ -504,6 +511,8 @@ class JsUiWidgetState extends State<JsUiWidget> {
       return _JsLoadErrorView(message: _error!, onRetry: _retry);
     }
     if (_loading || _rootId == null) {
+      final loadingBuilder = widget.loadingBuilder;
+      if (loadingBuilder != null) return loadingBuilder(context);
       return Material(
         color: Colors.white,
         child: const Center(child: CircularProgressIndicator()),
@@ -1297,4 +1306,3 @@ class _JsLazyItemHostState extends State<_JsLazyItemHost> {
     return _renderStoreNode(widget.store, root, widget.pageKey, context);
   }
 }
-
