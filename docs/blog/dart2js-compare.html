@@ -175,7 +175,7 @@ p{margin:0 0 1em}
       <a class="back" href="tech-blog.html#lang">↗ 语言翻译能力总览</a>
     </div>
   </nav>
-  <div class="side-foot"><span>protocol 0.13.0</span><span>MIT</span></div>
+  <div class="side-foot"><span>protocol 0.14.3</span><span>MIT</span></div>
 </aside>
 <div class="scrim" id="scrim" aria-hidden="true"></div>
 
@@ -256,7 +256,7 @@ count = count + <span class="n">1</span>;</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">let</span> name = <span class="s">&quot;Ada&quot;</span>;
+      <pre><code><span class="k">const</span> name = <span class="s">&quot;Ada&quot;</span>;
 <span class="k">const</span> limit = <span class="n">100</span>;
 <span class="k">let</span> count = <span class="n">0</span>;
 
@@ -278,8 +278,8 @@ count = count + <span class="n">1</span>;</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">let</span> user = <span class="s">&quot;Ada&quot;</span>;
-<span class="k">let</span> msg = <span class="s">&quot;Hi, &quot;</span> + user + <span class="s">&quot; (&quot;</span> + user.length + <span class="s">&quot;)&quot;</span>;</code></pre>
+      <pre><code><span class="k">const</span> user = <span class="s">&quot;Ada&quot;</span>;
+<span class="k">const</span> msg = <span class="s">&quot;Hi, &quot;</span> + user + <span class="s">&quot; (&quot;</span> + user.length + <span class="s">&quot;)&quot;</span>;</code></pre>
     </div>
   </div>
 </article>
@@ -298,9 +298,9 @@ count = count + <span class="n">1</span>;</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">let</span> q = <span class="k">Math</span>.trunc(<span class="n">7</span> / <span class="n">2</span>);
-<span class="k">let</span> r = <span class="n">7</span> % <span class="n">2</span>;
-<span class="k">let</span> area = width * height;</code></pre>
+      <pre><code><span class="k">const</span> q = <span class="k">Math</span>.trunc(<span class="n">7</span> / <span class="n">2</span>);
+<span class="k">const</span> r = <span class="n">7</span> % <span class="n">2</span>;
+<span class="k">const</span> area = width * height;</code></pre>
     </div>
   </div>
 </article>
@@ -319,11 +319,12 @@ count = count + <span class="n">1</span>;</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">const</span> paint = ((_t) =&gt; {
+      <pre><code><span class="k">const</span> paint = (() =&gt; {
+  <span class="k">const</span> _t = <span class="k">new</span> Paint({});
   _t.color = Colors.red;
   _t.strokeWidth = <span class="n">2</span>;
   <span class="k">return</span> _t;
-})(<span class="k">new</span> Paint());</code></pre>
+})();</code></pre>
     </div>
   </div>
 </article>
@@ -342,9 +343,9 @@ count = count + <span class="n">1</span>;</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">let</span> label = isAdult ? <span class="s">&quot;adult&quot;</span> : <span class="s">&quot;minor&quot;</span>;
-<span class="k">let</span> name = (user?.name) ?? <span class="s">&quot;guest&quot;</span>;
-<span class="k">let</span> ok = a &gt; <span class="n">0</span> &amp;&amp; b &gt; <span class="n">0</span>;</code></pre>
+      <pre><code><span class="k">const</span> label = isAdult ? <span class="s">&quot;adult&quot;</span> : <span class="s">&quot;minor&quot;</span>;
+<span class="k">const</span> name = user?.name ?? <span class="s">&quot;guest&quot;</span>;
+<span class="k">const</span> ok = a &gt; <span class="n">0</span> &amp;&amp; b &gt; <span class="n">0</span>;</code></pre>
     </div>
   </div>
 </article>
@@ -378,12 +379,12 @@ count = count + <span class="n">1</span>;</code></pre>
     </div>
   </div>
 </article>
-<article class="cmp" data-status="直译" data-search="as 类型断言 as 在 js 侧擦除（含类型参数）；需要运行时校验请显式写 is。 类型与空安全">
+<article class="cmp" data-status="扩展" data-search="as 类型断言 as 统一收敛为 __as 恒等入口；原值返回、类型名备查，需要运行时校验请显式写 is。 类型与空安全">
   <header class="cmp-head">
     <div class="cmp-title"><span class="cmp-no">02</span><h3>as 类型断言</h3></div>
-    <span class="tag green">直译</span>
+    <span class="tag violet">扩展</span>
   </header>
-  <p class="cmp-note">as 在 JS 侧擦除（含类型参数）；需要运行时校验请显式写 is。</p>
+  <p class="cmp-note">as 统一收敛为 <code>__as(x, "T")</code> 恒等入口：原值返回、类型名备查；需要运行时校验请显式写 is。</p>
   <div class="code-pair">
     <div class="code-pane">
       <div class="pane-head"><span class="lang">DART</span></div>
@@ -392,8 +393,8 @@ count = count + <span class="n">1</span>;</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">const</span> text = value;
-<span class="k">const</span> list = value;</code></pre>
+      <pre><code><span class="k">const</span> text = __as(value, <span class="s">&quot;String&quot;</span>);
+<span class="k">const</span> list = __as(value, <span class="s">&quot;List&lt;int&gt;&quot;</span>);</code></pre>
     </div>
   </div>
 </article>
@@ -412,9 +413,9 @@ count = count + <span class="n">1</span>;</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">let</span> city = user?.address?.city;
-<span class="k">let</span> first = list?.[<span class="n">0</span>];
-<span class="k">let</span> name = user?.getName();</code></pre>
+      <pre><code><span class="k">const</span> city = user?.address?.city;
+<span class="k">const</span> first = list?.[<span class="n">0</span>];
+<span class="k">const</span> name = user?.getName();</code></pre>
     </div>
   </div>
 </article>
@@ -432,8 +433,8 @@ list?[<span class="n">0</span>] = item;</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code>((_t) =&gt; { <span class="k">if</span> (_t != <span class="k">null</span>) _t.name = <span class="s">&quot;Ada&quot;</span>; })(user);
-((_t) =&gt; { <span class="k">if</span> (_t != <span class="k">null</span>) _t[<span class="n">0</span>] = item; })(list);</code></pre>
+      <pre><code>((__t) =&gt; { <span class="k">if</span> (__t != <span class="k">null</span>) __t.name = <span class="s">&quot;Ada&quot;</span>; })(user);
+((__t) =&gt; { <span class="k">if</span> (__t != <span class="k">null</span>) __t[<span class="n">0</span>] = item; })(list);</code></pre>
     </div>
   </div>
 </article>
@@ -473,9 +474,18 @@ name ??= <span class="s">&quot;guest&quot;</span>;
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">if</span> (value <span class="k">instanceof</span> User &amp;&amp; value.name != <span class="k">null</span> &amp;&amp; value.name.length &gt; <span class="n">0</span>) {
-  <span class="k">const</span> name = value.name;
-  <span class="k">console</span>.log(name);
+      <pre><code>{
+  <span class="k">const</span> __v0 = value;
+  <span class="k">let</span> name;
+  <span class="k">const</span> __ok = (() =&gt; {
+    <span class="k">if</span> (!(__v0 <span class="k">instanceof</span> User)) <span class="k">return</span> <span class="k">false</span>;
+    <span class="k">const</span> __v1 = __v0.name;
+    name = __v1;
+    <span class="k">return</span> (name.isNotEmpty);
+  })();
+  <span class="k">if</span> (__ok) {
+    <span class="k">console</span>.log(name);
+  }
 }</code></pre>
     </div>
   </div>
@@ -554,7 +564,7 @@ name ??= <span class="s">&quot;guest&quot;</span>;
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">for</span> (<span class="k">const</span> item <span class="k">of</span> items) {
+      <pre><code><span class="k">for</span> (<span class="k">let</span> item <span class="k">of</span> items) {
   <span class="k">console</span>.log(item.name);
 }</code></pre>
     </div>
@@ -640,8 +650,8 @@ name ??= <span class="s">&quot;guest&quot;</span>;
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
       <pre><code>outer:
-<span class="k">for</span> (<span class="k">const</span> row <span class="k">of</span> rows) {
-  <span class="k">for</span> (<span class="k">const</span> cell <span class="k">of</span> row) {
+<span class="k">for</span> (<span class="k">let</span> row <span class="k">of</span> rows) {
+  <span class="k">for</span> (<span class="k">let</span> cell <span class="k">of</span> row) {
     <span class="k">if</span> (cell == <span class="k">null</span>) <span class="k">continue</span> outer;
     <span class="k">console</span>.log(cell);
   }
@@ -735,7 +745,11 @@ list.add(<span class="n">4</span>);
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
       <pre><code><span class="k">const</span> names = users._map((u) =&gt; u.name).toList();
 <span class="k">const</span> adults = users.where((u) =&gt; u.age &gt;= <span class="n">18</span>); <span class="c">// LazyIterable</span>
-<span class="k">const</span> sorted = names._sort();
+<span class="k">const</span> sorted = (() =&gt; {
+  <span class="k">const</span> _t = names;
+  _t._sort();
+  <span class="k">return</span> _t;
+})();
 <span class="k">const</span> joined = sorted._join(<span class="s">&quot;,&quot;</span>);</code></pre>
     </div>
   </div>
@@ -853,7 +867,7 @@ ids.add(<span class="n">4</span>);
   ...(showBody ? [<span class="k">new</span> Body({})] : []),
   ...(() =&gt; {
     <span class="k">const</span> out = [];
-    <span class="k">for</span> (<span class="k">const</span> item <span class="k">of</span> items) out.push(<span class="k">new</span> Tile({ item }));
+    <span class="k">for</span> (<span class="k">let</span> item <span class="k">of</span> items) out.push(<span class="k">new</span> Tile({ item }));
     <span class="k">return</span> out;
   })(),
   ...extras,
@@ -881,19 +895,19 @@ ids.add(<span class="n">4</span>);
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">function</span> add(a, b) {
-  <span class="k">if</span> (b === <span class="k">undefined</span>) b = <span class="n">1</span>;
-  <span class="k">return</span> a + b;
-}</code></pre>
+      <pre><code><span class="k">const</span> add = (a, b) =&gt; {
+  b = (b === <span class="k">undefined</span>) ? <span class="n">1</span> : b;
+  <span class="k">return</span> (a + b);
+};</code></pre>
     </div>
   </div>
 </article>
-<article class="cmp" data-status="必须改写" data-search="具名参数与默认值 调用点把具名实参合并成尾参对象；定义侧用 __o 接住并解构。 函数与闭包">
+<article class="cmp" data-status="必须改写" data-search="具名参数与默认值 调用点把具名实参合并成尾参对象；定义侧用 __o 接住，逐参数取默认值。 函数与闭包">
   <header class="cmp-head">
     <div class="cmp-title"><span class="cmp-no">02</span><h3>具名参数与默认值</h3></div>
     <span class="tag cyan">必须改写</span>
   </header>
-  <p class="cmp-note">调用点把具名实参合并成尾参对象；定义侧用 __o 接住并解构。</p>
+  <p class="cmp-note">调用点把具名实参合并成尾参对象；定义侧用 <code>__o</code> 接住，逐参数取默认值。</p>
   <div class="code-pair">
     <div class="code-pane">
       <div class="pane-head"><span class="lang">DART</span></div>
@@ -905,21 +919,22 @@ greet(name: <span class="s">&#x27;Ada&#x27;</span>);</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">function</span> greet(__o) {
-  <span class="k">const</span> { name, prefix = <span class="s">&quot;Hi&quot;</span> } = __o || {};
+      <pre><code><span class="k">const</span> greet = (__o) =&gt; {
+  <span class="k">let</span> name = (__o &amp;&amp; __o.name !== <span class="k">undefined</span>) ? __o.name : <span class="k">null</span>;
+  <span class="k">let</span> prefix = (__o &amp;&amp; __o.prefix !== <span class="k">undefined</span>) ? __o.prefix : <span class="s">&quot;Hi&quot;</span>;
   <span class="k">console</span>.log(prefix + <span class="s">&quot;, &quot;</span> + name);
-}
+};
 
 greet({ name: <span class="s">&quot;Ada&quot;</span> });</code></pre>
     </div>
   </div>
 </article>
-<article class="cmp" data-status="注意" data-search="泛型方法 类型参数擦除；类型实参与具名实参共用尾参对象 typearguments。 函数与闭包">
+<article class="cmp" data-status="注意" data-search="泛型方法 类型参数擦除；定义侧追加 __ta 接住类型实参，纯位置实参调用时尾参对象无法承载、按擦除处理。 函数与闭包">
   <header class="cmp-head">
     <div class="cmp-title"><span class="cmp-no">03</span><h3>泛型方法</h3></div>
     <span class="tag amber">注意</span>
   </header>
-  <p class="cmp-note">类型参数擦除；类型实参与具名实参共用尾参对象 typeArguments。</p>
+  <p class="cmp-note">类型参数擦除；定义侧追加 <code>__ta</code> 接住类型实参，纯位置实参调用时尾参对象无法承载、按擦除处理（要与具名实参合并才下发 <code>typeArguments</code>）。</p>
   <div class="code-pair">
     <div class="code-pane">
       <div class="pane-head"><span class="lang">DART</span></div>
@@ -929,12 +944,9 @@ greet({ name: <span class="s">&quot;Ada&quot;</span> });</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">function</span> first(items, __ta) {
-  <span class="k">const</span> T = ((__ta &amp;&amp; __ta.typeArguments) || {})[<span class="s">&quot;T&quot;</span>];
-  <span class="k">return</span> items.first;
-}
+      <pre><code><span class="k">const</span> first = (items, __ta) =&gt; { <span class="k">return</span> items.first; };
 
-<span class="k">const</span> x = first([<span class="n">1</span>, <span class="n">2</span>], { typeArguments: { T: <span class="s">&quot;int&quot;</span> } });</code></pre>
+<span class="k">const</span> x = first([<span class="n">1</span>, <span class="n">2</span>]); <span class="c">// 纯位置实参：typeArguments 擦除</span></code></pre>
     </div>
   </div>
 </article>
@@ -973,10 +985,10 @@ greet({ name: <span class="s">&quot;Ada&quot;</span> });</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">function</span> factorial(n) {
-  <span class="k">const</span> f = (x) =&gt; x &lt;= <span class="n">1</span> ? <span class="n">1</span> : x * f(x - <span class="n">1</span>);
+      <pre><code><span class="k">const</span> factorial = (n) =&gt; {
+  <span class="k">const</span> f = (x) =&gt; { <span class="k">return</span> (x &lt;= <span class="n">1</span> ? <span class="n">1</span> : x * f(x - <span class="n">1</span>)); };
   <span class="k">return</span> f(n);
-}</code></pre>
+};</code></pre>
     </div>
   </div>
 </article>
@@ -1026,12 +1038,12 @@ Handler? onTap;</code></pre>
     <h2>类与对象</h2>
     <p>构造、命名构造、初始化列表、super、运算符重载、extension / mixin、枚举与泛型。</p>
   </div>
-  <article class="cmp" data-status="必须改写" data-search="class 与构造 所有构造统一收一个 args 对象；字段由 __applyprops 派生。 类与对象">
+  <article class="cmp" data-status="必须改写" data-search="class 与构造 有参构造统一收一个 args 对象；构造参数字段由 __applyprops 派生，无参构造为 constructor()。 类与对象">
   <header class="cmp-head">
     <div class="cmp-title"><span class="cmp-no">01</span><h3>class 与构造</h3></div>
     <span class="tag cyan">必须改写</span>
   </header>
-  <p class="cmp-note">所有构造统一收一个 args 对象；字段由 __applyProps 派生。</p>
+  <p class="cmp-note">有参构造统一收一个 args 对象；构造参数字段由 <code>__applyProps</code> 派生，无参构造为 <code>constructor()</code>。</p>
   <div class="code-pair">
     <div class="code-pane">
       <div class="pane-head"><span class="lang">DART</span></div>
@@ -1052,8 +1064,8 @@ Handler? onTap;</code></pre>
   }
 
   __applyProps(args) {
-    <span class="k">this</span>.x = args.x;
-    <span class="k">this</span>.y = args.y;
+    <span class="k">this</span>.x = (args &amp;&amp; args.x !== <span class="k">undefined</span>) ? args.x : <span class="n">0</span>;
+    <span class="k">this</span>.y = (args &amp;&amp; args.y !== <span class="k">undefined</span>) ? args.y : <span class="n">0</span>;
   }
 
   <span class="k">get</span> length() {
@@ -1086,10 +1098,15 @@ Handler? onTap;</code></pre>
       <pre><code><span class="k">class</span> Point {
   constructor(args) { <span class="k">this</span>.__applyProps(args); }
 
-  <span class="k">static</span> origin() { <span class="k">return</span> <span class="k">new</span> Point({}); }
+  <span class="k">static</span> origin(args) {
+    <span class="k">const</span> __o = <span class="k">new</span> Point(args);
+    __o.x = <span class="n">0</span>;
+    __o.y = <span class="n">0</span>;
+    <span class="k">return</span> __o;
+  }
 
   <span class="k">static</span> fromJson(j) {
-    <span class="k">return</span> <span class="k">new</span> Point({ x: __idx(j, <span class="s">&quot;x&quot;</span>), y: __idx(j, <span class="s">&quot;y&quot;</span>) });
+    <span class="k">return</span> <span class="k">new</span> Point({ <span class="s">&quot;x&quot;</span>: __nn(__idx(j, <span class="s">&quot;x&quot;</span>)), <span class="s">&quot;y&quot;</span>: __nn(__idx(j, <span class="s">&quot;y&quot;</span>)) });
   }
 }</code></pre>
     </div>
@@ -1115,19 +1132,22 @@ Handler? onTap;</code></pre>
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
       <pre><code><span class="k">class</span> Rect {
   constructor(args) {
-    <span class="k">this</span>.w = args.size;
-    <span class="k">this</span>.h = args.size;
+    <span class="k">const</span> size = args.size;
+    <span class="k">this</span>.w = <span class="n">0</span>;
+    <span class="k">this</span>.h = <span class="n">0</span>;
+    <span class="k">this</span>.w = size;
+    <span class="k">this</span>.h = size;
   }
 }</code></pre>
     </div>
   </div>
 </article>
-<article class="cmp" data-status="直译" data-search="getter / setter / static get / set 原样发射；static 成员挂类本身；私有字段保留下划线。 类与对象">
+<article class="cmp" data-status="注意" data-search="getter / setter / static get / set 原样发射；static 成员挂类本身，有初始化器的静态字段在类声明后赋值；私有字段保留下划线。 类与对象">
   <header class="cmp-head">
     <div class="cmp-title"><span class="cmp-no">04</span><h3>getter / setter / static</h3></div>
-    <span class="tag green">直译</span>
+    <span class="tag amber">注意</span>
   </header>
-  <p class="cmp-note">get / set 原样发射；static 成员挂类本身；私有字段保留下划线。</p>
+  <p class="cmp-note">get / set 原样发射；static 成员挂类本身；有初始化器的静态字段在类声明后赋值（避免 TDZ）；私有字段保留下划线。</p>
   <div class="code-pair">
     <div class="code-pane">
       <div class="pane-head"><span class="lang">DART</span></div>
@@ -1144,23 +1164,23 @@ Handler? onTap;</code></pre>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
       <pre><code><span class="k">class</span> Counter {
-  <span class="k">static</span> total = <span class="n">0</span>;
   constructor() { <span class="k">this</span>._value = <span class="n">0</span>; }
 
   <span class="k">get</span> value() { <span class="k">return</span> <span class="k">this</span>._value; }
   <span class="k">set</span> value(v) { <span class="k">this</span>._value = v; }
 
   <span class="k">static</span> reset() { Counter.total = <span class="n">0</span>; }
-}</code></pre>
+}
+Counter.total = <span class="n">0</span>;</code></pre>
     </div>
   </div>
 </article>
-<article class="cmp" data-status="注意" data-search="super 成员 继承链字段落 this.x；父类 getter / 方法保持 super.x；基类无 js 实现时告警。 类与对象">
+<article class="cmp" data-status="注意" data-search="super 成员 继承链字段读取落 this.x；父类 getter / 方法保持 super.x；字段写保持 super.x；基类无 js 实现时告警。 类与对象">
   <header class="cmp-head">
     <div class="cmp-title"><span class="cmp-no">05</span><h3>super 成员</h3></div>
     <span class="tag amber">注意</span>
   </header>
-  <p class="cmp-note">继承链字段落 this.x；父类 getter / 方法保持 super.x；基类无 JS 实现时告警。</p>
+  <p class="cmp-note">继承链字段读取落 <code>this.x</code>；父类 getter / 方法保持 <code>super.x</code>；字段写保持 <code>super.x</code>；基类无 JS 实现时告警。</p>
   <div class="code-pair">
     <div class="code-pane">
       <div class="pane-head"><span class="lang">DART</span></div>
@@ -1177,7 +1197,7 @@ Handler? onTap;</code></pre>
       <pre><code><span class="k">class</span> Child <span class="k">extends</span> Base {
   run() {
     <span class="k">super</span>.run();
-    <span class="k">this</span>.count = <span class="n">1</span>;
+    <span class="k">super</span>.count = <span class="n">1</span>;
   }
 }</code></pre>
     </div>
@@ -1204,7 +1224,11 @@ Handler? onTap;</code></pre>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
       <pre><code><span class="k">class</span> Vec {
-  constructor(args) { <span class="k">this</span>.x = args.x; }
+  constructor(args) { <span class="k">this</span>.__applyProps(args); }
+
+  __applyProps(args) {
+    <span class="k">this</span>.x = (args &amp;&amp; args.x !== <span class="k">undefined</span>) ? args.x : <span class="n">0</span>;
+  }
 
   __op$add(o) { <span class="k">return</span> <span class="k">new</span> Vec({ x: <span class="k">this</span>.x + o.x }); }
   __op$neg() { <span class="k">return</span> <span class="k">new</span> Vec({ x: -<span class="k">this</span>.x }); }
@@ -1231,8 +1255,11 @@ Handler? onTap;</code></pre>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
       <pre><code><span class="k">export</span> <span class="k">const</span> StringX = registerExtension(<span class="s">&quot;String&quot;</span>, (<span class="k">function</span> () {
+  <span class="s">&quot;use strict&quot;</span>;
   <span class="k">return</span> {
-    <span class="k">get</span> shout() { <span class="k">return</span> <span class="k">this</span>.toUpperCase() + <span class="s">&quot;!&quot;</span>; },
+    shout: { <span class="k">get</span>: <span class="k">function</span> () {
+        <span class="k">return</span> (<span class="k">this</span>.toUpperCase() + <span class="s">&quot;!&quot;</span>);
+      } },
   };
 })(), { id: <span class="s">&quot;lib/string_x.dart#StringX&quot;</span> });
 
@@ -1257,19 +1284,35 @@ Handler? onTap;</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">class</span> Logging {
-  log(msg) { <span class="k">console</span>.log(<span class="s">&quot;[log] &quot;</span> + msg); }
+      <pre><code><span class="c">// 模型 _Service_Logging（application 层）</span>
+<span class="k">class</span> _Service_Logging {
+  constructor() {
+  }
 }
 
-<span class="k">class</span> Service {}
-__mixinHard(Service, Logging);</code></pre>
+<span class="c">// 模型 Service</span>
+<span class="k">export</span> <span class="k">class</span> Service <span class="k">extends</span> _Service_Logging {
+  constructor(args) {
+    <span class="k">super</span>(args);
+  }
+}
+
+<span class="c">// 模型 Logging</span>
+<span class="k">export</span> <span class="k">class</span> Logging {
+  constructor() {
+  }
+  log(msg) {
+    <span class="k">console</span>.log(<span class="s">&quot;[log] &quot;</span> + msg);
+  }
+}
+__mixinHard(_Service_Logging, Logging);</code></pre>
     </div>
   </div>
 </article>
-<article class="cmp" data-status="注意" data-search="简单枚举 简单枚举产出 js 常量对象；增强枚举（带成员 / 构造实参）构建期告警跳过。 类与对象">
+<article class="cmp" data-status="必须改写" data-search="简单枚举 简单枚举产出 js 常量对象；增强枚举（带成员 / 构造实参）构建期告警跳过。 类与对象">
   <header class="cmp-head">
     <div class="cmp-title"><span class="cmp-no">09</span><h3>简单枚举</h3></div>
-    <span class="tag amber">注意</span>
+    <span class="tag cyan">必须改写</span>
   </header>
   <p class="cmp-note">简单枚举产出 JS 常量对象；增强枚举（带成员 / 构造实参）构建期告警跳过。</p>
   <div class="code-pair">
@@ -1282,21 +1325,43 @@ __mixinHard(Service, Logging);</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">const</span> Status = {
-  idle: __makeEnumValue(<span class="s">&quot;idle&quot;</span>, <span class="n">0</span>),
-  loading: __makeEnumValue(<span class="s">&quot;loading&quot;</span>, <span class="n">1</span>),
-  done: __makeEnumValue(<span class="s">&quot;done&quot;</span>, <span class="n">2</span>),
-  values: [<span class="c">/* ... */</span>],
-};</code></pre>
+      <pre><code><span class="k">export</span> <span class="k">const</span> Status = (<span class="k">function</span> () {
+  <span class="k">const</span> __enumValues = [];
+  <span class="k">function</span> __makeEnumValue(name, index) {
+    <span class="k">return</span> {
+      name: name,
+      index: index,
+      toString: <span class="k">function</span> () { <span class="k">return</span> <span class="s">&quot;Status.&quot;</span> + name; }
+    };
+  }
+  <span class="k">const</span> idle = __makeEnumValue(<span class="s">&quot;idle&quot;</span>, <span class="n">0</span>);
+  __enumValues.push(idle);
+  <span class="k">const</span> loading = __makeEnumValue(<span class="s">&quot;loading&quot;</span>, <span class="n">1</span>);
+  __enumValues.push(loading);
+  <span class="k">const</span> done = __makeEnumValue(<span class="s">&quot;done&quot;</span>, <span class="n">2</span>);
+  __enumValues.push(done);
+  <span class="k">return</span> {
+    idle: idle,
+    loading: loading,
+    done: done,
+    values: __enumValues,
+    byName: <span class="k">function</span> (name) {
+      <span class="k">for</span> (<span class="k">var</span> i = <span class="n">0</span>; i &lt; __enumValues.length; i++) {
+        <span class="k">if</span> (__enumValues[i].name === name) { <span class="k">return</span> __enumValues[i]; }
+      }
+      <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">&quot;Invalid argument(s): Invalid value: &quot;</span> + name);
+    }
+  };
+})();</code></pre>
     </div>
   </div>
 </article>
-<article class="cmp" data-status="直译" data-search="接口与抽象类 interface / abstract 只存在于类型层；js 侧不生成 implements / abstract 标记。 类与对象">
+<article class="cmp" data-status="注意" data-search="接口与抽象类 implements 擦除；abstract 类照常产出 class，抽象方法体发射抛错兜底；js 侧不生成 implements / abstract 标记。 类与对象">
   <header class="cmp-head">
     <div class="cmp-title"><span class="cmp-no">10</span><h3>接口与抽象类</h3></div>
-    <span class="tag green">直译</span>
+    <span class="tag amber">注意</span>
   </header>
-  <p class="cmp-note">interface / abstract 只存在于类型层；JS 侧不生成 implements / abstract 标记。</p>
+  <p class="cmp-note">implements 擦除；abstract 类照常产出 <code>class</code>，无方法体的抽象成员发射抛错兜底；JS 侧不生成 implements / abstract 标记。</p>
   <div class="code-pair">
     <div class="code-pane">
       <div class="pane-head"><span class="lang">DART</span></div>
@@ -1314,8 +1379,20 @@ __mixinHard(Service, Logging);</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">class</span> Circle {
-  constructor(args) { <span class="k">this</span>.r = args.r; }
+      <pre><code><span class="k">class</span> Shape {
+  constructor() {
+  }
+  area() {
+    <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">&quot;Unimplemented: Shape.area&quot;</span>);
+  }
+}
+
+<span class="k">class</span> Circle {
+  constructor(args) { <span class="k">this</span>.__applyProps(args); }
+
+  __applyProps(args) {
+    <span class="k">this</span>.r = (args &amp;&amp; args.r !== <span class="k">undefined</span>) ? args.r : <span class="n">0</span>;
+  }
 
   area() { <span class="k">return</span> <span class="n">3.14</span> * <span class="k">this</span>.r * <span class="k">this</span>.r; }
 }</code></pre>
@@ -1344,8 +1421,12 @@ __mixinHard(Service, Logging);</code></pre>
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
       <pre><code><span class="k">class</span> Box {
   constructor(args) {
+    <span class="k">this</span>.__applyProps(args);
+  }
+
+  __applyProps(args) {
+    <span class="k">this</span>.value = (args &amp;&amp; args.value !== <span class="k">undefined</span>) ? args.value : <span class="k">null</span>;
     <span class="k">this</span>.__ta = (args &amp;&amp; args.typeArguments) || {};
-    <span class="k">this</span>.value = args.value;
   }
 
   <span class="k">get</span>() { <span class="k">return</span> <span class="k">this</span>.value; }
@@ -1439,12 +1520,12 @@ __mixinHard(Service, Logging);</code></pre>
     </div>
   </div>
 </article>
-<article class="cmp" data-status="直译" data-search="async / await 原生 async function / await；底层 promise。 异常与异步">
+<article class="cmp" data-status="直译" data-search="async / await 原生 async 箭头函数 / await；底层 promise。 异常与异步">
   <header class="cmp-head">
     <div class="cmp-title"><span class="cmp-no">04</span><h3>async / await</h3></div>
     <span class="tag green">直译</span>
   </header>
-  <p class="cmp-note">原生 async function / await；底层 Promise。</p>
+  <p class="cmp-note">原生 <code>async</code> 箭头函数 / <code>await</code>；底层 Promise。</p>
   <div class="code-pair">
     <div class="code-pane">
       <div class="pane-head"><span class="lang">DART</span></div>
@@ -1455,10 +1536,10 @@ __mixinHard(Service, Logging);</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">async</span> <span class="k">function</span> load() {
+      <pre><code><span class="k">const</span> load = <span class="k">async</span> () =&gt; {
   <span class="k">const</span> data = <span class="k">await</span> fetch();
   <span class="k">return</span> data.name;
-}</code></pre>
+};</code></pre>
     </div>
   </div>
 </article>
@@ -1477,7 +1558,7 @@ __mixinHard(Service, Logging);</code></pre>
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code>Future.delayed({ duration: <span class="k">new</span> Duration({ seconds: <span class="n">1</span> }) })
+      <pre><code>Future.delayed(<span class="k">new</span> Duration({ seconds: <span class="n">1</span> }))
     .then((_) =&gt; <span class="k">console</span>.log(<span class="s">&quot;done&quot;</span>))
     .catchError((e) =&gt; <span class="k">console</span>.log(e));</code></pre>
     </div>
@@ -1498,7 +1579,7 @@ c.complete(<span class="n">1</span>);
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">const</span> c = <span class="k">new</span> Completer();
+      <pre><code><span class="k">const</span> c = <span class="k">new</span> Completer({ typeArguments: { <span class="s">&quot;T&quot;</span>: <span class="s">&quot;int&quot;</span> } });
 c.complete(<span class="n">1</span>);
 <span class="k">const</span> v = <span class="k">await</span> c.future;</code></pre>
     </div>
@@ -1521,7 +1602,7 @@ c.complete(<span class="n">1</span>);
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
       <pre><code><span class="k">const</span> stream = Stream.fromIterable([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]);
-<span class="k">for</span> <span class="k">await</span> (<span class="k">const</span> value <span class="k">of</span> stream) {
+<span class="k">for</span> <span class="k">await</span> (<span class="k">let</span> value <span class="k">of</span> stream) {
   <span class="k">console</span>.log(value);
 }</code></pre>
     </div>
@@ -1544,22 +1625,20 @@ c.complete(<span class="n">1</span>);
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">function</span> count() {
-  <span class="k">return</span> Stream.fromAsyncGenerator((<span class="k">async</span> <span class="k">function</span>* () {
-    <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
-      <span class="k">yield</span> i;
-    }
-  }).bind(this)());
-}</code></pre>
+      <pre><code><span class="k">const</span> count = () =&gt; Stream.fromAsyncGenerator((<span class="k">async</span> <span class="k">function</span>* () {
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+    <span class="k">yield</span> i;
+  }
+}).bind(<span class="k">this</span>)());</code></pre>
     </div>
   </div>
 </article>
-<article class="cmp" data-status="必须改写" data-search="sync* / yield sync* 落成 js generator function；iterable 同名成员由生成器原型承接。 异常与异步">
+<article class="cmp" data-status="必须改写" data-search="sync* / yield sync* 外层箭头返回绑定 this 的 generator；iterable 同名成员由生成器原型承接。 异常与异步">
   <header class="cmp-head">
     <div class="cmp-title"><span class="cmp-no">09</span><h3>sync* / yield</h3></div>
     <span class="tag cyan">必须改写</span>
   </header>
-  <p class="cmp-note">sync* 落成 JS generator function；Iterable 同名成员由生成器原型承接。</p>
+  <p class="cmp-note">sync* 外层箭头返回绑定 this 的 generator；Iterable 同名成员由生成器原型承接。</p>
   <div class="code-pair">
     <div class="code-pane">
       <div class="pane-head"><span class="lang">DART</span></div>
@@ -1570,10 +1649,10 @@ c.complete(<span class="n">1</span>);
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="k">function</span>* nums() {
+      <pre><code><span class="k">const</span> nums = () =&gt; (<span class="k">function</span>* () {
   <span class="k">yield</span> <span class="n">1</span>;
   <span class="k">yield</span> <span class="n">2</span>;
-}</code></pre>
+}).bind(<span class="k">this</span>)();</code></pre>
     </div>
   </div>
 </article>
@@ -1741,12 +1820,12 @@ list.clear();
     </div>
   </div>
 </article>
-<article class="cmp" data-status="不适用" data-search="增强枚举 带成员或构造实参的枚举暂不翻译；构建期告警跳过。 运行时补齐与不适用">
+<article class="cmp" data-status="必须改写" data-search="增强枚举 带成员或构造实参的枚举暂不翻译；普通项目构建期告警跳过，strictsyntax 下构建失败。 运行时补齐与不适用">
   <header class="cmp-head">
     <div class="cmp-title"><span class="cmp-no">08</span><h3>增强枚举</h3></div>
-    <span class="tag red">不适用</span>
+    <span class="tag cyan">必须改写</span>
   </header>
-  <p class="cmp-note">带成员或构造实参的枚举暂不翻译；构建期告警跳过。</p>
+  <p class="cmp-note">带成员或构造实参的枚举暂不翻译；普通项目构建期告警跳过，<code>strictSyntax</code> 下构建失败。</p>
   <div class="code-pair">
     <div class="code-pane">
       <div class="pane-head"><span class="lang">DART</span></div>
@@ -1759,14 +1838,14 @@ list.clear();
     </div>
     <div class="code-pane js">
       <div class="pane-head"><span class="lang">JAVASCRIPT</span></div>
-      <pre><code><span class="c">// 增强枚举暂不翻译（构建期告警跳过）</span></code></pre>
+      <pre><code><span class="c">// 增强枚举暂不翻译（普通项目告警跳过；strictSyntax 下构建失败）</span></code></pre>
     </div>
   </div>
 </article>
 </section>
 
     <footer class="footer">
-      <span>dynamic_flutter · Dart → JS 语法对照 · protocol 0.13.0</span>
+      <span>dynamic_flutter · Dart → JS 语法对照 · protocol 0.14.3</span>
       <span><a href="tech-blog.html">技术博客</a> · <a href="tech-blog.html#limits">已知限制</a> · MIT</span>
     </footer>
   </main>
