@@ -1,9 +1,9 @@
 {
   "name": "meituan_app",
   "protocol": "0.14.3",
-  "buildTime": "2026-12-01T20:31:31.417505",
+  "buildTime": "2026-12-25T19:53:15.854088",
   "resources": {
-    "flutter.js": "8a1480ecdc71e9ecfa6caa41201c662192c4ffc5507e4c60347baf1d4b4aebb4",
+    "flutter.js": "ad965b1c28ef477a401b73ece59069891eb37989cb4196374835a0f93655dbe9",
     "packages/provider.js": "998f91ba6314dff5b811a88baacffdb07a6b35f0901eb5a04e5e8f1d65d93414",
     "runtime.js": "9ca7b5f7f32f630cf30057ca22848506975d8683944ee74c82f19a985232b9dd",
     "meituan_app/viewmodels/collection_vm.js": "4faaa4bb5212d15fab17f8f5ee59146afb8421a2619726e695f838e9dc1b5720",

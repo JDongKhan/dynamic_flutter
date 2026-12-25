@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:dynamic_flutter/dynamic_flutter.dart';
 import 'package:dynamic_flutter_annotations/dynamic_flutter_annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
@@ -58,7 +61,7 @@ class _MpVideoState extends State<MpVideo> {
 
   Future<void> _init() async {
     if (widget.url.isEmpty) return;
-    final controller = VideoPlayerController.networkUrl(Uri.parse(widget.url));
+    final controller = _createController(widget.url);
     _controller = controller;
     try {
       await controller.initialize();
@@ -72,6 +75,30 @@ class _MpVideoState extends State<MpVideo> {
     } catch (e) {
       debugPrint('[MpVideo] 初始化失败 ${widget.url}: $e');
     }
+  }
+
+  /// 按地址形态选择播放数据源：
+  /// - `http(s)://` → 网络播放；
+  /// - 其它按资源 key（如 `assets/videos/a.mp4`）处理：补丁包内有同名文件时
+  ///   直接以文件路径播放（热更下发的视频零拷贝、不占内存），没有才回退
+  ///   Flutter 内置 assets。
+  VideoPlayerController _createController(String source) {
+    final uri = Uri.tryParse(source);
+    if (uri != null && (uri.scheme == 'http' || uri.scheme == 'https')) {
+      return VideoPlayerController.networkUrl(uri);
+    }
+    final patched = _patchedFile(source);
+    if (patched != null) return VideoPlayerController.file(patched);
+    return VideoPlayerController.asset(source);
+  }
+
+  /// 补丁包内与 [key] 同路径的文件；补丁未启用或文件不存在时返回 null。
+  File? _patchedFile(String key) {
+    final bundle = JsAssets.bundle;
+    final root = bundle is JsAssetBundle ? bundle.localRoot : null;
+    if (root == null) return null;
+    final file = File('$root/$key');
+    return file.existsSync() ? file : null;
   }
 
   @override

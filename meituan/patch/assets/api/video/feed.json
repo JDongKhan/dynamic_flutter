@@ -3,7 +3,7 @@
   "activeTab": 4,
   "items": [
     {
-      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+      "url": "assets/videos/skewers.mp4",
       "cover": "assets/skewers.jpg",
       "title": "误把神药当成登徒子",
       "subtitle": "第1集 | 误把神药当成登徒子-第1集",
@@ -12,7 +12,7 @@
       "tags": ["现代", "爱情", "神医"]
     },
     {
-      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+      "url": "assets/videos/escape.mp4",
       "cover": "assets/escape.jpg",
       "title": "深夜食堂的隐藏菜单",
       "subtitle": "第2集 | 深夜食堂-第2集",
@@ -21,7 +21,7 @@
       "tags": ["美食", "治愈"]
     },
     {
-      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+      "url": "assets/videos/lake.mp4",
       "cover": "assets/lake.jpg",
       "title": "周末去湖边露营吧",
       "subtitle": "第3集 | 湖边露营-第3集",
@@ -30,7 +30,7 @@
       "tags": ["旅行", "露营"]
     },
     {
-      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+      "url": "assets/videos/spa.mp4",
       "cover": "assets/spa.jpg",
       "title": "90 分钟全身舒缓",
       "subtitle": "第4集 | 轻奢 SPA-第4集",
@@ -39,7 +39,7 @@
       "tags": ["生活", "解压"]
     },
     {
-      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+      "url": "assets/videos/hotel_room.mp4",
       "cover": "assets/hotel_room.jpg",
       "title": "江景房里的第一缕晨光",
       "subtitle": "第5集 | 城市staycation-第5集",
@@ -48,7 +48,7 @@
       "tags": ["酒店", "旅行"]
     },
     {
-      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+      "url": "assets/videos/duck.mp4",
       "cover": "assets/duck.jpg",
       "title": "一只烤鸭的 24 小时",
       "subtitle": "第6集 | 老字号后厨-第6集",
@@ -57,7 +57,7 @@
       "tags": ["美食", "探店"]
     },
     {
-      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+      "url": "assets/videos/museum.mp4",
       "cover": "assets/museum.jpg",
       "title": "在博物馆里过周末",
       "subtitle": "第7集 | 城市文化漫游-第7集",
@@ -66,7 +66,7 @@
       "tags": ["展览", "文化"]
     },
     {
-      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+      "url": "assets/videos/poster_war.mp4",
       "cover": "assets/poster_war.jpg",
       "title": "跨年档电影先看哪部",
       "subtitle": "第8集 | 观影避雷指南-第8集",
@@ -75,7 +75,7 @@
       "tags": ["电影", "推荐"]
     },
     {
-      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+      "url": "assets/videos/veg.mp4",
       "cover": "assets/veg.jpg",
       "title": "30 分钟做一桌家常菜",
       "subtitle": "第9集 | 一人食快手菜-第9集",
@@ -84,7 +84,7 @@
       "tags": ["美食", "教程"]
     },
     {
-      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+      "url": "assets/videos/cabin.mp4",
       "cover": "assets/cabin.jpg",
       "title": "私汤小院的冬日暖意",
       "subtitle": "第10集 | 温泉民宿-第10集",
@@ -93,7 +93,7 @@
       "tags": ["温泉", "民宿"]
     },
     {
-      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+      "url": "assets/videos/grapes.mp4",
       "cover": "assets/grapes.jpg",
       "title": "当季水果怎么挑",
       "subtitle": "第11集 | 水果挑选指南-第11集",
@@ -102,7 +102,7 @@
       "tags": ["生活", "好物"]
     },
     {
-      "url": "https://flutter.github.io/assets-for-api-docs/assets/videos/butterfly.mp4",
+      "url": "assets/videos/checkup_card.mp4",
       "cover": "assets/checkup_card.jpg",
       "title": "体检报告这样看才不慌",
       "subtitle": "第12集 | 医生朋友的提醒-第12集",
